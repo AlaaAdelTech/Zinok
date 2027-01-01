@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import {
   Bot,
   Brain,
@@ -304,14 +304,14 @@ export function AgentToolsTab({
       {/* Manage Library Modal */}
       <AnimatePresence>
         {manageOpen && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 p-4 backdrop-blur-[2px]"
             onClick={() => setManageOpen(false)}
           >
-            <motion.div
+            <m.div
               role="dialog"
               aria-modal="true"
               aria-label={isAr ? 'إدارة مكتبة الأدوات' : 'Manage tool library'}
@@ -456,22 +456,22 @@ export function AgentToolsTab({
                   {isAr ? 'تم' : 'Done'}
                 </button>
               </div>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
 
       {/* Memory Configuration Modal */}
       <AnimatePresence>
         {memoryModalOpen && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 p-4 backdrop-blur-[2px]"
             onClick={() => setMemoryModalOpen(false)}
           >
-            <motion.form
+            <m.form
               role="dialog"
               aria-modal="true"
               aria-label={isAr ? 'إعدادات أداة الذاكرة' : 'Memory tool settings'}
@@ -566,8 +566,8 @@ export function AgentToolsTab({
                   {isAr ? 'حفظ' : 'Save'}
                 </button>
               </div>
-            </motion.form>
-          </motion.div>
+            </m.form>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

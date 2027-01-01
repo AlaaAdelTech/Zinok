@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import {
   Check,
   ChevronDown,
@@ -197,7 +197,7 @@ export function AgentComposer({
       {/* @mention Popover */}
       <AnimatePresence>
         {mentionMatch && mentionCandidates.length > 0 && (
-          <motion.div
+          <m.div
             role="listbox"
             aria-label={isAr ? 'إسناد إلى وكيل' : 'Assign to agent'}
             initial={{ opacity: 0, y: 6, scale: 0.98 }}
@@ -222,7 +222,7 @@ export function AgentComposer({
                 <span className="truncate font-medium">{item.name}</span>
               </button>
             ))}
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 
@@ -311,7 +311,7 @@ export function AgentComposer({
 
             <AnimatePresence>
               {openMenu === 'attach' && (
-                <motion.div
+                <m.div
                   role="menu"
                   initial={{ opacity: 0, y: 4, scale: 0.98 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -344,7 +344,7 @@ export function AgentComposer({
                     </span>
                     {goalMode && <Check className="h-3.5 w-3.5 text-[var(--theme-accent)]" />}
                   </button>
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
           </div>
@@ -428,7 +428,7 @@ export function AgentComposer({
 
           <AnimatePresence>
             {openMenu === 'env' && (
-              <motion.div
+              <m.div
                 role="menu"
                 initial={{ opacity: 0, y: 4, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -456,7 +456,7 @@ export function AgentComposer({
                     {environment === envId && <Check className="h-3.5 w-3.5 text-[var(--theme-accent)]" />}
                   </button>
                 ))}
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
         </div>
@@ -476,7 +476,7 @@ export function AgentComposer({
 
           <AnimatePresence>
             {openMenu === 'mode' && (
-              <motion.div
+              <m.div
                 role="menu"
                 initial={{ opacity: 0, y: 4, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -504,7 +504,7 @@ export function AgentComposer({
                     {executionMode === modeId && <Check className="h-3.5 w-3.5 text-[var(--theme-accent)]" />}
                   </button>
                 ))}
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
         </div>

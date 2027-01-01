@@ -7,7 +7,7 @@
  */
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import {
   ArrowLeftRight,
   ArrowRight,
@@ -508,7 +508,7 @@ export function InboxView() {
       <div className="relative border-t border-[var(--border-hairline)]/60 p-2 space-y-0.5" ref={settingsMenuRef}>
         <AnimatePresence>
           {settingsMenuOpen && (
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 6, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 6, scale: 0.97 }}
@@ -537,7 +537,7 @@ export function InboxView() {
                   <span>{label}</span>
                 </button>
               ))}
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
 
@@ -616,14 +616,14 @@ export function InboxView() {
       <AnimatePresence>
         {mobileNavOpen && (
           <>
-            <motion.div
+            <m.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setMobileNavOpen(false)}
               className="fixed inset-0 z-40 bg-black/25 lg:hidden"
             />
-            <motion.aside
+            <m.aside
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
@@ -631,7 +631,7 @@ export function InboxView() {
               className="fixed inset-y-0 right-0 z-50 w-[240px] border-e border-[var(--border-hairline)] shadow-xl lg:hidden"
             >
               {navRailContent}
-            </motion.aside>
+            </m.aside>
           </>
         )}
       </AnimatePresence>
@@ -1646,14 +1646,14 @@ export function InboxView() {
       {/* Transient Module Toast */}
       <AnimatePresence>
         {visibleToast && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 10 }}
             className="popover-surface fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-xl px-4 py-2 text-md font-medium text-[var(--ink-primary)] whitespace-nowrap"
           >
             {visibleToast}
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

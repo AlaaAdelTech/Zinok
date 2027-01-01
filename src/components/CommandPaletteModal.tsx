@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import {
   Search,
   Bot,
@@ -403,7 +403,7 @@ export function CommandPaletteModal() {
           aria-label={isAr ? 'لوحة البحث والأوامر' : 'Search and command palette'}
         >
           {/* Dim overlay */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -413,7 +413,7 @@ export function CommandPaletteModal() {
           />
 
           {/* Command Palette Card */}
-          <motion.div
+          <m.div
             ref={panelRef}
             tabIndex={-1}
             initial={{ opacity: 0, scale: 0.97, y: -6 }}
@@ -661,7 +661,7 @@ export function CommandPaletteModal() {
                 <span>{isAr ? 'تصفية' : 'Filter'}</span>
               </span>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       )}
     </AnimatePresence>

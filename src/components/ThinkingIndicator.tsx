@@ -7,7 +7,7 @@
  * neutralises them for users who ask for reduced motion — the label stays readable either way.
  */
 
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { DURATION, EASE } from '../lib/motion';
 import { cn } from '../utils/cn';
 
@@ -18,7 +18,7 @@ export function ThinkingDots({ className }: { className?: string }) {
       aria-hidden="true"
     >
       {[0, 1, 2].map((index) => (
-        <motion.span
+        <m.span
           key={index}
           className="block h-1.5 w-1.5 rounded-full bg-current"
           animate={{ opacity: [0.25, 1, 0.25], y: [0, -2.5, 0] }}
@@ -43,7 +43,7 @@ export function ThinkingIndicator({
   className?: string;
 }) {
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 4 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0 }}
@@ -54,6 +54,6 @@ export function ThinkingIndicator({
     >
       <ThinkingDots />
       <span>{label}</span>
-    </motion.div>
+    </m.div>
   );
 }

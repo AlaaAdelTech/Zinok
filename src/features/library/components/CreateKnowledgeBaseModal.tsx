@@ -4,7 +4,7 @@
  */
 
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { validateKnowledgeBaseDraft } from '../libraryLogic';
@@ -73,14 +73,14 @@ export function CreateKnowledgeBaseModal({
   return (
     <AnimatePresence>
       {open && (
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/25 p-4 backdrop-blur-[1px]"
         >
-          <motion.form
+          <m.form
             initial={{ opacity: 0, scale: 0.96, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
@@ -173,8 +173,8 @@ export function CreateKnowledgeBaseModal({
             >
               {t('libraryModule.kbModal.submit')}
             </button>
-          </motion.form>
-        </motion.div>
+          </m.form>
+        </m.div>
       )}
     </AnimatePresence>
   );

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { Plus, RefreshCw, Copy, Check, ChevronsUpDown, Search, X } from 'lucide-react';
 import { DEFAULT_MODELS } from '../data/seedData';
 import { useWorkspaceStore, useIsGenerating } from '../store/useWorkspaceStore';
@@ -155,7 +155,7 @@ export function HomeView() {
                 const isLastAssistant =
                   !isUser && idx === activeConversation.messages.length - 1;
                 return (
-                  <motion.div
+                  <m.div
                     key={msg.id}
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -237,7 +237,7 @@ export function HomeView() {
                         </div>
                       )}
                     </div>
-                  </motion.div>
+                  </m.div>
                 );
               })}
             </AnimatePresence>
@@ -275,7 +275,7 @@ export function HomeView() {
       dir={isAr ? 'rtl' : 'ltr'}
       className="flex h-full flex-col items-center overflow-y-auto px-4 py-12 sm:px-8"
     >
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: DURATION.slower, ease: EASE.decelerate }}
@@ -317,7 +317,7 @@ export function HomeView() {
 
               <AnimatePresence>
                 {agentMenuOpen && (
-                  <motion.div
+                  <m.div
                     role="dialog"
                     aria-label={isAr ? 'قائمة الوكلاء' : 'Agents list'}
                     initial={{ opacity: 0, y: 6, scale: 0.98 }}
@@ -401,7 +401,7 @@ export function HomeView() {
                         <span>{isAr ? 'إضافة وكيل' : 'Add agent'}</span>
                       </button>
                     </div>
-                  </motion.div>
+                  </m.div>
                 )}
               </AnimatePresence>
             </div>
@@ -415,14 +415,14 @@ export function HomeView() {
           {homeLayout.portraitDecoration && (
             <div className="relative z-0 flex items-end gap-3">
               {settings.showMascotBubble && (
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, x: isAr ? -8 : 8, scale: 0.96 }}
                   animate={{ opacity: 1, x: 0, scale: 1 }}
                   transition={{ duration: DURATION.slower, delay: 0.1 }}
                   className="mb-9 hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 py-2 text-sm text-[var(--ink-secondary)] shadow-elevation-2 sm:block whitespace-nowrap"
                 >
                   {greetingHintText}
-                </motion.div>
+                </m.div>
               )}
 
               <div className="-mb-[34px]">
@@ -437,7 +437,7 @@ export function HomeView() {
 
         {/* Optional Customize Home Widgets */}
         <HomeWidgets isAr={isAr} />
-      </motion.div>
+      </m.div>
     </div>
   );
 }

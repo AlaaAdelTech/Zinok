@@ -6,7 +6,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import { FileUp, GitBranch, Link2, Upload, X } from 'lucide-react';
 import type { SkillItem } from '../../../types/workspace';
 import { cn } from '../../../utils/cn';
@@ -235,7 +235,7 @@ export function ImportSkillModal({
           dir={isRtl ? 'rtl' : 'ltr'}
           className="fixed inset-0 z-50 flex items-center justify-center p-4"
         >
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -243,7 +243,7 @@ export function ImportSkillModal({
             className="fixed inset-0 bg-black/25 backdrop-blur-[1px]"
           />
 
-          <motion.div
+          <m.div
             role="dialog"
             aria-modal="true"
             aria-labelledby="import-skill-dialog-title"
@@ -507,7 +507,7 @@ export function ImportSkillModal({
                 </div>
               )}
             </div>
-          </motion.div>
+          </m.div>
         </div>
       )}
     </AnimatePresence>

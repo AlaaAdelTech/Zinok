@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { MotionConfig, AnimatePresence, motion } from 'framer-motion';
+import { LazyMotion, domAnimation, MotionConfig, AnimatePresence, m } from 'framer-motion';
 import { useWorkspaceStore } from './store/useWorkspaceStore';
 import { Sidebar } from './components/Sidebar';
 import { HomeView } from './components/HomeView';
@@ -235,8 +235,9 @@ export default function App() {
   }, [showToast, preferredLanguage]);
 
   return (
-    <MotionConfig reducedMotion="user">
-      {showAuth ? (
+    <LazyMotion features={domAnimation}>
+      <MotionConfig reducedMotion="user">
+        {showAuth ? (
         <AuthFlow onSuccess={dismissAuth} onClose={dismissAuth} />
       ) : showOnboarding ? (
         <OnboardingFlow
@@ -260,7 +261,7 @@ export default function App() {
           {/* Main Workspace Viewport */}
           <main className="relative flex-1 min-w-0 h-full overflow-hidden bg-[var(--surface-canvas)]">
             <AnimatePresence mode="popLayout" initial={false}>
-              <motion.div
+              <m.div
                 key={activeProjectId ? `project:${activeProjectId}` : projectsIndexOpen ? 'projects-index' : activeView}
                 initial={viewTransition.initial}
                 animate={viewTransition.animate}
@@ -287,7 +288,7 @@ export default function App() {
                     </>
                   )}
                 </Suspense>
-              </motion.div>
+              </m.div>
             </AnimatePresence>
           </main>
 
@@ -303,7 +304,7 @@ export default function App() {
           {/* Subtle Transient Toast */}
           <AnimatePresence>
             {toastMessage && (
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 12 }}
@@ -314,11 +315,12 @@ export default function App() {
                 className="popover-surface fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-xl px-4 py-2 text-md font-medium text-[var(--ink-primary)] whitespace-nowrap"
               >
                 {toastMessage}
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
         </div>
       )}
-    </MotionConfig>
+      </MotionConfig>
+    </LazyMotion>
   );
 }

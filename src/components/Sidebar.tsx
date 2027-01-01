@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import {
   Home,
   ListChecks,
@@ -496,7 +496,7 @@ export function Sidebar() {
 
           <AnimatePresence initial={false}>
             {expanded && (
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }}
@@ -565,7 +565,7 @@ export function Sidebar() {
                   ))}
                   </>
                 )}
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
         </div>
@@ -591,7 +591,7 @@ export function Sidebar() {
 
           <AnimatePresence initial={false}>
             {!agentsCollapsed && (
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }}
@@ -643,7 +643,7 @@ export function Sidebar() {
                   <Plus className="h-4 w-4 shrink-0" />
                   <span>{isAr ? 'إضافة وكيل' : 'Add agent'}</span>
                 </button>
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
         </div>
@@ -919,7 +919,7 @@ export function Sidebar() {
           {/* 04-help-center upward popover */}
           <AnimatePresence>
             {helpOpen && (
-              <motion.div
+              <m.div
                 role="menu"
                 dir={isAr ? 'rtl' : 'ltr'}
                 aria-label={isAr ? 'قائمة مركز المساعدة' : 'Help center menu'}
@@ -1007,7 +1007,7 @@ export function Sidebar() {
                   <Code2 className="h-4 w-4 text-[var(--ink-secondary)]" strokeWidth={1.75} />
                   <span>GitHub</span>
                 </button>
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
         </div>
@@ -1058,7 +1058,7 @@ export function Sidebar() {
       <AnimatePresence>
         {isMobileSidebarOpen && (
           <>
-            <motion.div
+            <m.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -1067,7 +1067,7 @@ export function Sidebar() {
               className="fixed inset-0 z-40 bg-black/25 backdrop-blur-[1px] lg:hidden"
               aria-hidden="true"
             />
-            <motion.aside
+            <m.aside
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
@@ -1075,7 +1075,7 @@ export function Sidebar() {
               className="fixed inset-y-0 right-0 z-50 w-[268px] border-l border-[var(--border-hairline)] shadow-xl lg:hidden"
             >
               {sidebarContent}
-            </motion.aside>
+            </m.aside>
           </>
         )}
       </AnimatePresence>
@@ -1083,7 +1083,7 @@ export function Sidebar() {
       {/* 05-user-menu fixed popover (outside scroll container to prevent clipping) */}
       <AnimatePresence>
         {accountOpen && accountAnchor && (
-          <motion.div
+          <m.div
             ref={accountPopoverRef}
             role="menu"
             dir={isAr ? 'rtl' : 'ltr'}
@@ -1234,14 +1234,14 @@ export function Sidebar() {
                 </button>
               )}
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 
       {/* 01-more-menu flyout popover */}
       <AnimatePresence>
         {moreOpen && moreAnchor && (
-          <motion.div
+          <m.div
             ref={morePopoverRef}
             role="menu"
             dir={isAr ? 'rtl' : 'ltr'}
@@ -1299,14 +1299,14 @@ export function Sidebar() {
               />
               <span>{isAr ? 'تخصيص الشريط الجانبي' : 'Customize sidebar'}</span>
             </button>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 
       {/* 06-sidebar-section-menu popover */}
       <AnimatePresence>
         {sectionMenu && activeSectionObj && (
-          <motion.div
+          <m.div
             ref={sectionMenuRef}
             role="menu"
             dir={isAr ? 'rtl' : 'ltr'}
@@ -1420,7 +1420,7 @@ export function Sidebar() {
               <SlidersHorizontal className="h-4 w-4 text-[var(--ink-secondary)]" strokeWidth={1.75} />
               <span>{isAr ? 'تخصيص الشريط الجانبي' : 'Customize sidebar'}</span>
             </button>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </>

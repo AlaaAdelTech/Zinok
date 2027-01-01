@@ -21,7 +21,7 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import type { Agent, ChatAttachment, WorkspaceFolder } from '../../../types/workspace';
 import { createId } from '../../../utils/workspaceLogic';
 import { cn } from '../../../utils/cn';
@@ -537,14 +537,14 @@ export function ScheduledTab({
       {/* Create Scheduled Task Modal — matching image_603563b3.png */}
       <AnimatePresence>
         {modalOpen && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/25 p-4 backdrop-blur-[1px]"
             onClick={() => setModalOpen(false)}
           >
-            <motion.div
+            <m.div
               initial={{ opacity: 0, scale: 0.97, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97, y: 10 }}
@@ -608,7 +608,7 @@ export function ScheduledTab({
 
                     <AnimatePresence>
                       {schedulerOpen && (
-                        <motion.div
+                        <m.div
                           initial={{ opacity: 0, y: 6, scale: 0.98 }}
                           animate={{ opacity: 1, y: 0, scale: 1 }}
                           exit={{ opacity: 0, y: 6, scale: 0.98 }}
@@ -705,7 +705,7 @@ export function ScheduledTab({
 
                             <AnimatePresence initial={false}>
                               {advancedOpen && (
-                                <motion.div
+                                <m.div
                                   initial={{ height: 0, opacity: 0 }}
                                   animate={{ height: 'auto', opacity: 1 }}
                                   exit={{ height: 0, opacity: 0 }}
@@ -772,11 +772,11 @@ export function ScheduledTab({
                                       </label>
                                     </div>
                                   </div>
-                                </motion.div>
+                                </m.div>
                               )}
                             </AnimatePresence>
                           </div>
-                        </motion.div>
+                        </m.div>
                       )}
                     </AnimatePresence>
                   </div>
@@ -820,8 +820,8 @@ export function ScheduledTab({
                   {t('scheduled.modal.submit')}
                 </button>
               </div>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

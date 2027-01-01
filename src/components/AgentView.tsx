@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import {
   Boxes,
   Check,
@@ -320,14 +320,14 @@ export function AgentView() {
       <AnimatePresence>
         {mobileSidebarOpen && (
           <div className="fixed inset-0 z-50 flex lg:hidden">
-            <motion.div
+            <m.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               className="fixed inset-0 bg-black/30 backdrop-blur-[1px]"
               onClick={() => setMobileSidebarOpen(false)}
             />
-            <motion.div
+            <m.div
               initial={{ x: isAr ? '100%' : '-100%' }}
               animate={{ x: 0 }}
               exit={{ x: isAr ? '100%' : '-100%' }}
@@ -335,7 +335,7 @@ export function AgentView() {
               className="relative z-10 h-full shadow-xl"
             >
               {sidebarNode}
-            </motion.div>
+            </m.div>
           </div>
         )}
       </AnimatePresence>
@@ -398,7 +398,7 @@ export function AgentView() {
 
                 <AnimatePresence>
                   {topicMenuOpen && (
-                    <motion.div
+                    <m.div
                       role="menu"
                       initial={{ opacity: 0, y: 4, scale: 0.98 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -445,7 +445,7 @@ export function AgentView() {
                           </button>
                         </>
                       )}
-                    </motion.div>
+                    </m.div>
                   )}
                 </AnimatePresence>
               </div>
@@ -493,7 +493,7 @@ export function AgentView() {
               <div className="flex-1 overflow-y-auto">
                 {!activeTopic || activeTopic.messages.length === 0 ? (
                   <div className="mx-auto flex h-full w-full max-w-[760px] flex-col justify-end pb-7">
-                    <motion.div
+                    <m.div
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: DURATION.slow, ease: EASE.decelerate }}
@@ -510,7 +510,7 @@ export function AgentView() {
                         </strong>
                         {greeting.suffix}
                       </p>
-                    </motion.div>
+                    </m.div>
                   </div>
                 ) : (
                   <div className="density-stack mx-auto w-full max-w-[760px] space-y-6 py-4">
@@ -520,7 +520,7 @@ export function AgentView() {
                         const isLastAssistant =
                           !isUser && idx === activeTopic.messages.length - 1;
                         return (
-                          <motion.div
+                          <m.div
                             key={msg.id}
                             initial={{ opacity: 0, y: 8 }}
                             animate={{ opacity: 1, y: 0 }}
@@ -591,7 +591,7 @@ export function AgentView() {
                                 </div>
                               )}
                             </div>
-                          </motion.div>
+                          </m.div>
                         );
                       })}
                     </AnimatePresence>

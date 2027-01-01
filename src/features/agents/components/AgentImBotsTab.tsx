@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -262,7 +262,7 @@ export function AgentImBotsTab({
       {/* Personal Device Warning Banner */}
       <AnimatePresence initial={false}>
         {showDeviceBanner && (
-          <motion.section
+          <m.section
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, height: 0, marginBottom: 0, overflow: 'hidden' }}
@@ -299,7 +299,7 @@ export function AgentImBotsTab({
               <SwitchArrowIcon className="h-3.5 w-3.5 text-[var(--ink-secondary)]" strokeWidth={1.85} />
               <span>{isAr ? 'التبديل إلى آلة سحابية' : 'Switch to cloud machine'}</span>
             </button>
-          </motion.section>
+          </m.section>
         )}
       </AnimatePresence>
 
@@ -384,14 +384,14 @@ export function AgentImBotsTab({
       {/* Channel Connection Dialog (no secret / API-key inputs) */}
       <AnimatePresence>
         {selectedChannel && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 p-4 backdrop-blur-[2px]"
             onClick={() => setSelectedChannel(null)}
           >
-            <motion.div
+            <m.div
               role="dialog"
               aria-modal="true"
               aria-label={isAr ? selectedChannel.nameAr : selectedChannel.nameEn}
@@ -492,8 +492,8 @@ export function AgentImBotsTab({
                       : 'Connect'}
                 </button>
               </div>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

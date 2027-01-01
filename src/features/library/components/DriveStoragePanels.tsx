@@ -6,7 +6,7 @@
 
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import {
   ArrowLeftRight,
   CheckCircle2,
@@ -59,7 +59,7 @@ export function StorageProgressBar({
       aria-valuemin={0}
       aria-valuemax={100}
     >
-      <motion.div
+      <m.div
         initial={{ width: 0 }}
         animate={{ width: `${safe}%` }}
         transition={{ duration: DURATION.slower, ease: EASE.decelerate }}
@@ -178,7 +178,7 @@ export function DriveStorageOverview({
           aria-label={t('libraryModule.drive.totalStorage')}
         >
           {summary.segments.map((seg) => (
-            <motion.div
+            <m.div
               key={seg.providerId}
               initial={{ width: 0 }}
               animate={{ width: `${Math.max(seg.shareOfTotalQuota > 0 ? 1 : 0, seg.shareOfTotalQuota)}%` }}
@@ -654,14 +654,14 @@ export function DriveTransferModal({
   return (
     <AnimatePresence>
       {file && (
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/25 p-4 backdrop-blur-[1px]"
         >
-          <motion.div
+          <m.div
             initial={{ opacity: 0, scale: 0.96, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
@@ -773,8 +773,8 @@ export function DriveTransferModal({
                 {t('libraryModule.drive.confirmTransfer')}
               </button>
             </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

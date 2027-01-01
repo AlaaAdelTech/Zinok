@@ -8,7 +8,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import {
   AlignLeft,
   Archive,
@@ -1288,14 +1288,14 @@ export function TaskDetailView({
             aria-label={isAr ? 'تقرير القبول' : 'Acceptance report'}
             className="fixed inset-0 z-50 flex items-center justify-center p-4"
           >
-            <motion.div
+            <m.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setAcceptanceReportOpen(false)}
               className="absolute inset-0 bg-black/30 backdrop-blur-[2px]"
             />
-            <motion.div
+            <m.div
               initial={{ opacity: 0, scale: 0.97, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97, y: 8 }}
@@ -1360,7 +1360,7 @@ export function TaskDetailView({
                   </button>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         )}
       </AnimatePresence>

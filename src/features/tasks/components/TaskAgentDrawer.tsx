@@ -17,7 +17,7 @@ import {
   Send,
   Sparkles,
 } from 'lucide-react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import { DEFAULT_MODELS } from '../../../data/seedData';
 import type { Agent, ModelOption } from '../../../types/workspace';
 import { MarkdownMessage } from '../../../components/MarkdownMessage';
@@ -120,7 +120,7 @@ export function TaskAgentDrawer({
       {open && (
         <>
           {/* Mobile backdrop */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -128,7 +128,7 @@ export function TaskAgentDrawer({
             className="fixed inset-0 z-30 bg-black/20 lg:hidden"
           />
 
-          <motion.aside
+          <m.aside
             initial={{ opacity: 0, x: isRtl ? -24 : 24 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: isRtl ? -24 : 24 }}
@@ -488,7 +488,7 @@ export function TaskAgentDrawer({
                 </div>
               </div>
             </div>
-          </motion.aside>
+          </m.aside>
         </>
       )}
     </AnimatePresence>

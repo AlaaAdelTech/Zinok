@@ -1,5 +1,5 @@
 import { Brain, HeartHandshake, ShieldCheck, WandSparkles } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { ZinokLogo } from '../../../components/BrandMarks';
 import { cn } from '../../../utils/cn';
 import type { OnboardingCopy } from '../i18n';
@@ -89,7 +89,7 @@ export function WelcomeStep({
               telemetryOptIn ? 'bg-[var(--ink-primary)]' : 'bg-[var(--border-strong)]'
             )}
           >
-            <motion.span
+            <m.span
               layout
               transition={{ type: 'spring', stiffness: 520, damping: 32 }}
               className={cn(

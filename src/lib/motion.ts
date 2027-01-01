@@ -1,5 +1,5 @@
 /**
- * @file src/lib/motion.ts
+ * @file src/lib/m.ts
  * @description Single source of truth for motion in Zinok.
  *
  * Why this exists: before this module, 90 transition objects hardcoded eight different

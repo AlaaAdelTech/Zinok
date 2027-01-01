@@ -6,7 +6,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import {
   ArrowLeft,
   ArrowRight,
@@ -750,7 +750,7 @@ export function PageEditorView({
         {/* Inline Find-in-page bar */}
         <AnimatePresence>
           {findOpen && (
-            <motion.div
+            <m.div
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
@@ -783,7 +783,7 @@ export function PageEditorView({
                   <X className="h-3.5 w-3.5" />
                 </button>
               </div>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
 
@@ -900,7 +900,7 @@ export function PageEditorView({
               onDoubleClick={resetAgentWidth}
               ariaLabel={t('libraryModule.common.resizeSidebar')}
             />
-            <motion.aside
+            <m.aside
               initial={{ opacity: 0, x: isRtl ? -20 : 20 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: isRtl ? -20 : 20 }}
@@ -1142,7 +1142,7 @@ export function PageEditorView({
                   </div>
                 </div>
               </div>
-            </motion.aside>
+            </m.aside>
           </>
         )}
       </AnimatePresence>
@@ -1150,14 +1150,14 @@ export function PageEditorView({
       {/* Version History Modal */}
       <AnimatePresence>
         {historyOpen && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setHistoryOpen(false)}
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/25 p-4 backdrop-blur-[1px]"
           >
-            <motion.div
+            <m.div
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
@@ -1204,8 +1204,8 @@ export function PageEditorView({
                   </div>
                 ))}
               </div>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

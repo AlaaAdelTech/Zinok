@@ -180,14 +180,24 @@ Home and the always-mounted chrome (Sidebar, modals) stay in the entry chunk.
 
 | | Before | After |
 | :--- | :--- | :--- |
-| Entry JS | 2,764 kB (708 kB gzip) | 1,522 kB (458 kB gzip) |
+| Entry JS | 2,764 kB (708 kB gzip) | 1,470 kB (443 kB gzip) |
 | Per-view chunks | — | AgentView 216 kB · LibraryView 176 kB · SettingsView 171 kB · InboxView 166 kB · MarketView 111 kB · ProjectsWorkspace 89 kB · TasksView 79 kB · MemoryView 29 kB · SkillsView 23 kB |
+
+### `LazyMotion` + `m`
+
+`App.tsx` wraps the tree in `<LazyMotion features={domAnimation}>` and all 49 files that used
+the full `motion` component now use `m` (230 call sites). `domAnimation` covers animations,
+variants, exit animations and hover/tap/focus gestures — nothing in the codebase uses layout
+animations or drag, so `domMax` is not needed. (The two `layout={…}` props in TasksView and
+AgentScheduledView are props of the local `ScheduledTab` component, not framer-motion's
+`layout` feature.)
+
+Entry chunk: 1,522 kB → 1,470 kB (−52 kB), gzip 458 kB → 443 kB (−15 kB).
 
 ### Still open
 
 - Seven `animate={{ height: 'auto' }}` transitions still reflow per frame; they should use the
   `grid-template-rows: 0fr → 1fr` technique.
-- 47 files still import `motion` (the full feature set) rather than `m` + `LazyMotion`.
 - `MotionConfig reducedMotion="user"` is global and `src/index.css` has a
   `prefers-reduced-motion` kill-switch — both must be preserved.
 
@@ -208,7 +218,7 @@ Notes:
   blast radius; do not flip it without a dedicated pass.
 - Tests use `node:test` + `node:assert/strict` through `tsx`. There is no Vitest, no jsdom and no
   component-level harness — logic is tested, rendering is not.
-- `vite build` emits one JS chunk. Per-view code splitting is planned.
+- `vite build` emits one entry chunk plus per-view chunks (see §6 "Code splitting").
 - `dist/` is build output and is gitignored; never commit it.
 
 ---
@@ -218,11 +228,9 @@ Notes:
 1. Move base64 images out of `localStorage` into IndexedDB (asset ids in state, object URLs at
    render).
 2. Replace the seven `animate={{ height: 'auto' }}` transitions with `grid-template-rows`.
-3. Switch 47 files from `motion` to `m` + `LazyMotion` (the entry chunk still carries the full
-   framer-motion feature set).
-4. Finish the primitive layer: `Button`, `IconButton`, `Field`, `Popover`, `Tooltip`,
+3. Finish the primitive layer: `Button`, `IconButton`, `Field`, `Popover`, `Tooltip`,
    `Skeleton`, `Toast`, `EmptyState`. `Modal`, `useFocusTrap`, `Avatar` and `AvatarGroup` are done.
-5. i18n cleanup: move inline Arabic literals into bundles so English mode is complete.
+4. i18n cleanup: move inline Arabic literals into bundles so English mode is complete.
 6. Accessibility: migrate the remaining dialogs to the shared `Modal`. 21 components still
    declare `aria-modal="true"` on a hand-rolled shell with no focus trap.
 7. Enforce a bundle budget in CI (entry chunk is now 1,522 kB / 458 kB gzip).

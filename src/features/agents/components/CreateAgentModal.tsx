@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import {
   Box,
   ChevronLeft,
@@ -108,7 +108,7 @@ export function CreateAgentModal({
           className="fixed inset-0 z-50 flex items-center justify-center p-4"
           dir={isAr ? 'rtl' : 'ltr'}
         >
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -117,7 +117,7 @@ export function CreateAgentModal({
             onClick={onClose}
           />
 
-          <motion.div
+          <m.div
             role="dialog"
             aria-modal="true"
             aria-label={isAr ? 'إنشاء وكيل' : 'Create agent'}
@@ -390,7 +390,7 @@ export function CreateAgentModal({
                 </button>
               </div>
             </form>
-          </motion.div>
+          </m.div>
         </div>
       )}
     </AnimatePresence>

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, Globe, Monitor, Moon, Sun } from 'lucide-react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import { ZinokWordmark } from '../../../components/BrandMarks';
 import { cn } from '../../../utils/cn';
 import { LANGUAGE_OPTIONS } from '../data';
@@ -71,7 +71,7 @@ export function OnboardingHeader({
 
           <AnimatePresence>
             {langMenuOpen && (
-              <motion.div
+              <m.div
                 role="menu"
                 aria-label={copy.header.languageAria}
                 initial={{ opacity: 0, y: 6, scale: 0.97 }}
@@ -104,7 +104,7 @@ export function OnboardingHeader({
                     </button>
                   );
                 })}
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
         </div>

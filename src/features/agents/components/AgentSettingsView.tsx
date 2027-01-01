@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import {
   BarChart3,
   Boxes,
@@ -279,7 +279,7 @@ export function AgentSettingsView({
 
           <AnimatePresence>
             {switcherOpen && (
-              <motion.div
+              <m.div
                 role="dialog"
                 initial={{ opacity: 0, y: 4, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -318,7 +318,7 @@ export function AgentSettingsView({
                     </button>
                   ))}
                 </div>
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
         </div>
@@ -400,14 +400,14 @@ export function AgentSettingsView({
       <AnimatePresence>
         {mobileMenuOpen && (
           <div className="fixed inset-0 z-50 flex lg:hidden">
-            <motion.div
+            <m.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               className="fixed inset-0 bg-black/25 backdrop-blur-[1px]"
               onClick={() => setMobileMenuOpen(false)}
             />
-            <motion.div
+            <m.div
               initial={{ x: isAr ? '100%' : '-100%' }}
               animate={{ x: 0 }}
               exit={{ x: isAr ? '100%' : '-100%' }}
@@ -415,7 +415,7 @@ export function AgentSettingsView({
               className="relative z-10 h-full shadow-xl"
             >
               {sidebarContent}
-            </motion.div>
+            </m.div>
           </div>
         )}
       </AnimatePresence>
@@ -480,7 +480,7 @@ export function AgentSettingsView({
 
               <AnimatePresence>
                 {moreMenuOpen && (
-                  <motion.div
+                  <m.div
                     role="menu"
                     initial={{ opacity: 0, y: 4, scale: 0.98 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -527,7 +527,7 @@ export function AgentSettingsView({
                         <span>{isAr ? 'إزالة الغلاف' : 'Remove cover'}</span>
                       </button>
                     )}
-                  </motion.div>
+                  </m.div>
                 )}
               </AnimatePresence>
             </div>

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { X, Minus, Plus, RotateCcw } from 'lucide-react';
 import { useWorkspaceStore } from '../store/useWorkspaceStore';
 import { resolveEffectiveLocale } from '../features/onboarding/onboardingLogic';
@@ -108,7 +108,7 @@ export function CustomizeHomeModal() {
           className="fixed inset-0 z-50 flex items-center justify-center p-4"
         >
           {/* Soft subtle backdrop */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -119,7 +119,7 @@ export function CustomizeHomeModal() {
           />
 
           {/* Centered Panel */}
-          <motion.div
+          <m.div
             role="dialog"
             aria-modal="true"
             aria-label={isAr ? 'تخصيص الرئيسية' : 'Customize home'}
@@ -305,7 +305,7 @@ export function CustomizeHomeModal() {
                 <span>{isAr ? 'استعادة الافتراضي' : 'Reset to defaults'}</span>
               </button>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       )}
     </AnimatePresence>

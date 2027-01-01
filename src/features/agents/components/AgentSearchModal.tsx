@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import {
   ArrowUpDown,
   Bot,
@@ -336,7 +336,7 @@ export function AgentSearchModal({
           aria-label={isAr ? `بحث في ${agent.name}` : `Search ${agent.name}`}
         >
           {/* Dim Backdrop */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -346,7 +346,7 @@ export function AgentSearchModal({
           />
 
           {/* Search Panel Card */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, scale: 0.97, y: -6 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: -6 }}
@@ -628,7 +628,7 @@ export function AgentSearchModal({
                 <span>{isAr ? 'تصفية' : 'Filter'}</span>
               </span>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       )}
     </AnimatePresence>

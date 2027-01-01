@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import { X } from 'lucide-react';
 import { useWorkspaceStore } from '../../store/useWorkspaceStore';
 import { signInWithGooglePopup } from '../../lib/firebase';
@@ -77,7 +77,7 @@ export function AuthFlow({ onSuccess, onClose }: AuthFlowProps) {
       onClose={onClose}
     >
       <AnimatePresence mode="wait" initial={false}>
-        <motion.div
+        <m.div
           key={screen}
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -141,7 +141,7 @@ export function AuthFlow({ onSuccess, onClose }: AuthFlowProps) {
               onBackToSignIn={() => setScreen('signin-email')}
             />
           )}
-        </motion.div>
+        </m.div>
       </AnimatePresence>
 
       {/* Policy Dialog */}
@@ -157,14 +157,14 @@ export function AuthFlow({ onSuccess, onClose }: AuthFlowProps) {
                 : copy.policies.privacyTitle
             }
           >
-            <motion.div
+            <m.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setActivePolicy(null)}
               className="absolute inset-0 bg-black/30 backdrop-blur-[2px]"
             />
-            <motion.div
+            <m.div
               initial={{ opacity: 0, scale: 0.97, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97, y: 8 }}
@@ -203,7 +203,7 @@ export function AuthFlow({ onSuccess, onClose }: AuthFlowProps) {
                   {copy.footer.returnToWorkspace}
                 </button>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         )}
       </AnimatePresence>

@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ChevronDown, ChevronUp, Paperclip, X } from 'lucide-react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import type { Agent, ChatAttachment, WorkspaceFolder } from '../../../types/workspace';
 import { createId } from '../../../utils/workspaceLogic';
 import { cn } from '../../../utils/cn';
@@ -156,7 +156,7 @@ export function TaskComposerCard({
       {/* Expandable toolbar + attachments */}
       <AnimatePresence initial={false}>
         {!collapsed && (
-          <motion.div
+          <m.div
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
@@ -241,7 +241,7 @@ export function TaskComposerCard({
 
                   <AnimatePresence>
                     {splitMenuOpen && (
-                      <motion.div
+                      <m.div
                         initial={{ opacity: 0, y: 4, scale: 0.98 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 4, scale: 0.98 }}
@@ -264,13 +264,13 @@ export function TaskComposerCard({
                         >
                           {t('tasksModule.composer.createInReview')}
                         </button>
-                      </motion.div>
+                      </m.div>
                     )}
                   </AnimatePresence>
                 </div>
               </div>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

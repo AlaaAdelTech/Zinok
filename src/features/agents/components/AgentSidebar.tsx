@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import {
   Boxes,
   CalendarClock,
@@ -155,7 +155,7 @@ export function AgentSidebar({
         {/* Searchable Agent Switcher Popover */}
         <AnimatePresence>
           {switcherOpen && (
-            <motion.div
+            <m.div
               role="dialog"
               aria-label={isAr ? 'اختيار وكيل' : 'Select agent'}
               initial={{ opacity: 0, y: 6, scale: 0.98 }}
@@ -221,7 +221,7 @@ export function AgentSidebar({
                   <span>{isAr ? 'إضافة وكيل' : 'Add agent'}</span>
                 </button>
               </div>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
       </div>
@@ -299,7 +299,7 @@ export function AgentSidebar({
 
           <AnimatePresence initial={false}>
             {topicsOpen && (
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }}
@@ -345,7 +345,7 @@ export function AgentSidebar({
                   <Plus className="h-3.5 w-3.5 shrink-0" />
                   <span>{isAr ? 'بدء موضوع جديد' : 'Start new topic'}</span>
                 </button>
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
         </div>

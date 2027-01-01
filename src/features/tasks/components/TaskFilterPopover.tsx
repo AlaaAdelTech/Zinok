@@ -25,7 +25,7 @@ import {
   UserRound,
   UserRoundPlus,
 } from 'lucide-react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import type { Agent, WorkspaceFolder } from '../../../types/workspace';
 import { cn } from '../../../utils/cn';
 import {
@@ -375,7 +375,7 @@ export function TaskFilterPopover({
 
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 4, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 4, scale: 0.98 }}
@@ -449,7 +449,7 @@ export function TaskFilterPopover({
                 </button>
               </div>
             )}
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>
@@ -540,7 +540,7 @@ export function TaskDisplayPopover({
 
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             role="dialog"
             aria-label={t('tasksModule.display.title')}
             initial={{ opacity: 0, y: 4, scale: 0.98 }}
@@ -713,7 +713,7 @@ export function TaskDisplayPopover({
                 (next) => onChange({ ...options, showSubTasks: next })
               )}
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import {
   X,
   GripVertical,
@@ -143,7 +143,7 @@ export function CustomizeSidebarModal() {
           aria-label={isAr ? 'تخصيص الشريط الجانبي' : 'Customize sidebar'}
         >
           {/* Soft backdrop; clicking outside discards unsaved draft changes. */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -152,7 +152,7 @@ export function CustomizeSidebarModal() {
             className="absolute inset-0 bg-black/20 backdrop-blur-[2px]"
           />
 
-          <motion.div
+          <m.div
             initial={{ opacity: 0, scale: 0.97, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: 8 }}
@@ -404,7 +404,7 @@ export function CustomizeSidebarModal() {
                 {isAr ? 'تأكيد' : 'Confirm'}
               </button>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       )}
     </AnimatePresence>

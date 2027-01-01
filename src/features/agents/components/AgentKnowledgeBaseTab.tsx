@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import {
   Check,
   ChevronLeft,
@@ -384,7 +384,7 @@ export function AgentKnowledgeBaseTab({
       <AnimatePresence>
         {addKbOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/25 px-4 backdrop-blur-[1px]">
-            <motion.div
+            <m.div
               role="dialog"
               aria-label={isAr ? 'إضافة قاعدة معرفة' : 'Add knowledge base'}
               initial={{ opacity: 0, y: 10, scale: 0.98 }}
@@ -454,7 +454,7 @@ export function AgentKnowledgeBaseTab({
                   ))
                 )}
               </div>
-            </motion.div>
+            </m.div>
           </div>
         )}
       </AnimatePresence>
@@ -463,7 +463,7 @@ export function AgentKnowledgeBaseTab({
       <AnimatePresence>
         {rulesOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/25 px-4 backdrop-blur-[1px]">
-            <motion.form
+            <m.form
               role="dialog"
               aria-label={isAr ? 'قواعد المستندات' : 'Document rules'}
               onSubmit={saveRules}
@@ -521,7 +521,7 @@ export function AgentKnowledgeBaseTab({
                   </button>
                 </div>
               </div>
-            </motion.form>
+            </m.form>
           </div>
         )}
       </AnimatePresence>

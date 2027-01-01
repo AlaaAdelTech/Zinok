@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { m, useReducedMotion } from 'framer-motion';
 import type { ModelOption } from '../types/workspace';
 import { cn } from '../utils/cn';
 import { DURATION, EASE } from '../lib/motion';
@@ -217,13 +217,13 @@ export function ZinokLogo({
       </defs>
       <circle cx="50" cy="50" r="47" fill={resolvedColor} />
       <circle cx="50" cy="50" r="47" fill={`url(#${gradientId})`} />
-      <motion.g
+      <m.g
         initial={false}
         animate={{ x: eyeOffset.x, y: eyeOffset.y }}
         transition={{ type: 'spring', stiffness: 120, damping: 22, mass: 0.7 }}
       >
         <g transform="rotate(-18 52 38)">
-          <motion.rect
+          <m.rect
             x="34"
             width="12.5"
             rx="6.25"
@@ -235,7 +235,7 @@ export function ZinokLogo({
             }}
             transition={{ duration: isBlinking ? 0.08 : 0.14, ease: 'easeOut' }}
           />
-          <motion.rect
+          <m.rect
             x="55"
             width="12.5"
             rx="6.25"
@@ -248,13 +248,13 @@ export function ZinokLogo({
             transition={{ duration: isBlinking ? 0.08 : 0.14, ease: 'easeOut' }}
           />
         </g>
-      </motion.g>
+      </m.g>
     </svg>
   );
 
   if (animated) {
     return (
-      <motion.div
+      <m.div
         ref={hostRef}
         className={cn('relative inline-flex shrink-0 select-none items-center justify-center', dimensions, className)}
         initial={{ y: 12, opacity: 0, rotate: -6 }}
@@ -263,7 +263,7 @@ export function ZinokLogo({
         whileHover={{ y: -4, rotate: 2, transition: { duration: DURATION.base } }}
       >
         {svgContent}
-      </motion.div>
+      </m.div>
     );
   }
 
@@ -313,13 +313,13 @@ export function ZinokWordmark({
         className="mx-[0.04em] h-[0.68em] w-[0.68em] shrink-0 translate-y-[0.03em] self-center"
       >
         <circle cx="50" cy="50" r="49" fill={resolvedColor} />
-        <motion.g
+        <m.g
           initial={false}
           animate={{ x: eyeOffset.x, y: eyeOffset.y }}
           transition={{ type: 'spring', stiffness: 120, damping: 22, mass: 0.7 }}
         >
           <g transform="rotate(-18 52 44)">
-            <motion.rect
+            <m.rect
               x="33"
               width="13.5"
               rx="6.75"
@@ -331,7 +331,7 @@ export function ZinokWordmark({
               }}
               transition={{ duration: isBlinking ? 0.08 : 0.14, ease: 'easeOut' }}
             />
-            <motion.rect
+            <m.rect
               x="55"
               width="13.5"
               rx="6.75"
@@ -344,7 +344,7 @@ export function ZinokWordmark({
               transition={{ duration: isBlinking ? 0.08 : 0.14, ease: 'easeOut' }}
             />
           </g>
-        </motion.g>
+        </m.g>
       </svg>
       <span aria-hidden="true">k</span>
     </span>

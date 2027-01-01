@@ -13,7 +13,7 @@
  */
 
 import { useEffect, useState, type ReactNode } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { cn } from '../../utils/cn';
 import { DURATION, EASE } from '../../lib/motion';
 import { deriveAvatarTone, deriveInitials } from '../../lib/avatarColor';
@@ -103,7 +103,7 @@ export function Avatar({
         style={showImage ? undefined : { backgroundColor: color ?? tone.background }}
       >
         {showImage ? (
-          <motion.img
+          <m.img
             src={src!}
             alt={name}
             width={meta.px}

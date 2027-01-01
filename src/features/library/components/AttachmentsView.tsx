@@ -6,7 +6,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import { Copy, Eye, Image as ImageIcon, MoreHorizontal, Paperclip, Trash2, X } from 'lucide-react';
 import { cn } from '../../../utils/cn';
 import { ZinokLogo } from '../../../components/BrandMarks';
@@ -229,14 +229,14 @@ export function AttachmentsView({ items, onDelete, onToast }: AttachmentsViewPro
       {/* Preview Modal */}
       <AnimatePresence>
         {previewItem && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setPreviewItem(null)}
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-[1px]"
           >
-            <motion.div
+            <m.div
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
@@ -267,8 +267,8 @@ export function AttachmentsView({ items, onDelete, onToast }: AttachmentsViewPro
                 <span>{previewItem.usageLabel}</span>
                 <span>{formatBytes(previewItem.sizeBytes)}</span>
               </div>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

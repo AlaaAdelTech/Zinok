@@ -7,7 +7,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import {
   ArrowUpLeft,
   Box,
@@ -300,14 +300,14 @@ export function SkillsView() {
       <AnimatePresence>
         {mobileSidebarOpen && (
           <>
-            <motion.div
+            <m.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setMobileSidebarOpen(false)}
               className="fixed inset-0 z-40 bg-black/25 backdrop-blur-[1px] lg:hidden"
             />
-            <motion.aside
+            <m.aside
               initial={{ x: isRtl ? '100%' : '-100%' }}
               animate={{ x: 0 }}
               exit={{ x: isRtl ? '100%' : '-100%' }}
@@ -315,7 +315,7 @@ export function SkillsView() {
               className="fixed inset-y-0 start-0 z-50 w-[256px] border-e border-[var(--border-hairline)] shadow-xl lg:hidden"
             >
               {sidebarContent}
-            </motion.aside>
+            </m.aside>
           </>
         )}
       </AnimatePresence>
@@ -496,7 +496,7 @@ export function SkillsView() {
               {/* Inline Create Custom Skill Form */}
               <AnimatePresence>
                 {showForm && (
-                  <motion.form
+                  <m.form
                     initial={{ opacity: 0, y: -8 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -8 }}
@@ -606,7 +606,7 @@ export function SkillsView() {
                         {t('skillsModule.addSkill')}
                       </button>
                     </div>
-                  </motion.form>
+                  </m.form>
                 )}
               </AnimatePresence>
 

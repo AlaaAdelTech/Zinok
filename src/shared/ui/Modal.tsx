@@ -8,7 +8,7 @@
  */
 
 import { useEffect, useId, useRef, type ReactNode } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import { X } from 'lucide-react';
 import { cn } from '../../utils/cn';
 import { useFocusTrap } from './useFocusTrap';
@@ -68,7 +68,7 @@ export function Modal({
           aria-modal="true"
           aria-labelledby={titleId}
         >
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -76,7 +76,7 @@ export function Modal({
             onClick={onClose}
             className="absolute inset-0 bg-black/30 backdrop-blur-[2px]"
           />
-          <motion.div
+          <m.div
             ref={panelRef}
             tabIndex={-1}
             initial={{ opacity: 0, scale: 0.97, y: 8 }}
@@ -112,7 +112,7 @@ export function Modal({
               </button>
             </div>
             <div className="max-h-[80vh] overflow-y-auto p-5">{children}</div>
-          </motion.div>
+          </m.div>
         </div>
       )}
     </AnimatePresence>

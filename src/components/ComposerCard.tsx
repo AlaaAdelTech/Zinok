@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import {
   Plus,
   ChevronDown,
@@ -195,7 +195,7 @@ export function ComposerCard({ compact = false }: { compact?: boolean }) {
         {/* Optional Inline Formatting Toolbar toggled from + menu */}
         <AnimatePresence initial={false}>
           {formattingOpen && (
-            <motion.div
+            <m.div
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
@@ -249,7 +249,7 @@ export function ComposerCard({ compact = false }: { compact?: boolean }) {
                   <List className="h-3.5 w-3.5" />
                 </button>
               </div>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
 
@@ -307,7 +307,7 @@ export function ComposerCard({ compact = false }: { compact?: boolean }) {
               {/* 01-composer-plus popover opening cleanly below + */}
               <AnimatePresence>
                 {openMenu === 'attach' && (
-                  <motion.div
+                  <m.div
                     role="menu"
                     initial={{ opacity: 0, y: 4, scale: 0.98 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -379,7 +379,7 @@ export function ComposerCard({ compact = false }: { compact?: boolean }) {
                         />
                       </span>
                     </button>
-                  </motion.div>
+                  </m.div>
                 )}
               </AnimatePresence>
             </div>

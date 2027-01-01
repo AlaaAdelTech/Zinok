@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import { Check, ChevronDown } from 'lucide-react';
 import type { Agent, ReasoningEffort } from '../../../types/workspace';
 import { DEFAULT_MODELS } from '../../../data/seedData';
@@ -224,7 +224,7 @@ export function AgentEngineTab({
 
                   <AnimatePresence>
                     {modelMenuOpen && (
-                      <motion.div
+                      <m.div
                         role="listbox"
                         aria-label={isAr ? 'اختيار النموذج' : 'Select model'}
                         initial={{ opacity: 0, y: 4, scale: 0.98 }}
@@ -269,7 +269,7 @@ export function AgentEngineTab({
                             </button>
                           );
                         })}
-                      </motion.div>
+                      </m.div>
                     )}
                   </AnimatePresence>
                 </div>
@@ -305,7 +305,7 @@ export function AgentEngineTab({
 
                   <AnimatePresence>
                     {effortMenuOpen && (
-                      <motion.div
+                      <m.div
                         role="listbox"
                         aria-label={isAr ? 'اختيار مستوى الاستدلال' : 'Reasoning effort'}
                         initial={{ opacity: 0, y: 4, scale: 0.98 }}
@@ -338,7 +338,7 @@ export function AgentEngineTab({
                             </button>
                           );
                         })}
-                      </motion.div>
+                      </m.div>
                     )}
                   </AnimatePresence>
                 </div>

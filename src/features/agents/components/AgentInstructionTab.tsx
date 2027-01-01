@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import {
   Check,
   Code2,
@@ -227,7 +227,7 @@ export function AgentInstructionTab({
 
         <AnimatePresence>
           {slashMatch && filteredCommands.length > 0 && (
-            <motion.div
+            <m.div
               role="listbox"
               aria-label={isAr ? 'قائمة أوامر التعليمات' : 'Instruction slash commands'}
               initial={{ opacity: 0, y: 6, scale: 0.98 }}
@@ -273,7 +273,7 @@ export function AgentInstructionTab({
                   );
                 })}
               </div>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
       </div>
@@ -283,7 +283,7 @@ export function AgentInstructionTab({
         {builderOpen && (
           <div className="fixed inset-0 z-50 flex justify-end bg-black/15 backdrop-blur-[1px]">
             <div className="flex-1" onClick={onCloseBuilder} />
-            <motion.aside
+            <m.aside
               role="dialog"
               aria-label={isAr ? 'مساعد بناء الوكيل' : 'Agent builder'}
               initial={{ x: isAr ? '-100%' : '100%' }}
@@ -335,7 +335,7 @@ export function AgentInstructionTab({
                   ))}
                 </div>
               </div>
-            </motion.aside>
+            </m.aside>
           </div>
         )}
       </AnimatePresence>

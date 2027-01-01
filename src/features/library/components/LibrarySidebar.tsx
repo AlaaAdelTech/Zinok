@@ -36,7 +36,7 @@ import {
   ClipboardList,
   Library as LibraryIcon,
 } from 'lucide-react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import { cn } from '../../../utils/cn';
 import { sortLibraryDocs } from '../libraryLogic';
 import type {
@@ -751,7 +751,7 @@ export function MyDocsFloatingPanel({
   return (
     <AnimatePresence>
       {open && (
-        <motion.aside
+        <m.aside
           initial={{ opacity: 0, x: isRtl ? 16 : -16 }}
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: isRtl ? 16 : -16 }}
@@ -808,7 +808,7 @@ export function MyDocsFloatingPanel({
               </button>
             ))}
           </div>
-        </motion.aside>
+        </m.aside>
       )}
     </AnimatePresence>
   );

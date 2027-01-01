@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import { Calendar, Folder, Tag, Trash2, X } from 'lucide-react';
 import type { Agent, WorkspaceFolder } from '../../../types/workspace';
 import { ZinokLogo } from '../../../components/BrandMarks';
@@ -72,7 +72,7 @@ export function AgentTaskDetailModal({
           aria-label={task.title}
           className="fixed inset-0 z-50 flex items-center justify-center p-4"
         >
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -81,7 +81,7 @@ export function AgentTaskDetailModal({
             className="absolute inset-0 bg-black/30 backdrop-blur-[2px]"
           />
 
-          <motion.div
+          <m.div
             initial={{ opacity: 0, scale: 0.97, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: 8 }}
@@ -210,7 +210,7 @@ export function AgentTaskDetailModal({
                 </div>
               )}
             </div>
-          </motion.div>
+          </m.div>
         </div>
       )}
     </AnimatePresence>

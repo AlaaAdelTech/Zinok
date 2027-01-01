@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, Globe, Monitor, Moon, Sun, X } from 'lucide-react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import { ZinokWordmark } from '../../../components/BrandMarks';
 import { cn } from '../../../utils/cn';
 import { LANGUAGE_OPTIONS } from '../../onboarding/data';
@@ -122,7 +122,7 @@ export function AuthChrome({
 
             <AnimatePresence>
               {langMenuOpen && (
-                <motion.div
+                <m.div
                   role="menu"
                   aria-label={headerCopy.header.languageAria}
                   initial={{ opacity: 0, y: 6, scale: 0.97 }}
@@ -155,7 +155,7 @@ export function AuthChrome({
                       </button>
                     );
                   })}
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
           </div>

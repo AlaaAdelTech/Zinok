@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { Search, Settings, X, Check } from 'lucide-react';
 import { DEFAULT_MODELS } from '../data/seedData';
 import type { ModelOption, ReasoningEffort } from '../types/workspace';
@@ -103,7 +103,7 @@ export function ModelPickerPopover({
   const progressPct = (effortIndex / (REASONING_STEPS.length - 1)) * 100;
 
   return (
-    <motion.div
+    <m.div
       role="dialog"
       aria-label={isAr ? 'منتقي النموذج ومستوى الاستدلال' : 'Model picker'}
       initial={{ opacity: 0, y: 6, scale: 0.985 }}
@@ -285,6 +285,6 @@ export function ModelPickerPopover({
           />
         </div>
       </div>
-    </motion.div>
+    </m.div>
   );
 }
