@@ -25,7 +25,9 @@ import {
 import { AuthFlow } from './features/auth/AuthFlow';
 import { parseAuthQueryFlag } from './features/auth/authLogic';
 import { ProjectsWorkspace } from './features/projects/ProjectsWorkspace';
+import { resolveThemeAccentVars } from './features/settings/themeColor';
 import { subscribeFirebaseAuth } from './lib/firebase';
+import { setPersistWriteFailureListener } from './store/persistScope';
 import i18n from './i18n';
 
 export default function App() {
@@ -36,10 +38,12 @@ export default function App() {
     settings,
     toastMessage,
     clearToast,
+    showToast,
     setModal,
     onboardingCompleted,
     preferredLanguage,
     themeMode,
+    settingsExtended,
     isAuthOpen,
     closeAuth,
     signInWithGoogle,
@@ -72,6 +76,13 @@ export default function App() {
     }
   };
 
+  // Single source of truth for the active locale and document direction.
+  const effectiveLocale = resolveEffectiveLocale(
+    preferredLanguage,
+    typeof navigator !== 'undefined' ? navigator.language : 'ar'
+  );
+  const documentDirection = effectiveLocale === 'ar' ? 'rtl' : 'ltr';
+
   // Sync Tailwind dark class on <html> including OS theme tracking
   useEffect(() => {
     const root = document.documentElement;
@@ -89,15 +100,19 @@ export default function App() {
     }
   }, [themeMode, settings.theme]);
 
-  // Sync document language & i18n locale
+  // Sync document language, direction, and i18n locale
   useEffect(() => {
-    const effectiveLocale = resolveEffectiveLocale(
-      preferredLanguage,
-      typeof navigator !== 'undefined' ? navigator.language : 'ar'
-    );
     document.documentElement.lang = effectiveLocale;
+    document.documentElement.dir = documentDirection;
     i18n.changeLanguage(effectiveLocale).catch(() => {});
-  }, [preferredLanguage]);
+  }, [effectiveLocale, documentDirection]);
+
+  // Apply the selected theme accent color across the entire workspace.
+  useEffect(() => {
+    const root = document.documentElement;
+    const accentVars = resolveThemeAccentVars(settingsExtended.appearance.accentColor);
+    Object.entries(accentVars).forEach(([name, value]) => root.style.setProperty(name, value));
+  }, [settingsExtended.appearance.accentColor]);
 
   // Keep active Google Sign-In session synchronized with Firebase Auth
   useEffect(() => {
@@ -132,6 +147,23 @@ export default function App() {
     return () => clearTimeout(t);
   }, [toastMessage, clearToast]);
 
+  // Surface a failed persisted write (full localStorage / private mode) instead of losing
+  // the user's work silently.
+  useEffect(() => {
+    setPersistWriteFailureListener(() => {
+      const locale = resolveEffectiveLocale(
+        preferredLanguage,
+        typeof navigator !== 'undefined' ? navigator.language : 'ar'
+      );
+      showToast(
+        locale === 'ar'
+          ? 'مساحة التخزين المحلية ممتلئة — لم يُحفظ آخر تغيير'
+          : 'Local storage is full — your last change was not saved'
+      );
+    });
+    return () => setPersistWriteFailureListener(null);
+  }, [showToast, preferredLanguage]);
+
   return (
     <MotionConfig reducedMotion="user">
       {showAuth ? (
@@ -149,7 +181,7 @@ export default function App() {
         />
       ) : (
         <div
-          dir="rtl"
+          dir={documentDirection}
           className="relative flex h-screen w-full overflow-hidden bg-[var(--surface-canvas)] text-[var(--ink-primary)]"
         >
           {/* Main Workspace Sidebar (hidden inside dedicated full-screen Library, Skills, Market, Inbox, Memory, Agent & Settings) */}
@@ -157,13 +189,13 @@ export default function App() {
 
           {/* Main Workspace Viewport */}
           <main className="relative flex-1 min-w-0 h-full overflow-hidden bg-[var(--surface-canvas)]">
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="popLayout" initial={false}>
               <motion.div
                 key={activeProjectId ? `project:${activeProjectId}` : projectsIndexOpen ? 'projects-index' : activeView}
-                initial={{ opacity: 0 }}
+                initial={false}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.14 }}
+                transition={{ duration: 0.12, ease: 'easeOut' }}
                 className="h-full w-full"
               >
                 {activeProjectId ? (

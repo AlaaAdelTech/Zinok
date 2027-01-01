@@ -6,7 +6,7 @@
 import { useTranslation } from 'react-i18next';
 import { ExternalLink, Globe, Mail, MessageSquare, FileText, ShieldCheck, BookOpen, Github } from 'lucide-react';
 import { APP_VERSION } from '../catalogData';
-import { AxozLogo } from '../../../components/BrandMarks';
+import { ZinokLogo } from '../../../components/BrandMarks';
 import { useWorkspaceStore } from '../../../store/useWorkspaceStore';
 import { SettingsCard, SettingsRow, SettingsToggle } from './SettingsPrimitives';
 
@@ -24,7 +24,7 @@ export function AboutSection() {
       <SettingsCard title={t('settingsModule.about.cardTitle')}>
         <div className="flex flex-wrap items-center justify-between gap-4 px-4 py-4">
           <div className="flex items-center gap-3">
-            <AxozLogo color="#FF6700" size="md" />
+            <ZinokLogo color="var(--theme-accent)" size="md" />
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-[16px] font-bold tracking-tight text-[var(--ink-primary)]">

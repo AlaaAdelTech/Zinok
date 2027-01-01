@@ -1,6 +1,6 @@
 /**
  * @file src/features/library/seed.ts
- * @description Deterministic seed data for the Axoz Library module matching the reference workspace.
+ * @description Deterministic seed data for the Zinok Library module matching the reference workspace.
  */
 
 import type {

@@ -130,7 +130,7 @@ export function ModelPickerPopover({
                   aria-label={isAr ? item.labelAr : item.labelEn}
                   aria-pressed={active}
                   className={cn(
-                    'inline-flex h-8 w-8 items-center justify-center rounded-[9px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40',
+                    'inline-flex h-8 w-8 items-center justify-center rounded-[9px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
                     active
                       ? 'bg-[var(--surface-card)] shadow-[0_1px_2px_rgba(0,0,0,0.08)] ring-1 ring-[var(--border-hairline)]'
                       : 'opacity-70 hover:bg-[var(--surface-hover)] hover:opacity-100'
@@ -147,7 +147,7 @@ export function ModelPickerPopover({
             onClick={onOpenSettings}
             title={isAr ? 'إدارة النماذج والمزوّدين' : 'Manage models and providers'}
             aria-label={isAr ? 'إدارة النماذج والمزوّدين' : 'Manage models and providers'}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-[9px] text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-[9px] text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
           >
             <Settings className="h-4 w-4" strokeWidth={1.75} />
           </button>
@@ -221,7 +221,7 @@ export function ModelPickerPopover({
                       )}
                     </span>
                     {active && activeProvider !== 'all' && (
-                      <Check className="h-3.5 w-3.5 shrink-0 text-[#FF6700]" />
+                      <Check className="h-3.5 w-3.5 shrink-0 text-[var(--theme-accent)]" />
                     )}
                   </button>
                 );

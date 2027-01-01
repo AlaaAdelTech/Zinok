@@ -40,6 +40,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { useWorkspaceStore } from '../store/useWorkspaceStore';
+import { resolveEffectiveLocale } from '../features/onboarding/onboardingLogic';
 import { useInboxStore } from '../features/inbox/useInboxStore';
 import {
   CONVERSATION_PRIORITY_META,
@@ -59,7 +60,7 @@ import type {
   InboxViewSection,
   MessageAuthorRole,
 } from '../features/inbox/types';
-import { AxozLogo } from './BrandMarks';
+import { ZinokLogo } from './BrandMarks';
 import { cn } from '../utils/cn';
 import { useResizablePane } from '../features/library/hooks/useResizablePane';
 import { ResizablePaneHandle } from '../features/library/components/ResizablePaneHandle';
@@ -87,7 +88,11 @@ import {
 } from '../features/inbox/components/CustomersAndOrdersViews';
 
 export function InboxView() {
-  const { setActiveView, agents: workspaceAgents } = useWorkspaceStore();
+  const { setActiveView, agents: workspaceAgents, preferredLanguage } = useWorkspaceStore();
+  const inboxRtl = resolveEffectiveLocale(
+    preferredLanguage,
+    typeof navigator !== 'undefined' ? navigator.language : 'ar'
+  ) === 'ar';
   const {
     inboxFolders,
     inboxTeamMembers,
@@ -274,7 +279,7 @@ export function InboxView() {
     onWidthChange: setInboxNavWidth,
     onCollapsedChange: setInboxNavCollapsed,
     side: 'inline-start',
-    isRtl: true,
+    isRtl: inboxRtl,
     minWidth: 180,
     maxWidth: 340,
     defaultWidth: 224,
@@ -291,7 +296,7 @@ export function InboxView() {
     onWidthChange: setInboxListWidth,
     onCollapsedChange: setListCollapsed,
     side: 'inline-start',
-    isRtl: true,
+    isRtl: inboxRtl,
     minWidth: 220,
     maxWidth: 520,
     defaultWidth: 296,
@@ -310,7 +315,7 @@ export function InboxView() {
     onWidthChange: setInboxAgentDrawerWidth,
     onCollapsedChange: (collapsed) => setInboxAgentDrawerOpen(!collapsed),
     side: sideDrawerResizeSide,
-    isRtl: true,
+    isRtl: inboxRtl,
     minWidth: 260,
     maxWidth: 680,
     defaultWidth: 360,
@@ -365,7 +370,7 @@ export function InboxView() {
 
   const navRailContent = (
     <div className="flex h-full w-full flex-col bg-[var(--surface-sidebar)] text-[var(--ink-primary)] select-none">
-      {/* Brand header (clicking returns to main Axoz workspace) */}
+      {/* Brand header (clicking returns to main Zinok workspace) */}
       <div className="flex items-center justify-between gap-2 px-3 py-3">
         <button
           type="button"
@@ -373,7 +378,7 @@ export function InboxView() {
           title="العودة إلى الرئيسية في Zinok"
           className="flex min-w-0 items-center gap-2.5 rounded-xl p-1 text-start transition hover:bg-[var(--surface-hover)]"
         >
-          <AxozLogo color="#FF6700" size="sm" className="h-8 w-8 shrink-0" />
+          <ZinokLogo color="var(--theme-accent)" size="sm" className="h-8 w-8 shrink-0" />
           <div className="min-w-0">
             <div className="truncate font-display text-[13.5px] font-bold leading-tight">Zinok</div>
             <div className="truncate text-[10.5px] text-[var(--ink-muted)]">
@@ -498,7 +503,7 @@ export function InboxView() {
         )}
       </div>
 
-      {/* Bottom Settings Popover (screenshot 11) + Back to Axoz */}
+      {/* Bottom Settings Popover (screenshot 11) + Back to Zinok */}
       <div className="relative border-t border-[var(--border-hairline)]/60 p-2 space-y-0.5" ref={settingsMenuRef}>
         <AnimatePresence>
           {settingsMenuOpen && (
@@ -541,7 +546,7 @@ export function InboxView() {
           className={cn(
             'flex h-9 w-full items-center justify-between rounded-xl px-2.5 text-[12.5px] font-medium transition',
             settingsMenuOpen
-              ? 'bg-[#FF6700]/10 text-[#FF6700]'
+              ? 'bg-[var(--theme-accent)]/10 text-[var(--theme-accent)]'
               : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
           )}
         >
@@ -571,7 +576,7 @@ export function InboxView() {
 
   return (
     <div
-      dir="rtl"
+      dir={inboxRtl ? 'rtl' : 'ltr'}
       className="relative flex h-full w-full overflow-hidden bg-[var(--surface-canvas)] text-[var(--ink-primary)]"
     >
       {/* Column 1: Desktop Resizable & Collapsible Navigation Rail */}
@@ -599,7 +604,7 @@ export function InboxView() {
             onClick={() => setInboxNavCollapsed(false)}
             title="إظهار الشريط الجانبي"
             aria-label="إظهار الشريط الجانبي"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-secondary)] shadow-sm transition hover:border-[#FF6700] hover:text-[#FF6700]"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-secondary)] shadow-sm transition hover:border-[var(--theme-accent)] hover:text-[var(--theme-accent)]"
           >
             <PanelLeftOpen className="h-4 w-4" />
           </button>
@@ -659,7 +664,7 @@ export function InboxView() {
                     >
                       <Menu className="h-4 w-4" />
                     </button>
-                    <Inbox className="h-4 w-4 text-[#FF6700]" />
+                    <Inbox className="h-4 w-4 text-[var(--theme-accent)]" />
                     <span>المحادثات</span>
                   </div>
                   <button
@@ -685,7 +690,7 @@ export function InboxView() {
                   <button
                     type="button"
                     onClick={() => setNewConvOpen(true)}
-                    className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg bg-[#FF6700] px-2.5 text-[11.5px] font-semibold text-white hover:bg-[#e85d00]"
+                    className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg bg-[var(--theme-accent)] px-2.5 text-[11.5px] font-semibold text-white hover:bg-[var(--theme-accent-hover)]"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>محادثة جديدة</span>
@@ -703,7 +708,7 @@ export function InboxView() {
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
                         placeholder="ابحث في المحادثات أو العملاء..."
-                        className="h-8.5 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] ps-8 pe-2.5 text-[12px] focus:border-[#FF6700] focus:bg-[var(--surface-card)] focus:outline-none"
+                        className="h-8.5 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] ps-8 pe-2.5 text-[12px] focus:border-[var(--theme-accent)] focus:bg-[var(--surface-card)] focus:outline-none"
                       />
                     </div>
                     <button
@@ -713,7 +718,7 @@ export function InboxView() {
                       className={cn(
                         'inline-flex h-8.5 w-8.5 shrink-0 items-center justify-center rounded-lg border transition',
                         showFilters || channelFilter !== 'all' || statusFilter !== 'all'
-                          ? 'border-[#FF6700] bg-[#FF6700]/10 text-[#FF6700]'
+                          ? 'border-[var(--theme-accent)] bg-[var(--theme-accent)]/10 text-[var(--theme-accent)]'
                           : 'border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-secondary)]'
                       )}
                     >
@@ -764,7 +769,7 @@ export function InboxView() {
                       className={cn(
                         'shrink-0 rounded-lg px-2.5 py-1 text-[11.5px] font-medium transition',
                         folderFilter === 'all'
-                          ? 'bg-[#FF6700]/12 text-[#FF6700]'
+                          ? 'bg-[var(--theme-accent)]/12 text-[var(--theme-accent)]'
                           : 'bg-[var(--surface-sidebar)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                       )}
                     >
@@ -778,7 +783,7 @@ export function InboxView() {
                         className={cn(
                           'shrink-0 rounded-lg px-2.5 py-1 text-[11.5px] font-medium transition',
                           folderFilter === f.id
-                            ? 'bg-[#FF6700]/12 text-[#FF6700]'
+                            ? 'bg-[var(--theme-accent)]/12 text-[var(--theme-accent)]'
                             : 'bg-[var(--surface-sidebar)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                         )}
                       >
@@ -789,7 +794,7 @@ export function InboxView() {
                       type="button"
                       onClick={() => openSettings('folders')}
                       aria-label="إضافة مجلد"
-                      className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-[var(--border-hairline)] text-[var(--ink-muted)] hover:border-[#FF6700] hover:text-[#FF6700]"
+                      className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-[var(--border-hairline)] text-[var(--ink-muted)] hover:border-[var(--theme-accent)] hover:text-[var(--theme-accent)]"
                     >
                       <Plus className="h-3 w-3" />
                     </button>
@@ -820,7 +825,7 @@ export function InboxView() {
                         >
                           <CustomerAvatar
                             name={cust?.name ?? '؟'}
-                            color={cust?.avatarColor ?? '#FF6700'}
+                            color={cust?.avatarColor ?? 'var(--theme-accent)'}
                             avatarUrl={custAvatar?.avatarUrl}
                             sourceChannel={custAvatar?.sourceChannel}
                             showChannelBadge
@@ -839,7 +844,7 @@ export function InboxView() {
                                 ? lastMsg.role === 'agent'
                                   ? (
                                       <>
-                                        <bdi dir="ltr" className="font-medium text-[#FF6700]">Agent:</bdi>{' '}
+                                        <bdi dir="ltr" className="font-medium text-[var(--theme-accent)]">Agent:</bdi>{' '}
                                         {lastMsg.content}
                                       </>
                                     )
@@ -850,7 +855,7 @@ export function InboxView() {
                               <ChannelBadge channel={conv.channel} subtle />
                               <div className="flex items-center gap-1.5">
                                 {conv.unreadCount > 0 && (
-                                  <span className="inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#FF6700] px-1 text-[10px] font-bold text-white tabular-nums">
+                                  <span className="inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[var(--theme-accent)] px-1 text-[10px] font-bold text-white tabular-nums">
                                     {conv.unreadCount}
                                   </span>
                                 )}
@@ -924,7 +929,7 @@ export function InboxView() {
                     </>
                   ) : (
                     <div className="flex items-center gap-2 text-[12.5px] text-[var(--ink-muted)]">
-                      <MessageSquare className="h-4 w-4 text-[#FF6700]" />
+                      <MessageSquare className="h-4 w-4 text-[var(--theme-accent)]" />
                       <span>اختر محادثة لعرض التفاصيل والرد من هنا.</span>
                     </div>
                   )}
@@ -936,9 +941,9 @@ export function InboxView() {
                     onClick={() => setInboxAgentDrawerOpen(true)}
                     title="إظهار شات الوكيل"
                     aria-label="إظهار شات الوكيل"
-                    className="hidden h-7.5 shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-[11.5px] font-medium text-[var(--ink-secondary)] hover:border-[#FF6700] hover:text-[#FF6700] lg:inline-flex"
+                    className="hidden h-7.5 shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-[11.5px] font-medium text-[var(--ink-secondary)] hover:border-[var(--theme-accent)] hover:text-[var(--theme-accent)] lg:inline-flex"
                   >
-                    <Bot className="h-3.5 w-3.5 text-[#FF6700]" />
+                    <Bot className="h-3.5 w-3.5 text-[var(--theme-accent)]" />
                     <span>شات الوكيل</span>
                   </button>
                 )}
@@ -1003,7 +1008,7 @@ export function InboxView() {
                       className={cn(
                         'hidden h-7.5 items-center gap-1 rounded-lg border px-2 text-[11.5px] font-medium transition lg:inline-flex',
                         inboxAgentDrawerOpen && inboxSideDrawerTab === 'profile'
-                          ? 'border-[#FF6700]/45 bg-[#FF6700]/10 text-[#FF6700]'
+                          ? 'border-[var(--theme-accent)]/45 bg-[var(--theme-accent)]/10 text-[var(--theme-accent)]'
                           : 'border-[var(--border-hairline)] text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]'
                       )}
                     >
@@ -1022,7 +1027,7 @@ export function InboxView() {
                       className={cn(
                         'hidden h-7.5 w-7.5 items-center justify-center rounded-lg border transition lg:inline-flex',
                         inboxAgentDrawerOpen && inboxSideDrawerTab === 'agent'
-                          ? 'border-[#FF6700]/45 bg-[#FF6700]/10 text-[#FF6700]'
+                          ? 'border-[var(--theme-accent)]/45 bg-[var(--theme-accent)]/10 text-[var(--theme-accent)]'
                           : 'border-[var(--border-hairline)] text-[var(--ink-muted)] hover:bg-[var(--surface-hover)]'
                       )}
                     >
@@ -1041,7 +1046,7 @@ export function InboxView() {
                       className={cn(
                         'hidden h-7.5 w-7.5 items-center justify-center rounded-lg border transition lg:inline-flex',
                         inboxChatSideSwapped
-                          ? 'border-[#FF6700]/45 bg-[#FF6700]/10 text-[#FF6700]'
+                          ? 'border-[var(--theme-accent)]/45 bg-[var(--theme-accent)]/10 text-[var(--theme-accent)]'
                           : 'border-[var(--border-hairline)] text-[var(--ink-muted)] hover:bg-[var(--surface-hover)]'
                       )}
                     >
@@ -1072,7 +1077,7 @@ export function InboxView() {
                     onClick={() => setPlaceOrderOpen(true)}
                     className="inline-flex h-7 items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-[11.5px] font-medium hover:bg-[var(--surface-hover)]"
                   >
-                    <ShoppingBag className="h-3.5 w-3.5 text-[#FF6700]" />
+                    <ShoppingBag className="h-3.5 w-3.5 text-[var(--theme-accent)]" />
                     <span>تسجيل طلب</span>
                   </button>
 
@@ -1089,7 +1094,7 @@ export function InboxView() {
                     type="button"
                     onClick={() => setDelegateOpen(true)}
                     title="توكيل وكيل بمهمة"
-                    className="inline-flex h-7 items-center gap-1 rounded-lg bg-[#FF6700]/10 px-2.5 text-[11.5px] font-semibold text-[#FF6700] hover:bg-[#FF6700]/18"
+                    className="inline-flex h-7 items-center gap-1 rounded-lg bg-[var(--theme-accent)]/10 px-2.5 text-[11.5px] font-semibold text-[var(--theme-accent)] hover:bg-[var(--theme-accent)]/18"
                   >
                     <Target className="h-3.5 w-3.5" />
                     <span>توكيل وكيل</span>
@@ -1167,8 +1172,8 @@ export function InboxView() {
                               isCustomer
                                 ? 'rounded-ss-sm border border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-primary)]'
                                 : isAgent
-                                  ? 'rounded-se-sm border border-[#FF6700]/25 bg-[#FF6700]/8 text-[var(--ink-primary)]'
-                                  : 'rounded-se-sm bg-[#FF6700] text-white'
+                                  ? 'rounded-se-sm border border-[var(--theme-accent)]/25 bg-[var(--theme-accent)]/8 text-[var(--ink-primary)]'
+                                  : 'rounded-se-sm bg-[var(--theme-accent)] text-white'
                             )}
                           >
                             <p className="whitespace-pre-wrap">{msg.content}</p>
@@ -1196,7 +1201,7 @@ export function InboxView() {
                   <div className="mx-auto max-w-3xl rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-2.5 shadow-sm">
                     <div className="mb-2 flex items-center justify-between gap-2 px-1">
                       <div className="flex items-center gap-2 text-[11.5px] text-[var(--ink-muted)]">
-                        <AxozLogo color="#FF6700" size="sm" className="h-5 w-5" />
+                        <ZinokLogo color="var(--theme-accent)" size="sm" className="h-5 w-5" />
                         <span>
                           {composerMode === 'agent' ? (
                             <>
@@ -1243,7 +1248,7 @@ export function InboxView() {
                             className={cn(
                               'inline-flex h-7 shrink-0 items-center gap-1 rounded-lg px-2 text-[11px] font-medium transition',
                               composerMode === mode
-                                ? 'bg-[#FF6700]/12 text-[#FF6700]'
+                                ? 'bg-[var(--theme-accent)]/12 text-[var(--theme-accent)]'
                                 : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]'
                             )}
                           >
@@ -1257,7 +1262,7 @@ export function InboxView() {
                           onClick={() => setQuickRepliesOpen((v) => !v)}
                           className="inline-flex h-7 shrink-0 items-center gap-1 rounded-lg border border-[var(--border-hairline)] px-2 text-[11px] font-medium text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]"
                         >
-                          <Zap className="h-3 w-3 text-[#FF6700]" />
+                          <Zap className="h-3 w-3 text-[var(--theme-accent)]" />
                           <span>ردود سريعة</span>
                         </button>
 
@@ -1287,7 +1292,7 @@ export function InboxView() {
                         type="button"
                         disabled={!composerText.trim()}
                         onClick={handleSendComposer}
-                        className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-[#FF6700] px-3.5 text-[12px] font-semibold text-white hover:bg-[#e85d00] disabled:opacity-40"
+                        className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-[var(--theme-accent)] px-3.5 text-[12px] font-semibold text-white hover:bg-[var(--theme-accent-hover)] disabled:opacity-40"
                       >
                         <Send className="h-3.5 w-3.5" />
                         <span>إرسال</span>
@@ -1328,7 +1333,7 @@ export function InboxView() {
                         className={cn(
                           'inline-flex flex-1 items-center justify-center gap-1 rounded-md px-2 py-1 text-[11.5px] font-semibold transition',
                           inboxSideDrawerTab === 'agent'
-                            ? 'bg-[var(--surface-card)] text-[#FF6700] shadow-sm'
+                            ? 'bg-[var(--surface-card)] text-[var(--theme-accent)] shadow-sm'
                             : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                         )}
                       >
@@ -1341,7 +1346,7 @@ export function InboxView() {
                         className={cn(
                           'inline-flex flex-1 items-center justify-center gap-1 rounded-md px-2 py-1 text-[11.5px] font-semibold transition',
                           inboxSideDrawerTab === 'profile'
-                            ? 'bg-[var(--surface-card)] text-[#FF6700] shadow-sm'
+                            ? 'bg-[var(--surface-card)] text-[var(--theme-accent)] shadow-sm'
                             : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                         )}
                       >
@@ -1360,7 +1365,7 @@ export function InboxView() {
                             : 'نقل الواجهة الجانبية لليمين والشات لليسار'
                         }
                         aria-label="تبديل الجهة"
-                        className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[#FF6700]"
+                        className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--theme-accent)]"
                       >
                         <ArrowLeftRight className="h-3.5 w-3.5" />
                       </button>
@@ -1585,7 +1590,7 @@ export function InboxView() {
           hostWorkspaceAgent({
             workspaceAgentId: wsAgent.id,
             name: wsAgent.name,
-            color: wsAgent.color || '#FF6700',
+            color: wsAgent.color || 'var(--theme-accent)',
             systemGoal: wsAgent.instructions || wsAgent.role || '',
             responsibleMemberId: ownerId,
           })
@@ -1622,7 +1627,7 @@ export function InboxView() {
           hostWorkspaceAgent({
             workspaceAgentId: wsAgent.id,
             name: wsAgent.name,
-            color: wsAgent.color || '#FF6700',
+            color: wsAgent.color || 'var(--theme-accent)',
             systemGoal: wsAgent.instructions || wsAgent.role || '',
             responsibleMemberId: ownerId,
           })

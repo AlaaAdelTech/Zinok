@@ -53,7 +53,7 @@ import {
   groupWorkTasks,
   WORK_TASK_STATUS_ORDER,
 } from '../../tasks/tasksLogic';
-import { AxozLogo } from '../../../components/BrandMarks';
+import { ZinokLogo } from '../../../components/BrandMarks';
 import { useWorkspaceStore } from '../../../store/useWorkspaceStore';
 import { createId } from '../../../utils/workspaceLogic';
 import { cn } from '../../../utils/cn';
@@ -536,7 +536,7 @@ export function AgentTasksGoalsView({
                       className="flex w-full items-center justify-between gap-2 rounded-[8px] px-2.5 py-1.5 text-[12px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                     >
                       <span>{isAr ? STATUS_LABELS[st].ar : STATUS_LABELS[st].en}</span>
-                      {statusFilter === st && <Check className="h-3 w-3 text-[#FF6700]" />}
+                      {statusFilter === st && <Check className="h-3 w-3 text-[var(--theme-accent)]" />}
                     </button>
                   ))}
                 </div>
@@ -586,7 +586,7 @@ export function AgentTasksGoalsView({
                     className="flex w-full items-center justify-between gap-2 rounded-[8px] px-2.5 py-1.5 text-[12px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                   >
                     <span>{isAr ? 'إظهار المهام المكتملة' : 'Show completed'}</span>
-                    {showCompleted && <Check className="h-3.5 w-3.5 text-[#FF6700]" />}
+                    {showCompleted && <Check className="h-3.5 w-3.5 text-[var(--theme-accent)]" />}
                   </button>
                 </div>
               )}
@@ -735,7 +735,7 @@ export function AgentTasksGoalsView({
                       setStatusFilter('all');
                       setShowCompleted(true);
                     }}
-                    className="mt-3 text-[12.5px] font-medium text-[#FF6700] hover:underline"
+                    className="mt-3 text-[12.5px] font-medium text-[var(--theme-accent)] hover:underline"
                   >
                     {isAr ? 'إعادة ضبط التصفية' : 'Reset filters'}
                   </button>
@@ -948,7 +948,7 @@ export function AgentTasksGoalsView({
                                   </div>
 
                                   <div className="flex shrink-0 items-center gap-2.5">
-                                    <AxozLogo color={rowAgent.color} size="xs" />
+                                    <ZinokLogo color={rowAgent.color} size="xs" />
                                     <span className="hidden text-[12px] text-[var(--ink-muted)] tabular-nums sm:inline">
                                       {shortDate}
                                     </span>
@@ -1071,7 +1071,7 @@ export function AgentTasksGoalsView({
                                 {isAr ? FOLLOW_MODE_LABELS[mode].ar : FOLLOW_MODE_LABELS[mode].en}
                               </span>
                               {followMode === mode && (
-                                <Check className="h-3.5 w-3.5 text-[#FF6700]" />
+                                <Check className="h-3.5 w-3.5 text-[var(--theme-accent)]" />
                               )}
                             </button>
                           ))}
@@ -1120,7 +1120,7 @@ export function AgentTasksGoalsView({
                                   {isAr ? SCHEDULE_LABELS[preset].ar : SCHEDULE_LABELS[preset].en}
                                 </span>
                                 {schedulePreset === preset && (
-                                  <Check className="h-3 w-3 text-[#FF6700]" />
+                                  <Check className="h-3 w-3 text-[var(--theme-accent)]" />
                                 )}
                               </button>
                             )

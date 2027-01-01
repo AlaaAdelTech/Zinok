@@ -1,6 +1,6 @@
 /**
  * @file src/features/library/components/LibraryPrimitives.tsx
- * @description Shared UI controls for the Axoz Library module: Sort popover, View mode switcher,
+ * @description Shared UI controls for the Zinok Library module: Sort popover, View mode switcher,
  * Add dropdown with Connect -> Notion submenu, tactile upload cards, and gradient cover picker.
  */
 
@@ -24,6 +24,7 @@ import {
   Upload,
 } from 'lucide-react';
 import { cn } from '../../../utils/cn';
+import { compressImageFile } from '../../../utils/imageFile';
 import { KB_COVER_PRESETS, getCoverGradient, getFileTypeBadgeMeta } from '../libraryLogic';
 import type {
   LibrarySortConfig,
@@ -393,7 +394,7 @@ export function LibraryAddMenu({
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#FF6700] px-3.5 text-[12.5px] font-medium text-white shadow-sm transition hover:bg-[#e85d00] whitespace-nowrap"
+        className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--theme-accent)] px-3.5 text-[12.5px] font-medium text-white shadow-sm transition hover:bg-[var(--theme-accent-hover)] whitespace-nowrap"
       >
         <Plus className="h-3.5 w-3.5" strokeWidth={2.2} />
         <span>{label}</span>
@@ -597,17 +598,12 @@ export function CoverPicker({
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const handleFile = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFile = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        onUploadImage(reader.result);
-      }
-    };
-    reader.readAsDataURL(file);
     event.target.value = '';
+    if (!file) return;
+    const compressed = await compressImageFile(file);
+    if (compressed) onUploadImage(compressed.dataUrl);
   };
 
   return (
@@ -646,7 +642,7 @@ export function CoverPicker({
               className={cn(
                 'h-9 w-full rounded-lg transition hover:scale-[1.02]',
                 active
-                  ? 'ring-2 ring-[#FF6700] ring-offset-2 ring-offset-[var(--surface-card)]'
+                  ? 'ring-2 ring-[var(--theme-accent)] ring-offset-2 ring-offset-[var(--surface-card)]'
                   : 'border border-black/5'
               )}
             />

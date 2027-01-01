@@ -62,7 +62,7 @@ export function FloatingCornerControls() {
           }}
           aria-label={activeView === 'home' ? 'Customize home' : 'خيارات العرض والمظهر'}
           aria-expanded={activeView === 'home' ? isCustomizeHomeOpen : displayOpen}
-          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
         >
           <SlidersHorizontal className="h-[16px] w-[16px]" strokeWidth={1.75} />
         </button>
@@ -119,7 +119,7 @@ export function FloatingCornerControls() {
                   type="checkbox"
                   checked={settings.showNewStrip}
                   onChange={(e) => updateSettings({ showNewStrip: e.target.checked })}
-                  className="h-4 w-4 accent-[#FF6700]"
+                  className="h-4 w-4 accent-[var(--theme-accent)]"
                 />
               </label>
 
@@ -129,7 +129,7 @@ export function FloatingCornerControls() {
                   type="checkbox"
                   checked={settings.showMascotBubble}
                   onChange={(e) => updateSettings({ showMascotBubble: e.target.checked })}
-                  className="h-4 w-4 accent-[#FF6700]"
+                  className="h-4 w-4 accent-[var(--theme-accent)]"
                 />
               </label>
 

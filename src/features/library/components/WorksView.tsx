@@ -8,7 +8,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Box, CheckSquare, FileText, RefreshCw, AlertCircle } from 'lucide-react';
 import { cn } from '../../../utils/cn';
-import { AxozLogo } from '../../../components/BrandMarks';
+import { ZinokLogo } from '../../../components/BrandMarks';
 import { filterWorks } from '../libraryLogic';
 import { DEFAULT_WORKS_ITEMS } from '../seed';
 import type { WorkArtifactItem, WorksTab } from '../types';
@@ -104,7 +104,7 @@ export function WorksView() {
                   : 'text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
               )}
             >
-              <AxozLogo color={ag.color} size="xs" className="h-4 w-4" />
+              <ZinokLogo color={ag.color} size="xs" className="h-4 w-4" />
               <span>{ag.name}</span>
             </button>
           ))}
@@ -117,7 +117,7 @@ export function WorksView() {
           <div className="flex min-h-[55vh] flex-col items-center justify-center text-center">
             {artifactsLoading ? (
               <div className="flex flex-col items-center gap-2 text-[var(--ink-muted)]">
-                <RefreshCw className="h-6 w-6 animate-spin text-[#FF6700]" />
+                <RefreshCw className="h-6 w-6 animate-spin text-[var(--theme-accent)]" />
               </div>
             ) : (
               <>
@@ -182,7 +182,7 @@ export function WorksView() {
                     {item.title}
                   </h3>
                   <div className="mt-2.5 flex items-center gap-2 text-[11.5px] text-[var(--ink-muted)]">
-                    <AxozLogo color={item.agentColor} size="xs" className="h-4 w-4" />
+                    <ZinokLogo color={item.agentColor} size="xs" className="h-4 w-4" />
                     <span className="font-medium text-[var(--ink-secondary)]">{item.agentName}</span>
                     <span>·</span>
                     <span className="tabular-nums">{item.tokensLabel}</span>

@@ -2,12 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, RefreshCw, Copy, Check, ChevronsUpDown, Search, X } from 'lucide-react';
 import { DEFAULT_MODELS } from '../data/seedData';
-import { useWorkspaceStore } from '../store/useWorkspaceStore';
+import { useWorkspaceStore, useIsGenerating } from '../store/useWorkspaceStore';
 import {
   buildPersonalizedGreeting,
   resolveEffectiveLocale,
 } from '../features/onboarding/onboardingLogic';
-import { AxozLogo } from './BrandMarks';
+import { ZinokLogo } from './BrandMarks';
 import { ComposerCard } from './ComposerCard';
 import { HomeWidgets } from './HomeWidgets';
 import { MarkdownMessage } from './MarkdownMessage';
@@ -16,15 +16,15 @@ import { cn } from '../utils/cn';
 /**
  * Primary Home view (03-home/00-home-overview):
  * (1) Interactive agent selector lockup above greeting,
- * greeting + Axoz mascot speech bubble, and central ComposerCard.
+ * greeting + Zinok mascot speech bubble, and central ComposerCard.
  */
 export function HomeView() {
+  const isGenerating = useIsGenerating();
   const {
     agents,
     activeAgentId,
     conversations,
     activeConversationId,
-    isGenerating,
     settings,
     homeLayout,
     authUser,
@@ -115,7 +115,7 @@ export function HomeView() {
         {/* Minimal Conversation Header */}
         <header className="flex items-center justify-between gap-4 border-b border-[var(--border-hairline)] pr-14 pl-4 py-3 sm:pr-14 sm:pl-6 lg:pr-8 lg:pl-14">
           <div className="flex min-w-0 items-center gap-2.5">
-            <AxozLogo color={activeAgent.color} size="xs" animated />
+            <ZinokLogo color={activeAgent.color} size="xs" animated />
             <h1 className="truncate font-display text-[14.5px] font-semibold text-[var(--ink-primary)]">
               {activeConversation.title}
             </h1>
@@ -154,7 +154,7 @@ export function HomeView() {
                     className={isUser ? 'flex justify-start' : 'flex items-start gap-3'}
                   >
                     {!isUser && (
-                      <AxozLogo color={activeAgent.color} size="sm" animated className="mt-0.5" />
+                      <ZinokLogo color={activeAgent.color} size="sm" animated className="mt-0.5" />
                     )}
 
                     <div
@@ -231,7 +231,7 @@ export function HomeView() {
 
             {isGenerating && (
               <div className="flex items-center gap-3 text-[13px] text-[var(--ink-muted)]">
-                <AxozLogo color={activeAgent.color} size="sm" animated />
+                <ZinokLogo color={activeAgent.color} size="sm" animated />
                 <span>{isAr ? 'جارٍ إعداد الإجابة...' : 'Preparing response...'}</span>
               </div>
             )}
@@ -284,13 +284,13 @@ export function HomeView() {
                 aria-haspopup="dialog"
                 aria-label={isAr ? 'تبديل الوكيل الحالي' : 'Switch active agent'}
                 className={cn(
-                  'inline-flex items-center gap-2 rounded-[10px] px-1.5 py-1 -ms-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40',
+                  'inline-flex items-center gap-2 rounded-[10px] px-1.5 py-1 -ms-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
                   agentMenuOpen
                     ? 'bg-[var(--surface-hover)]'
                     : 'hover:bg-[var(--surface-hover)]'
                 )}
               >
-                <AxozLogo color={activeAgent.color} size="xs" animated />
+                <ZinokLogo color={activeAgent.color} size="xs" animated />
                 <span className="font-display text-[13.5px] font-semibold text-[var(--ink-primary)]">
                   {activeAgent.name}
                 </span>
@@ -364,7 +364,7 @@ export function HomeView() {
                               )}
                             >
                               <span className="flex min-w-0 items-center gap-2.5">
-                                <AxozLogo color={agent.color} size="xs" />
+                                <ZinokLogo color={agent.color} size="xs" />
                                 <span className="truncate">{agent.name}</span>
                               </span>
                             </button>
@@ -396,7 +396,7 @@ export function HomeView() {
             </h1>
           </div>
 
-          {/* End side: Speech bubble + peeking Axoz mascot behind composer card */}
+          {/* End side: Speech bubble + peeking Zinok mascot behind composer card */}
           {homeLayout.portraitDecoration && (
             <div className="relative z-0 flex items-end gap-3">
               {settings.showMascotBubble && (
@@ -411,7 +411,7 @@ export function HomeView() {
               )}
 
               <div className="-mb-[34px]">
-                <AxozLogo color={activeAgent.color} size="hero" animated />
+                <ZinokLogo color={activeAgent.color} size="hero" animated />
               </div>
             </div>
           )}

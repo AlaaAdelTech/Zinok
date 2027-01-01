@@ -359,7 +359,7 @@ export function ScheduledTab({
                                   onClick={() => onToggleScheduledTask(task.id)}
                                   className={cn(
                                     'relative inline-flex h-4.5 w-8 shrink-0 items-center rounded-full opacity-0 transition group-hover:opacity-100 focus:opacity-100',
-                                    task.enabled ? 'bg-[#FF6700]' : 'bg-[var(--border-strong)]'
+                                    task.enabled ? 'bg-[var(--theme-accent)]' : 'bg-[var(--border-strong)]'
                                   )}
                                 >
                                   <span
@@ -457,7 +457,7 @@ export function ScheduledTab({
               <button
                 type="button"
                 onClick={openCreateModal}
-                className="mt-5 inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#FF6700] px-4 text-[13px] font-medium text-white shadow-sm transition hover:bg-[#e85d00]"
+                className="mt-5 inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--theme-accent)] px-4 text-[13px] font-medium text-white shadow-sm transition hover:bg-[var(--theme-accent-hover)]"
               >
                 <Plus className="h-4 w-4" />
                 <span>{t('scheduled.createAutomatedButton')}</span>
@@ -495,7 +495,7 @@ export function ScheduledTab({
                             className={cn(
                               'inline-flex h-6 min-w-[24px] items-center justify-center rounded-full px-1 text-[11.5px] tabular-nums',
                               cell.isToday
-                                ? 'bg-[#FF6700] font-semibold text-white'
+                                ? 'bg-[var(--theme-accent)] font-semibold text-white'
                                 : cell.isCurrentMonth
                                 ? 'text-[var(--ink-secondary)]'
                                 : 'text-[var(--ink-muted)]/60'
@@ -631,7 +631,7 @@ export function ScheduledTab({
                                     frequency: e.target.value as ScheduleFrequency,
                                   }))
                                 }
-                                className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-[12.5px] text-[var(--ink-primary)] focus:border-[#FF6700] focus:outline-none"
+                                className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-[12.5px] text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
                               >
                                 {FREQUENCIES.map((freq) => (
                                   <option key={freq} value={freq}>
@@ -655,7 +655,7 @@ export function ScheduledTab({
                                       hour: Number(e.target.value),
                                     }))
                                   }
-                                  className="h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2 text-[12.5px] text-[var(--ink-primary)] tabular-nums focus:border-[#FF6700] focus:outline-none"
+                                  className="h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2 text-[12.5px] text-[var(--ink-primary)] tabular-nums focus:border-[var(--theme-accent)] focus:outline-none"
                                 >
                                   {HOURS.map((h) => (
                                     <option key={h} value={h}>
@@ -672,7 +672,7 @@ export function ScheduledTab({
                                       minute: Number(e.target.value),
                                     }))
                                   }
-                                  className="h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2 text-[12.5px] text-[var(--ink-primary)] tabular-nums focus:border-[#FF6700] focus:outline-none"
+                                  className="h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2 text-[12.5px] text-[var(--ink-primary)] tabular-nums focus:border-[var(--theme-accent)] focus:outline-none"
                                 >
                                   {MINUTES.map((m) => (
                                     <option key={m} value={m}>
@@ -724,7 +724,7 @@ export function ScheduledTab({
                                           timezone: e.target.value,
                                         }))
                                       }
-                                      className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-[12.5px] text-[var(--ink-primary)] focus:border-[#FF6700] focus:outline-none"
+                                      className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-[12.5px] text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
                                     >
                                       {timezoneList.map((tz) => (
                                         <option key={tz} value={tz}>
@@ -752,7 +752,7 @@ export function ScheduledTab({
                                           }))
                                         }
                                         placeholder={t('scheduled.scheduler.unlimited')}
-                                        className="h-9 min-w-0 flex-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2.5 text-[12.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] disabled:opacity-60 tabular-nums focus:border-[#FF6700] focus:outline-none"
+                                        className="h-9 min-w-0 flex-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2.5 text-[12.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] disabled:opacity-60 tabular-nums focus:border-[var(--theme-accent)] focus:outline-none"
                                       />
                                       <label className="flex shrink-0 cursor-pointer items-center gap-1.5 text-[12.5px] text-[var(--ink-primary)] whitespace-nowrap">
                                         <input
@@ -765,7 +765,7 @@ export function ScheduledTab({
                                               maxRuns: e.target.checked ? null : prev.maxRuns ?? 10,
                                             }))
                                           }
-                                          className="h-4 w-4 accent-[#FF6700]"
+                                          className="h-4 w-4 accent-[var(--theme-accent)]"
                                         />
                                         <span>{t('scheduled.scheduler.continuous')}</span>
                                       </label>
@@ -814,7 +814,7 @@ export function ScheduledTab({
                 <button
                   type="button"
                   onClick={handleSubmit}
-                  className="inline-flex h-8 items-center rounded-lg bg-[#FF6700] px-4 text-[12.5px] font-medium text-white transition hover:bg-[#e85d00] whitespace-nowrap"
+                  className="inline-flex h-8 items-center rounded-lg bg-[var(--theme-accent)] px-4 text-[12.5px] font-medium text-white transition hover:bg-[var(--theme-accent-hover)] whitespace-nowrap"
                 >
                   {t('scheduled.modal.submit')}
                 </button>

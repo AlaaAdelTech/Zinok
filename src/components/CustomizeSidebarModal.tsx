@@ -210,10 +210,10 @@ export function CustomizeSidebarModal() {
                       onKeyDown={(e) => handleKeyReorder(e, 'nav', idx, draft.navItems.length)}
                       tabIndex={0}
                       className={cn(
-                        'flex h-10 items-center justify-between rounded-xl px-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40',
+                        'flex h-10 items-center justify-between rounded-xl px-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
                         isDragging && 'opacity-40',
                         isDropTarget
-                          ? 'bg-[var(--surface-active)] ring-1 ring-[#FF6700]/40'
+                          ? 'bg-[var(--surface-active)] ring-1 ring-[var(--theme-accent)]/40'
                           : 'hover:bg-[var(--surface-hover)]'
                       )}
                     >
@@ -308,10 +308,10 @@ export function CustomizeSidebarModal() {
                       }
                       tabIndex={0}
                       className={cn(
-                        'flex h-10 items-center justify-between rounded-xl px-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40',
+                        'flex h-10 items-center justify-between rounded-xl px-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
                         isDragging && 'opacity-40',
                         isDropTarget
-                          ? 'bg-[var(--surface-active)] ring-1 ring-[#FF6700]/40'
+                          ? 'bg-[var(--surface-active)] ring-1 ring-[var(--theme-accent)]/40'
                           : 'hover:bg-[var(--surface-hover)]'
                       )}
                     >
@@ -398,7 +398,7 @@ export function CustomizeSidebarModal() {
               <button
                 type="button"
                 onClick={() => setSidebarLayout(draft)}
-                className="inline-flex h-10 flex-1 items-center justify-center rounded-xl bg-[#FF6700] px-4 text-[13.5px] font-semibold text-white transition hover:bg-[#e85d00] whitespace-nowrap"
+                className="inline-flex h-10 flex-1 items-center justify-center rounded-xl bg-[var(--theme-accent)] px-4 text-[13.5px] font-semibold text-white transition hover:bg-[var(--theme-accent-hover)] whitespace-nowrap"
               >
                 {isAr ? 'تأكيد' : 'Confirm'}
               </button>

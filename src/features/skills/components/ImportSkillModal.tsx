@@ -353,7 +353,7 @@ export function ImportSkillModal({
                         <button
                           type="button"
                           onClick={handleConfirmGithubImport}
-                          className="h-9 rounded-xl bg-[#FF6700] px-4 text-[12.5px] font-medium text-white transition hover:bg-[#e85d00]"
+                          className="h-9 rounded-xl bg-[var(--theme-accent)] px-4 text-[12.5px] font-medium text-white transition hover:bg-[var(--theme-accent-hover)]"
                         >
                           {t('skillsModule.import.importAction')}
                         </button>
@@ -457,7 +457,7 @@ export function ImportSkillModal({
                     className={cn(
                       'flex w-full flex-col items-center justify-center rounded-2xl border border-dashed px-6 py-10 text-center transition',
                       isDragging
-                        ? 'border-[#FF6700] bg-[#FF6700]/6'
+                        ? 'border-[var(--theme-accent)] bg-[var(--theme-accent)]/6'
                         : 'border-[var(--border-strong)] bg-[var(--surface-subtle)]/70 hover:border-[var(--ink-muted)] hover:bg-[var(--surface-hover)]'
                     )}
                   >

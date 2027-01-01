@@ -5,7 +5,7 @@
  * group (collapsed by default), and cross-links to Skills and MCP servers.
  */
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   AppWindow,
@@ -98,6 +98,39 @@ export function SettingsView() {
 
   const [query, setQuery] = useState('');
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  type SettingsNavGroup = 'account' | 'agent' | 'runtime' | 'connections' | 'data';
+  const [collapsedGroups, setCollapsedGroups] = useState<Record<SettingsNavGroup, boolean>>({
+    account: false,
+    agent: false,
+    runtime: false,
+    connections: false,
+    data: false,
+  });
+  function toggleGroup(group: SettingsNavGroup) {
+    setCollapsedGroups((prev) => ({ ...prev, [group]: !prev[group] }));
+  }
+  function renderNavGroup(group: SettingsNavGroup, label: string, children: ReactNode) {
+    const collapsed = collapsedGroups[group];
+    return (
+      <div>
+        <button
+          type="button"
+          aria-expanded={!collapsed}
+          onClick={() => toggleGroup(group)}
+          className="mb-1 flex w-full items-center gap-1 px-2 py-0.5 text-[11.5px] font-medium text-[var(--ink-muted)] transition hover:text-[var(--ink-primary)]"
+        >
+          <span>{label}</span>
+          <ChevronDown
+            className={cn(
+              'h-3 w-3 opacity-60 transition-transform',
+              collapsed && (isRtl ? 'rotate-90' : '-rotate-90')
+            )}
+          />
+        </button>
+        {!collapsed && <div className="space-y-0.5">{children}</div>}
+      </div>
+    );
+  }
   // Collapsible groups: all main groups open, System & developer collapsed by default
   const [systemExpanded, setSystemExpanded] = useState(
     activeSettingsTab === 'oauth-apps' ||
@@ -116,10 +149,6 @@ export function SettingsView() {
     }
     setQuery('');
     setMobileNavOpen(false);
-  }
-
-  function handleToggleLanguage() {
-    void i18n.changeLanguage(isRtl ? 'en' : 'ar');
   }
 
   const pageTitleMap: Record<SettingsTab, string> = {
@@ -215,13 +244,6 @@ export function SettingsView() {
               </span>
             </button>
 
-            <button
-              type="button"
-              onClick={handleToggleLanguage}
-              className="inline-flex h-6 shrink-0 items-center rounded-md border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2 text-[11px] font-medium text-[var(--ink-secondary)] transition hover:text-[var(--ink-primary)]"
-            >
-              {t('settingsModule.switchLang')}
-            </button>
           </div>
 
           {/* Search settings input */}
@@ -300,26 +322,22 @@ export function SettingsView() {
             ) : (
               <>
                 {/* Account */}
-                <div>
-                  <div className="mb-1 flex items-center gap-1 px-2 text-[11.5px] font-medium text-[var(--ink-muted)]">
-                    <span>{t('settingsModule.groups.account')}</span>
-                    <ChevronDown className="h-3 w-3 opacity-60" />
-                  </div>
-                  <div className="space-y-0.5">
+                {renderNavGroup(
+                  'account',
+                  t('settingsModule.groups.account'),
+                  <>
                     {renderNavItem('profile', profileLabel, undefined, true)}
                     {renderNavItem('appearance', t('settingsModule.nav.appearance'), Palette)}
                     {renderNavItem('conversation', t('settingsModule.nav.conversation'), MessageSquare)}
                     {renderNavItem('hotkeys', t('settingsModule.nav.hotkeys'), Keyboard)}
-                  </div>
-                </div>
+                  </>
+                )}
 
                 {/* Agent */}
-                <div>
-                  <div className="mb-1 flex items-center gap-1 px-2 text-[11.5px] font-medium text-[var(--ink-muted)]">
-                    <span>{t('settingsModule.groups.agent')}</span>
-                    <ChevronDown className="h-3 w-3 opacity-60" />
-                  </div>
-                  <div className="space-y-0.5">
+                {renderNavGroup(
+                  'agent',
+                  t('settingsModule.groups.agent'),
+                  <>
                     {renderNavItem('provider', t('settingsModule.nav.provider'), Cpu)}
                     {renderNavItem('service-model', t('settingsModule.nav.serviceModel'), Sparkles)}
                     {renderExternalNavItem(t('settingsModule.nav.skills'), Layers, () =>
@@ -328,16 +346,14 @@ export function SettingsView() {
                     {renderNavItem('tools', t('settingsModule.nav.tools'), Wrench)}
                     {renderNavItem('labels', t('settingsModule.nav.labels'), Tag)}
                     {renderNavItem('memory', t('settingsModule.nav.memory'), Brain)}
-                  </div>
-                </div>
+                  </>
+                )}
 
                 {/* Runtime */}
-                <div>
-                  <div className="mb-1 flex items-center gap-1 px-2 text-[11.5px] font-medium text-[var(--ink-muted)]">
-                    <span>{t('settingsModule.groups.runtime')}</span>
-                    <ChevronDown className="h-3 w-3 opacity-60" />
-                  </div>
-                  <div className="space-y-0.5">
+                {renderNavGroup(
+                  'runtime',
+                  t('settingsModule.groups.runtime'),
+                  <>
                     {renderNavItem('devices', t('settingsModule.nav.devices'), LaptopMinimal)}
                     {renderNavItem(
                       'subscription-accounts',
@@ -349,35 +365,31 @@ export function SettingsView() {
                       t('settingsModule.nav.environmentsVault'),
                       Box
                     )}
-                  </div>
-                </div>
+                  </>
+                )}
 
                 {/* Connections */}
-                <div>
-                  <div className="mb-1 flex items-center gap-1 px-2 text-[11.5px] font-medium text-[var(--ink-muted)]">
-                    <span>{t('settingsModule.groups.connections')}</span>
-                    <ChevronDown className="h-3 w-3 opacity-60" />
-                  </div>
-                  <div className="space-y-0.5">
+                {renderNavGroup(
+                  'connections',
+                  t('settingsModule.groups.connections'),
+                  <>
                     {renderExternalNavItem(t('settingsModule.nav.mcpServers'), Plug, () => {
                       setMarketTab('mcp');
                       setActiveView('market');
                     })}
-                  </div>
-                </div>
+                  </>
+                )}
 
                 {/* Data & developer */}
-                <div>
-                  <div className="mb-1 flex items-center gap-1 px-2 text-[11.5px] font-medium text-[var(--ink-muted)]">
-                    <span>{t('settingsModule.groups.data')}</span>
-                    <ChevronDown className="h-3 w-3 opacity-60" />
-                  </div>
-                  <div className="space-y-0.5">
+                {renderNavGroup(
+                  'data',
+                  t('settingsModule.groups.data'),
+                  <>
                     {renderNavItem('statistics', t('settingsModule.nav.statistics'), BarChart3)}
                     {renderNavItem('storage', t('settingsModule.nav.storage'), Database)}
                     {renderNavItem('trash', t('settingsModule.nav.trash'), Trash2)}
-                  </div>
-                </div>
+                  </>
+                )}
 
                 {/* System & developer (collapsed by default) */}
                 <div>

@@ -50,7 +50,7 @@ import {
   SECTION_LIMIT_OPTIONS,
   setSectionLimit,
 } from '../utils/sidebarConfig';
-import { AxozLogo, PixelMosaicLogo } from './BrandMarks';
+import { ZinokLogo, PixelMosaicLogo } from './BrandMarks';
 import { cn } from '../utils/cn';
 import { useResizablePane } from '../features/library/hooks/useResizablePane';
 import {
@@ -132,7 +132,7 @@ export function Sidebar() {
     onWidthChange: setMainSidebarWidth,
     onCollapsedChange: setMainSidebarCollapsed,
     side: 'inline-start',
-    isRtl: true,
+    isRtl: isAr,
     minWidth: 196,
     maxWidth: 400,
     defaultWidth: 252,
@@ -519,7 +519,7 @@ export function Sidebar() {
                         }
                       }}
                       placeholder={isAr ? 'اسم المشروع...' : 'Project name...'}
-                      className="h-8 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface-card)] px-2.5 text-[12.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[#FF6700] focus:outline-none"
+                      className="h-8 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface-card)] px-2.5 text-[12.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--theme-accent)] focus:outline-none"
                     />
                   </form>
                 )}
@@ -614,9 +614,9 @@ export function Sidebar() {
                       <button
                         type="button"
                         onClick={() => openAgentPage(agent.id)}
-                        className="flex flex-1 items-center gap-2.5 overflow-hidden rounded-md py-1 text-start text-[13.5px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40"
+                        className="flex flex-1 items-center gap-2.5 overflow-hidden rounded-md py-1 text-start text-[13.5px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
                       >
-                        <AxozLogo color={agent.color} size="xs" />
+                        <ZinokLogo color={agent.color} size="xs" />
                         <span className="truncate">{agent.name}</span>
                       </button>
 
@@ -637,7 +637,7 @@ export function Sidebar() {
                 <button
                   type="button"
                   onClick={() => setModal('addAgent', true)}
-                  className="mt-0.5 flex h-9 w-full items-center gap-2.5 rounded-[10px] px-2.5 text-[13px] text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40"
+                  className="mt-0.5 flex h-9 w-full items-center gap-2.5 rounded-[10px] px-2.5 text-[13px] text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
                 >
                   <Plus className="h-4 w-4 shrink-0" />
                   <span>{isAr ? 'إضافة وكيل' : 'Add agent'}</span>
@@ -771,7 +771,7 @@ export function Sidebar() {
               aria-expanded={accountOpen}
               aria-haspopup="menu"
               aria-label={isAr ? 'حساب المستخدم' : 'User account'}
-              className="flex h-9 max-w-full items-center gap-2 rounded-[10px] px-1.5 text-[13.5px] font-semibold text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40"
+              className="flex h-9 max-w-full items-center gap-2 rounded-[10px] px-1.5 text-[13.5px] font-semibold text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
             >
               {authUser?.photoURL ? (
                 <img
@@ -799,7 +799,7 @@ export function Sidebar() {
               onClick={() => setModal('search', true)}
               title={isAr ? 'بحث سريع (⌘K)' : 'Search (⌘K)'}
               aria-label={isAr ? 'البحث في مساحة العمل' : 'Search workspace'}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
             >
               <Search className="h-[16px] w-[16px]" strokeWidth={1.85} />
             </button>
@@ -822,7 +822,7 @@ export function Sidebar() {
             onClick={() => setActiveView('home')}
             aria-current={activeView === 'home' ? 'page' : undefined}
             className={cn(
-              'relative flex h-9 w-full items-center gap-2.5 rounded-[10px] px-2.5 text-[13.5px] font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40',
+              'relative flex h-9 w-full items-center gap-2.5 rounded-[10px] px-2.5 text-[13.5px] font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
               activeView === 'home'
                 ? 'bg-[var(--surface-active)] font-semibold text-[var(--ink-primary)]'
                 : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -849,7 +849,7 @@ export function Sidebar() {
                 onClick={() => setActiveView(item.id)}
                 aria-current={isActive ? 'page' : undefined}
                 className={cn(
-                  'relative flex h-9 w-full items-center gap-2.5 rounded-[10px] px-2.5 text-[13.5px] font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40',
+                  'relative flex h-9 w-full items-center gap-2.5 rounded-[10px] px-2.5 text-[13.5px] font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
                   isActive
                     ? 'bg-[var(--surface-active)] font-semibold text-[var(--ink-primary)]'
                     : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -875,7 +875,7 @@ export function Sidebar() {
             aria-expanded={moreOpen}
             aria-haspopup="menu"
             className={cn(
-              'flex h-9 w-full items-center gap-2.5 rounded-[10px] px-2.5 text-[13.5px] font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40',
+              'flex h-9 w-full items-center gap-2.5 rounded-[10px] px-2.5 text-[13.5px] font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
               moreOpen || isActiveViewInMore
                 ? 'bg-[var(--surface-active)] font-semibold text-[var(--ink-primary)]'
                 : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -906,7 +906,7 @@ export function Sidebar() {
             title={isAr ? 'مركز المساعدة' : 'Help center'}
             aria-label={isAr ? 'مركز المساعدة' : 'Help center'}
             className={cn(
-              'inline-flex h-8 w-8 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40',
+              'inline-flex h-8 w-8 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
               helpOpen
                 ? 'bg-[var(--surface-active)] text-[var(--ink-primary)]'
                 : 'text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -1016,7 +1016,7 @@ export function Sidebar() {
           onClick={() => setModal('settings', true)}
           title={isAr ? 'الإعدادات' : 'Settings'}
           aria-label={isAr ? 'الإعدادات' : 'Settings'}
-          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
         >
           <Settings className="h-[16px] w-[16px]" strokeWidth={1.75} />
         </button>
@@ -1228,7 +1228,7 @@ export function Sidebar() {
                   }}
                   className="flex w-full items-center gap-2.5 rounded-[10px] px-2.5 py-2 text-start text-[13px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                 >
-                  <LogIn className="h-4 w-4 text-[#FF6700]" strokeWidth={1.75} />
+                  <LogIn className="h-4 w-4 text-[var(--theme-accent)]" strokeWidth={1.75} />
                   <span>{isAr ? 'تسجيل الدخول' : 'Sign in'}</span>
                 </button>
               )}
@@ -1352,7 +1352,7 @@ export function Sidebar() {
                       className="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                     >
                       <span>{opt === 0 ? (isAr ? 'الكل' : 'All') : opt}</span>
-                      {activeSectionLimit === opt && <Check className="h-3.5 w-3.5 text-[#FF6700]" />}
+                      {activeSectionLimit === opt && <Check className="h-3.5 w-3.5 text-[var(--theme-accent)]" />}
                     </button>
                   ))}
                 </div>

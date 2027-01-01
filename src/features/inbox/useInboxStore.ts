@@ -5,8 +5,9 @@
  */
 
 import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
+import { createJSONStorage, persist } from 'zustand/middleware';
 import { createId } from '../../utils/workspaceLogic';
+import { createScopedStorage, ensurePersistScope, GUEST_SCOPE } from '../../store/persistScope';
 import {
   buildInboxCopilotReply,
   formatAgentChatLabel,
@@ -1072,7 +1073,9 @@ export const useInboxStore = create<InboxStoreState>()(
       setInboxChatSideSwapped: (swapped) => set({ inboxChatSideSwapped: swapped }),
     }),
     {
-      name: 'axoz-inbox-v1',
+      name: 'zinok-inbox-v1',
+      // Per-user namespacing: see src/store/persistScope.ts.
+      storage: createJSONStorage(() => createScopedStorage({ baseName: 'zinok-inbox-v1' })),
       version: 3,
       migrate: (persisted: unknown) => {
         const fresh = createInitialInboxModuleState();
@@ -1165,3 +1168,13 @@ export const useInboxStore = create<InboxStoreState>()(
     }
   )
 );
+
+/**
+ * Drops the in-memory inbox back to its seeded defaults and points persistence at the guest
+ * scope. Called by the workspace store on sign-out so the next person on this browser never
+ * sees the previous user's customers, orders or conversations.
+ */
+export function resetInboxPersistenceToGuest(): void {
+  ensurePersistScope(GUEST_SCOPE);
+  useInboxStore.setState({ ...createInitialInboxModuleState(), toast: null });
+}

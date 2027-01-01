@@ -1,6 +1,6 @@
 /**
  * @file src/features/tasks/components/TaskIcons.tsx
- * @description Crisp status and priority glyph renderers matching the Axoz Tasks design language.
+ * @description Crisp status and priority glyph renderers matching the Zinok Tasks design language.
  */
 
 import {
@@ -67,7 +67,7 @@ export function TaskPriorityIcon({
     return (
       <span
         className={cn(
-          'inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[3px] bg-[#FF6700] text-[9px] font-bold leading-none text-white',
+          'inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[3px] bg-[var(--theme-accent)] text-[9px] font-bold leading-none text-white',
           className
         )}
         aria-hidden="true"

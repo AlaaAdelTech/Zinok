@@ -1,5 +1,5 @@
 {
-  "name": "react-example",
+  "name": "zinok",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -7,18 +7,18 @@
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build",
     "preview": "vite preview",
-    "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "clean": "rm -rf dist",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "test": "node --import tsx --test 'src/**/*.test.ts'",
+    "verify": "npm run typecheck && npm run test"
   },
   "dependencies": {
     "@date-fns/tz": "^1.5.0",
-    "@google/genai": "^2.4.0",
     "@tailwindcss/vite": "^4.3.3",
     "@vitejs/plugin-react": "^6.1.1",
     "clsx": "^2.1.1",
     "date-fns": "^4.4.0",
-    "dotenv": "^17.2.3",
-    "express": "^4.21.2",
     "firebase": "^13.5.1",
     "framer-motion": "^15.0.3",
     "i18next": "^27.2.17",
@@ -34,11 +34,9 @@
     "@types/node": "^22.14.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
-    "autoprefixer": "^10.4.21",
     "esbuild": "^0.25.0",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
-    "typescript": "^7.0.2",
-    "@types/express": "^4.17.21"
+    "typescript": "^7.0.2"
   }
 }

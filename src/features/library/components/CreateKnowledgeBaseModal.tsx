@@ -122,7 +122,7 @@ export function CreateKnowledgeBaseModal({
                   if (error) setError('');
                 }}
                 placeholder={t('libraryModule.kbModal.namePlaceholder')}
-                className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[#FF6700] focus:outline-none"
+                className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--theme-accent)] focus:outline-none"
               />
               {error && (
                 <p role="alert" className="text-[12px] text-rose-600">
@@ -145,7 +145,7 @@ export function CreateKnowledgeBaseModal({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder={t('libraryModule.kbModal.descriptionPlaceholder')}
-                className="w-full resize-none rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 py-2 text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[#FF6700] focus:outline-none"
+                className="w-full resize-none rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 py-2 text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--theme-accent)] focus:outline-none"
               />
             </div>
 
@@ -168,7 +168,7 @@ export function CreateKnowledgeBaseModal({
 
             <button
               type="submit"
-              className="h-9 w-full rounded-lg bg-[#FF6700] text-[13px] font-medium text-white transition hover:bg-[#e85d00]"
+              className="h-9 w-full rounded-lg bg-[var(--theme-accent)] text-[13px] font-medium text-white transition hover:bg-[var(--theme-accent-hover)]"
             >
               {t('libraryModule.kbModal.submit')}
             </button>

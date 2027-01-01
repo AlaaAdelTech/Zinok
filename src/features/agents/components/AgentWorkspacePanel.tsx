@@ -98,7 +98,7 @@ export function AgentWorkspacePanel({
           <button
             type="button"
             onClick={onOpenSkills}
-            className="flex w-full items-center justify-between rounded-[10px] px-2.5 py-2 text-start text-[13px] font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40"
+            className="flex w-full items-center justify-between rounded-[10px] px-2.5 py-2 text-start text-[13px] font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
           >
             <span className="flex items-center gap-2.5">
               <Boxes className="h-4 w-4 text-[var(--ink-muted)]" strokeWidth={1.7} />
@@ -117,7 +117,7 @@ export function AgentWorkspacePanel({
           <button
             type="button"
             onClick={onOpenKnowledgeBase}
-            className="flex w-full items-center justify-between rounded-[10px] px-2.5 py-2 text-start text-[13px] font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40"
+            className="flex w-full items-center justify-between rounded-[10px] px-2.5 py-2 text-start text-[13px] font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
           >
             <span className="flex items-center gap-2.5">
               <Library className="h-4 w-4 text-[var(--ink-muted)]" strokeWidth={1.7} />

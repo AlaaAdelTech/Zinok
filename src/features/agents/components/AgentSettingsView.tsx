@@ -31,8 +31,9 @@ import {
 import type { Agent, Conversation, TaskItem } from '../../../types/workspace';
 import type { WorkTaskItem } from '../../tasks/types';
 import type { KnowledgeBaseItem, LibraryDoc } from '../../library/types';
-import { AxozLogo } from '../../../components/BrandMarks';
+import { ZinokLogo } from '../../../components/BrandMarks';
 import { cn } from '../../../utils/cn';
+import { compressImageFile } from '../../../utils/imageFile';
 import {
   buildTokenActivityGrid,
   computeAgentProfileMetrics,
@@ -201,18 +202,22 @@ export function AgentSettingsView({
   const BackIcon = isAr ? ChevronRight : ChevronLeft;
   const months = isAr ? MONTHS_AR : MONTHS_EN;
 
-  const handleCoverPicked = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleCoverPicked = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        onUpdateAgent(agent.id, { coverImage: reader.result });
-        onNotify(isAr ? 'تم تحديث صورة الغلاف' : 'Cover image updated');
-      }
-    };
-    reader.readAsDataURL(file);
     e.target.value = '';
+    if (!file) return;
+
+    const compressed = await compressImageFile(file);
+    if (!compressed) {
+      onNotify(
+        isAr
+          ? 'تعذّر قبول الصورة: يجب أن تكون صورة صالحة بحجم مناسب'
+          : 'Image rejected: use a valid image under the size limit'
+      );
+      return;
+    }
+    onUpdateAgent(agent.id, { coverImage: compressed.dataUrl });
+    onNotify(isAr ? 'تم تحديث صورة الغلاف' : 'Cover image updated');
   };
 
   const handleSaveProfile = (e: React.FormEvent) => {
@@ -230,7 +235,7 @@ export function AgentSettingsView({
 
   const tabItemClass = (isActive: boolean) =>
     cn(
-      'flex h-[34px] w-full items-center gap-2.5 rounded-[9px] px-2.5 text-start text-[13px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40',
+      'flex h-[34px] w-full items-center gap-2.5 rounded-[9px] px-2.5 text-start text-[13px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
       isActive
         ? 'bg-[var(--surface-active)] font-medium text-[var(--ink-primary)]'
         : 'font-normal text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -264,7 +269,7 @@ export function AgentSettingsView({
             aria-expanded={switcherOpen}
             className="flex h-9 w-full items-center gap-2 rounded-[9px] px-2 text-start transition-colors hover:bg-[var(--surface-hover)]"
           >
-            <AxozLogo color={agent.color} size="xs" />
+            <ZinokLogo color={agent.color} size="xs" />
             <span className="truncate font-display text-[13.5px] font-semibold text-[var(--ink-primary)]">
               {agent.name}
             </span>
@@ -307,7 +312,7 @@ export function AgentSettingsView({
                           : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]'
                       )}
                     >
-                      <AxozLogo color={item.color} size="xs" />
+                      <ZinokLogo color={item.color} size="xs" />
                       <span className="truncate">{item.name}</span>
                     </button>
                   ))}
@@ -588,7 +593,7 @@ export function AgentSettingsView({
 
               {/* Avatar + Name + Edit Profile */}
               <div className="space-y-4">
-                <AxozLogo color={agent.color} size="md" className="h-[68px] w-[68px]" />
+                <ZinokLogo color={agent.color} size="md" className="h-[68px] w-[68px]" />
 
                 {isEditing ? (
                   <form
@@ -608,7 +613,7 @@ export function AgentSettingsView({
                           type="text"
                           value={draftName}
                           onChange={(e) => setDraftName(e.target.value)}
-                          className="h-9 w-full rounded-[9px] border border-[var(--border-strong)] bg-[var(--surface-card)] px-3 text-[13.5px] text-[var(--ink-primary)] focus:border-[#FF6700] focus:outline-none"
+                          className="h-9 w-full rounded-[9px] border border-[var(--border-strong)] bg-[var(--surface-card)] px-3 text-[13.5px] text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
                         />
                       </div>
                       <div>
@@ -624,7 +629,7 @@ export function AgentSettingsView({
                           type="text"
                           value={draftHandle}
                           onChange={(e) => setDraftHandle(e.target.value)}
-                          className="h-9 w-full rounded-[9px] border border-[var(--border-strong)] bg-[var(--surface-card)] px-3 font-mono text-[13px] text-[var(--ink-primary)] focus:border-[#FF6700] focus:outline-none"
+                          className="h-9 w-full rounded-[9px] border border-[var(--border-strong)] bg-[var(--surface-card)] px-3 font-mono text-[13px] text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
                         />
                       </div>
                     </div>
@@ -642,7 +647,7 @@ export function AgentSettingsView({
                         onChange={(e) => setDraftDescription(e.target.value)}
                         rows={2}
                         placeholder={isAr ? 'أضف وصفاً موجزاً لهذا الوكيل...' : 'Add a short description...'}
-                        className="w-full rounded-[9px] border border-[var(--border-strong)] bg-[var(--surface-card)] p-2.5 text-[13px] text-[var(--ink-primary)] focus:border-[#FF6700] focus:outline-none"
+                        className="w-full rounded-[9px] border border-[var(--border-strong)] bg-[var(--surface-card)] p-2.5 text-[13px] text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
                       />
                     </div>
 

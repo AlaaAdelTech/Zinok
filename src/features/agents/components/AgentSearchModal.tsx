@@ -19,7 +19,7 @@ import {
 } from 'lucide-react';
 import type { Agent, Conversation, TaskItem } from '../../../types/workspace';
 import type { GoalItem, WorkTaskItem } from '../../tasks/types';
-import { AxozLogo } from '../../../components/BrandMarks';
+import { ZinokLogo } from '../../../components/BrandMarks';
 import { cn } from '../../../utils/cn';
 import {
   AGENT_SEARCH_SCOPES,
@@ -361,7 +361,7 @@ export function AgentSearchModal({
 
               {scopedToAgent && (
                 <span className="inline-flex shrink-0 items-center gap-1.5 rounded-[7px] border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2 py-[3px] text-[12.5px] font-medium text-[var(--ink-primary)]">
-                  <AxozLogo color={agent.color} size="xs" className="h-[15px] w-[15px]" />
+                  <ZinokLogo color={agent.color} size="xs" className="h-[15px] w-[15px]" />
                   <span className="max-w-[160px] truncate">{agent.name}</span>
                   <button
                     type="button"
@@ -474,7 +474,7 @@ export function AgentSearchModal({
                           className="flex w-full items-center justify-between rounded-[8px] px-2.5 py-1.5 text-[12px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                         >
                           <span>{isAr ? TIME_LABELS[range].ar : TIME_LABELS[range].en}</span>
-                          {timeRange === range && <Check className="h-3 w-3 text-[#FF6700]" />}
+                          {timeRange === range && <Check className="h-3 w-3 text-[var(--theme-accent)]" />}
                         </button>
                       ))}
                     </div>
@@ -526,7 +526,7 @@ export function AgentSearchModal({
                           className="flex w-full items-center justify-between rounded-[8px] px-2.5 py-1.5 text-[12px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                         >
                           <span>{isAr ? SORT_LABELS[order].ar : SORT_LABELS[order].en}</span>
-                          {sortOrder === order && <Check className="h-3 w-3 text-[#FF6700]" />}
+                          {sortOrder === order && <Check className="h-3 w-3 text-[var(--theme-accent)]" />}
                         </button>
                       ))}
                     </div>

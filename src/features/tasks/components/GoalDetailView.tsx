@@ -389,7 +389,7 @@ export function GoalDetailView({
                   <button
                     type="button"
                     onClick={handleSaveMetric}
-                    className="inline-flex h-7 items-center gap-1 rounded-lg bg-[#FF6700] px-2.5 text-[12px] font-medium text-white hover:bg-[#e85d00]"
+                    className="inline-flex h-7 items-center gap-1 rounded-lg bg-[var(--theme-accent)] px-2.5 text-[12px] font-medium text-white hover:bg-[var(--theme-accent-hover)]"
                   >
                     <Check className="h-3 w-3" />
                     <span>{isRtl ? 'حفظ' : 'Save'}</span>
@@ -476,7 +476,7 @@ export function GoalDetailView({
                 <button
                   type="button"
                   onClick={handleAddLinkedTaskSubmit}
-                  className="h-7 rounded-lg bg-[#FF6700] px-3 text-[12px] font-medium text-white hover:bg-[#e85d00]"
+                  className="h-7 rounded-lg bg-[var(--theme-accent)] px-3 text-[12px] font-medium text-white hover:bg-[var(--theme-accent-hover)]"
                 >
                   {isRtl ? 'إضافة' : 'Add'}
                 </button>
@@ -799,7 +799,7 @@ export function GoalDetailView({
                   <button
                     type="button"
                     onClick={handleSaveFinding}
-                    className="h-7 rounded-lg bg-[#FF6700] px-3 text-[12px] font-medium text-white hover:bg-[#e85d00]"
+                    className="h-7 rounded-lg bg-[var(--theme-accent)] px-3 text-[12px] font-medium text-white hover:bg-[var(--theme-accent-hover)]"
                   >
                     {isRtl ? 'حفظ' : 'Save'}
                   </button>
@@ -865,7 +865,7 @@ export function GoalDetailView({
                 className={cn(
                   'inline-flex h-7 w-7 items-center justify-center rounded-lg transition',
                   commentText.trim()
-                    ? 'bg-[#FF6700] text-white hover:bg-[#e85d00]'
+                    ? 'bg-[var(--theme-accent)] text-white hover:bg-[var(--theme-accent-hover)]'
                     : 'text-[var(--ink-muted)] opacity-50'
                 )}
               >

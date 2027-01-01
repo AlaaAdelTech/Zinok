@@ -98,7 +98,7 @@ export function MarkdownMessage({ content }: { content: string }) {
                 const match = trimmed.match(/^(\d+\.)\s+(.*)$/);
                 return (
                   <div key={`ol-${lIdx}`} className="flex items-start gap-2">
-                    <span className="mt-0.5 font-mono text-[12.5px] font-medium text-[#FF6700] tabular-nums">
+                    <span className="mt-0.5 font-mono text-[12.5px] font-medium text-[var(--theme-accent)] tabular-nums">
                       {match?.[1]}
                     </span>
                     <p className="flex-1">{renderInline(match?.[2] ?? '', `ol-${sIdx}-${lIdx}`)}</p>

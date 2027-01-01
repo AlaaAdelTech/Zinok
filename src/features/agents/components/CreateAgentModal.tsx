@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { AGENT_COLORS, DEFAULT_MODELS } from '../../../data/seedData';
 import type { Agent } from '../../../types/workspace';
-import { AxozLogo } from '../../../components/BrandMarks';
+import { ZinokLogo } from '../../../components/BrandMarks';
 import { cn } from '../../../utils/cn';
 import {
   CLI_AGENT_PRESETS,
@@ -170,9 +170,9 @@ export function CreateAgentModal({
                       onClick={() => setColorIdx((idx) => (idx + 1) % AGENT_COLORS.length)}
                       title={isAr ? 'تغيير لون الوكيل' : 'Change agent color'}
                       aria-label={isAr ? 'تغيير لون الوكيل' : 'Change agent color'}
-                      className="shrink-0 rounded-full transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40 focus-visible:ring-offset-2"
+                      className="shrink-0 rounded-full transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40 focus-visible:ring-offset-2"
                     >
-                      <AxozLogo color={activeColor} size="md" className="h-12 w-12" />
+                      <ZinokLogo color={activeColor} size="md" className="h-12 w-12" />
                     </button>
 
                     <div className="min-w-0 flex-1">
@@ -223,7 +223,7 @@ export function CreateAgentModal({
                       onClick={() => setDevice('auto')}
                       aria-pressed={device === 'auto'}
                       className={cn(
-                        'flex w-full items-start gap-3 rounded-[12px] border p-3.5 text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40',
+                        'flex w-full items-start gap-3 rounded-[12px] border p-3.5 text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
                         device === 'auto'
                           ? 'border-[var(--ink-primary)] bg-[var(--surface-card)]'
                           : 'border-[var(--border-hairline)] bg-[var(--surface-card)] hover:border-[var(--border-strong)]'
@@ -250,7 +250,7 @@ export function CreateAgentModal({
                       onClick={() => setDevice('cloud')}
                       aria-pressed={device === 'cloud'}
                       className={cn(
-                        'flex w-full items-start gap-3 rounded-[12px] border p-3.5 text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40',
+                        'flex w-full items-start gap-3 rounded-[12px] border p-3.5 text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
                         device === 'cloud'
                           ? 'border-[var(--ink-primary)] bg-[var(--surface-card)]'
                           : 'border-[var(--border-hairline)] bg-[var(--surface-card)] hover:border-[var(--border-strong)]'
@@ -292,7 +292,7 @@ export function CreateAgentModal({
                       setCliStep(true);
                     }}
                     className={cn(
-                      'flex w-full items-center justify-between gap-3 rounded-[12px] border p-3.5 text-start transition-colors hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40',
+                      'flex w-full items-center justify-between gap-3 rounded-[12px] border p-3.5 text-start transition-colors hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
                       device === 'cli'
                         ? 'border-[var(--ink-primary)] bg-[var(--surface-subtle)]'
                         : 'border-[var(--border-hairline)] bg-[var(--surface-subtle)]/70'

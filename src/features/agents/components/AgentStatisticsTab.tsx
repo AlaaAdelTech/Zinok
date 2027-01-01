@@ -45,7 +45,7 @@ function SegmentedToggle<T extends string | number>({
             aria-pressed={active}
             onClick={() => onChange(opt.value)}
             className={cn(
-              'h-[26px] rounded-[8px] px-2.5 font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40',
+              'h-[26px] rounded-[8px] px-2.5 font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
               active
                 ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
                 : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -177,7 +177,7 @@ function UsageBarChart({
                   width={barW}
                   height={barH}
                   rx={Math.min(4, barW / 2)}
-                  fill="#FF6700"
+                  fill="var(--theme-accent)"
                   className="transition-opacity hover:opacity-85"
                 >
                   <title>{`${pt.key}: ${formattedVal}`}</title>

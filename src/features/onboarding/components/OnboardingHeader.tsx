@@ -60,7 +60,7 @@ export function OnboardingHeader({
             aria-label={copy.header.languageAria}
             aria-haspopup="menu"
             aria-expanded={langMenuOpen}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[12.5px] font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[12.5px] font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
           >
             <span className="whitespace-nowrap">
               {copy.header.languageLabel[preferredLanguage]}
@@ -99,7 +99,7 @@ export function OnboardingHeader({
                       )}
                     >
                       <span>{copy.language.options[option]}</span>
-                      {selected && <Check className="h-3.5 w-3.5 text-[#FF6700]" />}
+                      {selected && <Check className="h-3.5 w-3.5 text-[var(--theme-accent)]" />}
                     </button>
                   );
                 })}
@@ -119,7 +119,7 @@ export function OnboardingHeader({
           onClick={() => onChangeThemeMode(cycleThemeMode(themeMode))}
           aria-label={`${copy.header.themeAria}: ${copy.header.themeLabel[themeMode]}`}
           title={copy.header.themeLabel[themeMode]}
-          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
         >
           <ThemeIcon className="h-4 w-4" strokeWidth={1.8} />
         </button>

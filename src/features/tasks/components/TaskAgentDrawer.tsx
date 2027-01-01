@@ -275,7 +275,7 @@ export function TaskAgentDrawer({
                       >
                         <span
                           className="inline-flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-semibold text-white"
-                          style={{ backgroundColor: activeAgent?.color ?? '#FF6700' }}
+                          style={{ backgroundColor: activeAgent?.color ?? 'var(--theme-accent)' }}
                         >
                           {(activeAgent?.name ?? 'A').slice(0, 1).toUpperCase()}
                         </span>
@@ -307,7 +307,7 @@ export function TaskAgentDrawer({
                                 <span className="truncate">{agent.name}</span>
                               </span>
                               {agent.id === activeAgent?.id && (
-                                <Check className="h-3.5 w-3.5 text-[#FF6700] shrink-0" />
+                                <Check className="h-3.5 w-3.5 text-[var(--theme-accent)] shrink-0" />
                               )}
                             </button>
                           ))}
@@ -427,7 +427,7 @@ export function TaskAgentDrawer({
                                 className={cn(
                                   'flex h-7 w-7 items-center justify-center rounded-lg text-[10px] font-semibold transition',
                                   activeProvider === provider
-                                    ? 'bg-[var(--surface-card)] text-[#FF6700] shadow-sm'
+                                    ? 'bg-[var(--surface-card)] text-[var(--theme-accent)] shadow-sm'
                                     : 'text-[var(--ink-muted)] hover:bg-[var(--surface-hover)]'
                                 )}
                               >
@@ -461,7 +461,7 @@ export function TaskAgentDrawer({
                                 >
                                   <span className="truncate">{model.label}</span>
                                   {model.id === activeModel.id && (
-                                    <Check className="h-3.5 w-3.5 shrink-0 text-[#FF6700]" />
+                                    <Check className="h-3.5 w-3.5 shrink-0 text-[var(--theme-accent)]" />
                                   )}
                                 </button>
                               ))}
@@ -477,8 +477,8 @@ export function TaskAgentDrawer({
                       onClick={handleSend}
                       aria-label={t('taskDrawer.sendAria')}
                       className={cn(
-                        'inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#FF6700] text-white transition',
-                        draft.trim() ? 'hover:bg-[#e85d00]' : 'opacity-45 cursor-not-allowed'
+                        'inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--theme-accent)] text-white transition',
+                        draft.trim() ? 'hover:bg-[var(--theme-accent-hover)]' : 'opacity-45 cursor-not-allowed'
                       )}
                     >
                       <Send className="h-3.5 w-3.5" />

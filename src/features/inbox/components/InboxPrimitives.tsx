@@ -17,6 +17,8 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '../../../utils/cn';
+import { useWorkspaceStore } from '../../../store/useWorkspaceStore';
+import { resolveEffectiveLocale } from '../../onboarding/onboardingLogic';
 import {
   CONVERSATION_STATUS_META,
   getChannelMeta,
@@ -41,7 +43,7 @@ export function ChannelIcon({
       return <Mail className={className} style={{ color: '#6366f1' }} />;
     case 'webchat':
     default:
-      return <Globe className={className} style={{ color: '#FF6700' }} />;
+      return <Globe className={className} style={{ color: 'var(--theme-accent)' }} />;
   }
 }
 
@@ -81,7 +83,7 @@ export function StatusDotLabel({ status }: { status: ConversationStatus }) {
 
 export function CustomerAvatar({
   name,
-  color = '#FF6700',
+  color = 'var(--theme-accent)',
   size = 'md',
   avatarUrl,
   sourceChannel,
@@ -164,7 +166,7 @@ export function AgentAttributionBadge({
     <div className="mb-1 inline-flex items-center gap-1.5 text-[11px]">
       <span
         dir="ltr"
-        className="inline-flex items-center gap-1 rounded-md bg-[#FF6700]/12 px-2 py-0.5 font-semibold text-[#FF6700]"
+        className="inline-flex items-center gap-1 rounded-md bg-[var(--theme-accent)]/12 px-2 py-0.5 font-semibold text-[var(--theme-accent)]"
       >
         <Bot className="h-3 w-3 shrink-0" />
         <span>Agent - {cleanName}</span>
@@ -197,10 +199,20 @@ export function InboxModalShell({
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [open, onClose]);
 
+  const dir = useWorkspaceStore((state) =>
+    resolveEffectiveLocale(
+      state.preferredLanguage,
+      typeof navigator !== 'undefined' ? navigator.language : 'ar'
+    )
+  ) === 'ar' ? 'rtl' : 'ltr';
+
   return (
     <AnimatePresence>
       {open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" dir="rtl">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          dir={dir}
+        >
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}

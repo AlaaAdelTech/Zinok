@@ -1,13 +1,16 @@
 /**
  * @file src/features/inbox/seed.ts
  * @description Initial seed state for the Unified Customer Service & Omnichannel Inbox workspace.
- * Contains a single default agent ("Axoz Customer"), channel-pulled customer avatars (WhatsApp priority),
+ * Contains a single default agent ("Zinok Customer"), channel-pulled customer avatars (WhatsApp priority),
  * English "Agent - <Employee>" attribution in chat messages, and seeded copilot history threads.
+ *
+ * Avatar images are 160×160 WebP (~3 KB each). They replaced 1024×1024 JPEGs of ~630 KB each
+ * that were being rendered at 24–48 px.
  */
 
-import avatarMariam from '../../assets/images/avatar_mariam_1798560566693.jpg';
-import avatarKhalid from '../../assets/images/avatar_khalid_1798560567253.jpg';
-import avatarNour from '../../assets/images/avatar_nour_1798560567371.jpg';
+import avatarMariam from '../../assets/images/avatar_mariam_1798560566693.webp';
+import avatarKhalid from '../../assets/images/avatar_khalid_1798560567253.webp';
+import avatarNour from '../../assets/images/avatar_nour_1798560567371.webp';
 import type { InboxModuleState } from './types';
 
 export const DEFAULT_INBOX_AGENT_ID = 'inbox-ag-customer';
@@ -48,7 +51,7 @@ export function createInitialInboxModuleState(): InboxModuleState {
         color: '#10b981',
       },
     ],
-    // Single default agent strictly as requested: Axoz Customer
+    // Single default agent strictly as requested: Zinok Customer
     inboxAgents: [
       {
         id: DEFAULT_INBOX_AGENT_ID,

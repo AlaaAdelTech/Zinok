@@ -345,7 +345,7 @@ export function AgentWorkspaceDock({
                   className={cn(
                     'inline-flex h-6 shrink-0 items-center rounded-md px-2 text-[11.5px] font-medium transition-colors',
                     skill.enabled
-                      ? 'bg-[#FF6700]/12 text-[#FF6700]'
+                      ? 'bg-[var(--theme-accent)]/12 text-[var(--theme-accent)]'
                       : 'bg-[var(--surface-active)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                   )}
                 >

@@ -18,7 +18,7 @@ import type {
   ReasoningEffort,
 } from '../../../types/workspace';
 import { createId } from '../../../utils/workspaceLogic';
-import { AxozLogo } from '../../../components/BrandMarks';
+import { ZinokLogo } from '../../../components/BrandMarks';
 import {
   getModelDisplayName,
   ModelPickerPopover,
@@ -217,7 +217,7 @@ export function AgentComposer({
                 onClick={() => handlePickMention(item.name)}
                 className="flex w-full items-center gap-2 rounded-[9px] px-2 py-1.5 text-start text-[12.5px] text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)]"
               >
-                <AxozLogo color={item.color} size="xs" />
+                <ZinokLogo color={item.color} size="xs" />
                 <span className="truncate font-medium">{item.name}</span>
               </button>
             ))}
@@ -230,7 +230,7 @@ export function AgentComposer({
         {(attachments.length > 0 || goalMode) && (
           <div className="flex flex-wrap items-center gap-2 border-b border-[var(--border-hairline)] px-4 pt-3 pb-2">
             {goalMode && (
-              <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#FF6700]/10 px-2.5 py-1 text-[12px] font-medium text-[#FF6700]">
+              <span className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--theme-accent)]/10 px-2.5 py-1 text-[12px] font-medium text-[var(--theme-accent)]">
                 <Target className="h-3.5 w-3.5" />
                 <span>{isAr ? 'وضع الهدف' : 'Goal mode'}</span>
                 <button
@@ -303,7 +303,7 @@ export function AgentComposer({
               onClick={() => setOpenMenu(openMenu === 'attach' ? null : 'attach')}
               aria-label={isAr ? 'إضافة سياق أو مرفق' : 'Add context'}
               aria-expanded={openMenu === 'attach'}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
             >
               <Plus className="h-[17px] w-[17px]" strokeWidth={1.85} />
             </button>
@@ -341,7 +341,7 @@ export function AgentComposer({
                       <Target className="h-4 w-4 shrink-0 text-[var(--ink-secondary)]" />
                       <span>{isAr ? 'هدف' : 'Goal'}</span>
                     </span>
-                    {goalMode && <Check className="h-3.5 w-3.5 text-[#FF6700]" />}
+                    {goalMode && <Check className="h-3.5 w-3.5 text-[var(--theme-accent)]" />}
                   </button>
                 </motion.div>
               )}
@@ -357,7 +357,7 @@ export function AgentComposer({
                 aria-expanded={openMenu === 'model'}
                 aria-label={isAr ? `النموذج الحالي ${selectedModelShort}` : `Model ${selectedModelShort}`}
                 className={cn(
-                  'inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-[12.5px] text-[var(--ink-primary)] transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40',
+                  'inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-[12.5px] text-[var(--ink-primary)] transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
                   openMenu === 'model' ? 'bg-[var(--surface-active)]' : 'hover:bg-[var(--surface-hover)]'
                 )}
               >
@@ -390,16 +390,16 @@ export function AgentComposer({
               </AnimatePresence>
             </div>
 
-            {/* Orange Circular Send Button (Axoz identity) */}
+            {/* Orange Circular Send Button (Zinok identity) */}
             <button
               type="button"
               onClick={handleSubmit}
               disabled={isGenerating}
               aria-label={isAr ? 'إرسال الرسالة' : 'Send message'}
               className={cn(
-                'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#FF6700] text-white transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/50 focus-visible:ring-offset-2',
+                'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--theme-accent)] text-white transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/50 focus-visible:ring-offset-2',
                 draft.trim() && !isGenerating
-                  ? 'shadow-[0_2px_8px_rgba(255,103,0,0.3)] hover:scale-[1.04] hover:bg-[#e85d00]'
+                  ? 'shadow-[0_2px_8px_rgba(255,103,0,0.3)] hover:scale-[1.04] hover:bg-[var(--theme-accent-hover)]'
                   : 'opacity-65 hover:opacity-90'
               )}
             >
@@ -452,7 +452,7 @@ export function AgentComposer({
                     )}
                   >
                     <span>{getExecutionEnvLabel(envId, isAr ? 'ar' : 'en')}</span>
-                    {environment === envId && <Check className="h-3.5 w-3.5 text-[#FF6700]" />}
+                    {environment === envId && <Check className="h-3.5 w-3.5 text-[var(--theme-accent)]" />}
                   </button>
                 ))}
               </motion.div>
@@ -500,7 +500,7 @@ export function AgentComposer({
                     )}
                   >
                     <span>{getExecutionModeLabel(modeId, isAr ? 'ar' : 'en')}</span>
-                    {executionMode === modeId && <Check className="h-3.5 w-3.5 text-[#FF6700]" />}
+                    {executionMode === modeId && <Check className="h-3.5 w-3.5 text-[var(--theme-accent)]" />}
                   </button>
                 ))}
               </motion.div>

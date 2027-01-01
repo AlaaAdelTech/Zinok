@@ -1,6 +1,6 @@
 /**
  * @file src/features/library/libraryLogic.ts
- * @description Pure, deterministic utilities for the Axoz Library module:
+ * @description Pure, deterministic utilities for the Zinok Library module:
  * panel resizing/clamping math, sorting, filtering, formatting, cover presets, and export serializers.
  */
 

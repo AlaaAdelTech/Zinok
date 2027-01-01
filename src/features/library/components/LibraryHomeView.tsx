@@ -80,7 +80,7 @@ export function LibraryHomeView({
             onClick={onNewPage}
             className="group flex items-center gap-3.5 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-4 text-start transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-subtle)]"
           >
-            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#fff3e8] text-[#FF6700] dark:bg-[#FF6700]/15">
+            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--theme-accent-soft)] text-[var(--theme-accent)] dark:bg-[var(--theme-accent)]/15">
               <FilePlus2 className="h-5 w-5" strokeWidth={1.75} />
             </span>
             <div className="min-w-0">
@@ -98,7 +98,7 @@ export function LibraryHomeView({
             onClick={onUploadFile}
             className="group flex items-center gap-3.5 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-4 text-start transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-subtle)]"
           >
-            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#fff3e8] text-[#FF6700] dark:bg-[#FF6700]/15">
+            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--theme-accent-soft)] text-[var(--theme-accent)] dark:bg-[var(--theme-accent)]/15">
               <Upload className="h-5 w-5" strokeWidth={1.75} />
             </span>
             <div className="min-w-0">
@@ -116,8 +116,8 @@ export function LibraryHomeView({
             onClick={onNewKb}
             className="group flex items-center gap-3.5 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-4 text-start transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-subtle)]"
           >
-            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#fff3e8] dark:bg-[#FF6700]/15">
-              <KnowledgeBaseIcon className="h-5 w-5 text-[#FF6700]" />
+            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--theme-accent-soft)] dark:bg-[var(--theme-accent)]/15">
+              <KnowledgeBaseIcon className="h-5 w-5 text-[var(--theme-accent)]" />
             </span>
             <div className="min-w-0">
               <div className="text-[13.5px] font-semibold text-[var(--ink-primary)]">
@@ -138,7 +138,7 @@ export function LibraryHomeView({
             className={cn(
               'relative pb-2.5 text-[13px] font-medium transition-colors whitespace-nowrap',
               tab === 'recent'
-                ? 'text-[#FF6700] font-semibold'
+                ? 'text-[var(--theme-accent)] font-semibold'
                 : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
             )}
           >
@@ -146,7 +146,7 @@ export function LibraryHomeView({
             {tab === 'recent' && (
               <span
                 aria-hidden="true"
-                className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-[#FF6700]"
+                className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-[var(--theme-accent)]"
               />
             )}
           </button>
@@ -157,7 +157,7 @@ export function LibraryHomeView({
             className={cn(
               'relative pb-2.5 text-[13px] font-medium transition-colors whitespace-nowrap',
               tab === 'mine'
-                ? 'text-[#FF6700] font-semibold'
+                ? 'text-[var(--theme-accent)] font-semibold'
                 : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
             )}
           >
@@ -165,7 +165,7 @@ export function LibraryHomeView({
             {tab === 'mine' && (
               <span
                 aria-hidden="true"
-                className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-[#FF6700]"
+                className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-[var(--theme-accent)]"
               />
             )}
           </button>

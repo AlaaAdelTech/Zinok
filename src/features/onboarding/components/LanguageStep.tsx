@@ -1,5 +1,5 @@
 import { ChevronDown, SendHorizontal, Undo2 } from 'lucide-react';
-import { AxozLogo } from '../../../components/BrandMarks';
+import { ZinokLogo } from '../../../components/BrandMarks';
 import { cn } from '../../../utils/cn';
 import { LANGUAGE_OPTIONS } from '../data';
 import type { OnboardingCopy } from '../i18n';
@@ -24,7 +24,7 @@ export function LanguageStep({
 }: LanguageStepProps) {
   return (
     <div className="mx-auto w-full max-w-[540px] py-10">
-      <AxozLogo size="md" animated className="mb-6 h-14 w-14" />
+      <ZinokLogo size="md" animated className="mb-6 h-14 w-14" />
 
       <h1 className="text-balance font-display text-[26px] font-bold leading-[1.3] tracking-[-0.02em] text-[var(--ink-primary)] sm:text-[30px]">
         {copy.language.title}
@@ -64,7 +64,7 @@ export function LanguageStep({
         <button
           type="submit"
           aria-label={copy.language.nextAria}
-          className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[10px] bg-[var(--ink-primary)] text-[var(--surface-canvas)] transition hover:opacity-90 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/50"
+          className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[10px] bg-[var(--ink-primary)] text-[var(--surface-canvas)] transition hover:opacity-90 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/50"
         >
           <SendHorizontal
             className={cn('h-[18px] w-[18px]', locale === 'ar' && 'rotate-180')}

@@ -146,7 +146,7 @@ export function TaskFilterPopover({
               <TaskStatusIcon status={status} />
               <span>{t(`tasksModule.statuses.${status}`)}</span>
             </span>
-            {selected && <Check className="h-3.5 w-3.5 text-[#FF6700]" />}
+            {selected && <Check className="h-3.5 w-3.5 text-[var(--theme-accent)]" />}
           </button>
         );
       });
@@ -168,7 +168,7 @@ export function TaskFilterPopover({
               <TaskPriorityIcon priority={opt.id} />
               <span>{t(`tasksModule.priorities.${opt.id}`)}</span>
             </span>
-            {selected && <Check className="h-3.5 w-3.5 text-[#FF6700]" />}
+            {selected && <Check className="h-3.5 w-3.5 text-[var(--theme-accent)]" />}
           </button>
         );
       });
@@ -203,7 +203,7 @@ export function TaskFilterPopover({
               )}
               <span className="truncate">{item.name}</span>
             </span>
-            {selected && <Check className="h-3.5 w-3.5 text-[#FF6700] shrink-0" />}
+            {selected && <Check className="h-3.5 w-3.5 text-[var(--theme-accent)] shrink-0" />}
           </button>
         );
       });
@@ -229,7 +229,7 @@ export function TaskFilterPopover({
             className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
           >
             <span className="truncate">{item.label}</span>
-            {selected && <Check className="h-3.5 w-3.5 text-[#FF6700] shrink-0" />}
+            {selected && <Check className="h-3.5 w-3.5 text-[var(--theme-accent)] shrink-0" />}
           </button>
         );
       });
@@ -267,7 +267,7 @@ export function TaskFilterPopover({
               )}
               <span className="truncate">{item.name}</span>
             </span>
-            {selected && <Check className="h-3.5 w-3.5 text-[#FF6700] shrink-0" />}
+            {selected && <Check className="h-3.5 w-3.5 text-[var(--theme-accent)] shrink-0" />}
           </button>
         );
       });
@@ -293,7 +293,7 @@ export function TaskFilterPopover({
             className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
           >
             <span className="truncate">{item.name}</span>
-            {selected && <Check className="h-3.5 w-3.5 text-[#FF6700] shrink-0" />}
+            {selected && <Check className="h-3.5 w-3.5 text-[var(--theme-accent)] shrink-0" />}
           </button>
         );
       });
@@ -322,7 +322,7 @@ export function TaskFilterPopover({
               <Tag className="h-3.5 w-3.5 text-[var(--ink-muted)] shrink-0" />
               <span className="truncate">{lbl}</span>
             </span>
-            {selected && <Check className="h-3.5 w-3.5 text-[#FF6700] shrink-0" />}
+            {selected && <Check className="h-3.5 w-3.5 text-[var(--theme-accent)] shrink-0" />}
           </button>
         );
       });
@@ -344,7 +344,7 @@ export function TaskFilterPopover({
           className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
         >
           <span>{t(preset.labelKey)}</span>
-          {selected && <Check className="h-3.5 w-3.5 text-[#FF6700]" />}
+          {selected && <Check className="h-3.5 w-3.5 text-[var(--theme-accent)]" />}
         </button>
       );
     });
@@ -366,7 +366,7 @@ export function TaskFilterPopover({
       >
         <ListFilter className="h-4 w-4" strokeWidth={1.85} />
         {activeCount > 0 && (
-          <span className="absolute -top-0.5 -end-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#FF6700] px-1 text-[10px] font-semibold text-white tabular-nums">
+          <span className="absolute -top-0.5 -end-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[var(--theme-accent)] px-1 text-[10px] font-semibold text-white tabular-nums">
             {activeCount}
           </span>
         )}
@@ -442,7 +442,7 @@ export function TaskFilterPopover({
                     onReset();
                     setActiveCategory(null);
                   }}
-                  className="w-full rounded-lg px-2.5 py-1.5 text-center text-[12px] font-medium text-[#FF6700] transition hover:bg-[#FF6700]/10"
+                  className="w-full rounded-lg px-2.5 py-1.5 text-center text-[12px] font-medium text-[var(--theme-accent)] transition hover:bg-[var(--theme-accent)]/10"
                 >
                   {t('tasksModule.toolbar.clearFilters')}
                 </button>
@@ -595,7 +595,7 @@ export function TaskDisplayPopover({
                       groupBy: e.target.value as TaskDisplayOptions['groupBy'],
                     })
                   }
-                  className="h-7 w-[142px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2 text-[12.5px] text-[var(--ink-primary)] focus:border-[#FF6700] focus:outline-none"
+                  className="h-7 w-[142px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2 text-[12.5px] text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
                 >
                   <option value="status">{t('tasksModule.display.groupStatus')}</option>
                   <option value="priority">{t('tasksModule.display.groupPriority')}</option>
@@ -617,7 +617,7 @@ export function TaskDisplayPopover({
                       subGroupBy: e.target.value as TaskDisplayOptions['groupBy'],
                     })
                   }
-                  className="h-7 w-[142px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2 text-[12.5px] text-[var(--ink-primary)] focus:border-[#FF6700] focus:outline-none"
+                  className="h-7 w-[142px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2 text-[12.5px] text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
                 >
                   <option value="none">{t('tasksModule.display.groupNone')}</option>
                   <option value="status">{t('tasksModule.display.groupStatus')}</option>
@@ -653,7 +653,7 @@ export function TaskDisplayPopover({
                         sortBy: e.target.value as TaskDisplayOptions['sortBy'],
                       })
                     }
-                    className="h-7 w-[112px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2 text-[12.5px] text-[var(--ink-primary)] focus:border-[#FF6700] focus:outline-none"
+                    className="h-7 w-[112px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2 text-[12.5px] text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
                   >
                     <option value="updated_at">{t('tasksModule.display.sortUpdatedAt')}</option>
                     <option value="created_at">{t('tasksModule.display.sortCreatedAt')}</option>
@@ -689,7 +689,7 @@ export function TaskDisplayPopover({
                     showCompleted: nextRange !== 'none',
                   });
                 }}
-                className="h-7 w-[108px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2 text-[12.5px] text-[var(--ink-primary)] focus:border-[#FF6700] focus:outline-none"
+                className="h-7 w-[108px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2 text-[12.5px] text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
               >
                 <option value="none">{t('tasksModule.display.rangeNone')}</option>
                 <option value="day">{t('tasksModule.display.rangeDay')}</option>

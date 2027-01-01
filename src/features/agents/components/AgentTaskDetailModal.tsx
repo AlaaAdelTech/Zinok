@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Calendar, Folder, Tag, Trash2, X } from 'lucide-react';
 import type { Agent, WorkspaceFolder } from '../../../types/workspace';
-import { AxozLogo } from '../../../components/BrandMarks';
+import { ZinokLogo } from '../../../components/BrandMarks';
 import { TaskPriorityIcon, TaskStatusIcon } from '../../tasks/components/TaskIcons';
 import { formatShortTaskDate, WORK_TASK_STATUS_ORDER } from '../../tasks/tasksLogic';
 import type { WorkTaskItem, WorkTaskStatus } from '../../tasks/types';
@@ -179,7 +179,7 @@ export function AgentTaskDetailModal({
                 </div>
 
                 <div className="flex items-center gap-2">
-                  {assignedAgent && <AxozLogo color={assignedAgent.color} size="xs" />}
+                  {assignedAgent && <ZinokLogo color={assignedAgent.color} size="xs" />}
                   <span className="text-[var(--ink-muted)]">{isAr ? 'الوكيل:' : 'Agent:'}</span>
                   <span className="truncate font-medium text-[var(--ink-primary)]">
                     {assignedAgent ? assignedAgent.name : isAr ? 'غير معيّن' : 'Unassigned'}

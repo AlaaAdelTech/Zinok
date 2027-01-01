@@ -17,7 +17,6 @@ import {
   FileUp,
   GitBranch,
   HelpCircle,
-  Languages,
   LayoutGrid,
   Link2,
   List,
@@ -32,7 +31,7 @@ import {
 import '../features/skills/i18n';
 import { useWorkspaceStore } from '../store/useWorkspaceStore';
 import { cn } from '../utils/cn';
-import { AxozLogo } from './BrandMarks';
+import { ZinokLogo } from './BrandMarks';
 import { ImportSkillModal } from '../features/skills/components/ImportSkillModal';
 import {
   SKILL_INSTALL_CATEGORIES,
@@ -141,10 +140,6 @@ export function SkillsView() {
     setSelectedAgentId(null);
   };
 
-  const toggleLocale = () => {
-    i18n.changeLanguage(locale === 'ar' ? 'en' : 'ar');
-  };
-
   const headerTitle =
     pane === 'install'
       ? t('skillsModule.installSkills')
@@ -251,7 +246,7 @@ export function SkillsView() {
                   )}
                 >
                   <span className="flex min-w-0 items-center gap-2">
-                    <AxozLogo color={agent.color} size="xs" />
+                    <ZinokLogo color={agent.color} size="xs" />
                     <span dir="auto" className="truncate">
                       {agent.name}
                     </span>
@@ -353,22 +348,13 @@ export function SkillsView() {
               <button
                 type="button"
                 onClick={() => setShowForm((v) => !v)}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#FF6700] px-3 text-[12.5px] font-medium text-white transition hover:bg-[#e85d00] whitespace-nowrap"
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--theme-accent)] px-3 text-[12.5px] font-medium text-white transition hover:bg-[var(--theme-accent-hover)] whitespace-nowrap"
               >
                 {showForm ? <X className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
                 <span>{showForm ? t('skillsModule.cancel') : t('skillsModule.newSkill')}</span>
               </button>
             )}
 
-            <button
-              type="button"
-              onClick={toggleLocale}
-              aria-label="Toggle language"
-              className="inline-flex h-8 items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2 text-[11px] font-semibold text-[var(--ink-secondary)] transition hover:text-[var(--ink-primary)]"
-            >
-              <Languages className="h-3.5 w-3.5" />
-              <span>{locale === 'ar' ? 'EN' : 'AR'}</span>
-            </button>
           </div>
         </header>
 
@@ -538,7 +524,7 @@ export function SkillsView() {
                             if (error) setError('');
                           }}
                           placeholder={t('skillsModule.namePlaceholder')}
-                          className="h-10 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 text-[13.5px] text-[var(--ink-primary)] focus:border-[#FF6700] focus:outline-none"
+                          className="h-10 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 text-[13.5px] text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
                         />
                       </div>
                       <div>
@@ -552,7 +538,7 @@ export function SkillsView() {
                           id="skill-create-category"
                           value={category}
                           onChange={(e) => setCategory(e.target.value)}
-                          className="h-10 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] text-[var(--ink-primary)] focus:border-[#FF6700] focus:outline-none"
+                          className="h-10 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
                         >
                           {SKILL_INSTALL_CATEGORIES.map((cat) => (
                             <option key={cat.id} value={locale === 'ar' ? cat.labelAr : cat.labelEn}>
@@ -575,7 +561,7 @@ export function SkillsView() {
                           value={description}
                           onChange={(e) => setDescription(e.target.value)}
                           placeholder={t('skillsModule.descriptionPlaceholder')}
-                          className="h-10 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 text-[13.5px] text-[var(--ink-primary)] focus:border-[#FF6700] focus:outline-none"
+                          className="h-10 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 text-[13.5px] text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
                         />
                       </div>
                       <div className="sm:col-span-2">
@@ -595,7 +581,7 @@ export function SkillsView() {
                           }}
                           rows={2}
                           placeholder={t('skillsModule.promptPlaceholder')}
-                          className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3 text-[13.5px] text-[var(--ink-primary)] focus:border-[#FF6700] focus:outline-none"
+                          className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3 text-[13.5px] text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
                         />
                         {error && (
                           <p role="alert" className="mt-1 text-[12px] text-rose-600">
@@ -614,7 +600,7 @@ export function SkillsView() {
                       </button>
                       <button
                         type="submit"
-                        className="h-9 rounded-xl bg-[#FF6700] px-5 text-[13px] font-medium text-white hover:bg-[#e85d00]"
+                        className="h-9 rounded-xl bg-[var(--theme-accent)] px-5 text-[13px] font-medium text-white hover:bg-[var(--theme-accent-hover)]"
                       >
                         {t('skillsModule.addSkill')}
                       </button>
@@ -716,7 +702,7 @@ export function SkillsView() {
                             onClick={() => toggleSkill(skill.id)}
                             className={cn(
                               'relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full p-0.5 transition-colors',
-                              skill.enabled ? 'justify-end bg-[#FF6700]' : 'justify-start bg-[var(--border-strong)]'
+                              skill.enabled ? 'justify-end bg-[var(--theme-accent)]' : 'justify-start bg-[var(--border-strong)]'
                             )}
                           >
                             <span className="inline-block h-4 w-4 rounded-full bg-white shadow transition-transform" />
@@ -741,11 +727,11 @@ export function SkillsView() {
                                 className={cn(
                                   'inline-flex h-6 items-center gap-1 rounded-md border px-1.5 text-[11px] transition',
                                   assigned
-                                    ? 'border-[#FF6700]/40 bg-[#FF6700]/10 font-medium text-[#FF6700]'
+                                    ? 'border-[var(--theme-accent)]/40 bg-[var(--theme-accent)]/10 font-medium text-[var(--theme-accent)]'
                                     : 'border-[var(--border-hairline)] text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
                                 )}
                               >
-                                <AxozLogo color={agent.color} size="xs" />
+                                <ZinokLogo color={agent.color} size="xs" />
                                 <span dir="auto" className="max-w-[90px] truncate">
                                   {agent.name}
                                 </span>
@@ -759,7 +745,7 @@ export function SkillsView() {
                         <button
                           type="button"
                           onClick={() => useSkillInComposer(skill)}
-                          className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[12px] font-medium text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[#FF6700]"
+                          className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[12px] font-medium text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--theme-accent)]"
                         >
                           <span>{t('skillsModule.trySkill')}</span>
                           <ArrowUpLeft className="h-3.5 w-3.5 rtl:rotate-0 ltr:rotate-90" />
@@ -802,7 +788,7 @@ export function SkillsView() {
                         <button
                           type="button"
                           onClick={() => useSkillInComposer(skill)}
-                          className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[12.5px] font-medium text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[#FF6700]"
+                          className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[12.5px] font-medium text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--theme-accent)]"
                         >
                           <span>{t('skillsModule.trySkill')}</span>
                           <ArrowUpLeft className="h-3.5 w-3.5 rtl:rotate-0 ltr:rotate-90" />
@@ -816,7 +802,7 @@ export function SkillsView() {
                           onClick={() => toggleSkill(skill.id)}
                           className={cn(
                             'relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full p-0.5 transition-colors duration-150',
-                            skill.enabled ? 'justify-end bg-[#FF6700]' : 'justify-start bg-[var(--border-strong)]'
+                            skill.enabled ? 'justify-end bg-[var(--theme-accent)]' : 'justify-start bg-[var(--border-strong)]'
                           )}
                         >
                           <span className="inline-block h-5 w-5 rounded-full bg-white shadow-sm transition-transform duration-150" />

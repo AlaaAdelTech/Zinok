@@ -245,7 +245,7 @@ export function LabelsPicker({
                       <Tag className="h-3.5 w-3.5 text-[var(--ink-muted)] shrink-0" />
                       <span className="truncate">{lbl}</span>
                     </span>
-                    {active && <Check className="h-3.5 w-3.5 text-[#FF6700] shrink-0" />}
+                    {active && <Check className="h-3.5 w-3.5 text-[var(--theme-accent)] shrink-0" />}
                   </button>
                 );
               })}
@@ -254,7 +254,7 @@ export function LabelsPicker({
                 <button
                   type="button"
                   onClick={handleCreate}
-                  className="mt-0.5 flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] font-medium text-[#FF6700] transition hover:bg-[#FF6700]/10"
+                  className="mt-0.5 flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] font-medium text-[var(--theme-accent)] transition hover:bg-[var(--theme-accent)]/10"
                 >
                   <Plus className="h-3.5 w-3.5 shrink-0" />
                   <span className="truncate">
@@ -363,7 +363,7 @@ export function ProjectPicker({
                     className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
                   >
                     <span className="flex items-center gap-2 truncate">
-                      <span className="h-2.5 w-2.5 rounded-full bg-[#FF6700]/80 shrink-0" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-[var(--theme-accent)]/80 shrink-0" />
                       <span className="truncate">{folder.name}</span>
                     </span>
                     {selected && <Check className="h-3.5 w-3.5 text-[var(--ink-primary)] shrink-0" />}

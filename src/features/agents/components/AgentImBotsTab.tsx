@@ -10,7 +10,7 @@ import {
   X,
 } from 'lucide-react';
 import type { Agent } from '../../../types/workspace';
-import { AxozLogo } from '../../../components/BrandMarks';
+import { ZinokLogo } from '../../../components/BrandMarks';
 import { cn } from '../../../utils/cn';
 import {
   getPersonalDeviceLabel,
@@ -293,7 +293,7 @@ export function AgentImBotsTab({
             <button
               type="button"
               onClick={handleSwitchToCloud}
-              className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[9px] border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] font-medium text-[var(--ink-primary)] shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-colors hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40"
+              className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[9px] border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] font-medium text-[var(--ink-primary)] shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-colors hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
             >
               <SwitchArrowIcon className="h-3.5 w-3.5 text-[var(--ink-secondary)]" strokeWidth={1.85} />
               <span>{isAr ? 'التبديل إلى آلة سحابية' : 'Switch to cloud machine'}</span>
@@ -306,7 +306,7 @@ export function AgentImBotsTab({
       <h1 className="mb-6 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-display text-[22px] font-bold tracking-[-0.02em] text-[var(--ink-primary)] sm:text-[25px]">
         <span>{isAr ? 'تحدّث مع' : 'Chat with'}</span>
         <span className="inline-flex items-center gap-2">
-          <AxozLogo color={agent.color} size="xs" className="h-[28px] w-[28px]" />
+          <ZinokLogo color={agent.color} size="xs" className="h-[28px] w-[28px]" />
           <span>{agent.name}</span>
         </span>
         <span>
@@ -341,7 +341,7 @@ export function AgentImBotsTab({
                 }
                 onClick={() => openChannelModal(channel)}
                 className={cn(
-                  'group flex h-full w-full flex-col rounded-[14px] border bg-[var(--surface-card)] p-4 text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40',
+                  'group flex h-full w-full flex-col rounded-[14px] border bg-[var(--surface-card)] p-4 text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
                   isSoon
                     ? 'cursor-not-allowed border-[var(--border-hairline)]/80 opacity-80'
                     : connected
@@ -447,7 +447,7 @@ export function AgentImBotsTab({
                       if (webhookError) setWebhookError('');
                     }}
                     placeholder="https://your-service.example/webhook"
-                    className="h-9 w-full rounded-[9px] border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-3 font-mono text-[12.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[#FF6700] focus:outline-none"
+                    className="h-9 w-full rounded-[9px] border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-3 font-mono text-[12.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--theme-accent)] focus:outline-none"
                   />
                   {webhookError && (
                     <p className="mt-1.5 text-[12px] text-red-600">{webhookError}</p>

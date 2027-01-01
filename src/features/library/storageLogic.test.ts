@@ -6,7 +6,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  AXOZ_QUOTA_BYTES,
+  ZINOK_QUOTA_BYTES,
   MB,
   clampPercent,
   computeStorageSummary,
@@ -69,7 +69,7 @@ test('filterVisibleDriveFiles hides external files until installed and approved'
   assert.equal(filterVisibleDriveFiles(sampleFiles, ['gdrive'], channels, 'axoz').length, 1);
 });
 
-test('computeStorageSummary aggregates Axoz and connected external channel quotas accurately', () => {
+test('computeStorageSummary aggregates Zinok and connected external channel quotas accurately', () => {
   const channels = createInitialStorageChannels();
   const baseSummary = computeStorageSummary({
     files: sampleFiles,
@@ -81,7 +81,7 @@ test('computeStorageSummary aggregates Axoz and connected external channel quota
 
   assert.equal(baseSummary.connectedChannelCount, 1);
   assert.equal(baseSummary.axoz.usedBytes, 60 * MB);
-  assert.equal(baseSummary.totalQuotaBytes, AXOZ_QUOTA_BYTES);
+  assert.equal(baseSummary.totalQuotaBytes, ZINOK_QUOTA_BYTES);
 
   channels.gdrive.consentGranted = true;
   const connectedSummary = computeStorageSummary({

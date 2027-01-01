@@ -8,7 +8,7 @@ import {
   AlertCircle,
   ArrowUpRight,
 } from 'lucide-react';
-import { useWorkspaceStore } from '../store/useWorkspaceStore';
+import { useWorkspaceStore, useIsGenerating } from '../store/useWorkspaceStore';
 import { hasAnyHomeWidgetEnabled } from '../utils/homeLayout';
 import { cn } from '../utils/cn';
 
@@ -17,11 +17,11 @@ import { cn } from '../utils/cn';
  * enabled via the Customize Home panel. Zero widgets render in Minimal preset.
  */
 export function HomeWidgets({ isAr }: { isAr: boolean }) {
+  const isGenerating = useIsGenerating();
   const {
     homeLayout,
     conversations,
     tasks,
-    isGenerating,
     openConversation,
     setActiveView,
     setComposerDraft,
@@ -89,7 +89,7 @@ export function HomeWidgets({ isAr }: { isAr: boolean }) {
               className="flex items-center justify-between rounded-[14px] border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 py-2.5 text-start transition-colors hover:bg-[var(--surface-hover)]"
             >
               <span className="flex items-center gap-2 text-[12.5px] font-medium text-[var(--ink-secondary)]">
-                <AlertCircle className="h-3.5 w-3.5 text-[#FF6700]" />
+                <AlertCircle className="h-3.5 w-3.5 text-[var(--theme-accent)]" />
                 {isAr ? 'تحتاج إليك' : 'Needs you'}
               </span>
               <span className="font-mono text-[13px] font-semibold text-[var(--ink-primary)]">
@@ -155,7 +155,7 @@ export function HomeWidgets({ isAr }: { isAr: boolean }) {
             <div className="rounded-[16px] border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3.5">
               <div className="mb-2 flex items-center justify-between">
                 <span className="flex items-center gap-1.5 text-[12px] font-semibold text-[var(--ink-secondary)]">
-                  <Target className="h-3.5 w-3.5 text-[#FF6700]" />
+                  <Target className="h-3.5 w-3.5 text-[var(--theme-accent)]" />
                   {isAr ? 'الأهداف' : 'Goals'}
                 </span>
                 <button

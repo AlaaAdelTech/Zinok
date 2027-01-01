@@ -1,6 +1,6 @@
 /**
  * @file src/features/library/types.ts
- * @description Domain types for the Axoz Library module (Home, Drive, Knowledge bases,
+ * @description Domain types for the Zinok Library module (Home, Drive, Knowledge bases,
  * Works, Attachments & generations, Page editor, and resizable panel shell).
  */
 

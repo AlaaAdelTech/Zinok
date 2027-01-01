@@ -69,7 +69,7 @@ function CredentialToggleSwitch({
       aria-label={label}
       onClick={onToggle}
       className={cn(
-        'relative inline-flex h-[22px] w-[38px] shrink-0 items-center rounded-full p-[2.5px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40',
+        'relative inline-flex h-[22px] w-[38px] shrink-0 items-center rounded-full p-[2.5px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
         checked
           ? 'bg-[#18181B] dark:bg-zinc-100'
           : 'bg-[#d4d2cb] dark:bg-[#3f3e3a]'
@@ -209,7 +209,7 @@ export function AgentCredentialsTab({
             type="button"
             onClick={handleReload}
             disabled={isReloading}
-            className="mt-5 inline-flex h-8 items-center gap-1.5 rounded-[9px] border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 text-[12.5px] font-medium text-[var(--ink-primary)] shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-colors hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40 disabled:opacity-60"
+            className="mt-5 inline-flex h-8 items-center gap-1.5 rounded-[9px] border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 text-[12.5px] font-medium text-[var(--ink-primary)] shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-colors hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40 disabled:opacity-60"
           >
             <RotateCw
               className={cn('h-3.5 w-3.5 text-[var(--ink-secondary)]', isReloading && 'animate-spin')}
@@ -276,7 +276,7 @@ export function AgentCredentialsTab({
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={isAr ? 'بحث في بيانات الاعتماد...' : 'Search credentials...'}
                 aria-label={isAr ? 'بحث في بيانات الاعتماد' : 'Search credentials'}
-                className="h-8 w-full rounded-[9px] border border-[var(--border-hairline)] bg-[var(--surface-card)] ps-8 pe-3 text-[12.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[#FF6700] focus:outline-none"
+                className="h-8 w-full rounded-[9px] border border-[var(--border-hairline)] bg-[var(--surface-card)] ps-8 pe-3 text-[12.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--theme-accent)] focus:outline-none"
               />
             </div>
 

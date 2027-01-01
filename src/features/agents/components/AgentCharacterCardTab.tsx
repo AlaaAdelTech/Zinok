@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react';
 import { ImagePlus, Trash2, Upload, Wand2 } from 'lucide-react';
 import type { Agent, AgentCharacterCard } from '../../../types/workspace';
-import { AxozLogo } from '../../../components/BrandMarks';
+import { ZinokLogo } from '../../../components/BrandMarks';
 import { cn } from '../../../utils/cn';
+import { compressImageFile } from '../../../utils/imageFile';
 import {
   generateCharacterCardDraft,
   normalizeCharacterCard,
@@ -115,25 +116,31 @@ export function AgentCharacterCardTab({
     updateField('speakingStyle', nextStyle);
   };
 
-  const handleImageUpload = (
+  const handleImageUpload = async (
     e: React.ChangeEvent<HTMLInputElement>,
     target: 'sheet' | 'cover'
   ) => {
     const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result !== 'string') return;
-      if (target === 'sheet') {
-        commitCard({ ...card, sheetImage: reader.result });
-        onNotify(isAr ? 'تم رفع صورة بطاقة الشخصية' : 'Character sheet uploaded');
-      } else {
-        onUpdateAgent(agent.id, { coverImage: reader.result });
-        onNotify(isAr ? 'تم تحديث صورة الغلاف' : 'Cover image updated');
-      }
-    };
-    reader.readAsDataURL(file);
     e.target.value = '';
+    if (!file) return;
+
+    const compressed = await compressImageFile(file);
+    if (!compressed) {
+      onNotify(
+        isAr
+          ? 'تعذّر قبول الصورة: يجب أن تكون صورة صالحة بحجم مناسب'
+          : 'Image rejected: use a valid image under the size limit'
+      );
+      return;
+    }
+
+    if (target === 'sheet') {
+      commitCard({ ...card, sheetImage: compressed.dataUrl });
+      onNotify(isAr ? 'تم رفع صورة بطاقة الشخصية' : 'Character sheet uploaded');
+    } else {
+      onUpdateAgent(agent.id, { coverImage: compressed.dataUrl });
+      onNotify(isAr ? 'تم تحديث صورة الغلاف' : 'Cover image updated');
+    }
   };
 
   const inlineMetaInput =
@@ -162,7 +169,7 @@ export function AgentCharacterCardTab({
       {/* Agent Avatar + Editorial Identity Header */}
       <div className="space-y-4">
         <div className="ps-1">
-          <AxozLogo color={agent.color} size="md" className="h-[64px] w-[64px]" />
+          <ZinokLogo color={agent.color} size="md" className="h-[64px] w-[64px]" />
         </div>
 
         <div className="grid gap-4 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:items-center lg:gap-7">

@@ -31,7 +31,7 @@ export function SettingsToggle({
       disabled={disabled}
       onClick={() => onChange(!checked)}
       className={cn(
-        'inline-flex h-[22px] w-[38px] shrink-0 items-center rounded-full p-0.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40 disabled:cursor-not-allowed disabled:opacity-45',
+        'inline-flex h-[22px] w-[38px] shrink-0 items-center rounded-full p-0.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40 disabled:cursor-not-allowed disabled:opacity-45',
         checked
           ? 'justify-end bg-[var(--ink-primary)]'
           : 'justify-start bg-[var(--border-strong)]/70 dark:bg-white/15'

@@ -77,7 +77,7 @@ function ToolToggleSwitch({
       aria-label={label}
       onClick={onToggle}
       className={cn(
-        'relative inline-flex h-[22px] w-[38px] shrink-0 items-center rounded-full p-[2.5px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40',
+        'relative inline-flex h-[22px] w-[38px] shrink-0 items-center rounded-full p-[2.5px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
         checked
           ? 'bg-[#18181B] dark:bg-zinc-100'
           : 'bg-[#d4d2cb] dark:bg-[#3f3e3a]'
@@ -220,7 +220,7 @@ export function AgentToolsTab({
             setManageFilter('all');
             setManageOpen(true);
           }}
-          className="text-[12.5px] font-semibold text-[var(--ink-primary)] transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40 rounded-md px-1 py-0.5"
+          className="text-[12.5px] font-semibold text-[var(--ink-primary)] transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40 rounded-md px-1 py-0.5"
         >
           {isAr ? 'إدارة المكتبة' : 'Manage library'}
         </button>
@@ -278,7 +278,7 @@ export function AgentToolsTab({
                     type="button"
                     onClick={openMemoryModal}
                     aria-label={isAr ? `إعدادات ${name}` : `Configure ${name}`}
-                    className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40"
+                    className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
                   >
                     <SlidersHorizontal className="h-[15px] w-[15px]" strokeWidth={1.75} />
                   </button>
@@ -350,7 +350,7 @@ export function AgentToolsTab({
                     value={manageQuery}
                     onChange={(e) => setManageQuery(e.target.value)}
                     placeholder={isAr ? 'ابحث في الأدوات...' : 'Search tools...'}
-                    className="h-9 w-full rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-subtle)] ps-9 pe-3 text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[#FF6700] focus:outline-none"
+                    className="h-9 w-full rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-subtle)] ps-9 pe-3 text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--theme-accent)] focus:outline-none"
                   />
                 </div>
 

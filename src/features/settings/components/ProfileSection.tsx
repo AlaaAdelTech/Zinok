@@ -119,7 +119,7 @@ export function ProfileSection() {
             ) : (
               <div
                 aria-hidden="true"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-[#FF6700] via-amber-500 to-rose-500 text-[14px] font-semibold text-white shadow-xs"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-[var(--theme-accent)] via-amber-500 to-rose-500 text-[14px] font-semibold text-white shadow-xs"
               >
                 {displayInitial}
               </div>

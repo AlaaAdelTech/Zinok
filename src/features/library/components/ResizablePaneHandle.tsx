@@ -40,8 +40,8 @@ export function ResizablePaneHandle({
         className={cn(
           'pointer-events-none h-full w-[2px] rounded-full transition-colors duration-150',
           isDragging
-            ? 'bg-[#FF6700]'
-            : 'bg-transparent group-hover:bg-[#FF6700]/75'
+            ? 'bg-[var(--theme-accent)]'
+            : 'bg-transparent group-hover:bg-[var(--theme-accent)]/75'
         )}
       />
       <span
@@ -49,7 +49,7 @@ export function ResizablePaneHandle({
         className={cn(
           'pointer-events-none absolute top-1/2 -translate-y-1/2 h-10 w-[4px] rounded-full transition-opacity duration-150',
           isDragging
-            ? 'bg-[#FF6700] opacity-100'
+            ? 'bg-[var(--theme-accent)] opacity-100'
             : 'bg-[var(--border-strong)] opacity-0 group-hover:opacity-100'
         )}
       />

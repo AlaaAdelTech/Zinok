@@ -17,10 +17,10 @@ import {
 import type { AuthAccount } from './types';
 
 test('identifier validation accepts valid emails and usernames and rejects bad input', () => {
-  assert.equal(normalizeIdentifier('  Alaa@Axoz.Local '), 'alaa@axoz.local');
+  assert.equal(normalizeIdentifier('  Alaa@Zinok.Local '), 'alaa@zinok.local');
   assert.equal(validateIdentifier(''), 'email_required');
   assert.equal(validateIdentifier('not-valid email'), 'email_invalid');
-  assert.equal(validateIdentifier('alaa@axoz.local'), null);
+  assert.equal(validateIdentifier('alaa@zinok.local'), null);
   assert.equal(validateIdentifier('alaa_adel'), null);
   assert.equal(validateIdentifier('ab'), 'email_invalid');
   assert.equal(validateEmailStrict('alaa_adel'), 'email_invalid');

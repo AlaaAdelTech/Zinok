@@ -1,26 +1,17 @@
 /**
  * @file src/components/LibraryView.tsx
- * @description Tabbed Library workspace shell hosting resizable/snap-collapsible sidebars,
- * browser-style tab strip, Home, Drive, Knowledge Bases, Works, Attachments, and Page Editor.
+ * @description Library workspace shell hosting resizable/snap-collapsible sidebars,
+ * Home, Drive, Knowledge Bases, Works, Attachments, and Page Editor.
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion } from 'framer-motion';
-import {
-  ArrowLeft,
-  ArrowRight,
-  Clock,
-  FileText,
-  Home,
-  Languages,
-  PanelLeftOpen,
-  Plus,
-  X,
-} from 'lucide-react';
+import { PanelLeftOpen } from 'lucide-react';
 import '../features/library/i18n';
 import { useWorkspaceStore } from '../store/useWorkspaceStore';
 import { cn } from '../utils/cn';
+import { compressImageFile } from '../utils/imageFile';
 import { useResizablePane } from '../features/library/hooks/useResizablePane';
 import {
   CollapsedPaneRailButton,
@@ -41,20 +32,12 @@ import { DriveView } from '../features/library/components/DriveView';
 import { WorksView } from '../features/library/components/WorksView';
 import { AttachmentsView } from '../features/library/components/AttachmentsView';
 import { CreateKnowledgeBaseModal } from '../features/library/components/CreateKnowledgeBaseModal';
-import { KnowledgeBaseIcon } from '../features/library/components/LibraryPrimitives';
 import type {
   LibrarySection,
   LibrarySortConfig,
-  LibraryTab,
   LibraryTabKind,
   StorageProviderId,
 } from '../features/library/types';
-
-function targetKey(target: LibraryTabKind): string {
-  if (target.type === 'section') return `sec:${target.section}`;
-  if (target.type === 'doc') return `doc:${target.docId}`;
-  return `kb:${target.kbId}:${target.showSettings ? 'settings' : 'view'}`;
-}
 
 export function LibraryView() {
   const { t, i18n } = useTranslation();
@@ -110,16 +93,10 @@ export function LibraryView() {
     setPageAgentDrawerOpen,
   } = useWorkspaceStore();
 
-  // Browser-like tabs & navigation history
-  const [tabs, setTabs] = useState<LibraryTab[]>([
-    { id: 'tab-home', title: t('libraryModule.common.home'), target: { type: 'section', section: 'home' } },
-  ]);
-  const [activeTabId, setActiveTabId] = useState<string>('tab-home');
-  const [historyStack, setHistoryStack] = useState<LibraryTabKind[]>([
-    { type: 'section', section: 'home' },
-  ]);
-  const [historyIdx, setHistoryIdx] = useState(0);
-  const [historyMenuOpen, setHistoryMenuOpen] = useState(false);
+  const [activeTarget, setActiveTarget] = useState<LibraryTabKind>({
+    type: 'section',
+    section: 'home',
+  });
 
   // UI state
   const [docsSort, setDocsSort] = useState<LibrarySortConfig>({ field: 'custom', direction: 'asc' });
@@ -138,25 +115,9 @@ export function LibraryView() {
     const nextDriveTab = libraryLaunchTarget === 'drive-channels' ? 'channels' : 'all';
     setDriveInitialTab(nextDriveTab);
     setDriveLaunchNonce((n) => n + 1);
-    const existing = tabs.find(
-      (tab) => tab.target.type === 'section' && tab.target.section === 'drive'
-    );
-    if (existing) {
-      setActiveTabId(existing.id);
-    } else {
-      const nextId = `tab-drive-${Date.now()}`;
-      setTabs((prev) => [
-        ...prev,
-        {
-          id: nextId,
-          title: t('libraryModule.common.drive'),
-          target: { type: 'section', section: 'drive' },
-        },
-      ]);
-      setActiveTabId(nextId);
-    }
+    setActiveTarget({ type: 'section', section: 'drive' });
     clearLibraryLaunchTarget();
-  }, [libraryLaunchTarget, clearLibraryLaunchTarget, tabs, t]);
+  }, [libraryLaunchTarget, clearLibraryLaunchTarget]);
 
   const attachmentsBytes = useMemo(
     () => libraryAttachments.reduce((sum, item) => sum + item.sizeBytes, 0),
@@ -165,18 +126,6 @@ export function LibraryView() {
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const folderInputRef = useRef<HTMLInputElement>(null);
-  const historyRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!historyMenuOpen) return;
-    function onOutside(event: MouseEvent) {
-      if (historyRef.current && !historyRef.current.contains(event.target as Node)) {
-        setHistoryMenuOpen(false);
-      }
-    }
-    document.addEventListener('mousedown', onOutside);
-    return () => document.removeEventListener('mousedown', onOutside);
-  }, [historyMenuOpen]);
 
   // Smooth draggable & snap-collapsible Library sidebar
   const {
@@ -196,114 +145,21 @@ export function LibraryView() {
     collapseThreshold: 128,
   });
 
-  const activeTab = useMemo(
-    () => tabs.find((tab) => tab.id === activeTabId) ?? tabs[0],
-    [tabs, activeTabId]
-  );
+  const navigateTarget = useCallback((target: LibraryTabKind) => {
+    setActiveTarget(target);
+    setMobileLibSidebarOpen(false);
+  }, []);
 
-  const getTabTitle = useCallback(
-    (target: LibraryTabKind): string => {
-      if (target.type === 'section') {
-        const map: Record<LibrarySection, string> = {
-          home: t('libraryModule.common.home'),
-          drive: t('libraryModule.common.drive'),
-          kbs: t('libraryModule.common.kbs'),
-          works: t('libraryModule.common.works'),
-          attachments: t('libraryModule.common.attachments'),
-        };
-        return map[target.section];
-      }
-      if (target.type === 'doc') {
-        const doc = libraryDocs.find((d) => d.id === target.docId);
-        return doc?.title || t('libraryModule.common.untitled');
-      }
-      const kb = knowledgeBases.find((k) => k.id === target.kbId);
-      return kb?.name || t('libraryModule.common.kbs');
-    },
-    [knowledgeBases, libraryDocs, t]
-  );
-
-  const pushHistory = useCallback(
-    (target: LibraryTabKind) => {
-      setHistoryStack((prev) => {
-        const trimmed = prev.slice(0, historyIdx + 1);
-        const last = trimmed[trimmed.length - 1];
-        if (last && targetKey(last) === targetKey(target)) return trimmed;
-        const next = [...trimmed, target];
-        setHistoryIdx(next.length - 1);
-        return next;
-      });
-    },
-    [historyIdx]
-  );
-
-  const navigateTarget = useCallback(
-    (target: LibraryTabKind, options?: { newTab?: boolean; skipHistory?: boolean }) => {
-      const title = getTabTitle(target);
-      if (options?.newTab) {
-        const newId = `tab-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
-        setTabs((prev) => [...prev, { id: newId, title, target }]);
-        setActiveTabId(newId);
-      } else {
-        setTabs((prev) =>
-          prev.map((tab) => (tab.id === activeTabId ? { ...tab, title, target } : tab))
-        );
-      }
-      if (!options?.skipHistory) pushHistory(target);
-      setMobileLibSidebarOpen(false);
-    },
-    [activeTabId, getTabTitle, pushHistory]
-  );
-
-  const handleCloseTab = (id: string, event: React.MouseEvent) => {
-    event.stopPropagation();
-    if (tabs.length <= 1) return;
-    const idx = tabs.findIndex((tab) => tab.id === id);
-    const remaining = tabs.filter((tab) => tab.id !== id);
-    setTabs(remaining);
-    if (activeTabId === id) {
-      const fallback = remaining[Math.max(0, idx - 1)] ?? remaining[0];
-      setActiveTabId(fallback.id);
-    }
-  };
-
-  const handleGoBack = () => {
-    if (historyIdx <= 0) return;
-    const nextIdx = historyIdx - 1;
-    setHistoryIdx(nextIdx);
-    navigateTarget(historyStack[nextIdx], { skipHistory: true });
-  };
-
-  const handleGoForward = () => {
-    if (historyIdx >= historyStack.length - 1) return;
-    const nextIdx = historyIdx + 1;
-    setHistoryIdx(nextIdx);
-    navigateTarget(historyStack[nextIdx], { skipHistory: true });
-  };
-
-  const handleCreateDoc = (kbId: string | null = null, openNewTab = false) => {
+  const handleCreateDoc = (kbId: string | null = null) => {
     const docId = createLibraryDoc({ kbId, locale });
-    navigateTarget({ type: 'doc', docId }, { newTab: openNewTab });
+    navigateTarget({ type: 'doc', docId });
   };
 
   const handleDeleteDoc = (docId: string) => {
     deleteLibraryDoc(docId);
-    setTabs((prev) => {
-      const filtered = prev.filter((tab) => !(tab.target.type === 'doc' && tab.target.docId === docId));
-      if (filtered.length === 0) {
-        const homeTab: LibraryTab = {
-          id: 'tab-home',
-          title: t('libraryModule.common.home'),
-          target: { type: 'section', section: 'home' },
-        };
-        setActiveTabId(homeTab.id);
-        return [homeTab];
-      }
-      if (!filtered.some((tab) => tab.id === activeTabId)) {
-        setActiveTabId(filtered[0].id);
-      }
-      return filtered;
-    });
+    if (activeTarget.type === 'doc' && activeTarget.docId === docId) {
+      setActiveTarget({ type: 'section', section: 'home' });
+    }
   };
 
   const handleDeleteKb = (kbId: string) => {
@@ -318,26 +174,15 @@ export function LibraryView() {
   ) => {
     if (!fileList || fileList.length === 0) return;
     const arr = Array.from(fileList);
+    // Image previews are persisted with the drive file, so they go through the same bounded
+    // compression as every other stored image (see utils/imageFile.ts).
     Promise.all(
-      arr.map(
-        (file) =>
-          new Promise<{ name: string; size: number; type: string; previewUrl?: string }>((resolve) => {
-            if (file.type.startsWith('image/') && file.size <= 1_500_000) {
-              const reader = new FileReader();
-              reader.onload = () =>
-                resolve({
-                  name: file.name,
-                  size: file.size,
-                  type: file.type,
-                  previewUrl: typeof reader.result === 'string' ? reader.result : undefined,
-                });
-              reader.onerror = () => resolve({ name: file.name, size: file.size, type: file.type });
-              reader.readAsDataURL(file);
-            } else {
-              resolve({ name: file.name, size: file.size, type: file.type });
-            }
-          })
-      )
+      arr.map(async (file) => {
+        const base = { name: file.name, size: file.size, type: file.type };
+        if (!file.type.startsWith('image/')) return base;
+        const compressed = await compressImageFile(file, { maxEdge: 640, maxBytes: 200_000 });
+        return compressed ? { ...base, previewUrl: compressed.dataUrl } : base;
+      })
     ).then((payload) => {
       addDriveFiles(payload, kbId, provider);
       showToast(t('libraryModule.drive.uploadedToast', { count: payload.length }));
@@ -356,12 +201,6 @@ export function LibraryView() {
     folderInputRef.current?.click();
   };
 
-  const toggleLocale = () => {
-    const next = locale === 'ar' ? 'en' : 'ar';
-    i18n.changeLanguage(next);
-  };
-
-  const activeTarget = activeTab.target;
   const activeDoc =
     activeTarget.type === 'doc'
       ? libraryDocs.find((d) => d.id === activeTarget.docId) ?? null
@@ -384,8 +223,7 @@ export function LibraryView() {
     onChangeKbSort: setKbSort,
     onGoHomeWorkspace: () => setActiveView('home'),
     onSelectSection: (section: LibrarySection) => navigateTarget({ type: 'section', section }),
-    onOpenDoc: (docId: string, inNewTab?: boolean) =>
-      navigateTarget({ type: 'doc', docId }, { newTab: inNewTab }),
+    onOpenDoc: (docId: string) => navigateTarget({ type: 'doc', docId }),
     onCreateDoc: (kbId?: string | null) => handleCreateDoc(kbId ?? null),
     onRenameDoc: renameLibraryDoc,
     onDuplicateDoc: (docId: string) => {
@@ -480,150 +318,34 @@ export function LibraryView() {
         )}
       </AnimatePresence>
 
-      {/* Main Content Area with Browser-Style Top Tab Bar */}
+      {/* Main Content Area */}
       <div className="relative flex min-w-0 flex-1 flex-col overflow-hidden">
-        {/* Top Tab Strip */}
-        <div className="flex h-11 shrink-0 items-center justify-between gap-2 bg-[var(--surface-sidebar)] px-2.5">
-          <div className="flex min-w-0 flex-1 items-center gap-1">
-            {/* Mobile Library Drawer Button */}
-            <button
-              type="button"
-              onClick={() => setMobileLibSidebarOpen(true)}
-              aria-label={t('libraryModule.common.expandSidebar')}
-              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] lg:hidden"
-            >
-              <PanelLeftOpen className="h-4 w-4" strokeWidth={1.75} />
-            </button>
-
-            {/* Reopen button when Library Sidebar is collapsed/locked */}
-            {librarySidebarCollapsed && (
-              <CollapsedPaneRailButton
-                side="end"
-                onClick={() => setLibrarySidebarCollapsed(false)}
-                ariaLabel={t('libraryModule.common.expandSidebar')}
-                className="h-7 w-7 shrink-0"
-              />
-            )}
-
-            {/* Back / Forward / History */}
-            <button
-              type="button"
-              onClick={handleGoBack}
-              disabled={historyIdx <= 0}
-              aria-label={t('libraryModule.common.back')}
-              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] disabled:opacity-35"
-            >
-              {isRtl ? <ArrowRight className="h-3.5 w-3.5" /> : <ArrowLeft className="h-3.5 w-3.5" />}
-            </button>
-            <button
-              type="button"
-              onClick={handleGoForward}
-              disabled={historyIdx >= historyStack.length - 1}
-              aria-label={t('libraryModule.common.forward')}
-              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] disabled:opacity-35"
-            >
-              {isRtl ? <ArrowLeft className="h-3.5 w-3.5" /> : <ArrowRight className="h-3.5 w-3.5" />}
-            </button>
-
-            <div className="relative" ref={historyRef}>
-              <button
-                type="button"
-                onClick={() => setHistoryMenuOpen((prev) => !prev)}
-                aria-label={t('libraryModule.common.history')}
-                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)]"
-              >
-                <Clock className="h-3.5 w-3.5" strokeWidth={1.75} />
-              </button>
-
-              {historyMenuOpen && (
-                <div className="popover-surface absolute start-0 top-full z-50 mt-1.5 max-h-64 w-56 overflow-y-auto rounded-xl p-1.5">
-                  {historyStack
-                    .slice()
-                    .reverse()
-                    .map((entry, idx) => (
-                      <button
-                        key={`${targetKey(entry)}-${idx}`}
-                        type="button"
-                        onClick={() => {
-                          setHistoryMenuOpen(false);
-                          navigateTarget(entry);
-                        }}
-                        className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-start text-[12px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
-                      >
-                        <Clock className="h-3 w-3 shrink-0 text-[var(--ink-muted)]" />
-                        <span className="truncate">{getTabTitle(entry)}</span>
-                      </button>
-                    ))}
-                </div>
-              )}
-            </div>
-
-            <div className="mx-1 h-4 w-px shrink-0 bg-[var(--border-hairline)]" />
-
-            {/* Open Tabs */}
-            <div className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto no-scrollbar">
-              {tabs.map((tab) => {
-                const isActive = tab.id === activeTabId;
-                const liveTitle = getTabTitle(tab.target);
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setActiveTabId(tab.id)}
-                    className={cn(
-                      'group flex h-8 max-w-[180px] shrink-0 items-center gap-2 rounded-lg px-2.5 text-[12.5px] transition',
-                      isActive
-                        ? 'bg-[var(--surface-card)] font-medium text-[var(--ink-primary)] shadow-sm border border-[var(--border-hairline)]'
-                        : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
-                    )}
-                  >
-                    {tab.target.type === 'section' && tab.target.section === 'home' ? (
-                      <Home className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)]" />
-                    ) : tab.target.type === 'kb' ? (
-                      <KnowledgeBaseIcon className="h-3.5 w-3.5" />
-                    ) : (
-                      <FileText className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)]" />
-                    )}
-                    <span className="truncate">{liveTitle}</span>
-                    {tabs.length > 1 && (
-                      <span
-                        role="button"
-                        tabIndex={0}
-                        onClick={(e) => handleCloseTab(tab.id, e)}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter') handleCloseTab(tab.id, e as unknown as React.MouseEvent);
-                        }}
-                        aria-label={t('libraryModule.common.closeTab')}
-                        className="inline-flex h-4 w-4 items-center justify-center rounded opacity-60 hover:bg-[var(--surface-active)] hover:opacity-100"
-                      >
-                        <X className="h-3 w-3" />
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-
-              <button
-                type="button"
-                onClick={() => handleCreateDoc(null, true)}
-                aria-label={t('libraryModule.common.newTab')}
-                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
-              >
-                <Plus className="h-4 w-4" />
-              </button>
-            </div>
-          </div>
-
-          {/* Language Toggle AR / EN */}
+        {/* Compact controls stay available on mobile and when the sidebar is collapsed */}
+        <div
+          className={cn(
+            'h-11 shrink-0 items-center gap-2 bg-[var(--surface-sidebar)] px-2.5',
+            librarySidebarCollapsed ? 'flex' : 'flex lg:hidden'
+          )}
+        >
+          {/* Mobile Library Drawer Button */}
           <button
             type="button"
-            onClick={toggleLocale}
-            className="inline-flex h-7 shrink-0 items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2 text-[11px] font-semibold text-[var(--ink-secondary)] transition hover:text-[var(--ink-primary)]"
-            aria-label="Toggle language"
+            onClick={() => setMobileLibSidebarOpen(true)}
+            aria-label={t('libraryModule.common.expandSidebar')}
+            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] lg:hidden"
           >
-            <Languages className="h-3.5 w-3.5" />
-            <span>{locale === 'ar' ? 'EN' : 'AR'}</span>
+            <PanelLeftOpen className="h-4 w-4" strokeWidth={1.75} />
           </button>
+
+          {/* Reopen button when Library Sidebar is collapsed/locked */}
+          {librarySidebarCollapsed && (
+            <CollapsedPaneRailButton
+              side="end"
+              onClick={() => setLibrarySidebarCollapsed(false)}
+              ariaLabel={t('libraryModule.common.expandSidebar')}
+              className="h-7 w-7 shrink-0"
+            />
+          )}
         </div>
 
         {/* Floating My docs slide-over panel */}

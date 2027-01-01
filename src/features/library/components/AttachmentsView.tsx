@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Copy, Eye, Image as ImageIcon, MoreHorizontal, Paperclip, Trash2, X } from 'lucide-react';
 import { cn } from '../../../utils/cn';
-import { AxozLogo } from '../../../components/BrandMarks';
+import { ZinokLogo } from '../../../components/BrandMarks';
 import { formatBytes, groupAttachments } from '../libraryLogic';
 import type { AttachmentGroup, LibraryAttachmentItem } from '../types';
 
@@ -143,7 +143,7 @@ export function AttachmentsView({ items, onDelete, onToast }: AttachmentsViewPro
                                 className="h-full w-full object-cover"
                               />
                             ) : item.group === 'avatars' ? (
-                              <AxozLogo size="sm" />
+                              <ZinokLogo size="sm" />
                             ) : item.kind === 'image' ? (
                               <ImageIcon className="h-4 w-4 text-[#1d78f2]" strokeWidth={1.75} />
                             ) : (

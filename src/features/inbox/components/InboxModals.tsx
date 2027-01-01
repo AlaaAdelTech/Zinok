@@ -92,7 +92,7 @@ export function TransferConversationModal({
           <button
             type="button"
             onClick={() => setShowAddForm((prev) => !prev)}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#FF6700]/40 bg-[#FF6700]/8 px-3 text-[12px] font-medium text-[#FF6700] hover:bg-[#FF6700]/14"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--theme-accent)]/40 bg-[var(--theme-accent)]/8 px-3 text-[12px] font-medium text-[var(--theme-accent)] hover:bg-[var(--theme-accent)]/14"
           >
             <UserPlus className="h-3.5 w-3.5" />
             <span>إضافة عضو للفريق</span>
@@ -108,14 +108,14 @@ export function TransferConversationModal({
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
                 placeholder="اسم الزميل"
-                className="h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] focus:border-[#FF6700] focus:outline-none"
+                className="h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] focus:border-[var(--theme-accent)] focus:outline-none"
               />
               <input
                 type="text"
                 value={newRole}
                 onChange={(e) => setNewRole(e.target.value)}
                 placeholder="الدور الوظيفي"
-                className="h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] focus:border-[#FF6700] focus:outline-none"
+                className="h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] focus:border-[var(--theme-accent)] focus:outline-none"
               />
             </div>
             <div className="flex gap-2">
@@ -125,13 +125,13 @@ export function TransferConversationModal({
                 value={newHandle}
                 onChange={(e) => setNewHandle(e.target.value)}
                 placeholder="المعرّف (@handle)"
-                className="h-9 flex-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] focus:border-[#FF6700] focus:outline-none"
+                className="h-9 flex-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] focus:border-[var(--theme-accent)] focus:outline-none"
               />
               <button
                 type="button"
                 onClick={handleAddMember}
                 disabled={!newName.trim() || !newHandle.trim()}
-                className="inline-flex h-9 items-center gap-1 rounded-lg bg-[#FF6700] px-4 text-[12.5px] font-medium text-white hover:bg-[#e85d00] disabled:opacity-45"
+                className="inline-flex h-9 items-center gap-1 rounded-lg bg-[var(--theme-accent)] px-4 text-[12.5px] font-medium text-white hover:bg-[var(--theme-accent-hover)] disabled:opacity-45"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>إضافة</span>
@@ -157,7 +157,7 @@ export function TransferConversationModal({
                   className={cn(
                     'flex w-full items-center justify-between gap-3 rounded-xl border p-2.5 text-start transition',
                     selected
-                      ? 'border-[#FF6700] bg-[#FF6700]/6'
+                      ? 'border-[var(--theme-accent)] bg-[var(--theme-accent)]/6'
                       : 'border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-hover)]'
                   )}
                 >
@@ -172,7 +172,7 @@ export function TransferConversationModal({
                       </div>
                     </div>
                   </div>
-                  {selected && <Check className="h-4 w-4 shrink-0 text-[#FF6700]" />}
+                  {selected && <Check className="h-4 w-4 shrink-0 text-[var(--theme-accent)]" />}
                 </button>
               );
             })}
@@ -189,7 +189,7 @@ export function TransferConversationModal({
             value={comment}
             onChange={(e) => setComment(e.target.value)}
             placeholder="اشرح السياق أو المطلوب من الزميل عند الرد على العميل..."
-            className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3 text-[12.5px] text-[var(--ink-primary)] focus:border-[#FF6700] focus:outline-none"
+            className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3 text-[12.5px] text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
           />
         </div>
 
@@ -210,7 +210,7 @@ export function TransferConversationModal({
               setComment('');
               onClose();
             }}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#FF6700] px-4 text-[12.5px] font-medium text-white hover:bg-[#e85d00] disabled:opacity-45"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--theme-accent)] px-4 text-[12.5px] font-medium text-white hover:bg-[var(--theme-accent-hover)] disabled:opacity-45"
           >
             <Send className="h-3.5 w-3.5" />
             <span>تحويل وإرسال الإشارة</span>
@@ -281,7 +281,7 @@ export function AddCustomerModal({
             autoFocus
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] focus:border-[#FF6700] focus:outline-none"
+            className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] focus:border-[var(--theme-accent)] focus:outline-none"
           />
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
@@ -294,7 +294,7 @@ export function AddCustomerModal({
               dir="ltr"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] focus:border-[#FF6700] focus:outline-none"
+              className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] focus:border-[var(--theme-accent)] focus:outline-none"
             />
           </div>
           <div>
@@ -306,7 +306,7 @@ export function AddCustomerModal({
               dir="ltr"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] focus:border-[#FF6700] focus:outline-none"
+              className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] focus:border-[var(--theme-accent)] focus:outline-none"
             />
           </div>
         </div>
@@ -319,7 +319,7 @@ export function AddCustomerModal({
               type="text"
               value={city}
               onChange={(e) => setCity(e.target.value)}
-              className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] focus:border-[#FF6700] focus:outline-none"
+              className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] focus:border-[var(--theme-accent)] focus:outline-none"
             />
           </div>
           <div>
@@ -330,7 +330,7 @@ export function AddCustomerModal({
               type="text"
               value={country}
               onChange={(e) => setCountry(e.target.value)}
-              className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] focus:border-[#FF6700] focus:outline-none"
+              className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] focus:border-[var(--theme-accent)] focus:outline-none"
             />
           </div>
         </div>
@@ -343,7 +343,7 @@ export function AddCustomerModal({
             value={tagsRaw}
             onChange={(e) => setTagsRaw(e.target.value)}
             placeholder="VIP, جملة"
-            className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] focus:border-[#FF6700] focus:outline-none"
+            className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] focus:border-[var(--theme-accent)] focus:outline-none"
           />
         </div>
 
@@ -359,7 +359,7 @@ export function AddCustomerModal({
             type="button"
             disabled={!name.trim()}
             onClick={handleSave}
-            className="h-9 rounded-lg bg-[#FF6700] px-5 text-[12.5px] font-medium text-white hover:bg-[#e85d00] disabled:opacity-45"
+            className="h-9 rounded-lg bg-[var(--theme-accent)] px-5 text-[12.5px] font-medium text-white hover:bg-[var(--theme-accent-hover)] disabled:opacity-45"
           >
             إنشاء
           </button>
@@ -432,7 +432,7 @@ export function NewConversationModal({
           <button
             type="button"
             onClick={() => setNewCustomerMode((v) => !v)}
-            className="text-[11.5px] font-medium text-[#FF6700] hover:underline"
+            className="text-[11.5px] font-medium text-[var(--theme-accent)] hover:underline"
           >
             {newCustomerMode ? 'اختيار عميل حالي' : '+ إنشاء عميل جديد'}
           </button>
@@ -445,7 +445,7 @@ export function NewConversationModal({
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
               placeholder="اسم العميل *"
-              className="h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] focus:border-[#FF6700] focus:outline-none"
+              className="h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] focus:border-[var(--theme-accent)] focus:outline-none"
             />
             <input
               type="text"
@@ -453,14 +453,14 @@ export function NewConversationModal({
               value={newPhone}
               onChange={(e) => setNewPhone(e.target.value)}
               placeholder="+20..."
-              className="h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] focus:border-[#FF6700] focus:outline-none"
+              className="h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] focus:border-[var(--theme-accent)] focus:outline-none"
             />
           </div>
         ) : (
           <select
             value={customerId}
             onChange={(e) => setCustomerId(e.target.value)}
-            className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] focus:border-[#FF6700] focus:outline-none"
+            className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] focus:border-[var(--theme-accent)] focus:outline-none"
           >
             {customers.map((c) => (
               <option key={c.id} value={c.id}>
@@ -478,7 +478,7 @@ export function NewConversationModal({
             <select
               value={channel}
               onChange={(e) => setChannel(e.target.value as InboxChannelId)}
-              className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] focus:border-[#FF6700] focus:outline-none"
+              className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] focus:border-[var(--theme-accent)] focus:outline-none"
             >
               {INBOX_CHANNELS.map((ch) => (
                 <option key={ch.id} value={ch.id}>
@@ -494,7 +494,7 @@ export function NewConversationModal({
             <select
               value={folderId}
               onChange={(e) => setFolderId(e.target.value)}
-              className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] focus:border-[#FF6700] focus:outline-none"
+              className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] focus:border-[var(--theme-accent)] focus:outline-none"
             >
               <option value="">بدون مجلد</option>
               {folders.map((f) => (
@@ -515,7 +515,7 @@ export function NewConversationModal({
             value={initialMessage}
             onChange={(e) => setInitialMessage(e.target.value)}
             placeholder="مثال: أريد الاستفسار عن أسعار الجملة..."
-            className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] p-2.5 text-[12.5px] focus:border-[#FF6700] focus:outline-none"
+            className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] p-2.5 text-[12.5px] focus:border-[var(--theme-accent)] focus:outline-none"
           />
         </div>
 
@@ -530,7 +530,7 @@ export function NewConversationModal({
           <button
             type="button"
             onClick={handleSubmit}
-            className="h-9 rounded-lg bg-[#FF6700] px-5 text-[12.5px] font-medium text-white hover:bg-[#e85d00]"
+            className="h-9 rounded-lg bg-[var(--theme-accent)] px-5 text-[12.5px] font-medium text-white hover:bg-[var(--theme-accent-hover)]"
           >
             بدء المحادثة
           </button>
@@ -659,7 +659,7 @@ export function PlaceOrderModal({
                 onClose();
                 onOpenStoreSettings();
               }}
-              className="text-[11.5px] font-medium text-[#FF6700] hover:underline"
+              className="text-[11.5px] font-medium text-[var(--theme-accent)] hover:underline"
             >
               إدارة ربط المتاجر
             </button>
@@ -676,7 +676,7 @@ export function PlaceOrderModal({
                   className={cn(
                     'flex items-center gap-2.5 rounded-xl border p-2.5 text-start transition',
                     active
-                      ? 'border-[#FF6700] bg-[#FF6700]/6'
+                      ? 'border-[var(--theme-accent)] bg-[var(--theme-accent)]/6'
                       : 'border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-hover)]'
                   )}
                 >
@@ -694,7 +694,7 @@ export function PlaceOrderModal({
                       {st.domain}
                     </div>
                   </div>
-                  {active && <Check className="h-4 w-4 shrink-0 text-[#FF6700]" />}
+                  {active && <Check className="h-4 w-4 shrink-0 text-[var(--theme-accent)]" />}
                 </button>
               );
             })}
@@ -705,7 +705,7 @@ export function PlaceOrderModal({
               className={cn(
                 'flex items-center gap-2.5 rounded-xl border p-2.5 text-start transition sm:col-span-2',
                 storeId === ''
-                  ? 'border-[#FF6700] bg-[#FF6700]/6'
+                  ? 'border-[var(--theme-accent)] bg-[var(--theme-accent)]/6'
                   : 'border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-hover)]'
               )}
             >
@@ -718,7 +718,7 @@ export function PlaceOrderModal({
                 </div>
                 <div className="text-[11px] text-[var(--ink-muted)]">تسجيل يدوي في السجل</div>
               </div>
-              {storeId === '' && <Check className="h-4 w-4 shrink-0 text-[#FF6700]" />}
+              {storeId === '' && <Check className="h-4 w-4 shrink-0 text-[var(--theme-accent)]" />}
             </button>
           </div>
         </div>
@@ -732,7 +732,7 @@ export function PlaceOrderModal({
             <button
               type="button"
               onClick={() => applyAutofill(customerId)}
-              className="text-[11.5px] font-medium text-[#FF6700] hover:underline"
+              className="text-[11.5px] font-medium text-[var(--theme-accent)] hover:underline"
             >
               إعادة الملء من الملف المحفوظ
             </button>
@@ -743,7 +743,7 @@ export function PlaceOrderModal({
               setCustomerId(e.target.value);
               applyAutofill(e.target.value);
             }}
-            className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] focus:border-[#FF6700] focus:outline-none"
+            className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] focus:border-[var(--theme-accent)] focus:outline-none"
           >
             {customers.map((c) => (
               <option key={c.id} value={c.id}>
@@ -759,14 +759,14 @@ export function PlaceOrderModal({
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="رقم الهاتف"
-              className="h-8.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-end text-[12px] tabular-nums focus:border-[#FF6700] focus:outline-none"
+              className="h-8.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-end text-[12px] tabular-nums focus:border-[var(--theme-accent)] focus:outline-none"
             />
             <input
               type="text"
               value={shippingCity}
               onChange={(e) => setShippingCity(e.target.value)}
               placeholder="المدينة"
-              className="h-8.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12px] focus:border-[#FF6700] focus:outline-none"
+              className="h-8.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12px] focus:border-[var(--theme-accent)] focus:outline-none"
             />
           </div>
           <input
@@ -774,7 +774,7 @@ export function PlaceOrderModal({
             value={shippingAddress}
             onChange={(e) => setShippingAddress(e.target.value)}
             placeholder="عنوان التوصيل التفصيلي"
-            className="h-8.5 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12px] focus:border-[#FF6700] focus:outline-none"
+            className="h-8.5 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12px] focus:border-[var(--theme-accent)] focus:outline-none"
           />
 
           <label className="inline-flex cursor-pointer items-center gap-2 text-[12px] text-[var(--ink-secondary)]">
@@ -782,7 +782,7 @@ export function PlaceOrderModal({
               type="checkbox"
               checked={saveForAutofill}
               onChange={(e) => setSaveForAutofill(e.target.checked)}
-              className="h-4 w-4 rounded accent-[#FF6700]"
+              className="h-4 w-4 rounded accent-[var(--theme-accent)]"
             />
             <span>حفظ/تحديث بيانات العميل والعنوان للملء التلقائي مستقبلاً</span>
           </label>
@@ -795,14 +795,14 @@ export function PlaceOrderModal({
             value={productName}
             onChange={(e) => setProductName(e.target.value)}
             placeholder="اسم المنتج *"
-            className="h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] focus:border-[#FF6700] focus:outline-none"
+            className="h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] focus:border-[var(--theme-accent)] focus:outline-none"
           />
           <input
             type="text"
             value={variant}
             onChange={(e) => setVariant(e.target.value)}
             placeholder="المقاس / اللون"
-            className="h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] focus:border-[#FF6700] focus:outline-none"
+            className="h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] focus:border-[var(--theme-accent)] focus:outline-none"
           />
         </div>
 
@@ -813,7 +813,7 @@ export function PlaceOrderModal({
             value={quantity}
             onChange={(e) => setQuantity(Number(e.target.value))}
             placeholder="الكمية"
-            className="h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] focus:border-[#FF6700] focus:outline-none"
+            className="h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] focus:border-[var(--theme-accent)] focus:outline-none"
           />
           <input
             type="number"
@@ -821,7 +821,7 @@ export function PlaceOrderModal({
             value={totalAmount}
             onChange={(e) => setTotalAmount(e.target.value)}
             placeholder="الإجمالي"
-            className="h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] focus:border-[#FF6700] focus:outline-none"
+            className="h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] focus:border-[var(--theme-accent)] focus:outline-none"
           />
           <input
             type="text"
@@ -829,7 +829,7 @@ export function PlaceOrderModal({
             value={trackingNumber}
             onChange={(e) => setTrackingNumber(e.target.value)}
             placeholder="رقم التتبع (اختياري)"
-            className="h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] focus:border-[#FF6700] focus:outline-none"
+            className="h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] focus:border-[var(--theme-accent)] focus:outline-none"
           />
         </div>
 
@@ -838,7 +838,7 @@ export function PlaceOrderModal({
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
           placeholder="ملاحظات على الطلب (اختياري)"
-          className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] focus:border-[#FF6700] focus:outline-none"
+          className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] focus:border-[var(--theme-accent)] focus:outline-none"
         />
 
         <div className="flex justify-end gap-2 pt-1">
@@ -853,7 +853,7 @@ export function PlaceOrderModal({
             type="button"
             disabled={!customerId || !productName.trim()}
             onClick={handleSave}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#FF6700] px-5 text-[12.5px] font-medium text-white hover:bg-[#e85d00] disabled:opacity-45"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--theme-accent)] px-5 text-[12.5px] font-medium text-white hover:bg-[var(--theme-accent-hover)] disabled:opacity-45"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>تأكيد وتسجيل الطلب</span>
@@ -965,11 +965,11 @@ export function DelegateAgentModal({
     >
       <div className="space-y-3.5">
         {/* Current owner read-only badge (no employee picker) */}
-        <div className="flex items-center justify-between gap-2 rounded-xl border border-[#FF6700]/25 bg-[#FF6700]/5 px-3 py-2 text-[12px]">
+        <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--theme-accent)]/25 bg-[var(--theme-accent)]/5 px-3 py-2 text-[12px]">
           <span className="text-[var(--ink-secondary)]">الوكلاء الخاصة بك — يظهر ردك في الشات باسم:</span>
           <bdi
             dir="ltr"
-            className="shrink-0 rounded-md bg-[#FF6700]/12 px-2 py-0.5 font-semibold text-[#FF6700]"
+            className="shrink-0 rounded-md bg-[var(--theme-accent)]/12 px-2 py-0.5 font-semibold text-[var(--theme-accent)]"
           >
             Agent - {ownerName}
           </bdi>
@@ -984,7 +984,7 @@ export function DelegateAgentModal({
             <button
               type="button"
               onClick={() => setShowImport((v) => !v)}
-              className="inline-flex items-center gap-1 rounded-lg border border-[#FF6700]/35 bg-[#FF6700]/8 px-2.5 py-1 text-[11px] font-semibold text-[#FF6700] transition hover:bg-[#FF6700]/15"
+              className="inline-flex items-center gap-1 rounded-lg border border-[var(--theme-accent)]/35 bg-[var(--theme-accent)]/8 px-2.5 py-1 text-[11px] font-semibold text-[var(--theme-accent)] transition hover:bg-[var(--theme-accent)]/15"
             >
               <Plus className="h-3 w-3" />
               <span>استيراد وكلاء من مساحتي الخارجية</span>
@@ -994,7 +994,7 @@ export function DelegateAgentModal({
           <select
             value={agentId}
             onChange={(e) => setAgentId(e.target.value)}
-            className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-[12.5px] focus:border-[#FF6700] focus:outline-none"
+            className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-[12.5px] focus:border-[var(--theme-accent)] focus:outline-none"
           >
             {myAgents.map((a) => (
               <option key={a.id} value={a.id}>
@@ -1004,7 +1004,7 @@ export function DelegateAgentModal({
           </select>
 
           {showImport && (
-            <div className="rounded-xl border border-dashed border-[#FF6700]/40 bg-[var(--surface-sidebar)]/50 p-2.5 space-y-2">
+            <div className="rounded-xl border border-dashed border-[var(--theme-accent)]/40 bg-[var(--surface-sidebar)]/50 p-2.5 space-y-2">
               <div className="text-[11px] font-semibold text-[var(--ink-secondary)]">
                 وكلاؤك المتاحون خارج خدمة العملاء ({importableWorkspaceAgents.length})
               </div>
@@ -1022,7 +1022,7 @@ export function DelegateAgentModal({
                       <div className="flex min-w-0 items-center gap-2">
                         <span
                           className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-white"
-                          style={{ backgroundColor: wa.color || '#FF6700' }}
+                          style={{ backgroundColor: wa.color || 'var(--theme-accent)' }}
                         >
                           <Bot className="h-3.5 w-3.5" />
                         </span>
@@ -1043,7 +1043,7 @@ export function DelegateAgentModal({
                           onHostWorkspaceAgent(wa, ownerId);
                           setShowImport(false);
                         }}
-                        className="shrink-0 rounded-md bg-[#FF6700] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#e85d00]"
+                        className="shrink-0 rounded-md bg-[var(--theme-accent)] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[var(--theme-accent-hover)]"
                       >
                         استيراد
                       </button>
@@ -1107,7 +1107,7 @@ export function DelegateAgentModal({
             value={goal}
             onChange={(e) => setGoal(e.target.value)}
             placeholder="مثال: اقفل صفقة باقة المتجر السنوية مع خصم 10% وتأكيد عنوان الشحن..."
-            className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3 text-[12.5px] focus:border-[#FF6700] focus:outline-none"
+            className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3 text-[12.5px] focus:border-[var(--theme-accent)] focus:outline-none"
           />
         </div>
 
@@ -1117,7 +1117,7 @@ export function DelegateAgentModal({
               type="checkbox"
               checked={autoReply}
               onChange={(e) => setAutoReply(e.target.checked)}
-              className="h-4 w-4 rounded accent-[#FF6700]"
+              className="h-4 w-4 rounded accent-[var(--theme-accent)]"
             />
             <span>اقتراح ردود ذكية تلقائياً في المسودة للمراجعة قبل الإرسال</span>
           </label>
@@ -1127,7 +1127,7 @@ export function DelegateAgentModal({
                 type="checkbox"
                 checked={insertOpeningDraft}
                 onChange={(e) => setInsertOpeningDraft(e.target.checked)}
-                className="h-4 w-4 rounded accent-[#FF6700]"
+                className="h-4 w-4 rounded accent-[var(--theme-accent)]"
               />
               <span>إدراج مسودة افتتاحية في صندوق الرد (لا تُرسل تلقائياً)</span>
             </label>
@@ -1146,7 +1146,7 @@ export function DelegateAgentModal({
             type="button"
             disabled={!goal.trim()}
             onClick={handleConfirm}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#FF6700] px-5 text-[12.5px] font-medium text-white hover:bg-[#e85d00] disabled:opacity-45"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--theme-accent)] px-5 text-[12.5px] font-medium text-white hover:bg-[var(--theme-accent-hover)] disabled:opacity-45"
           >
             <Target className="h-3.5 w-3.5" />
             <span>تفعيل التوكيل</span>
@@ -1253,7 +1253,7 @@ export function InboxSettingsModal({
         {tab === 'agents' && (
           <div className="space-y-4">
             {/* Onboarding Guide */}
-            <div className="rounded-xl border border-[#FF6700]/25 bg-[#FF6700]/6 p-3.5 space-y-2">
+            <div className="rounded-xl border border-[var(--theme-accent)]/25 bg-[var(--theme-accent)]/6 p-3.5 space-y-2">
               <div className="text-[13px] font-bold text-[var(--ink-primary)]">
                 كيف تضيف أو تستضيف وكلاء في خدمة العملاء؟
               </div>
@@ -1266,7 +1266,7 @@ export function InboxSettingsModal({
                 </li>
                 <li>
                   عند رد أي وكيل داخل المحادثة، يظهر للعميل وللفريق فقط باسم{' '}
-                  <span dir="ltr" className="font-semibold text-[#FF6700]">Agent - اسم الموظف</span>{' '}
+                  <span dir="ltr" className="font-semibold text-[var(--theme-accent)]">Agent - اسم الموظف</span>{' '}
                   دون إظهار اسم الوكيل الداخلي.
                 </li>
               </ol>
@@ -1277,7 +1277,7 @@ export function InboxSettingsModal({
                     onClose();
                     onOpenWorkspaceAgents();
                   }}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#FF6700]/40 bg-[var(--surface-card)] px-3 text-[12px] font-medium text-[#FF6700] hover:bg-[#FF6700]/10"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--theme-accent)]/40 bg-[var(--surface-card)] px-3 text-[12px] font-medium text-[var(--theme-accent)] hover:bg-[var(--theme-accent)]/10"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span>إنشاء وكيل جديد في مساحة العمل الرئيسية</span>
@@ -1308,7 +1308,7 @@ export function InboxSettingsModal({
                           {ag.name}
                         </span>
                         {ag.isDefault && (
-                          <span className="rounded bg-[#FF6700]/12 px-1.5 py-0.5 text-[10px] font-semibold text-[#FF6700]">
+                          <span className="rounded bg-[var(--theme-accent)]/12 px-1.5 py-0.5 text-[10px] font-semibold text-[var(--theme-accent)]">
                             افتراضي
                           </span>
                         )}
@@ -1383,7 +1383,7 @@ export function InboxSettingsModal({
                         <div className="flex min-w-0 items-center gap-2">
                           <span
                             className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-white"
-                            style={{ backgroundColor: wa.color || '#FF6700' }}
+                            style={{ backgroundColor: wa.color || 'var(--theme-accent)' }}
                           >
                             <Bot className="h-3.5 w-3.5" />
                           </span>
@@ -1404,7 +1404,7 @@ export function InboxSettingsModal({
                             'h-7 shrink-0 rounded-lg px-2.5 text-[11px] font-semibold transition',
                             isHosted
                               ? 'bg-emerald-500/10 text-emerald-700 cursor-default'
-                              : 'bg-[#FF6700] text-white hover:bg-[#e85d00]'
+                              : 'bg-[var(--theme-accent)] text-white hover:bg-[var(--theme-accent-hover)]'
                           )}
                         >
                           {isHosted ? 'مستضاف ✓' : 'استضافة'}
@@ -1450,7 +1450,7 @@ export function InboxSettingsModal({
                     });
                     setNewAgentName('');
                   }}
-                  className="h-9 rounded-lg bg-[#FF6700] px-4 text-[12.5px] font-medium text-white disabled:opacity-45"
+                  className="h-9 rounded-lg bg-[var(--theme-accent)] px-4 text-[12.5px] font-medium text-white disabled:opacity-45"
                 >
                   إنشاء
                 </button>
@@ -1497,7 +1497,7 @@ export function InboxSettingsModal({
                   onAddFolder(newFolderName.trim());
                   setNewFolderName('');
                 }}
-                className="h-9 rounded-lg bg-[#FF6700] px-4 text-[12.5px] font-medium text-white disabled:opacity-45"
+                className="h-9 rounded-lg bg-[var(--theme-accent)] px-4 text-[12.5px] font-medium text-white disabled:opacity-45"
               >
                 إضافة مجلد
               </button>
@@ -1560,7 +1560,7 @@ export function InboxSettingsModal({
                   setMRole('');
                   setMHandle('');
                 }}
-                className="h-9 rounded-lg bg-[#FF6700] px-3 text-[12.5px] font-medium text-white disabled:opacity-45"
+                className="h-9 rounded-lg bg-[var(--theme-accent)] px-3 text-[12.5px] font-medium text-white disabled:opacity-45"
               >
                 + عضو
               </button>
@@ -1626,7 +1626,7 @@ export function InboxSettingsModal({
                     'h-8 shrink-0 rounded-lg px-3.5 text-[12px] font-medium transition',
                     st.connected
                       ? 'bg-emerald-500/12 text-emerald-700 hover:bg-rose-500/12 hover:text-rose-600'
-                      : 'bg-[#FF6700] text-white hover:bg-[#e85d00]'
+                      : 'bg-[var(--theme-accent)] text-white hover:bg-[var(--theme-accent-hover)]'
                   )}
                 >
                   {st.connected ? 'مربوط' : 'ربط المتجر'}

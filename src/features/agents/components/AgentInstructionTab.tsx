@@ -293,7 +293,7 @@ export function AgentInstructionTab({
             >
               <div className="flex h-[52px] items-center justify-between border-b border-[var(--border-hairline)] px-4">
                 <div className="flex items-center gap-2 font-display text-[14px] font-semibold text-[var(--ink-primary)]">
-                  <Sparkles className="h-4 w-4 text-[#FF6700]" />
+                  <Sparkles className="h-4 w-4 text-[var(--theme-accent)]" />
                   <span>{isAr ? 'مساعد بناء الوكيل' : 'Agent builder'}</span>
                 </div>
                 <button
@@ -321,7 +321,7 @@ export function AgentInstructionTab({
                       onClick={() => applySuggestion(item.id)}
                       className="group flex w-full items-start gap-2.5 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--surface-canvas)] p-3 text-start transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)]"
                     >
-                      <Wand2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)] group-hover:text-[#FF6700]" />
+                      <Wand2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)] group-hover:text-[var(--theme-accent)]" />
                       <div className="min-w-0">
                         <div className="text-[13px] font-medium text-[var(--ink-primary)]">
                           {isAr ? item.titleAr : item.titleEn}

@@ -36,7 +36,8 @@ export default defineConfig(() => {
     resolve: {
       dedupe: ['react', 'react-dom'],
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        // `@/foo` must resolve to `src/foo`, not to the repository root.
+        '@': path.resolve(__dirname, 'src'),
       },
     },
     server: {
@@ -44,7 +45,13 @@ export default defineConfig(() => {
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
       // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
-      watch: process.env.DISABLE_HMR === 'true' ? null : {},
+      watch:
+        process.env.DISABLE_HMR === 'true'
+          ? null
+          : {
+              // Never walk local agent worktrees or build output.
+              ignored: ['**/dist/**', '**/.kilo/**', '**/docs/reference/**'],
+            },
     },
   };
 });

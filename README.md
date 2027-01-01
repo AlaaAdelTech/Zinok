@@ -1,20 +1,51 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Zinok — مساحة عمل الوكلاء الذكية
 
-# Run and deploy your AI Studio app
+واجهة عربية احترافية متكاملة لإدارة الوكلاء الذكيين والمحادثات والمهام والمكتبة والمهارات.
 
-This contains everything you need to run your app locally.
+> **الحالة:** واجهة أمامية بالكامل (Client-only SPA). لا يوجد خادم ولا استدعاءات ذكاء اصطناعي —
+> الردود تُولَّد محلياً في `src/utils/workspaceLogic.ts` (`generateContextualReply`).
+> لا حاجة إلى `GEMINI_API_KEY` أو أي متغيّرات بيئة.
 
-View your app in AI Studio: https://ai.studio/apps/b50d13ec-718a-499a-8201-0a12598b2cf8
+## التشغيل محلياً
 
-## Run Locally
+**المتطلّبات:** Node.js ≥ 20
 
-**Prerequisites:**  Node.js
+```bash
+npm install
+npm run dev        # http://localhost:3000
+```
 
+## الأوامر
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+| الأمر | الوظيفة |
+| :--- | :--- |
+| `npm run dev` | خادم التطوير (منفذ 3000) |
+| `npm run build` | بناء الإنتاج إلى `dist/` |
+| `npm run preview` | معاينة بناء الإنتاج |
+| `npm run typecheck` | تحقّق أنواع كامل (`tsc --noEmit`) |
+| `npm test` | اختبارات الوحدة (`node --test` عبر `tsx`) |
+| `npm run verify` | `typecheck` + `test` |
+
+## بنية المشروع
+
+```
+src/
+  App.tsx                 الموجّه الأعلى (view switcher)
+  index.css               متغيّرات التصميم (Design Tokens) + Tailwind v4
+  components/             عروض مساحة العمل (Sidebar, Home, Agent, Tasks, …)
+  features/               وحدات معزولة: agents, auth, inbox, library, marketplace,
+                          memory, onboarding, projects, settings, skills, tasks
+  store/                  مخازن zustand (useWorkspaceStore, useInboxStore)
+  lib/                    تكامل Firebase (مصادقة + ملف المستخدم فقط)
+  i18n/                   تهيئة i18next (ar/en)
+  utils/                  منطق نقي قابل للاختبار
+```
+
+## ملاحظات معمارية
+
+- **عزل بيانات المستخدم:** التخزين المحلي مُقسَّم حسب هوية المستخدم (`zinok-workspace-v1::user:<id>`)
+  بينما السجلّات العامة للجهاز (`authAccounts` / `authUser`) منفصلة في `::device`.
+  راجع `src/store/persistScope.ts`.
+- **الاختبارات:** `*.test.ts` بجانب كل وحدة منطق، تُشغَّل بـ `node:test` (بدون أي تبعية إضافية).
+- **المراجع البصرية:** صور المرجع في `docs/reference/aistudio/` (محليّة، غير مُتتبَّعة في git).
+

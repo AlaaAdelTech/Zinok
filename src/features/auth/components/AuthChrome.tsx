@@ -80,7 +80,7 @@ export function AuthChrome({
           aria-label={onClose ? copy.footer.closeLabel : 'Zinok'}
           className={cn(
             'inline-flex items-center rounded-xl px-1.5 py-1 transition',
-            onClose && 'hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40'
+            onClose && 'hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40'
           )}
         >
           <ZinokWordmark className="text-[22px]" />
@@ -91,7 +91,7 @@ export function AuthChrome({
             type="button"
             onClick={onClose}
             aria-label={copy.footer.closeAria}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
           >
             <X className="h-4 w-4" />
           </button>
@@ -113,7 +113,7 @@ export function AuthChrome({
               aria-label={headerCopy.header.languageAria}
               aria-haspopup="menu"
               aria-expanded={langMenuOpen}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-[12.5px] font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-[12.5px] font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
             >
               <span>{currentLangLabel}</span>
               <Globe className="h-3.5 w-3.5 shrink-0 text-[var(--ink-secondary)]" strokeWidth={1.8} />
@@ -150,7 +150,7 @@ export function AuthChrome({
                         )}
                       >
                         <span>{headerCopy.language.options[option]}</span>
-                        {selected && <Check className="h-3.5 w-3.5 text-[#FF6700]" />}
+                        {selected && <Check className="h-3.5 w-3.5 text-[var(--theme-accent)]" />}
                       </button>
                     );
                   })}
@@ -166,7 +166,7 @@ export function AuthChrome({
             onClick={() => onChangeThemeMode(cycleThemeMode(themeMode))}
             aria-label={`${headerCopy.header.themeAria}: ${headerCopy.header.themeLabel[themeMode]}`}
             title={headerCopy.header.themeLabel[themeMode]}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
           >
             <ThemeIcon className="h-4 w-4" strokeWidth={1.8} />
           </button>
@@ -233,7 +233,7 @@ export function TermsCheckbox({
         <span
           aria-hidden="true"
           className={cn(
-            'pointer-events-none flex h-[18px] w-[18px] items-center justify-center rounded-[5px] border transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-[#FF6700]/40 peer-hover:border-[var(--ink-secondary)]',
+            'pointer-events-none flex h-[18px] w-[18px] items-center justify-center rounded-[5px] border transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-[var(--theme-accent)]/40 peer-hover:border-[var(--ink-secondary)]',
             checked
               ? 'border-[var(--ink-primary)] bg-[var(--ink-primary)] text-[var(--surface-canvas)]'
               : 'border-[var(--border-strong)] bg-[var(--surface-card)]'

@@ -1,6 +1,6 @@
 /**
  * @file src/features/library/storageLogic.ts
- * @description Pure logic for Axoz Drive storage quotas, external cloud storage channels
+ * @description Pure logic for Zinok Drive storage quotas, external cloud storage channels
  * (Google Drive, Cloudflare R2, Dropbox, OneDrive, Amazon S3), Market install gating,
  * consent status, and cross-channel file move/copy transfers.
  */
@@ -16,7 +16,7 @@ import type {
 export const MB = 1024 * 1024;
 export const GB = 1024 * 1024 * 1024;
 
-export const AXOZ_QUOTA_BYTES = 5 * GB;
+export const ZINOK_QUOTA_BYTES = 5 * GB;
 
 export const STORAGE_PROVIDERS: StorageProviderMeta[] = [
   {
@@ -25,7 +25,7 @@ export const STORAGE_PROVIDERS: StorageProviderMeta[] = [
     nameAr: 'مساحة Zinok',
     descriptionAr: 'مساحة العمل المحلية والسحابية الأساسية لحفظ ملفاتك ومستنداتك ومرفقاتك.',
     descriptionEn: 'Primary workspace storage for your documents, attachments, and uploaded Drive files.',
-    quotaBytes: AXOZ_QUOTA_BYTES,
+    quotaBytes: ZINOK_QUOTA_BYTES,
     accentColor: '#FF6700',
     isExternal: false,
     marketCategory: 'storage',
@@ -306,7 +306,7 @@ export interface StorageSummary {
   categoryBreakdown: Array<{
     category: Exclude<DriveFileItem['category'], never>;
     bytes: number;
-    percentOfAxoz: number;
+    percentOfZinok: number;
   }>;
   segments: Array<{
     providerId: StorageProviderId;
@@ -348,20 +348,20 @@ export function computeStorageSummary(params: {
 }): StorageSummary {
   const { files, attachmentsBytes, installedIds, channels, includeBaseline = true } = params;
 
-  const axozFiles = files.filter((file) => getEffectiveProvider(file) === 'axoz');
-  const axozFilesBytes = axozFiles.reduce((sum, f) => sum + f.sizeBytes, 0);
-  const axozBase = includeBaseline ? PROVIDER_BASELINE_USED_BYTES.axoz : 0;
-  const axozUsed = Math.min(AXOZ_QUOTA_BYTES, axozBase + axozFilesBytes + attachmentsBytes);
+  const zinokFiles = files.filter((file) => getEffectiveProvider(file) === 'axoz');
+  const zinokFilesBytes = zinokFiles.reduce((sum, f) => sum + f.sizeBytes, 0);
+  const zinokBase = includeBaseline ? PROVIDER_BASELINE_USED_BYTES.axoz : 0;
+  const zinokUsed = Math.min(ZINOK_QUOTA_BYTES, zinokBase + zinokFilesBytes + attachmentsBytes);
 
   const axoz: ChannelStorageStats = {
     providerId: 'axoz',
     meta: getProviderMeta('axoz'),
     status: 'connected',
-    usedBytes: axozUsed,
-    quotaBytes: AXOZ_QUOTA_BYTES,
-    freeBytes: Math.max(0, AXOZ_QUOTA_BYTES - axozUsed),
-    percent: clampPercent(axozUsed, AXOZ_QUOTA_BYTES),
-    fileCount: axozFiles.length,
+    usedBytes: zinokUsed,
+    quotaBytes: ZINOK_QUOTA_BYTES,
+    freeBytes: Math.max(0, ZINOK_QUOTA_BYTES - zinokUsed),
+    percent: clampPercent(zinokUsed, ZINOK_QUOTA_BYTES),
+    fileCount: zinokFiles.length,
   };
 
   const externalChannels: ChannelStorageStats[] = EXTERNAL_STORAGE_PROVIDERS.map((meta) => {
@@ -397,13 +397,13 @@ export function computeStorageSummary(params: {
     'files',
   ];
   const categoryBreakdown = categories.map((cat) => {
-    const bytes = axozFiles
+    const bytes = zinokFiles
       .filter((f) => f.category === cat)
       .reduce((sum, f) => sum + f.sizeBytes, 0);
     return {
       category: cat,
       bytes,
-      percentOfAxoz: clampPercent(bytes, AXOZ_QUOTA_BYTES),
+      percentOfZinok: clampPercent(bytes, ZINOK_QUOTA_BYTES),
     };
   });
 

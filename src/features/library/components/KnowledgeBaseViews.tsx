@@ -106,7 +106,7 @@ export function KnowledgeBasesOverview({
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="flex h-8 w-52 items-center gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 focus-within:border-[#FF6700]">
+          <div className="flex h-8 w-52 items-center gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 focus-within:border-[var(--theme-accent)]">
             <Search className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)]" />
             <input
               type="text"
@@ -120,7 +120,7 @@ export function KnowledgeBasesOverview({
           <button
             type="button"
             onClick={onCreateKbModal}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#FF6700] px-3.5 text-[12.5px] font-medium text-white shadow-sm transition hover:bg-[#e85d00] whitespace-nowrap"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--theme-accent)] px-3.5 text-[12.5px] font-medium text-white shadow-sm transition hover:bg-[var(--theme-accent-hover)] whitespace-nowrap"
           >
             <Plus className="h-3.5 w-3.5" strokeWidth={2.2} />
             <span>{t('libraryModule.kb.newKb')}</span>
@@ -192,7 +192,7 @@ export function KnowledgeBasesOverview({
               <button
                 type="button"
                 onClick={onCreateKbModal}
-                className="flex min-h-[208px] flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-[var(--border-strong)] bg-[var(--surface-subtle)]/50 p-5 text-[var(--ink-secondary)] transition hover:border-[#FF6700] hover:bg-[var(--surface-hover)] hover:text-[#FF6700]"
+                className="flex min-h-[208px] flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-[var(--border-strong)] bg-[var(--surface-subtle)]/50 p-5 text-[var(--ink-secondary)] transition hover:border-[var(--theme-accent)] hover:bg-[var(--surface-hover)] hover:text-[var(--theme-accent)]"
               >
                 <Plus className="h-5 w-5" />
                 <span className="text-[13px] font-medium">{t('libraryModule.kb.newKb')}</span>
@@ -305,7 +305,7 @@ export function KnowledgeBaseDetailView({
 
         <div className="flex shrink-0 items-center gap-1.5">
           {searchExpanded ? (
-            <div className="flex h-8 w-52 items-center gap-1.5 rounded-lg border border-[#FF6700] bg-[var(--surface-card)] px-2.5">
+            <div className="flex h-8 w-52 items-center gap-1.5 rounded-lg border border-[var(--theme-accent)] bg-[var(--surface-card)] px-2.5">
               <Search className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)]" />
               <input
                 type="text"
@@ -403,11 +403,11 @@ export function KnowledgeBaseDetailView({
               value={folderDraft}
               onChange={(e) => setFolderDraft(e.target.value)}
               placeholder={t('libraryModule.kb.folderPromptPlaceholder')}
-              className="h-8 flex-1 rounded-lg border border-[#FF6700] bg-[var(--surface-card)] px-2.5 text-[13px] text-[var(--ink-primary)] focus:outline-none"
+              className="h-8 flex-1 rounded-lg border border-[var(--theme-accent)] bg-[var(--surface-card)] px-2.5 text-[13px] text-[var(--ink-primary)] focus:outline-none"
             />
             <button
               type="submit"
-              className="h-8 rounded-lg bg-[#FF6700] px-3 text-[12px] font-medium text-white hover:bg-[#e85d00]"
+              className="h-8 rounded-lg bg-[var(--theme-accent)] px-3 text-[12px] font-medium text-white hover:bg-[var(--theme-accent-hover)]"
             >
               {t('libraryModule.kb.createFolder')}
             </button>
@@ -426,7 +426,7 @@ export function KnowledgeBaseDetailView({
             className={cn(
               'mx-auto flex max-w-2xl flex-col items-center justify-center rounded-3xl border border-dashed px-6 py-12 text-center transition',
               isDragOver
-                ? 'border-[#FF6700] bg-[#FF6700]/5'
+                ? 'border-[var(--theme-accent)] bg-[var(--theme-accent)]/5'
                 : 'border-[var(--border-hairline)] bg-[var(--surface-subtle)]/35'
             )}
           >
@@ -678,7 +678,7 @@ export function KnowledgeBaseSettingsView({
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-canvas)] px-3 text-[13px] text-[var(--ink-primary)] focus:border-[#FF6700] focus:outline-none"
+                className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-canvas)] px-3 text-[13px] text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
               />
             </div>
 
@@ -691,7 +691,7 @@ export function KnowledgeBaseSettingsView({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder={t('libraryModule.kbModal.descriptionPlaceholder')}
-                className="w-full resize-none rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-canvas)] px-3 py-2 text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[#FF6700] focus:outline-none"
+                className="w-full resize-none rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-canvas)] px-3 py-2 text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--theme-accent)] focus:outline-none"
               />
             </div>
 
@@ -720,7 +720,7 @@ export function KnowledgeBaseSettingsView({
               <button
                 type="submit"
                 disabled={!isDirty || !name.trim()}
-                className="inline-flex h-9 items-center rounded-lg bg-[#FF6700] px-4 text-[13px] font-medium text-white transition hover:bg-[#e85d00] disabled:cursor-not-allowed disabled:opacity-45"
+                className="inline-flex h-9 items-center rounded-lg bg-[var(--theme-accent)] px-4 text-[13px] font-medium text-white transition hover:bg-[var(--theme-accent-hover)] disabled:cursor-not-allowed disabled:opacity-45"
               >
                 {t('libraryModule.kb.saveChanges')}
               </button>

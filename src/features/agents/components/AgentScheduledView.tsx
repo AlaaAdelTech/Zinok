@@ -211,7 +211,7 @@ export function AgentScheduledView({
                     className="flex w-full items-center justify-between gap-2 rounded-[8px] px-2.5 py-1.5 text-[12px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                   >
                     <span>{isAr ? FILTER_LABELS[opt].ar : FILTER_LABELS[opt].en}</span>
-                    {statusFilter === opt && <Check className="h-3 w-3 text-[#FF6700]" />}
+                    {statusFilter === opt && <Check className="h-3 w-3 text-[var(--theme-accent)]" />}
                   </button>
                 ))}
               </div>

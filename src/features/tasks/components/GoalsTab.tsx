@@ -372,7 +372,7 @@ export function GoalsTab({
           <button
             type="button"
             onClick={openBlankWizard}
-            className="mt-6 inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#FF6700] px-4 text-[13px] font-medium text-white shadow-sm transition hover:bg-[#e85d00]"
+            className="mt-6 inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--theme-accent)] px-4 text-[13px] font-medium text-white shadow-sm transition hover:bg-[var(--theme-accent-hover)]"
           >
             <Plus className="h-4 w-4" />
             <span>{t('goals.createFirst')}</span>
@@ -499,7 +499,7 @@ export function GoalsTab({
                       className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                     >
                       <span>{isRtl ? 'كل الوكلاء' : 'All agents'}</span>
-                      {goalAgentFilter === 'all' && <Check className="h-3.5 w-3.5 text-[#FF6700]" />}
+                      {goalAgentFilter === 'all' && <Check className="h-3.5 w-3.5 text-[var(--theme-accent)]" />}
                     </button>
                     {agents.map((ag) => (
                       <button
@@ -513,7 +513,7 @@ export function GoalsTab({
                       >
                         <span className="truncate">{ag.name}</span>
                         {goalAgentFilter === ag.id && (
-                          <Check className="h-3.5 w-3.5 shrink-0 text-[#FF6700]" />
+                          <Check className="h-3.5 w-3.5 shrink-0 text-[var(--theme-accent)]" />
                         )}
                       </button>
                     ))}
@@ -598,7 +598,7 @@ export function GoalsTab({
                   setGoalAgentFilter('all');
                   setGoalStatusFilter('all');
                 }}
-                className="mt-2.5 text-[12.5px] font-medium text-[#FF6700] hover:underline"
+                className="mt-2.5 text-[12.5px] font-medium text-[var(--theme-accent)] hover:underline"
               >
                 {isRtl ? 'إعادة ضبط التصفية' : 'Reset filters'}
               </button>
@@ -885,7 +885,7 @@ export function GoalsTab({
                 <button
                   type="button"
                   onClick={() => setHowItWorksOpen(false)}
-                  className="h-8 rounded-lg bg-[#FF6700] px-4 text-[12.5px] font-medium text-white hover:bg-[#e85d00]"
+                  className="h-8 rounded-lg bg-[var(--theme-accent)] px-4 text-[12.5px] font-medium text-white hover:bg-[var(--theme-accent-hover)]"
                 >
                   {t('goals.close')}
                 </button>
@@ -970,8 +970,8 @@ export function GoalsTab({
                         type="button"
                         onClick={handleStepOneNext}
                         className={cn(
-                          'inline-flex h-8 items-center rounded-lg bg-[#FF6700] px-4 text-[12.5px] font-medium text-white transition',
-                          stepOneText.trim() ? 'hover:bg-[#e85d00]' : 'opacity-65 hover:opacity-100'
+                          'inline-flex h-8 items-center rounded-lg bg-[var(--theme-accent)] px-4 text-[12.5px] font-medium text-white transition',
+                          stepOneText.trim() ? 'hover:bg-[var(--theme-accent-hover)]' : 'opacity-65 hover:opacity-100'
                         )}
                       >
                         {t('goals.wizard.next')}
@@ -1203,8 +1203,8 @@ export function GoalsTab({
                       disabled={!canCreateGoal}
                       onClick={handleSubmitGoal}
                       className={cn(
-                        'inline-flex h-8 items-center rounded-lg bg-[#FF6700] px-4 text-[12.5px] font-medium text-white transition',
-                        canCreateGoal ? 'hover:bg-[#e85d00]' : 'opacity-50 cursor-not-allowed'
+                        'inline-flex h-8 items-center rounded-lg bg-[var(--theme-accent)] px-4 text-[12.5px] font-medium text-white transition',
+                        canCreateGoal ? 'hover:bg-[var(--theme-accent-hover)]' : 'opacity-50 cursor-not-allowed'
                       )}
                     >
                       {t('goals.wizard.createGoal')}
@@ -1266,7 +1266,7 @@ export function GoalsTab({
                       if (critError) setCritError('');
                     }}
                     placeholder={t('goals.criterionModal.fieldTitlePlaceholder')}
-                    className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[#FF6700] focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--theme-accent)] focus:outline-none"
                   />
                   {critError && <p className="mt-1 text-[12px] text-rose-600">{critError}</p>}
                 </div>
@@ -1280,7 +1280,7 @@ export function GoalsTab({
                     value={critNotes}
                     onChange={(e) => setCritNotes(e.target.value)}
                     placeholder={t('goals.criterionModal.fieldNotesPlaceholder')}
-                    className="w-full resize-none rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 py-2 text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[#FF6700] focus:outline-none"
+                    className="w-full resize-none rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 py-2 text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--theme-accent)] focus:outline-none"
                   />
                 </div>
 
@@ -1291,7 +1291,7 @@ export function GoalsTab({
                   <select
                     value={critCheckedBy}
                     onChange={(e) => setCritCheckedBy(e.target.value as 'agent' | 'user')}
-                    className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] text-[var(--ink-primary)] focus:border-[#FF6700] focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
                   >
                     <option value="agent">{t('goals.criterionModal.checkerAgent')}</option>
                     <option value="user">{t('goals.criterionModal.checkerUser')}</option>
@@ -1307,7 +1307,7 @@ export function GoalsTab({
                     value={critJudgePrompt}
                     onChange={(e) => setCritJudgePrompt(e.target.value)}
                     placeholder={t('goals.criterionModal.fieldJudgePlaceholder')}
-                    className="w-full resize-none rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 py-2 text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[#FF6700] focus:outline-none"
+                    className="w-full resize-none rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 py-2 text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--theme-accent)] focus:outline-none"
                   />
                 </div>
 
@@ -1320,7 +1320,7 @@ export function GoalsTab({
                     onClick={() => setCritRequired((v) => !v)}
                     className={cn(
                       'relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors',
-                      critRequired ? 'bg-[#FF6700]' : 'bg-[var(--border-strong)]'
+                      critRequired ? 'bg-[var(--theme-accent)]' : 'bg-[var(--border-strong)]'
                     )}
                   >
                     <span
@@ -1351,7 +1351,7 @@ export function GoalsTab({
                 <button
                   type="button"
                   onClick={saveCriterion}
-                  className="h-8 rounded-lg bg-[#FF6700] px-4 text-[12.5px] font-medium text-white transition hover:bg-[#e85d00]"
+                  className="h-8 rounded-lg bg-[var(--theme-accent)] px-4 text-[12.5px] font-medium text-white transition hover:bg-[var(--theme-accent-hover)]"
                 >
                   {editingCriterionId
                     ? t('goals.criterionModal.save')

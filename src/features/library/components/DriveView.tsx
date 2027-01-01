@@ -259,7 +259,7 @@ export function DriveView({
             <Cloud className="h-3.5 w-3.5" strokeWidth={1.8} />
             <span>{t('libraryModule.drive.tabChannels')}</span>
             {pendingConsentCount > 0 && (
-              <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#FF6700] px-1 text-[10px] font-bold text-white tabular-nums">
+              <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--theme-accent)] px-1 text-[10px] font-bold text-white tabular-nums">
                 {pendingConsentCount}
               </span>
             )}
@@ -298,7 +298,7 @@ export function DriveView({
           {!isSpecialTab && (
             <>
               {searchOpen ? (
-                <div className="flex h-8 w-44 items-center gap-1.5 rounded-lg border border-[#FF6700] bg-[var(--surface-card)] px-2.5">
+                <div className="flex h-8 w-44 items-center gap-1.5 rounded-lg border border-[var(--theme-accent)] bg-[var(--surface-card)] px-2.5">
                   <Search className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)]" />
                   <input
                     type="text"
@@ -418,14 +418,14 @@ export function DriveView({
             onClick={() => setActiveTab('storage')}
             className="flex items-center gap-2.5 rounded-lg px-2 py-1 text-[11.5px] text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)]"
           >
-            <HardDrive className="h-3.5 w-3.5 text-[#FF6700]" />
+            <HardDrive className="h-3.5 w-3.5 text-[var(--theme-accent)]" />
             <span dir="ltr" className="tabular-nums font-medium">
               {formatStorageSize(summary.axoz.usedBytes)} / {formatStorageSize(summary.axoz.quotaBytes)}
             </span>
             <div className="hidden w-20 sm:block">
-              <StorageProgressBar percent={summary.axoz.percent} color="#FF6700" heightClass="h-1.5" />
+              <StorageProgressBar percent={summary.axoz.percent} color="var(--theme-accent)" heightClass="h-1.5" />
             </div>
-            <span dir="ltr" className="font-semibold text-[#FF6700] tabular-nums">
+            <span dir="ltr" className="font-semibold text-[var(--theme-accent)] tabular-nums">
               {summary.axoz.percent.toFixed(0)}%
             </span>
           </button>
@@ -440,7 +440,7 @@ export function DriveView({
               type="checkbox"
               checked={allSelected}
               onChange={toggleSelectAll}
-              className="h-4 w-4 rounded accent-[#FF6700]"
+              className="h-4 w-4 rounded accent-[var(--theme-accent)]"
             />
             <span className="tabular-nums">
               {t('libraryModule.drive.totalItems', { count: filtered.length })}
@@ -510,7 +510,7 @@ export function DriveView({
               className={cn(
                 'mx-auto flex max-w-2xl flex-col items-center justify-center rounded-3xl border border-dashed px-6 py-14 text-center transition',
                 isDragOver
-                  ? 'border-[#FF6700] bg-[#FF6700]/5'
+                  ? 'border-[var(--theme-accent)] bg-[var(--theme-accent)]/5'
                   : 'border-[var(--border-hairline)] bg-[var(--surface-subtle)]/35'
               )}
             >
@@ -533,7 +533,7 @@ export function DriveView({
                       className={cn(
                         'inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-medium transition',
                         safeUploadTarget === target.providerId
-                          ? 'border-[#FF6700] bg-[#FF6700]/10 text-[#FF6700]'
+                          ? 'border-[var(--theme-accent)] bg-[var(--theme-accent)]/10 text-[var(--theme-accent)]'
                           : 'border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-secondary)]'
                       )}
                     >
@@ -578,7 +578,7 @@ export function DriveView({
                   className={cn(
                     'group relative overflow-hidden rounded-2xl border bg-[var(--surface-card)] transition',
                     checked
-                      ? 'border-[#FF6700] ring-1 ring-[#FF6700]/40'
+                      ? 'border-[var(--theme-accent)] ring-1 ring-[var(--theme-accent)]/40'
                       : 'border-[var(--border-hairline)] hover:border-[var(--border-strong)]'
                   )}
                 >
@@ -598,7 +598,7 @@ export function DriveView({
                       checked={checked}
                       onChange={() => toggleSelect(item.id)}
                       aria-label={item.name}
-                      className="absolute start-2.5 top-2.5 h-4 w-4 rounded accent-[#FF6700]"
+                      className="absolute start-2.5 top-2.5 h-4 w-4 rounded accent-[var(--theme-accent)]"
                     />
                   </div>
                   <div className="p-3 space-y-2">
@@ -626,10 +626,10 @@ export function DriveView({
                               mode: 'move',
                             })
                           }
-                          className="inline-flex h-7 items-center gap-1 rounded-lg bg-[#FF6700]/10 px-2 text-[11px] font-medium text-[#FF6700] hover:bg-[#FF6700]/18"
+                          className="inline-flex h-7 items-center gap-1 rounded-lg bg-[var(--theme-accent)]/10 px-2 text-[11px] font-medium text-[var(--theme-accent)] hover:bg-[var(--theme-accent)]/18"
                         >
                           <ArrowDownToLine className="h-3 w-3" />
-                          <span>{t('libraryModule.drive.pullToAxoz')}</span>
+                          <span>{t('libraryModule.drive.pullToZinok')}</span>
                         </button>
                       ) : (
                         <span className="text-[11px] text-[var(--ink-muted)] tabular-nums">
@@ -661,7 +661,7 @@ export function DriveView({
                       checked={allSelected}
                       onChange={toggleSelectAll}
                       aria-label={t('libraryModule.drive.all')}
-                      className="h-4 w-4 rounded accent-[#FF6700]"
+                      className="h-4 w-4 rounded accent-[var(--theme-accent)]"
                     />
                   </th>
                   <th className="py-2.5 pe-4 text-start font-medium">
@@ -713,7 +713,7 @@ export function DriveView({
                           checked={selectedIds.includes(item.id)}
                           onChange={() => toggleSelect(item.id)}
                           aria-label={item.name}
-                          className="h-4 w-4 rounded accent-[#FF6700]"
+                          className="h-4 w-4 rounded accent-[var(--theme-accent)]"
                         />
                       </td>
                       <td className="py-3 pe-4">
@@ -775,10 +775,10 @@ export function DriveView({
                                   mode: 'move',
                                 })
                               }
-                              className="inline-flex h-7 items-center gap-1 rounded-lg bg-[#FF6700]/10 px-2.5 text-[11.5px] font-medium text-[#FF6700] hover:bg-[#FF6700]/18 whitespace-nowrap"
+                              className="inline-flex h-7 items-center gap-1 rounded-lg bg-[var(--theme-accent)]/10 px-2.5 text-[11.5px] font-medium text-[var(--theme-accent)] hover:bg-[var(--theme-accent)]/18 whitespace-nowrap"
                             >
                               <ArrowDownToLine className="h-3.5 w-3.5" />
-                              <span>{t('libraryModule.drive.pullToAxoz')}</span>
+                              <span>{t('libraryModule.drive.pullToZinok')}</span>
                             </button>
                           )}
                           <button

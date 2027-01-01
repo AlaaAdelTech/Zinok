@@ -220,9 +220,9 @@ export function TaskComposerCard({
                     disabled={!canSubmit}
                     onClick={() => commit(defaultStatus)}
                     className={cn(
-                      'inline-flex h-8 items-center rounded-lg bg-[#FF6700] px-3.5 text-[12.5px] font-medium text-white transition whitespace-nowrap',
+                      'inline-flex h-8 items-center rounded-lg bg-[var(--theme-accent)] px-3.5 text-[12.5px] font-medium text-white transition whitespace-nowrap',
                       canSubmit
-                        ? 'hover:bg-[#e85d00]'
+                        ? 'hover:bg-[var(--theme-accent-hover)]'
                         : 'opacity-50 cursor-not-allowed'
                     )}
                   >

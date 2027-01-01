@@ -99,10 +99,6 @@ export function MemoryView() {
     setMobileNavOpen(false);
   }
 
-  function handleToggleLanguage() {
-    void i18n.changeLanguage(isRtl ? 'en' : 'ar');
-  }
-
   function handleSubmitAnalysis(range: MemoryAnalysisRange) {
     const result = requestMemoryAnalysis(range);
     if (result.matchedConversationsCount === 0) {
@@ -157,13 +153,6 @@ export function MemoryView() {
               </span>
             </button>
 
-            <button
-              type="button"
-              onClick={handleToggleLanguage}
-              className="inline-flex h-6 shrink-0 items-center rounded-md border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2 text-[11px] font-medium text-[var(--ink-secondary)] transition hover:text-[var(--ink-primary)]"
-            >
-              {t('memoryModule.switchLang')}
-            </button>
           </div>
 
           {/* Search trigger opening global Command Palette */}

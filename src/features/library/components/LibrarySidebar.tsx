@@ -569,7 +569,7 @@ export function LibrarySidebar({
                             if (e.key === 'Enter') commitRename(doc.id);
                             if (e.key === 'Escape') setRenamingDocId(null);
                           }}
-                          className="w-full rounded border border-[#FF6700] bg-[var(--surface-card)] px-1.5 py-0.5 text-[12.5px] text-[var(--ink-primary)] focus:outline-none"
+                          className="w-full rounded border border-[var(--theme-accent)] bg-[var(--surface-card)] px-1.5 py-0.5 text-[12.5px] text-[var(--ink-primary)] focus:outline-none"
                         />
                       ) : (
                         <button

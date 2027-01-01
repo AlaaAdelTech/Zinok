@@ -180,10 +180,6 @@ export function TasksView() {
     setTimeout(() => composerInputRef.current?.focus(), 40);
   };
 
-  const toggleLanguage = () => {
-    i18n.changeLanguage(locale === 'ar' ? 'en' : 'ar');
-  };
-
   const tabs: Array<{ id: TasksViewTab; label: string }> = [
     { id: 'tasks', label: t('tasksModule.tabs.tasks') },
     { id: 'goals', label: t('tasksModule.tabs.goals') },
@@ -325,7 +321,7 @@ export function TasksView() {
                   {active && (
                     <span
                       aria-hidden="true"
-                      className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-[#FF6700]"
+                      className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-[var(--theme-accent)]"
                     />
                   )}
                 </button>
@@ -354,7 +350,7 @@ export function TasksView() {
                   className={cn(
                     'inline-flex h-6 items-center gap-1 rounded-md px-2 text-[12px] font-medium transition whitespace-nowrap',
                     scheduledLayout === 'list'
-                      ? 'bg-[var(--surface-card)] text-[#FF6700] shadow-sm'
+                      ? 'bg-[var(--surface-card)] text-[var(--theme-accent)] shadow-sm'
                       : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                   )}
                 >
@@ -458,16 +454,6 @@ export function TasksView() {
               onChange={setTaskDisplayOptions}
             />
 
-            {/* Compact AR / EN switcher for this bilingual module */}
-            <button
-              type="button"
-              onClick={toggleLanguage}
-              aria-label={t('tasksModule.toolbar.languageToggle')}
-              className="inline-flex h-7 items-center justify-center rounded-md border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2 text-[11px] font-semibold text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
-            >
-              {locale === 'ar' ? 'EN' : 'AR'}
-            </button>
-
             {/* Split-pane Task Agent Side Drawer Toggle */}
             <button
               type="button"
@@ -517,7 +503,7 @@ export function TasksView() {
                   <button
                     type="button"
                     onClick={() => setFilters(DEFAULT_TASK_FILTERS)}
-                    className="font-medium text-[#FF6700] hover:underline"
+                    className="font-medium text-[var(--theme-accent)] hover:underline"
                   >
                     {t('tasksModule.toolbar.clearFilters')}
                   </button>

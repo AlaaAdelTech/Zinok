@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import type { Agent, AgentKnowledgeConfig } from '../../../types/workspace';
 import type { KnowledgeBaseItem, LibraryDoc } from '../../library/types';
-import { AxozLogo } from '../../../components/BrandMarks';
+import { ZinokLogo } from '../../../components/BrandMarks';
 import { cn } from '../../../utils/cn';
 import {
   formatAttachmentBytes,
@@ -190,7 +190,7 @@ export function AgentKnowledgeBaseTab({
           <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5">
             <div className="flex min-w-0 items-center gap-3">
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/60">
-                <AxozLogo color={agent.color} size="xs" className="h-6 w-6" />
+                <ZinokLogo color={agent.color} size="xs" className="h-6 w-6" />
               </div>
               <div className="min-w-0">
                 <div className="truncate text-[13.5px] font-medium text-[var(--ink-primary)]">

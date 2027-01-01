@@ -17,7 +17,7 @@ import {
   X,
 } from 'lucide-react';
 import type { Agent, Conversation } from '../../../types/workspace';
-import { AxozLogo } from '../../../components/BrandMarks';
+import { ZinokLogo } from '../../../components/BrandMarks';
 import { cn } from '../../../utils/cn';
 import { filterAgentsForSwitcher } from '../agentsLogic';
 import type { AgentWorkspaceSection } from '../types';
@@ -96,7 +96,7 @@ export function AgentSidebar({
 
   const navItemClass = (isActive: boolean) =>
     cn(
-      'flex h-[34px] w-full items-center gap-2.5 rounded-[9px] px-2.5 text-start text-[13.5px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40',
+      'flex h-[34px] w-full items-center gap-2.5 rounded-[9px] px-2.5 text-start text-[13.5px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
       isActive
         ? 'bg-[var(--surface-active)] font-medium text-[var(--ink-primary)]'
         : 'font-normal text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -116,7 +116,7 @@ export function AgentSidebar({
             onClick={onBack}
             aria-label={isAr ? 'العودة للرئيسية' : 'Back to home'}
             title={isAr ? 'العودة للرئيسية' : 'Back to home'}
-            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40"
+            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
           >
             <BackIcon className="h-4 w-4" strokeWidth={1.9} />
           </button>
@@ -128,11 +128,11 @@ export function AgentSidebar({
             aria-haspopup="dialog"
             aria-label={isAr ? 'تبديل الوكيل' : 'Switch agent'}
             className={cn(
-              'flex min-w-0 flex-1 items-center gap-2 rounded-[9px] px-1.5 py-1 text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40',
+              'flex min-w-0 flex-1 items-center gap-2 rounded-[9px] px-1.5 py-1 text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
               switcherOpen ? 'bg-[var(--surface-active)]' : 'hover:bg-[var(--surface-hover)]'
             )}
           >
-            <AxozLogo color={agent.color} size="xs" />
+            <ZinokLogo color={agent.color} size="xs" />
             <span className="truncate font-display text-[13.5px] font-semibold text-[var(--ink-primary)]">
               {agent.name}
             </span>
@@ -199,7 +199,7 @@ export function AgentSidebar({
                             : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
                         )}
                       >
-                        <AxozLogo color={item.color} size="xs" />
+                        <ZinokLogo color={item.color} size="xs" />
                         <span className="truncate">{item.name}</span>
                       </button>
                     );

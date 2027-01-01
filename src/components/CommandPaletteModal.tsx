@@ -41,7 +41,7 @@ import {
   type PaletteSortOrder,
   type PaletteTimeRange,
 } from '../utils/commandPaletteLogic';
-import { AxozLogo } from './BrandMarks';
+import { ZinokLogo } from './BrandMarks';
 import { cn } from '../utils/cn';
 import type { NavView } from '../types/workspace';
 
@@ -333,7 +333,7 @@ export function CommandPaletteModal() {
 
   const renderIcon = (item: PaletteItem) => {
     if (item.kind === 'agent' && item.agentColor) {
-      return <AxozLogo color={item.agentColor} size="xs" />;
+      return <ZinokLogo color={item.agentColor} size="xs" />;
     }
     const cls = 'h-4 w-4 shrink-0 text-[var(--ink-secondary)]';
     switch (item.iconKey) {
@@ -502,7 +502,7 @@ export function CommandPaletteModal() {
                           className="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                         >
                           <span>{isAr ? TAB_LABELS[tab].ar : TAB_LABELS[tab].en}</span>
-                          {activeTab === tab && <Check className="h-3.5 w-3.5 text-[#FF6700]" />}
+                          {activeTab === tab && <Check className="h-3.5 w-3.5 text-[var(--theme-accent)]" />}
                         </button>
                       ))}
                     </div>
@@ -534,7 +534,7 @@ export function CommandPaletteModal() {
                           className="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-[12px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                         >
                           <span>{isAr ? TIME_LABELS[range].ar : TIME_LABELS[range].en}</span>
-                          {timeRange === range && <Check className="h-3 w-3 text-[#FF6700]" />}
+                          {timeRange === range && <Check className="h-3 w-3 text-[var(--theme-accent)]" />}
                         </button>
                       ))}
                     </div>
@@ -564,7 +564,7 @@ export function CommandPaletteModal() {
                           className="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-[12px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                         >
                           <span>{isAr ? SORT_LABELS[order].ar : SORT_LABELS[order].en}</span>
-                          {sortOrder === order && <Check className="h-3 w-3 text-[#FF6700]" />}
+                          {sortOrder === order && <Check className="h-3 w-3 text-[var(--theme-accent)]" />}
                         </button>
                       ))}
                     </div>

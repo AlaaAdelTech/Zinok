@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Check, Undo2 } from 'lucide-react';
-import { AxozLogo } from '../../../components/BrandMarks';
+import { ZinokLogo } from '../../../components/BrandMarks';
 import { cn } from '../../../utils/cn';
 import { ONBOARDING_AGENT_TEMPLATES } from '../data';
 import { rankAgentTemplates } from '../onboardingLogic';
@@ -47,7 +47,7 @@ export function AgentTemplatesStep({
 
   return (
     <div className="mx-auto w-full max-w-[680px] py-8">
-      <AxozLogo size="md" animated className="mb-6 h-14 w-14" />
+      <ZinokLogo size="md" animated className="mb-6 h-14 w-14" />
 
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
@@ -123,13 +123,13 @@ export function AgentTemplatesStep({
                 aria-label={copy.templates.selectedAria(name, selected)}
                 onClick={() => onToggleTemplate(template.id)}
                 className={cn(
-                  'group relative flex items-start gap-3.5 rounded-[14px] border p-4 text-start transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40 active:scale-[0.99]',
+                  'group relative flex items-start gap-3.5 rounded-[14px] border p-4 text-start transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40 active:scale-[0.99]',
                   selected
                     ? 'border-[var(--ink-primary)] bg-[var(--surface-active)] shadow-[0_1px_2px_rgba(20,18,14,0.04)]'
                     : 'border-[var(--border-hairline)] bg-[var(--surface-card)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-subtle)]'
                 )}
               >
-                <AxozLogo color={template.color} size="md" className="mt-0.5 h-10 w-10" />
+                <ZinokLogo color={template.color} size="md" className="mt-0.5 h-10 w-10" />
 
                 <div className="min-w-0 flex-1 pe-6">
                   <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
@@ -146,7 +146,7 @@ export function AgentTemplatesStep({
                   </p>
 
                   {recommended && filterMode === 'all' && (
-                    <span className="mt-2 inline-block text-[11px] font-medium text-[#FF6700]">
+                    <span className="mt-2 inline-block text-[11px] font-medium text-[var(--theme-accent)]">
                       {copy.templates.recommendedTag}
                     </span>
                   )}
@@ -198,7 +198,7 @@ export function AgentTemplatesStep({
             disabled={selectedCount === 0}
             onClick={onContinue}
             className={cn(
-              'inline-flex h-10 min-w-[126px] items-center justify-center rounded-[10px] px-5 text-[13.5px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/50',
+              'inline-flex h-10 min-w-[126px] items-center justify-center rounded-[10px] px-5 text-[13.5px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/50',
               selectedCount > 0
                 ? 'bg-[var(--ink-primary)] text-[var(--surface-canvas)] hover:opacity-90 active:scale-[0.98]'
                 : 'cursor-not-allowed bg-[var(--ink-muted)]/60 text-[var(--surface-canvas)] opacity-75'

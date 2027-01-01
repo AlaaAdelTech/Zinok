@@ -1,6 +1,6 @@
 /**
  * @file src/features/tasks/seed.ts
- * @description Clean, neutral default state and Goal template definitions for Axoz.
+ * @description Clean, neutral default state and Goal template definitions for Zinok.
  * Contains zero personal or copied demo data from reference screenshots.
  */
 

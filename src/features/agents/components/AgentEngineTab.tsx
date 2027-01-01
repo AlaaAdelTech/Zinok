@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Check, ChevronDown } from 'lucide-react';
 import type { Agent, ReasoningEffort } from '../../../types/workspace';
 import { DEFAULT_MODELS } from '../../../data/seedData';
-import { AxozLogo, ModelGlyph } from '../../../components/BrandMarks';
+import { ZinokLogo, ModelGlyph } from '../../../components/BrandMarks';
 import { cn } from '../../../utils/cn';
 import {
   ENGINE_CATALOG,
@@ -32,8 +32,8 @@ const EFFORT_OPTIONS: ReadonlyArray<{
 
 /**
  * Agent Engine settings tab matching 04-agents/06-engine-tab:
- * Built-in Axoz engine, 5-column local CLI engines grid, external agent tiles,
- * and dynamic settings card (Model & Reasoning effort for Axoz; command/working dir
+ * Built-in Zinok engine, 5-column local CLI engines grid, external agent tiles,
+ * and dynamic settings card (Model & Reasoning effort for Zinok; command/working dir
  * for CLI engines; endpoint URL for external agents).
  */
 export function AgentEngineTab({
@@ -113,14 +113,14 @@ export function AgentEngineTab({
         aria-pressed={active}
         onClick={() => selectEngine(item)}
         className={cn(
-          'flex h-[44px] w-full items-center gap-2.5 rounded-[11px] border px-3 text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40',
+          'flex h-[44px] w-full items-center gap-2.5 rounded-[11px] border px-3 text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
           active
             ? 'border-[var(--border-hairline)] bg-[var(--surface-active)] font-semibold text-[var(--ink-primary)]'
             : 'border-[var(--border-hairline)]/85 bg-[var(--surface-card)] font-medium text-[var(--ink-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)]'
         )}
       >
         {item.id === 'axoz' ? (
-          <AxozLogo color={agent.color} size="xs" className="h-[22px] w-[22px] shrink-0" />
+          <ZinokLogo color={agent.color} size="xs" className="h-[22px] w-[22px] shrink-0" />
         ) : (
           <span
             className="inline-flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white"

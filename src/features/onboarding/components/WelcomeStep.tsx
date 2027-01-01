@@ -1,6 +1,6 @@
 import { Brain, HeartHandshake, ShieldCheck, WandSparkles } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { AxozLogo } from '../../../components/BrandMarks';
+import { ZinokLogo } from '../../../components/BrandMarks';
 import { cn } from '../../../utils/cn';
 import type { OnboardingCopy } from '../i18n';
 
@@ -27,7 +27,7 @@ export function WelcomeStep({
 }: WelcomeStepProps) {
   return (
     <div className="mx-auto w-full max-w-[540px] py-6 sm:py-10">
-      <AxozLogo size="md" animated className="mb-6 h-14 w-14" />
+      <ZinokLogo size="md" animated className="mb-6 h-14 w-14" />
 
       <h1 className="font-display text-[28px] font-bold leading-[1.2] tracking-[-0.02em] text-[var(--ink-primary)] sm:text-[32px]">
         {copy.welcome.title}
@@ -85,7 +85,7 @@ export function WelcomeStep({
             aria-label={copy.welcome.telemetryLabel}
             onClick={onToggleTelemetry}
             className={cn(
-              'relative inline-flex h-[22px] w-[38px] shrink-0 cursor-pointer items-center rounded-full p-0.5 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40',
+              'relative inline-flex h-[22px] w-[38px] shrink-0 cursor-pointer items-center rounded-full p-0.5 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
               telemetryOptIn ? 'bg-[var(--ink-primary)]' : 'bg-[var(--border-strong)]'
             )}
           >
@@ -109,7 +109,7 @@ export function WelcomeStep({
         <button
           type="button"
           onClick={onStart}
-          className="inline-flex h-11 w-full items-center justify-center rounded-[10px] bg-[var(--ink-primary)] px-7 text-[14px] font-semibold text-[var(--surface-canvas)] transition hover:opacity-90 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/50 sm:w-auto sm:min-w-[216px]"
+          className="inline-flex h-11 w-full items-center justify-center rounded-[10px] bg-[var(--ink-primary)] px-7 text-[14px] font-semibold text-[var(--surface-canvas)] transition hover:opacity-90 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/50 sm:w-auto sm:min-w-[216px]"
         >
           {copy.welcome.cta}
         </button>

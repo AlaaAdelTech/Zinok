@@ -84,7 +84,7 @@ export function StorageProviderBadge({
       <span
         aria-hidden="true"
         className="h-2 w-2 shrink-0 rounded-full"
-        style={{ backgroundColor: providerId === 'axoz' ? '#FF6700' : color }}
+        style={{ backgroundColor: providerId === 'axoz' ? 'var(--theme-accent)' : color }}
       />
       <span>{label}</span>
     </span>
@@ -165,7 +165,7 @@ export function DriveStorageOverview({
                 {formatStorageSize(summary.totalFreeBytes)}
               </div>
             </div>
-            <div className="flex h-12 min-w-[68px] items-center justify-center rounded-xl bg-[var(--surface-subtle)] border border-[var(--border-hairline)] px-3 font-display text-[17px] font-bold text-[#FF6700] tabular-nums">
+            <div className="flex h-12 min-w-[68px] items-center justify-center rounded-xl bg-[var(--surface-subtle)] border border-[var(--border-hairline)] px-3 font-display text-[17px] font-bold text-[var(--theme-accent)] tabular-nums">
               <span dir="ltr">{summary.totalPercent.toFixed(1)}%</span>
             </div>
           </div>
@@ -208,12 +208,12 @@ export function DriveStorageOverview({
         </div>
       </section>
 
-      {/* Primary Axoz Storage Card + Category Breakdown */}
+      {/* Primary Zinok Storage Card + Category Breakdown */}
       <section className="grid gap-4 lg:grid-cols-5">
         <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-5 lg:col-span-3 space-y-4">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-3">
-              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FF6700] text-white shadow-sm">
+              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--theme-accent)] text-white shadow-sm">
                 <HardDrive className="h-5 w-5" strokeWidth={1.9} />
               </span>
               <div>
@@ -227,12 +227,12 @@ export function DriveStorageOverview({
               </div>
             </div>
 
-            <span dir="ltr" className="font-display text-[16px] font-bold text-[#FF6700] tabular-nums">
+            <span dir="ltr" className="font-display text-[16px] font-bold text-[var(--theme-accent)] tabular-nums">
               {summary.axoz.percent.toFixed(1)}%
             </span>
           </div>
 
-          <StorageProgressBar percent={summary.axoz.percent} color="#FF6700" heightClass="h-2.5" />
+          <StorageProgressBar percent={summary.axoz.percent} color="var(--theme-accent)" heightClass="h-2.5" />
 
           <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] text-[var(--ink-secondary)]">
             <span className="tabular-nums">
@@ -263,7 +263,7 @@ export function DriveStorageOverview({
             <button
               type="button"
               onClick={() => onUploadToChannel('axoz')}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#FF6700] px-3 text-[12px] font-medium text-white hover:bg-[#e85d00]"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--theme-accent)] px-3 text-[12px] font-medium text-white hover:bg-[var(--theme-accent-hover)]"
             >
               <Upload className="h-3.5 w-3.5" />
               <span>{t('libraryModule.kb.uploadFile')}</span>
@@ -271,10 +271,10 @@ export function DriveStorageOverview({
           </div>
         </div>
 
-        {/* Axoz File Category Distribution */}
+        {/* Zinok File Category Distribution */}
         <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-5 lg:col-span-2">
           <h3 className="text-[13.5px] font-semibold text-[var(--ink-primary)]">
-            {t('libraryModule.drive.axozSpaceBreakdown')}
+            {t('libraryModule.drive.zinokSpaceBreakdown')}
           </h3>
           <div className="mt-4 space-y-3">
             {summary.categoryBreakdown.map((item) => (
@@ -285,7 +285,7 @@ export function DriveStorageOverview({
                     {formatStorageSize(item.bytes)}
                   </span>
                 </div>
-                <StorageProgressBar percent={Math.max(item.bytes > 0 ? 3 : 0, item.percentOfAxoz)} color="#FF6700" heightClass="h-1.5" />
+                <StorageProgressBar percent={Math.max(item.bytes > 0 ? 3 : 0, item.percentOfZinok)} color="var(--theme-accent)" heightClass="h-1.5" />
               </div>
             ))}
           </div>
@@ -360,7 +360,7 @@ export function DriveStorageOverview({
                   <button
                     type="button"
                     onClick={() => onGoToMarket(extId)}
-                    className="inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-3 text-[12px] font-medium text-[var(--ink-primary)] transition hover:border-[#FF6700] hover:text-[#FF6700]"
+                    className="inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-3 text-[12px] font-medium text-[var(--ink-primary)] transition hover:border-[var(--theme-accent)] hover:text-[var(--theme-accent)]"
                   >
                     <Store className="h-3.5 w-3.5" />
                     <span>{t('libraryModule.drive.goToMarket')}</span>
@@ -371,7 +371,7 @@ export function DriveStorageOverview({
                   <button
                     type="button"
                     onClick={() => onApproveConsent(extId)}
-                    className="inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-lg bg-[#FF6700] px-3 text-[12px] font-medium text-white transition hover:bg-[#e85d00]"
+                    className="inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-lg bg-[var(--theme-accent)] px-3 text-[12px] font-medium text-white transition hover:bg-[var(--theme-accent-hover)]"
                   >
                     <ShieldCheck className="h-3.5 w-3.5" />
                     <span>{t('libraryModule.drive.approveAccess')}</span>
@@ -548,7 +548,7 @@ export function DriveChannelsPanel({
                     <button
                       type="button"
                       onClick={() => onGoToMarket(extId)}
-                      className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#FF6700] px-4 text-[12.5px] font-medium text-white hover:bg-[#e85d00]"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--theme-accent)] px-4 text-[12.5px] font-medium text-white hover:bg-[var(--theme-accent-hover)]"
                     >
                       <Store className="h-4 w-4" />
                       <span>{t('libraryModule.drive.goToMarket')}</span>
@@ -559,7 +559,7 @@ export function DriveChannelsPanel({
                     <button
                       type="button"
                       onClick={() => onApproveConsent(extId)}
-                      className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#FF6700] px-4 text-[12.5px] font-medium text-white hover:bg-[#e85d00]"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--theme-accent)] px-4 text-[12.5px] font-medium text-white hover:bg-[var(--theme-accent-hover)]"
                     >
                       <ShieldCheck className="h-4 w-4" />
                       <span>{t('libraryModule.drive.approveAccess')}</span>
@@ -672,7 +672,7 @@ export function DriveTransferModal({
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
                 <h2 className="flex items-center gap-2 font-display text-[15px] font-semibold text-[var(--ink-primary)]">
-                  <ArrowLeftRight className="h-4 w-4 text-[#FF6700]" />
+                  <ArrowLeftRight className="h-4 w-4 text-[var(--theme-accent)]" />
                   <span>{t('libraryModule.drive.transferTitle')}</span>
                 </h2>
                 <p className="mt-1 truncate text-[12px] text-[var(--ink-muted)]">
@@ -721,7 +721,7 @@ export function DriveTransferModal({
                     className={cn(
                       'flex w-full items-center justify-between gap-3 rounded-xl border p-3 text-start transition disabled:opacity-45',
                       isActive
-                        ? 'border-[#FF6700] bg-[#FF6700]/5'
+                        ? 'border-[var(--theme-accent)] bg-[var(--theme-accent)]/5'
                         : 'border-[var(--border-hairline)] bg-[var(--surface-card)] hover:bg-[var(--surface-subtle)]'
                     )}
                   >
@@ -767,7 +767,7 @@ export function DriveTransferModal({
                   onConfirm({ fileId: file.id, targetProvider: effectiveTarget, mode });
                   onClose();
                 }}
-                className="h-9 rounded-lg bg-[#FF6700] px-4 text-[12.5px] font-medium text-white hover:bg-[#e85d00]"
+                className="h-9 rounded-lg bg-[var(--theme-accent)] px-4 text-[12.5px] font-medium text-white hover:bg-[var(--theme-accent-hover)]"
               >
                 {t('libraryModule.drive.confirmTransfer')}
               </button>

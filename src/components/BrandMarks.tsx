@@ -175,8 +175,8 @@ export function PixelMosaicLogo({ className }: { className?: string }) {
  * Clean rounded orange Zinok mascot with tilted white pill eyes
  * and subtle, non-distracting idle blink + gentle pointer tracking on larger sizes.
  */
-export function AxozLogo({
-  color = '#FF6700',
+export function ZinokLogo({
+  color = 'var(--theme-accent)',
   size = 'sm',
   animated = false,
   eyeTracking,
@@ -191,6 +191,10 @@ export function AxozLogo({
   const hostRef = useRef<HTMLDivElement>(null);
   const shouldAnimateEyes = eyeTracking ?? (size === 'hero' || size === 'md');
   const { eyeOffset, isBlinking } = useSubtleMascotEyes(hostRef, shouldAnimateEyes);
+  const resolvedColor =
+    !color || color.trim().toLowerCase() === '#ff6700'
+      ? 'var(--theme-accent)'
+      : color;
 
   const dimensions = {
     xs: 'h-5 w-5',
@@ -199,17 +203,19 @@ export function AxozLogo({
     hero: 'h-[92px] w-[92px] sm:h-[104px] sm:w-[104px]',
   }[size];
 
+  const gradientId = `axoz-mascot-grad-${resolvedColor.replace(/[^a-zA-Z0-9_-]/g, '')}`;
+
   const svgContent = (
     <svg viewBox="0 0 100 100" className="h-full w-full overflow-visible" aria-hidden="true">
       <defs>
-        <radialGradient id={`axoz-mascot-grad-${color.replace('#', '')}`} cx="38%" cy="32%" r="72%">
+        <radialGradient id={gradientId} cx="38%" cy="32%" r="72%">
           <stop offset="0%" stopColor="#ffffff" stopOpacity="0.18" />
-          <stop offset="55%" stopColor={color} stopOpacity="0" />
+          <stop offset="55%" stopColor={resolvedColor} stopOpacity="0" />
           <stop offset="100%" stopColor="#000000" stopOpacity="0.12" />
         </radialGradient>
       </defs>
-      <circle cx="50" cy="50" r="47" fill={color} />
-      <circle cx="50" cy="50" r="47" fill={`url(#axoz-mascot-grad-${color.replace('#', '')})`} />
+      <circle cx="50" cy="50" r="47" fill={resolvedColor} />
+      <circle cx="50" cy="50" r="47" fill={`url(#${gradientId})`} />
       <motion.g
         initial={false}
         animate={{ x: eyeOffset.x, y: eyeOffset.y }}
@@ -270,16 +276,13 @@ export function AxozLogo({
   );
 }
 
-/** Alias matching the Zinok brand name while preserving existing imports. */
-export const ZinokLogo = AxozLogo;
-
 /**
  * Public/marketing-only wordmark placing a flat circular Zinok mascot
  * in place of the lowercase "o" inside "Zinok".
  * Keeps plain "Zinok" accessible label for screen readers and SEO.
  */
 export function ZinokWordmark({
-  color = '#FF6700',
+  color = 'var(--theme-accent)',
   className,
 }: {
   color?: string;
@@ -287,6 +290,10 @@ export function ZinokWordmark({
 }) {
   const hostRef = useRef<HTMLSpanElement>(null);
   const { eyeOffset, isBlinking } = useSubtleMascotEyes(hostRef, true);
+  const resolvedColor =
+    !color || color.trim().toLowerCase() === '#ff6700'
+      ? 'var(--theme-accent)'
+      : color;
 
   return (
     <span
@@ -304,7 +311,7 @@ export function ZinokWordmark({
         aria-hidden="true"
         className="mx-[0.04em] h-[0.68em] w-[0.68em] shrink-0 translate-y-[0.03em] self-center"
       >
-        <circle cx="50" cy="50" r="49" fill={color} />
+        <circle cx="50" cy="50" r="49" fill={resolvedColor} />
         <motion.g
           initial={false}
           animate={{ x: eyeOffset.x, y: eyeOffset.y }}

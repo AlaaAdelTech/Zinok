@@ -87,7 +87,7 @@ export function CustomersDirectoryView({
             <button
               type="button"
               onClick={onOpenAddCustomer}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#FF6700] px-4 text-[12.5px] font-medium text-white hover:bg-[#e85d00]"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--theme-accent)] px-4 text-[12.5px] font-medium text-white hover:bg-[var(--theme-accent-hover)]"
             >
               <Plus className="h-4 w-4" />
               <span>إضافة عميل</span>
@@ -102,7 +102,7 @@ export function CustomersDirectoryView({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="ابحث بالاسم أو الهاتف أو البريد أو الوسوم..."
-            className="h-9.5 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] ps-9 pe-3 text-[13px] focus:border-[#FF6700] focus:outline-none"
+            className="h-9.5 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] ps-9 pe-3 text-[13px] focus:border-[var(--theme-accent)] focus:outline-none"
           />
         </div>
 
@@ -151,7 +151,7 @@ export function CustomersDirectoryView({
                     <td className="px-4 py-3 text-start font-medium tabular-nums">
                       {formatCurrency(cVal)}
                     </td>
-                    <td dir="ltr" className="px-4 py-3 text-end font-semibold text-[#FF6700] tabular-nums">
+                    <td dir="ltr" className="px-4 py-3 text-end font-semibold text-[var(--theme-accent)] tabular-nums">
                       {completion}%
                     </td>
                   </tr>
@@ -256,7 +256,7 @@ export function OrdersManagementView({
             <button
               type="button"
               onClick={onOpenPlaceOrder}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#FF6700] px-4 text-[12.5px] font-medium text-white hover:bg-[#e85d00]"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--theme-accent)] px-4 text-[12.5px] font-medium text-white hover:bg-[var(--theme-accent-hover)]"
             >
               <Plus className="h-4 w-4" />
               <span>طلب جديد</span>
@@ -266,7 +266,7 @@ export function OrdersManagementView({
 
         {/* Scoped banner matching screenshot 08 */}
         {scopedCustomer && (
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#FF6700]/25 bg-[#FF6700]/6 px-4 py-2.5 text-[12.5px]">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--theme-accent)]/25 bg-[var(--theme-accent)]/6 px-4 py-2.5 text-[12.5px]">
             <span className="font-medium text-[#c24d00] dark:text-orange-300">
               طلبات العميل الحالي فقط ({scopedCustomer.name})
             </span>

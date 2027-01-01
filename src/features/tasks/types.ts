@@ -1,6 +1,6 @@
 /**
  * @file src/features/tasks/types.ts
- * @description Domain types for the Axoz Tasks, Goals, and Scheduled Automation module.
+ * @description Domain types for the Zinok Tasks, Goals, and Scheduled Automation module.
  * All identifiers are opaque strings scoped for multi-tenant isolation.
  */
 

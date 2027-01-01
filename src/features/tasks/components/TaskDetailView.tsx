@@ -41,7 +41,7 @@ import {
 } from 'lucide-react';
 import { DEFAULT_MODELS } from '../../../data/seedData';
 import type { Agent, WorkspaceFolder } from '../../../types/workspace';
-import { AxozLogo, ModelGlyph } from '../../../components/BrandMarks';
+import { ZinokLogo, ModelGlyph } from '../../../components/BrandMarks';
 import { cn } from '../../../utils/cn';
 import {
   formatRelativeTaskTime,
@@ -902,7 +902,7 @@ export function TaskDetailView({
                           >
                             <div className="flex flex-wrap items-center justify-between gap-2">
                               <div className="flex min-w-0 items-center gap-2">
-                                <AxozLogo color={actAgent?.color ?? '#FF6700'} size="xs" />
+                                <ZinokLogo color={actAgent?.color ?? 'var(--theme-accent)'} size="xs" />
                                 <TaskStatusIcon
                                   status={item.status ?? 'pending_review'}
                                   className="h-3.5 w-3.5"
@@ -1040,7 +1040,7 @@ export function TaskDetailView({
                         <TaskStatusIcon status={st} className="h-3.5 w-3.5" />
                         <span>{t(`tasksModule.statuses.${st}`)}</span>
                       </span>
-                      {task.status === st && <Check className="h-3.5 w-3.5 text-[#FF6700]" />}
+                      {task.status === st && <Check className="h-3.5 w-3.5 text-[var(--theme-accent)]" />}
                     </button>
                   ))}
                 </div>
@@ -1091,7 +1091,7 @@ export function TaskDetailView({
                     className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                   >
                     <span className="truncate">{currentUserLabel || (isAr ? 'أنت' : 'You')}</span>
-                    {Boolean(task.assigneeId) && <Check className="h-3.5 w-3.5 text-[#FF6700]" />}
+                    {Boolean(task.assigneeId) && <Check className="h-3.5 w-3.5 text-[var(--theme-accent)]" />}
                   </button>
                   <button
                     type="button"
@@ -1102,7 +1102,7 @@ export function TaskDetailView({
                     className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]"
                   >
                     <span>{t('tasksModule.pickers.unassigned')}</span>
-                    {!task.assigneeId && <Check className="h-3.5 w-3.5 text-[#FF6700]" />}
+                    {!task.assigneeId && <Check className="h-3.5 w-3.5 text-[var(--theme-accent)]" />}
                   </button>
                 </div>
               )}
@@ -1144,7 +1144,7 @@ export function TaskDetailView({
                         className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                       >
                         <span className="truncate">{label}</span>
-                        {selected && <Check className="h-3.5 w-3.5 text-[#FF6700]" />}
+                        {selected && <Check className="h-3.5 w-3.5 text-[var(--theme-accent)]" />}
                       </button>
                     );
                   })}
@@ -1198,7 +1198,7 @@ export function TaskDetailView({
                           <ModelGlyph glyph={model.glyph} className="h-4 w-4 shrink-0" />
                           <span className="truncate">{model.label}</span>
                         </span>
-                        {selected && <Check className="h-3.5 w-3.5 shrink-0 text-[#FF6700]" />}
+                        {selected && <Check className="h-3.5 w-3.5 shrink-0 text-[var(--theme-accent)]" />}
                       </button>
                     );
                   })}
@@ -1267,7 +1267,7 @@ export function TaskDetailView({
                       className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]"
                     >
                       <span>{isAr ? 'بدون هدف' : 'No goal'}</span>
-                      {!task.goalId && <Check className="h-3.5 w-3.5 text-[#FF6700]" />}
+                      {!task.goalId && <Check className="h-3.5 w-3.5 text-[var(--theme-accent)]" />}
                     </button>
                     {goals.map((g) => (
                       <button
@@ -1281,7 +1281,7 @@ export function TaskDetailView({
                       >
                         <span className="truncate">{g.title}</span>
                         {task.goalId === g.id && (
-                          <Check className="h-3.5 w-3.5 shrink-0 text-[#FF6700]" />
+                          <Check className="h-3.5 w-3.5 shrink-0 text-[var(--theme-accent)]" />
                         )}
                       </button>
                     ))}

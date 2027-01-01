@@ -5,12 +5,16 @@
   --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
   --font-display: "Readex Pro", "IBM Plex Sans Arabic", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --color-accent: #ff6700;
-  --color-accent-hover: #e85d00;
-  --color-accent-soft: #fff2e8;
+  --color-accent: var(--theme-accent);
+  --color-accent-hover: var(--theme-accent-hover);
+  --color-accent-soft: var(--theme-accent-soft);
 }
 
 :root {
+  --theme-accent: #ff6700;
+  --theme-accent-hover: #e85d00;
+  --theme-accent-soft: #fff2e8;
+  --theme-accent-rgb: 255 103 0;
   --surface-canvas: #ffffff;
   --surface-sidebar: #f7f6f3;
   --surface-active: #efede7;

@@ -236,12 +236,12 @@ export function WorkspaceModals() {
                 value={feedbackNote}
                 onChange={(e) => setFeedbackNote(e.target.value)}
                 placeholder={isAr ? 'اكتب رسالتك هنا...' : 'Write your message here...'}
-                className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3 text-[13.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[#FF6700] focus:outline-none"
+                className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3 text-[13.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--theme-accent)] focus:outline-none"
               />
               <div className="flex justify-end">
                 <button
                   type="submit"
-                  className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#FF6700] px-4 text-[13px] font-medium text-white hover:bg-[#e85d00]"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[var(--theme-accent)] px-4 text-[13px] font-medium text-white hover:bg-[var(--theme-accent-hover)]"
                 >
                   <Check className="h-3.5 w-3.5" />
                   <span>{isAr ? 'إرسال' : 'Send'}</span>

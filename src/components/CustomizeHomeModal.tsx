@@ -44,7 +44,7 @@ function SwitchRow({
         aria-label={label}
         onClick={() => onChange(!checked)}
         className={cn(
-          'relative inline-flex h-[22px] w-[40px] shrink-0 cursor-pointer items-center rounded-full transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40',
+          'relative inline-flex h-[22px] w-[40px] shrink-0 cursor-pointer items-center rounded-full transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
           checked
             ? 'bg-[#18181B] dark:bg-zinc-200'
             : 'bg-[#E5E3DE] dark:bg-zinc-700'

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { PenLine, SendHorizontal, Undo2 } from 'lucide-react';
-import { AxozLogo } from '../../../components/BrandMarks';
+import { ZinokLogo } from '../../../components/BrandMarks';
 import { cn } from '../../../utils/cn';
 import { validateDisplayName } from '../onboardingLogic';
 import type { OnboardingCopy } from '../i18n';
@@ -47,7 +47,7 @@ export function NameStep({
 
   return (
     <div className="mx-auto w-full max-w-[540px] py-10">
-      <AxozLogo size="md" animated className="mb-6 h-14 w-14" />
+      <ZinokLogo size="md" animated className="mb-6 h-14 w-14" />
 
       <h1 className="text-balance font-display text-[26px] font-bold leading-[1.3] tracking-[-0.02em] text-[var(--ink-primary)] sm:text-[30px]">
         {copy.name.title}
@@ -91,7 +91,7 @@ export function NameStep({
           <button
             type="submit"
             aria-label={copy.name.submitAria}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] bg-[var(--ink-primary)] text-[var(--surface-canvas)] transition hover:opacity-90 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/50"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] bg-[var(--ink-primary)] text-[var(--surface-canvas)] transition hover:opacity-90 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/50"
           >
             <SendHorizontal
               className={cn('h-4 w-4', locale === 'ar' && 'rotate-180')}

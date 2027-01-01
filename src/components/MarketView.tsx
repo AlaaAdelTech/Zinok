@@ -67,7 +67,7 @@ import type {
 import { AddCustomMcpModal } from '../features/marketplace/components/AddCustomMcpModal';
 import { AppDetailView } from '../features/marketplace/components/AppDetailView';
 import { CreatorCtaBanner } from '../features/marketplace/components/CreatorCtaBanner';
-import { AxozLogo } from './BrandMarks';
+import { ZinokLogo } from './BrandMarks';
 import { cn } from '../utils/cn';
 
 export function MarketView() {
@@ -138,10 +138,6 @@ export function MarketView() {
     setQuery('');
     setMarketTab(tab);
     setMobileNavOpen(false);
-  }
-
-  function handleToggleLanguage() {
-    void i18n.changeLanguage(isRtl ? 'en' : 'ar');
   }
 
   function handleAddMcpDrafts(drafts: CustomMcpDraft[]) {
@@ -342,13 +338,6 @@ export function MarketView() {
               </span>
             </button>
 
-            <button
-              type="button"
-              onClick={handleToggleLanguage}
-              className="inline-flex h-6 shrink-0 items-center rounded-md border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2 text-[11px] font-medium text-[var(--ink-secondary)] transition hover:text-[var(--ink-primary)]"
-            >
-              {t('marketModule.common.switchLang')}
-            </button>
           </div>
 
           {/* Primary nav items */}
@@ -449,13 +438,6 @@ export function MarketView() {
           >
             <Menu className="h-4 w-4" />
             <span>{t('marketModule.breadcrumb')}</span>
-          </button>
-          <button
-            type="button"
-            onClick={handleToggleLanguage}
-            className="rounded-md border border-[var(--border-hairline)] px-2 py-0.5 text-[11px] font-medium text-[var(--ink-secondary)]"
-          >
-            {t('marketModule.common.switchLang')}
           </button>
         </div>
 
@@ -708,7 +690,7 @@ export function MarketView() {
                           className={cn(
                             'flex flex-col justify-between rounded-2xl border bg-[var(--surface-card)] p-5 transition-colors',
                             isHighlighted
-                              ? 'border-[#FF6700] ring-2 ring-[#FF6700]/20'
+                              ? 'border-[var(--theme-accent)] ring-2 ring-[var(--theme-accent)]/20'
                               : 'border-[var(--border-hairline)] hover:border-[var(--border-strong)]'
                           )}
                         >
@@ -760,7 +742,7 @@ export function MarketView() {
                                 onClick={() =>
                                   openLibraryDrive(approved ? 'drive-all' : 'drive-channels')
                                 }
-                                className="text-[12px] font-medium text-[#FF6700] hover:underline"
+                                className="text-[12px] font-medium text-[var(--theme-accent)] hover:underline"
                               >
                                 {t('marketModule.connected.openInDrive')}
                               </button>
@@ -1017,7 +999,7 @@ export function MarketView() {
                             <button
                               type="button"
                               onClick={() => useSkillInComposer(skill)}
-                              className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[12.5px] font-medium text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[#FF6700]"
+                              className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[12.5px] font-medium text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--theme-accent)]"
                             >
                               <span>{t('skillsModule.trySkill')}</span>
                               <ArrowUpLeft className="h-3.5 w-3.5 rtl:rotate-0 ltr:rotate-90" />
@@ -1031,7 +1013,7 @@ export function MarketView() {
                               className={cn(
                                 'inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full p-0.5 transition-colors duration-150',
                                 skill.enabled
-                                  ? 'justify-end bg-[#FF6700]'
+                                  ? 'justify-end bg-[var(--theme-accent)]'
                                   : 'justify-start bg-[var(--border-strong)]'
                               )}
                             >
@@ -1106,7 +1088,7 @@ export function MarketView() {
                   {featuredAgent && agentFilter === 'all' && !query.trim() && (
                     <section className="mt-6 flex flex-col justify-between gap-5 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)] p-6 sm:flex-row sm:items-center">
                       <div className="flex items-start gap-4">
-                        <AxozLogo color={featuredAgent.color} size="md" animated className="h-14 w-14" />
+                        <ZinokLogo color={featuredAgent.color} size="md" animated className="h-14 w-14" />
                         <div>
                           <div className="text-[12px] text-[var(--ink-muted)]">
                             {t('marketModule.agents.featured')} · {featuredAgent.category} ·{' '}
@@ -1166,7 +1148,7 @@ export function MarketView() {
                           >
                             <div>
                               <div className="flex items-center gap-3">
-                                <AxozLogo color={agent.color} size="md" animated />
+                                <ZinokLogo color={agent.color} size="md" animated />
                                 <div>
                                   <h3 className="font-display text-[15px] font-semibold text-[var(--ink-primary)]">
                                     {agent.name}
@@ -1481,7 +1463,7 @@ export function MarketView() {
                               className={cn(
                                 'inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full p-0.5 transition-colors duration-150',
                                 srv.enabled
-                                  ? 'justify-end bg-[#FF6700]'
+                                  ? 'justify-end bg-[var(--theme-accent)]'
                                   : 'justify-start bg-[var(--border-strong)]'
                               )}
                             >
@@ -1624,7 +1606,7 @@ export function MarketView() {
                                 onClick={() =>
                                   openLibraryDrive(approved ? 'drive-all' : 'drive-channels')
                                 }
-                                className="inline-flex h-8 items-center rounded-lg border border-[var(--border-hairline)] px-3 text-[12.5px] font-medium text-[#FF6700] hover:bg-[var(--surface-hover)]"
+                                className="inline-flex h-8 items-center rounded-lg border border-[var(--border-hairline)] px-3 text-[12.5px] font-medium text-[var(--theme-accent)] hover:bg-[var(--surface-hover)]"
                               >
                                 {t('marketModule.connected.openInDrive')}
                               </button>

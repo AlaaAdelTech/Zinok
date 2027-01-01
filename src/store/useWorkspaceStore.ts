@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
+import { createJSONStorage, persist } from 'zustand/middleware';
 import {
   DEFAULT_AGENTS,
   DEFAULT_FOLDERS,
@@ -120,6 +120,13 @@ import type {
   AuthSessionUser,
 } from '../features/auth/types';
 import { signOutFromFirebase, type GoogleUserProfile } from '../lib/firebase';
+import {
+  adoptGuestScopeForUser,
+  createScopedStorage,
+  ensurePersistScope,
+  GUEST_SCOPE,
+  userScope,
+} from './persistScope';
 import { createInitialSettingsExtendedState } from '../features/settings/catalogData';
 import { normalizeSettingsExtended } from '../features/settings/settingsLogic';
 import type { SettingsExtendedState, SettingsTab } from '../features/settings/types';
@@ -141,7 +148,12 @@ interface WorkspaceState {
   composerDraft: string;
   composerAttachments: ChatAttachment[];
   agentsCollapsed: boolean;
-  isGenerating: boolean;
+  /**
+   * Conversations with an in-flight reply. Per-conversation rather than a single global flag:
+   * a global boolean made the "preparing response" state appear in whichever thread happened
+   * to be open when the timer fired.
+   */
+  generatingConversationIds: string[];
 
   agents: Agent[];
   conversations: Conversation[];
@@ -239,7 +251,7 @@ interface WorkspaceState {
   addAttachment: (attachment: ChatAttachment) => void;
   removeAttachment: (id: string) => void;
   toggleAgentsCollapsed: () => void;
-  sendMessage: (customPrompt?: string) => void;
+  sendMessage: (customPrompt?: string, agentIdOverride?: string) => void;
   regenerateLastReply: () => void;
 
   createAgent: (agent: Omit<Agent, 'id'>) => void;
@@ -435,66 +447,109 @@ const DEFAULT_SETTINGS: AppSettings = {
 
 let replyTimer: ReturnType<typeof setTimeout> | null = null;
 
+/**
+ * Default value of every persisted/UI field.
+ * Extracted so sign-out can restore a pristine workspace in one call instead of relying on
+ * `persist`'s merge, which keeps the previous in-memory value when a blob is absent.
+ */
+function createInitialWorkspaceState() {
+  return {
+    activeView: 'home' as NavView,
+    activeProjectId: null,
+    projectsIndexOpen: false,
+    projects: [],
+    activeAgentId: DEFAULT_AGENTS[0].id,
+    activeConversationId: null,
+    selectedModelId: DEFAULT_MODELS[0].id,
+    reasoningEffort: 'high' as ReasoningEffort,
+    selectedTargetId: 'local' as ExecutionTarget['id'],
+    selectedFolderId: null,
+    composerDraft: '',
+    composerAttachments: [],
+    agentsCollapsed: false,
+    generatingConversationIds: [] as string[],
+
+    agents: DEFAULT_AGENTS,
+    conversations: [],
+    folders: DEFAULT_FOLDERS,
+    tasks: DEFAULT_TASKS,
+    library: DEFAULT_LIBRARY,
+    skills: DEFAULT_SKILLS,
+    memories: [],
+    processedMemoryConversationIds: [],
+    sidebarLayout: cloneDefaultSidebarLayout(),
+    homeLayout: cloneDefaultHomeLayout(),
+    installedMarketIds: [],
+    settings: DEFAULT_SETTINGS,
+    ...createInitialTasksModuleState(),
+    ...createInitialLibraryModuleState(),
+    installedAppIds: [],
+    installedMcpServers: [],
+    marketTab: 'apps' as const,
+    highlightedIntegrationId: null,
+    libraryLaunchTarget: null,
+
+    onboardingCompleted: false,
+    preferredLanguage: 'auto' as const,
+    themeMode: 'light' as const,
+    telemetryOptIn: false,
+    userInterests: [],
+    activeSettingsTab: 'profile' as const,
+    settingsExtended: createInitialSettingsExtendedState(),
+
+    authUser: null,
+    authAccounts: [],
+    isAuthOpen: false,
+
+    isAddAgentOpen: false,
+    isSearchOpen: false,
+    isSettingsOpen: false,
+    isHelpOpen: false,
+    helpCenterTab: 'docs' as const,
+    isCustomizeSidebarOpen: false,
+    isCustomizeHomeOpen: false,
+    isMobileSidebarOpen: false,
+    isTaskAgentDrawerOpen: false,
+    toastMessage: null as string | null,
+  };
+}
+
+/**
+ * Points persistence at `userId`'s scope and reloads that user's workspace.
+ *
+ * Must be awaited before the caller writes any state: the first `set` after a scope switch
+ * persists into the new scope, so writing first would copy the previous user's data across.
+ * A hoisted declaration on purpose — it reads `useWorkspaceStore`, which is initialised after
+ * the store factory below.
+ */
+async function enterUserScope(userId: string): Promise<void> {
+  adoptGuestScopeForUser(userId);
+  const changed = ensurePersistScope(userScope(userId));
+  if (!changed) return;
+  await useWorkspaceStore.persist.rehydrate();
+}
+
+/**
+ * Drops the in-memory workspace back to defaults and points persistence at the guest scope.
+ * `persist`'s merge keeps the previous in-memory value when a blob is absent, so the reset has
+ * to be explicit — otherwise the signed-out user's agents and conversations stay on screen.
+ */
+function leaveUserScope(): void {
+  ensurePersistScope(GUEST_SCOPE);
+  useWorkspaceStore.setState(createInitialWorkspaceState());
+  // Loaded lazily: the inbox store imports the workspace store's scope helpers, and a static
+  // import here would make the dependency cycle. It is a no-op when the module is not loaded.
+  void import('../features/inbox/useInboxStore')
+    .then((module) => module.resetInboxPersistenceToGuest())
+    .catch(() => {
+      // The inbox module is optional for sign-out; nothing to recover if it cannot load.
+    });
+}
+
 export const useWorkspaceStore = create<WorkspaceState>()(
   persist(
     (set, get) => ({
-      activeView: 'home',
-      activeProjectId: null,
-      projectsIndexOpen: false,
-      projects: [],
-      activeAgentId: DEFAULT_AGENTS[0].id,
-      activeConversationId: null,
-      selectedModelId: DEFAULT_MODELS[0].id,
-      reasoningEffort: 'high',
-      selectedTargetId: 'local',
-      selectedFolderId: null,
-      composerDraft: '',
-      composerAttachments: [],
-      agentsCollapsed: false,
-      isGenerating: false,
-
-      agents: DEFAULT_AGENTS,
-      conversations: [],
-      folders: DEFAULT_FOLDERS,
-      tasks: DEFAULT_TASKS,
-      library: DEFAULT_LIBRARY,
-      skills: DEFAULT_SKILLS,
-      memories: [],
-      processedMemoryConversationIds: [],
-      sidebarLayout: cloneDefaultSidebarLayout(),
-      homeLayout: cloneDefaultHomeLayout(),
-      installedMarketIds: [],
-      settings: DEFAULT_SETTINGS,
-      ...createInitialTasksModuleState(),
-      ...createInitialLibraryModuleState(),
-      installedAppIds: [],
-      installedMcpServers: [],
-      marketTab: 'apps',
-      highlightedIntegrationId: null,
-      libraryLaunchTarget: null,
-
-      onboardingCompleted: false,
-      preferredLanguage: 'auto',
-      themeMode: 'light',
-      telemetryOptIn: false,
-      userInterests: [],
-      activeSettingsTab: 'profile',
-      settingsExtended: createInitialSettingsExtendedState(),
-
-      authUser: null,
-      authAccounts: [],
-      isAuthOpen: false,
-
-      isAddAgentOpen: false,
-      isSearchOpen: false,
-      isSettingsOpen: false,
-      isHelpOpen: false,
-      helpCenterTab: 'docs',
-      isCustomizeSidebarOpen: false,
-      isCustomizeHomeOpen: false,
-      isMobileSidebarOpen: false,
-      isTaskAgentDrawerOpen: false,
-      toastMessage: null,
+      ...createInitialWorkspaceState(),
 
       setActiveView: (view) =>
         set({
@@ -670,7 +725,7 @@ export const useWorkspaceStore = create<WorkspaceState>()(
         const project: WorkspaceProject = {
           id,
           name,
-          slug: draft.slug.trim() || createProjectSlug(name, state.projects),
+          slug: createProjectSlug(draft.slug.trim() || name, state.projects),
           identifier: draft.identifier.trim().toUpperCase() || createProjectIdentifier(name),
           description: '',
           logoColor: draft.logoColor,
@@ -702,7 +757,19 @@ export const useWorkspaceStore = create<WorkspaceState>()(
         set((state) => ({
           projects: state.projects.map((project) =>
             project.id === projectId
-              ? { ...project, ...partial, updatedAt: new Date().toISOString() }
+              ? {
+                  ...project,
+                  ...partial,
+                  ...(partial.slug !== undefined
+                    ? {
+                        slug: createProjectSlug(
+                          partial.slug,
+                          state.projects.filter((item) => item.id !== projectId)
+                        ),
+                      }
+                    : {}),
+                  updatedAt: new Date().toISOString(),
+                }
               : project
           ),
         })),
@@ -746,14 +813,22 @@ export const useWorkspaceStore = create<WorkspaceState>()(
 
       toggleAgentsCollapsed: () => set((state) => ({ agentsCollapsed: !state.agentsCollapsed })),
 
-      sendMessage: (customPrompt) => {
+      sendMessage: (customPrompt, agentIdOverride) => {
         const state = get();
         const prompt = (customPrompt ?? state.composerDraft).trim();
-        if (!prompt || state.isGenerating) return;
+        if (!prompt) return;
+        if (
+          state.activeConversationId &&
+          state.generatingConversationIds.includes(state.activeConversationId)
+        ) {
+          return;
+        }
 
         const now = new Date().toISOString();
         const projectAgentId = state.projects.find((project) => project.id === state.activeProjectId)?.mainAgentId;
-        const agent = state.agents.find((a) => a.id === (projectAgentId ?? state.activeAgentId)) ?? state.agents[0];
+        const agent =
+          state.agents.find((a) => a.id === (agentIdOverride ?? projectAgentId ?? state.activeAgentId)) ??
+          state.agents[0];
         const model =
           DEFAULT_MODELS.find((m) => m.id === state.selectedModelId) ?? DEFAULT_MODELS[0];
         const folder = state.folders.find((f) => f.id === state.selectedFolderId) ?? null;
@@ -811,7 +886,10 @@ export const useWorkspaceStore = create<WorkspaceState>()(
           conversations: nextConversations,
           composerDraft: '',
           composerAttachments: [],
-          isGenerating: true,
+          generatingConversationIds: [
+            ...state.generatingConversationIds.filter((id) => id !== convId),
+            convId,
+          ],
         });
 
         if (replyTimer) clearTimeout(replyTimer);
@@ -826,7 +904,9 @@ export const useWorkspaceStore = create<WorkspaceState>()(
             activeSkills,
           });
           set((curr) => ({
-            isGenerating: false,
+            generatingConversationIds: curr.generatingConversationIds.filter(
+              (id) => id !== targetConvId
+            ),
             conversations: curr.conversations.map((c) =>
               c.id === targetConvId
                 ? {
@@ -853,7 +933,7 @@ export const useWorkspaceStore = create<WorkspaceState>()(
       regenerateLastReply: () => {
         const state = get();
         const conv = state.conversations.find((c) => c.id === state.activeConversationId);
-        if (!conv || state.isGenerating) return;
+        if (!conv || state.generatingConversationIds.includes(conv.id)) return;
         const lastUser = [...conv.messages].reverse().find((m) => m.role === 'user');
         if (!lastUser) return;
 
@@ -870,7 +950,10 @@ export const useWorkspaceStore = create<WorkspaceState>()(
             : conv.messages;
 
         set({
-          isGenerating: true,
+          generatingConversationIds: [
+            ...state.generatingConversationIds.filter((id) => id !== conv.id),
+            conv.id,
+          ],
           conversations: state.conversations.map((c) =>
             c.id === conv.id ? { ...c, messages: trimmedMessages } : c
           ),
@@ -887,7 +970,9 @@ export const useWorkspaceStore = create<WorkspaceState>()(
             activeSkills,
           });
           set((curr) => ({
-            isGenerating: false,
+            generatingConversationIds: curr.generatingConversationIds.filter(
+              (id) => id !== conv.id
+            ),
             conversations: curr.conversations.map((c) =>
               c.id === conv.id
                 ? {
@@ -2218,6 +2303,8 @@ export const useWorkspaceStore = create<WorkspaceState>()(
           provider: 'local',
         };
 
+        await enterUserScope(account.id);
+
         set((state) => ({
           authAccounts: [...state.authAccounts, account],
           authUser: sessionUser,
@@ -2254,6 +2341,8 @@ export const useWorkspaceStore = create<WorkspaceState>()(
           signedInAt: new Date().toISOString(),
           provider: 'local',
         };
+
+        await enterUserScope(account.id);
 
         set((state) => ({
           authUser: sessionUser,
@@ -2300,28 +2389,34 @@ export const useWorkspaceStore = create<WorkspaceState>()(
           photoURL: user.photoURL,
         };
 
-        set((state) => ({
-          authUser: sessionUser,
-          ...(options?.silent
-            ? {}
-            : {
-                isAuthOpen: false,
-                onboardingCompleted: true,
-                activeView: 'home' as const,
-                toastMessage:
-                  locale === 'ar'
-                    ? `أهلاً بك، ${displayName}! تم تسجيل الدخول بحساب Google.`
-                    : `Welcome, ${displayName}! Signed in with Google.`,
-              }),
-          settings: {
-            ...state.settings,
-            displayName,
-          },
-        }));
+        const applySignedIn = () =>
+          set((state) => ({
+            authUser: sessionUser,
+            ...(options?.silent
+              ? {}
+              : {
+                  isAuthOpen: false,
+                  onboardingCompleted: true,
+                  activeView: 'home' as const,
+                  toastMessage:
+                    locale === 'ar'
+                      ? `أهلاً بك، ${displayName}! تم تسجيل الدخول بحساب Google.`
+                      : `Welcome, ${displayName}! Signed in with Google.`,
+                }),
+            settings: {
+              ...state.settings,
+              displayName,
+            },
+          }));
+
+        // Switching scope is async (it rehydrates the user's workspace), so the session is
+        // applied after it lands; on failure we still record the session to avoid a dead UI.
+        void enterUserScope(user.uid).then(applySignedIn, applySignedIn);
       },
 
       signOut: (locale = 'ar') => {
         void signOutFromFirebase().catch(() => {});
+        leaveUserScope();
         set({
           authUser: null,
           isSettingsOpen: false,
@@ -2398,7 +2493,15 @@ export const useWorkspaceStore = create<WorkspaceState>()(
       },
     }),
     {
-      name: 'axoz-workspace-v1',
+      name: 'zinok-workspace-v1',
+      // Per-user namespacing: see src/store/persistScope.ts.
+      // `authAccounts` / `authUser` are device records and stay outside the user scope.
+      storage: createJSONStorage(() =>
+        createScopedStorage({
+          baseName: 'zinok-workspace-v1',
+          deviceFields: ['authAccounts', 'authUser'],
+        })
+      ),
       merge: (persistedState, currentState) => {
         const persisted = (persistedState as Partial<WorkspaceState>) ?? {};
         const tasksModule = normalizeTasksModuleState(
@@ -2577,3 +2680,17 @@ export const useWorkspaceStore = create<WorkspaceState>()(
     }
   )
 );
+
+/**
+ * True while the *currently open* conversation is waiting for a reply.
+ * Replaces the previous global `isGenerating` flag, which leaked the "preparing response"
+ * state into whichever conversation happened to be active.
+ */
+export function useIsGenerating(): boolean {
+  return useWorkspaceStore((state) =>
+    state.activeConversationId
+      ? state.generatingConversationIds.includes(state.activeConversationId)
+      : false
+  );
+}
+

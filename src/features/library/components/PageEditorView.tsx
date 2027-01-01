@@ -45,7 +45,7 @@ import {
 import { DEFAULT_MODELS } from '../../../data/seedData';
 import type { Agent } from '../../../types/workspace';
 import { cn } from '../../../utils/cn';
-import { AxozLogo, ModelGlyph } from '../../../components/BrandMarks';
+import { ZinokLogo, ModelGlyph } from '../../../components/BrandMarks';
 import {
   applySlashSnippetAtCursor,
   detectSlashTrigger,
@@ -532,7 +532,7 @@ export function PageEditorView({
                     <button
                       type="button"
                       onClick={copyShareLink}
-                      className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#FF6700] px-3 text-[12px] font-medium text-white transition hover:bg-[#e85d00]"
+                      className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--theme-accent)] px-3 text-[12px] font-medium text-white transition hover:bg-[var(--theme-accent-hover)]"
                     >
                       <Link2 className="h-3.5 w-3.5" />
                       <span>{t('libraryModule.editor.copyLink')}</span>
@@ -569,7 +569,7 @@ export function PageEditorView({
                     <span
                       className={cn(
                         'relative inline-flex h-5 w-9 shrink-0 rounded-full transition-colors',
-                        doc.fullWidth ? 'bg-[#FF6700]' : 'bg-[var(--border-strong)]'
+                        doc.fullWidth ? 'bg-[var(--theme-accent)]' : 'bg-[var(--border-strong)]'
                       )}
                     >
                       <span
@@ -714,7 +714,7 @@ export function PageEditorView({
               )}
             </div>
 
-            {/* Ask Axoz AI / Page agent toggle button with tooltip */}
+            {/* Ask Zinok AI / Page agent toggle button with tooltip */}
             <div
               className="relative"
               onMouseEnter={() => setAskTooltipOpen(true)}
@@ -728,7 +728,7 @@ export function PageEditorView({
                 className={cn(
                   'inline-flex h-8 w-8 items-center justify-center rounded-lg transition',
                   drawerOpen
-                    ? 'bg-[#FF6700]/12 text-[#FF6700]'
+                    ? 'bg-[var(--theme-accent)]/12 text-[var(--theme-accent)]'
                     : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
                 )}
               >
@@ -873,7 +873,7 @@ export function PageEditorView({
                           <Icon
                             className={cn(
                               'h-4 w-4 shrink-0',
-                              item.aiAction ? 'text-[#FF6700]' : 'text-[var(--ink-secondary)]'
+                              item.aiAction ? 'text-[var(--theme-accent)]' : 'text-[var(--ink-secondary)]'
                             )}
                             strokeWidth={1.75}
                           />
@@ -941,7 +941,7 @@ export function PageEditorView({
                 {!activeTopic || activeTopic.messages.length === 0 ? (
                   <div className="flex min-h-full flex-col justify-end gap-4 pb-2">
                     <div className="flex flex-col items-start gap-2">
-                      <AxozLogo color={selectedAgent?.color ?? '#FF6700'} size="md" />
+                      <ZinokLogo color={selectedAgent?.color ?? 'var(--theme-accent)'} size="md" />
                       <h3 className="font-display text-[19px] font-bold text-[var(--ink-primary)]">
                         {t('libraryModule.pageAgent.title')}
                       </h3>
@@ -996,7 +996,7 @@ export function PageEditorView({
                             }}
                             className="mt-2.5 inline-flex h-7 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-[11.5px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                           >
-                            <FileText className="h-3 w-3 text-[#FF6700]" />
+                            <FileText className="h-3 w-3 text-[var(--theme-accent)]" />
                             <span>{t('libraryModule.pageAgent.applyToPage')}</span>
                           </button>
                         )}
@@ -1059,7 +1059,7 @@ export function PageEditorView({
                           aria-label={selectedAgent?.name}
                           className="inline-flex h-7 items-center gap-1 rounded-lg px-1.5 hover:bg-[var(--surface-hover)]"
                         >
-                          <AxozLogo color={selectedAgent?.color ?? '#FF6700'} size="xs" />
+                          <ZinokLogo color={selectedAgent?.color ?? 'var(--theme-accent)'} size="xs" />
                         </button>
                         {agentPickerOpen && (
                           <div className="popover-surface absolute bottom-full start-0 z-50 mb-1.5 w-44 rounded-xl p-1">
@@ -1073,7 +1073,7 @@ export function PageEditorView({
                                 }}
                                 className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-[12px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                               >
-                                <AxozLogo color={ag.color} size="xs" />
+                                <ZinokLogo color={ag.color} size="xs" />
                                 <span className="truncate">{ag.name}</span>
                               </button>
                             ))}
@@ -1134,7 +1134,7 @@ export function PageEditorView({
                         onClick={() => handleSendAgent()}
                         disabled={!agentPrompt.trim()}
                         aria-label="Send"
-                        className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#FF6700] text-white transition hover:bg-[#e85d00] disabled:opacity-45"
+                        className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--theme-accent)] text-white transition hover:bg-[var(--theme-accent-hover)] disabled:opacity-45"
                       >
                         <Send className="h-3.5 w-3.5" />
                       </button>

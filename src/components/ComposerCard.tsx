@@ -17,7 +17,7 @@ import {
   Heading2,
 } from 'lucide-react';
 import { DEFAULT_MODELS } from '../data/seedData';
-import { useWorkspaceStore } from '../store/useWorkspaceStore';
+import { useWorkspaceStore, useIsGenerating } from '../store/useWorkspaceStore';
 import { resolveEffectiveLocale } from '../features/onboarding/onboardingLogic';
 import { createId } from '../utils/workspaceLogic';
 import { ModelGlyph } from './BrandMarks';
@@ -33,9 +33,10 @@ type OpenMenu = 'attach' | 'model' | null;
 /**
  * Central Home Composer Card:
  * prompt input, + context menu (Upload file or image, Goal, Formatting tool),
- * model & reasoning effort picker, Axoz orange send button, and New quick-model strip.
+ * model & reasoning effort picker, Zinok orange send button, and New quick-model strip.
  */
 export function ComposerCard({ compact = false }: { compact?: boolean }) {
+  const isGenerating = useIsGenerating();
   const {
     composerDraft,
     composerAttachments,
@@ -43,7 +44,6 @@ export function ComposerCard({ compact = false }: { compact?: boolean }) {
     reasoningEffort,
     settings,
     preferredLanguage,
-    isGenerating,
     setComposerDraft,
     addAttachment,
     removeAttachment,
@@ -155,7 +155,7 @@ export function ComposerCard({ compact = false }: { compact?: boolean }) {
         {(composerAttachments.length > 0 || goalMode) && (
           <div className="flex flex-wrap items-center gap-2 border-b border-[var(--border-hairline)] px-4 pt-3 pb-2">
             {goalMode && (
-              <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#FF6700]/10 px-2.5 py-1 text-[12px] font-medium text-[#FF6700]">
+              <span className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--theme-accent)]/10 px-2.5 py-1 text-[12px] font-medium text-[var(--theme-accent)]">
                 <Target className="h-3.5 w-3.5" />
                 <span>{isAr ? 'وضع الهدف' : 'Goal mode'}</span>
                 <button
@@ -294,7 +294,7 @@ export function ComposerCard({ compact = false }: { compact?: boolean }) {
                 aria-expanded={openMenu === 'attach'}
                 aria-haspopup="menu"
                 className={cn(
-                  'inline-flex h-8 w-8 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40',
+                  'inline-flex h-8 w-8 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
                   openMenu === 'attach'
                     ? 'bg-[var(--surface-active)] text-[var(--ink-primary)]'
                     : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -343,7 +343,7 @@ export function ComposerCard({ compact = false }: { compact?: boolean }) {
                         <Target className="h-4 w-4 shrink-0 text-[var(--ink-secondary)]" strokeWidth={1.75} />
                         <span>{isAr ? 'هدف' : 'Goal'}</span>
                       </span>
-                      {goalMode && <Check className="h-3.5 w-3.5 text-[#FF6700]" />}
+                      {goalMode && <Check className="h-3.5 w-3.5 text-[var(--theme-accent)]" />}
                     </button>
 
                     <button
@@ -361,7 +361,7 @@ export function ComposerCard({ compact = false }: { compact?: boolean }) {
                         aria-hidden="true"
                         className={cn(
                           'relative inline-flex h-[18px] w-[32px] shrink-0 items-center rounded-full transition-colors',
-                          formattingOpen ? 'bg-[#FF6700]' : 'bg-[var(--border-strong)]/60'
+                          formattingOpen ? 'bg-[var(--theme-accent)]' : 'bg-[var(--border-strong)]/60'
                         )}
                       >
                         <span
@@ -399,7 +399,7 @@ export function ComposerCard({ compact = false }: { compact?: boolean }) {
                     : `Select model, current ${selectedModelShort} ${activeEffort.en}`
                 }
                 className={cn(
-                  'inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-[12.5px] text-[var(--ink-primary)] transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40',
+                  'inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-[12.5px] text-[var(--ink-primary)] transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
                   openMenu === 'model'
                     ? 'bg-[var(--surface-active)]'
                     : 'hover:bg-[var(--surface-hover)]'
@@ -434,16 +434,16 @@ export function ComposerCard({ compact = false }: { compact?: boolean }) {
               </AnimatePresence>
             </div>
 
-            {/* (6) Orange Circular Send Button (Axoz identity) */}
+            {/* (6) Orange Circular Send Button (Zinok identity) */}
             <button
               type="button"
               onClick={handleSubmit}
               disabled={isGenerating}
               aria-label={isAr ? 'إرسال الرسالة' : 'Send message'}
               className={cn(
-                'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#FF6700] text-white transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/50 focus-visible:ring-offset-2',
+                'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--theme-accent)] text-white transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/50 focus-visible:ring-offset-2',
                 composerDraft.trim() && !isGenerating
-                  ? 'shadow-[0_2px_8px_rgba(255,103,0,0.3)] hover:scale-[1.04] hover:bg-[#e85d00] active:scale-[0.96]'
+                  ? 'shadow-[0_2px_8px_rgba(255,103,0,0.3)] hover:scale-[1.04] hover:bg-[var(--theme-accent-hover)] active:scale-[0.96]'
                   : 'opacity-90 hover:opacity-100'
               )}
             >
@@ -481,7 +481,7 @@ export function ComposerCard({ compact = false }: { compact?: boolean }) {
                       textareaRef.current?.focus();
                     }}
                     className={cn(
-                      'inline-flex items-center gap-1.5 rounded-md px-1 py-0.5 text-[12px] whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6700]/40',
+                      'inline-flex items-center gap-1.5 rounded-md px-1 py-0.5 text-[12px] whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
                       isSelected
                         ? 'font-semibold text-[var(--ink-primary)]'
                         : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'

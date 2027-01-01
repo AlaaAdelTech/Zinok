@@ -14,9 +14,9 @@ import {
   RefreshCw,
   Trash2,
 } from 'lucide-react';
-import { useWorkspaceStore } from '../store/useWorkspaceStore';
+import { useWorkspaceStore, useIsGenerating } from '../store/useWorkspaceStore';
 import { resolveEffectiveLocale } from '../features/onboarding/onboardingLogic';
-import { AxozLogo } from './BrandMarks';
+import { ZinokLogo } from './BrandMarks';
 import { MarkdownMessage } from './MarkdownMessage';
 import { cn } from '../utils/cn';
 import {
@@ -44,6 +44,7 @@ import type {
 } from '../features/agents/types';
 
 export function AgentView() {
+  const isGenerating = useIsGenerating();
   const {
     agents,
     activeAgentId,
@@ -53,7 +54,6 @@ export function AgentView() {
     reasoningEffort,
     composerDraft,
     composerAttachments,
-    isGenerating,
     settings,
     preferredLanguage,
     tasks,
@@ -368,7 +368,7 @@ export function AgentView() {
                   onChange={(e) => setRenameDraft(e.target.value)}
                   onBlur={commitTopicRename}
                   aria-label={isAr ? 'تسمية الموضوع' : 'Rename topic'}
-                  className="h-7 rounded-md border border-[var(--border-strong)] bg-[var(--surface-card)] px-2 text-[13.5px] font-semibold text-[var(--ink-primary)] focus:outline-none focus:ring-2 focus:ring-[#FF6700]/30"
+                  className="h-7 rounded-md border border-[var(--border-strong)] bg-[var(--surface-card)] px-2 text-[13.5px] font-semibold text-[var(--ink-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--theme-accent)]/30"
                 />
               </form>
             ) : (
@@ -492,7 +492,7 @@ export function AgentView() {
                       transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
                       className="space-y-3"
                     >
-                      <AxozLogo color={activeAgent.color} size="md" animated className="h-12 w-12" />
+                      <ZinokLogo color={activeAgent.color} size="md" animated className="h-12 w-12" />
                       <h2 className="font-display text-[22px] font-bold tracking-[-0.015em] text-[var(--ink-primary)] sm:text-[24px]">
                         {activeAgent.name}
                       </h2>
@@ -521,7 +521,7 @@ export function AgentView() {
                             className={isUser ? 'flex justify-start' : 'flex items-start gap-3'}
                           >
                             {!isUser && (
-                              <AxozLogo color={activeAgent.color} size="sm" className="mt-0.5" />
+                              <ZinokLogo color={activeAgent.color} size="sm" className="mt-0.5" />
                             )}
 
                             <div
@@ -585,7 +585,7 @@ export function AgentView() {
 
                     {isGenerating && (
                       <div className="flex items-center gap-3 text-[13px] text-[var(--ink-muted)]">
-                        <AxozLogo color={activeAgent.color} size="sm" animated />
+                        <ZinokLogo color={activeAgent.color} size="sm" animated />
                         <span>{isAr ? 'جارٍ إعداد الإجابة...' : 'Preparing response...'}</span>
                       </div>
                     )}
@@ -728,7 +728,7 @@ export function AgentView() {
                       className={cn(
                         'inline-flex h-7 shrink-0 items-center rounded-lg px-2.5 text-[12px] font-medium transition-colors',
                         skill.enabled
-                          ? 'bg-[#FF6700]/12 text-[#FF6700]'
+                          ? 'bg-[var(--theme-accent)]/12 text-[var(--theme-accent)]'
                           : 'bg-[var(--surface-active)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                       )}
                     >
