@@ -5,7 +5,7 @@
  * AI agent attribution badge showing "إجنت" + agent name + responsible employee name.
  */
 
-import { useEffect, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import {
   Bot,
   Globe,
@@ -13,9 +13,7 @@ import {
   Mail,
   MessageCircle,
   Send,
-  X,
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '../../../utils/cn';
 import { useWorkspaceStore } from '../../../store/useWorkspaceStore';
 import { resolveEffectiveLocale } from '../../onboarding/onboardingLogic';
@@ -24,8 +22,8 @@ import {
   getChannelMeta,
 } from '../inboxLogic';
 import type { ConversationStatus, InboxChannelId } from '../types';
-import { DURATION } from '../../../lib/motion';
 import { Avatar } from '../../../shared/ui/Avatar';
+import { Modal } from '../../../shared/ui/Modal';
 
 export function ChannelIcon({
   channel,
@@ -151,6 +149,10 @@ export function AgentAttributionBadge({
   );
 }
 
+/**
+ * Inbox modal shell. Thin wrapper over the shared `<Modal>`; the inbox only adds the
+ * document direction, which follows the workspace locale rather than the browser.
+ */
 export function InboxModalShell({
   open,
   title,
@@ -166,73 +168,26 @@ export function InboxModalShell({
   maxWidth?: string;
   children: ReactNode;
 }) {
-  useEffect(() => {
-    if (!open) return;
-    function onKeyDown(e: KeyboardEvent) {
-      if (e.key === 'Escape') onClose();
-    }
-    document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
-  }, [open, onClose]);
-
-  const dir = useWorkspaceStore((state) =>
-    resolveEffectiveLocale(
-      state.preferredLanguage,
-      typeof navigator !== 'undefined' ? navigator.language : 'ar'
-    )
-  ) === 'ar' ? 'rtl' : 'ltr';
+  const dir =
+    useWorkspaceStore((state) =>
+      resolveEffectiveLocale(
+        state.preferredLanguage,
+        typeof navigator !== 'undefined' ? navigator.language : 'ar'
+      )
+    ) === 'ar'
+      ? 'rtl'
+      : 'ltr';
 
   return (
-    <AnimatePresence>
-      {open && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
-          dir={dir}
-        >
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={onClose}
-            className="absolute inset-0 bg-black/30 backdrop-blur-[1px]"
-          />
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 8 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 8 }}
-            transition={{ duration: DURATION.base }}
-            role="dialog"
-            aria-modal="true"
-            aria-label={title}
-            className={cn(
-              'relative z-10 flex max-h-[90vh] w-full flex-col overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-2xl',
-              maxWidth
-            )}
-          >
-            <div className="flex items-start justify-between gap-3 border-b border-[var(--border-hairline)] px-5 py-4">
-              <div>
-                <h2 className="font-display text-xl font-bold text-[var(--ink-primary)]">
-                  {title}
-                </h2>
-                {description && (
-                  <p className="mt-1 text-sm leading-relaxed text-[var(--ink-muted)]">
-                    {description}
-                  </p>
-                )}
-              </div>
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="إغلاق"
-                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-            <div className="flex-1 overflow-y-auto px-5 py-4">{children}</div>
-          </motion.div>
-        </div>
-      )}
-    </AnimatePresence>
+    <Modal
+      open={open}
+      onClose={onClose}
+      title={title}
+      description={description}
+      maxWidth={maxWidth}
+      closeLabel="إغلاق"
+    >
+      <div dir={dir}>{children}</div>
+    </Modal>
   );
 }

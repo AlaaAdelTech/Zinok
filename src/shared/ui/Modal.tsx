@@ -18,6 +18,8 @@ export interface ModalProps {
   open: boolean;
   onClose: () => void;
   title: string;
+  /** Optional supporting line under the title. */
+  description?: string;
   /** Tailwind max-width class for the panel. */
   maxWidth?: string;
   /** Accessible label for the close button. */
@@ -29,6 +31,7 @@ export function Modal({
   open,
   onClose,
   title,
+  description,
   maxWidth = 'max-w-lg',
   closeLabel = 'إغلاق النافذة',
   children,
@@ -86,12 +89,19 @@ export function Modal({
             )}
           >
             <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-5 py-3.5">
-              <h2
-                id={titleId}
-                className="font-display text-xl font-semibold text-[var(--ink-primary)]"
-              >
-                {title}
-              </h2>
+              <div className="min-w-0">
+                <h2
+                  id={titleId}
+                  className="font-display text-xl font-semibold text-[var(--ink-primary)]"
+                >
+                  {title}
+                </h2>
+                {description && (
+                  <p className="mt-1 text-sm leading-relaxed text-[var(--ink-muted)]">
+                    {description}
+                  </p>
+                )}
+              </div>
               <button
                 type="button"
                 onClick={onClose}

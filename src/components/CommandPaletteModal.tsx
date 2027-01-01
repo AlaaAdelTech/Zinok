@@ -30,6 +30,7 @@ import {
   Check,
 } from 'lucide-react';
 import { useWorkspaceStore } from '../store/useWorkspaceStore';
+import { useFocusTrap } from '../shared/ui/useFocusTrap';
 import { resolveEffectiveLocale } from '../features/onboarding/onboardingLogic';
 import {
   buildPaletteItems,
@@ -120,6 +121,10 @@ export function CommandPaletteModal() {
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const dropdownContainerRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  // The palette is opened from anywhere with Cmd/Ctrl+K, so Tab must not escape it.
+  useFocusTrap(isSearchOpen, panelRef);
 
   useEffect(() => {
     if (isSearchOpen) {
@@ -409,11 +414,13 @@ export function CommandPaletteModal() {
 
           {/* Command Palette Card */}
           <motion.div
+            ref={panelRef}
+            tabIndex={-1}
             initial={{ opacity: 0, scale: 0.97, y: -6 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: -6 }}
             transition={{ duration: DURATION.base, ease: EASE.decelerate }}
-            className="popover-surface relative z-10 flex w-full max-w-[660px] flex-col overflow-hidden rounded-3xl"
+            className="popover-surface relative z-10 flex w-full max-w-[660px] flex-col overflow-hidden rounded-3xl outline-none"
           >
             {/* 1. Search Input Header */}
             <div className="flex items-center gap-2.5 border-b border-[var(--border-hairline)] px-4 py-3">

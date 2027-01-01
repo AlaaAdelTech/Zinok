@@ -4,8 +4,9 @@
  */
 
 import type { ReactNode } from 'react';
-import { Cloud, X } from 'lucide-react';
+import { Cloud } from 'lucide-react';
 import { cn } from '../../../utils/cn';
+import { Modal } from '../../../shared/ui/Modal';
 
 /**
  * RTL-safe pill toggle switch using flex alignment (`justify-end`/`justify-start`)
@@ -125,6 +126,11 @@ export function SettingsRow({
   );
 }
 
+/**
+ * Settings dialog. Thin wrapper over the shared `<Modal>` so every settings dialog gets the
+ * focus trap, Escape handling and body scroll lock for free. Before this it had none of the
+ * three — Escape did nothing and Tab walked out of the dialog.
+ */
 export function SettingsDialog({
   open,
   title,
@@ -140,37 +146,15 @@ export function SettingsDialog({
   maxWidth?: string;
   children: ReactNode;
 }) {
-  if (!open) return null;
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4 backdrop-blur-[1.5px]"
-      onClick={onClose}
-      role="presentation"
+    <Modal
+      open={open}
+      onClose={onClose}
+      title={title}
+      maxWidth={maxWidth}
+      closeLabel={isRtl ? 'إغلاق' : 'Close'}
     >
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label={title}
-        dir={isRtl ? 'rtl' : 'ltr'}
-        onClick={(e) => e.stopPropagation()}
-        className={cn(
-          'w-full rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-5 shadow-xl',
-          maxWidth
-        )}
-      >
-        <div className="mb-4 flex items-center justify-between gap-2">
-          <h3 className="text-xl font-semibold text-[var(--ink-primary)]">{title}</h3>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
-          >
-            <X className="h-4 w-4" />
-          </button>
-        </div>
-        {children}
-      </div>
-    </div>
+      <div dir={isRtl ? 'rtl' : 'ltr'}>{children}</div>
+    </Modal>
   );
 }

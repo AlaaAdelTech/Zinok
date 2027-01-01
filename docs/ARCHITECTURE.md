@@ -223,7 +223,7 @@ Notes:
 4. Finish the primitive layer: `Button`, `IconButton`, `Field`, `Popover`, `Tooltip`,
    `Skeleton`, `Toast`, `EmptyState`. `Modal`, `useFocusTrap`, `Avatar` and `AvatarGroup` are done.
 5. i18n cleanup: move inline Arabic literals into bundles so English mode is complete.
-7. Accessibility: migrate the remaining dialogs to the shared `Modal`. 26 components still
+7. Accessibility: migrate the remaining dialogs to the shared `Modal`. 21 components still
    declare `aria-modal="true"` on a hand-rolled shell with no focus trap.
 8. Self-host the three font families (remove the render-blocking Google Fonts request).
 9. Enforce a bundle budget in CI (entry chunk is now 1,522 kB / 458 kB gzip).
@@ -279,9 +279,19 @@ consumed by `src/lib/motion.ts` when the motion system lands (item 3 above).
 
 ### Primitives
 
-`src/shared/ui/` is the only home for new presentational primitives. It currently exports `Modal`
-and `useFocusTrap`; both are in use (`WorkspaceModals`). Components must not re-implement a
+`src/shared/ui/` is the only home for new presentational primitives. It exports `Modal`,
+`useFocusTrap`, `Avatar` and `AvatarGroup`; all are in use. Components must not re-implement a
 dialog, avatar or button variant locally.
+
+`Modal` owns: focus trap + focus restore, Escape, backdrop click, body scroll lock,
+`aria-labelledby` wired to the title, optional `description`, and the elevation-3 surface.
+`useFocusTrap` is also usable directly for dialogs whose layout does not fit `Modal`
+(`CommandPaletteModal` is anchored to the top of the viewport rather than centred).
+
+**Dialog migration status.** `SettingsDialog` (28 usages across 9 files) and
+`InboxModalShell` (13 usages) are now thin wrappers over `Modal`, so 41 dialog instances
+gained a focus trap, Escape handling and scroll lock that they previously lacked entirely.
+`CommandPaletteModal` received `useFocusTrap` directly. 21 hand-rolled dialogs remain.
 
 ### Avatars
 
