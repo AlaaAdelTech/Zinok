@@ -5,7 +5,7 @@
  * AI agent attribution badge showing "إجنت" + agent name + responsible employee name.
  */
 
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import {
   Bot,
   Globe,
@@ -25,6 +25,7 @@ import {
 } from '../inboxLogic';
 import type { ConversationStatus, InboxChannelId } from '../types';
 import { DURATION } from '../../../lib/motion';
+import { Avatar } from '../../../shared/ui/Avatar';
 
 export function ChannelIcon({
   channel,
@@ -82,74 +83,48 @@ export function StatusDotLabel({ status }: { status: ConversationStatus }) {
   );
 }
 
+/**
+ * Customer avatar. Thin wrapper over the shared `<Avatar>` primitive — it only adds the
+ * channel badge, which is inbox-specific.
+ */
 export function CustomerAvatar({
   name,
-  color = 'var(--theme-accent)',
+  color,
   size = 'md',
   avatarUrl,
   sourceChannel,
   showChannelBadge = false,
 }: {
   name: string;
+  /** Explicit brand colour. When omitted the tone is derived from the name. */
   color?: string;
   size?: 'xs' | 'sm' | 'md' | 'lg';
   avatarUrl?: string | null;
   sourceChannel?: InboxChannelId | null;
   showChannelBadge?: boolean;
 }) {
-  const [imgFailed, setImgFailed] = useState(false);
-
-  useEffect(() => {
-    setImgFailed(false);
-  }, [avatarUrl]);
-
-  const initial = (name.trim().charAt(0) || 'ع').toUpperCase();
-  const dims =
-    size === 'xs'
-      ? 'h-6 w-6 text-xs'
-      : size === 'sm'
-        ? 'h-8 w-8 text-sm'
-        : size === 'lg'
-          ? 'h-12 w-12 text-2xl'
-          : 'h-9 w-9 text-md';
-  const showImage = Boolean(avatarUrl && !imgFailed);
   const badgeTitle = sourceChannel
     ? `صورة مسحوبة تلقائياً من ${getChannelMeta(sourceChannel).labelAr}`
     : undefined;
 
   return (
-    <span className="relative inline-flex shrink-0" title={badgeTitle}>
-      {showImage ? (
-        <img
-          src={avatarUrl!}
-          alt={name}
-          onError={() => setImgFailed(true)}
-          className={cn(
-            'rounded-full object-cover shadow-sm ring-1 ring-[var(--border-hairline)]',
-            dims
-          )}
-        />
-      ) : (
-        <span
-          className={cn(
-            'inline-flex items-center justify-center rounded-full font-semibold text-white shadow-sm',
-            dims
-          )}
-          style={{ backgroundColor: color }}
-          aria-hidden="true"
-        >
-          {initial}
-        </span>
-      )}
-      {showChannelBadge && sourceChannel && size !== 'xs' && (
-        <span
-          className="absolute -bottom-0.5 -end-0.5 inline-flex h-4 w-4 items-center justify-center rounded-full bg-[var(--surface-card)] ring-1 ring-[var(--border-hairline)] shadow-sm"
-          aria-label={badgeTitle}
-        >
-          <ChannelIcon channel={sourceChannel} className="h-2.5 w-2.5" />
-        </span>
-      )}
-    </span>
+    <Avatar
+      name={name}
+      src={avatarUrl}
+      color={color}
+      size={size}
+      title={badgeTitle ?? name}
+      badge={
+        showChannelBadge && sourceChannel && size !== 'xs' ? (
+          <span
+            className="inline-flex h-4 w-4 items-center justify-center"
+            aria-label={badgeTitle}
+          >
+            <ChannelIcon channel={sourceChannel} className="h-2.5 w-2.5" />
+          </span>
+        ) : undefined
+      }
+    />
   );
 }
 

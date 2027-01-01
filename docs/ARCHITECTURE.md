@@ -220,10 +220,9 @@ Notes:
 2. Replace the seven `animate={{ height: 'auto' }}` transitions with `grid-template-rows`.
 3. Switch 47 files from `motion` to `m` + `LazyMotion` (the entry chunk still carries the full
    framer-motion feature set).
-4. Finish the primitive layer: `Avatar`, `AvatarGroup`, `Button`, `IconButton`, `Field`,
-   `Popover`, `Tooltip`, `Skeleton`, `Toast`, `EmptyState`. `Modal` + `useFocusTrap` are done.
-5. Unified `<Avatar>` primitive replacing the four current implementations.
-6. i18n cleanup: move inline Arabic literals into bundles so English mode is complete.
+4. Finish the primitive layer: `Button`, `IconButton`, `Field`, `Popover`, `Tooltip`,
+   `Skeleton`, `Toast`, `EmptyState`. `Modal`, `useFocusTrap`, `Avatar` and `AvatarGroup` are done.
+5. i18n cleanup: move inline Arabic literals into bundles so English mode is complete.
 7. Accessibility: migrate the remaining dialogs to the shared `Modal`. 26 components still
    declare `aria-modal="true"` on a hand-rolled shell with no focus trap.
 8. Self-host the three font families (remove the render-blocking Google Fonts request).
@@ -283,6 +282,27 @@ consumed by `src/lib/motion.ts` when the motion system lands (item 3 above).
 `src/shared/ui/` is the only home for new presentational primitives. It currently exports `Modal`
 and `useFocusTrap`; both are in use (`WorkspaceModals`). Components must not re-implement a
 dialog, avatar or button variant locally.
+
+### Avatars
+
+One primitive, `src/shared/ui/Avatar.tsx`, replaces the four implementations that disagreed on
+size, radius, fallback colour and image handling.
+
+| Concern | Behaviour |
+| :--- | :--- |
+| Sizes | `xs` 24 · `sm` 32 · `md` 36 · `lg` 48 · `xl` 64 px — one scale, no per-call `h-9 w-9 text-sm` strings |
+| Shapes | `circle` (default) or `rounded` |
+| Image | `width`/`height` attributes, `loading="lazy"`, `decoding="async"`, fade-in on load, automatic fall back to initials on error |
+| Colour | `src/lib/avatarColor.ts` derives a hue from the name (FNV-1a → `hsl(h 52% 45%)`), so the same person is the same colour everywhere and no surface needs a palette |
+| Initials | One letter for Arabic names, two for Latin names, never empty |
+| Extras | `badge` (inbox channel glyph), `presence` (online/busy/offline), `ring` (who is speaking) |
+
+`AvatarGroup` overlaps avatars with logical `-ms-2` so it stacks correctly in RTL, and collapses
+the overflow into a `+N` chip.
+
+Migrated: `CustomerAvatar` (now a thin wrapper that only adds the channel badge),
+the Settings profile avatar, and the three task-assignee avatars. `ZinokLogo` stays the agent
+identity — it is the brand mascot, not a fallback avatar.
 
 ### Rules
 

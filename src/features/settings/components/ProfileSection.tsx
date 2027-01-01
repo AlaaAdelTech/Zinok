@@ -33,6 +33,7 @@ import { ONBOARDING_COPY } from '../../onboarding/i18n';
 import type { InterestId, InterestOption } from '../../onboarding/types';
 import { useWorkspaceStore } from '../../../store/useWorkspaceStore';
 import { cn } from '../../../utils/cn';
+import { Avatar } from '../../../shared/ui/Avatar';
 import { SettingsCard, SettingsDialog } from './SettingsPrimitives';
 
 const INTEREST_ICONS: Record<InterestOption['icon'], typeof PenTool> = {
@@ -109,21 +110,13 @@ export function ProfileSection() {
             {t('settingsModule.profile.avatar')}
           </div>
           <div className="flex flex-1 items-center justify-end">
-            {authUser?.photoURL ? (
-              <img
-                src={authUser.photoURL}
-                alt={settings.displayName}
-                referrerPolicy="no-referrer"
-                className="h-9 w-9 rounded-lg border border-[var(--border-hairline)] object-cover"
-              />
-            ) : (
-              <div
-                aria-hidden="true"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-[var(--theme-accent)] via-amber-500 to-rose-500 text-lg font-semibold text-white shadow-xs"
-              >
-                {displayInitial}
-              </div>
-            )}
+            <Avatar
+              name={settings.displayName || authUser?.displayName || 'Zinok'}
+              src={authUser?.photoURL}
+              initials={displayInitial}
+              size="md"
+              shape="rounded"
+            />
           </div>
         </div>
 

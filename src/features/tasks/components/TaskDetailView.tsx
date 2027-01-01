@@ -57,6 +57,7 @@ import type {
   WorkTaskStatus,
 } from '../types';
 import { GoalTargetIcon, TaskStatusIcon } from './TaskIcons';
+import { Avatar } from '../../../shared/ui/Avatar';
 import {
   AgentPicker,
   LabelsPicker,
@@ -850,12 +851,7 @@ export function TaskDetailView({
                 <div className="space-y-4">
                   {/* Comment Composer */}
                   <div className="flex items-center gap-2.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 py-2.5 shadow-elevation-1">
-                    <span
-                      className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-amber-400 to-rose-500 text-xs font-semibold text-white"
-                      aria-hidden="true"
-                    >
-                      {assigneeLabel.slice(0, 1).toUpperCase()}
-                    </span>
+                    <Avatar name={assigneeLabel} size="sm" />
 
                     <input
                       type="text"
@@ -951,12 +947,7 @@ export function TaskDetailView({
                           >
                             <div className="flex items-center justify-between gap-2">
                               <div className="flex items-center gap-2">
-                                <span
-                                  className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-br from-amber-400 to-rose-500 text-2xs font-semibold text-white"
-                                  aria-hidden="true"
-                                >
-                                  {item.authorName.slice(0, 1).toUpperCase()}
-                                </span>
+                                <Avatar name={item.authorName} size="xs" />
                                 <span className="text-sm font-semibold text-[var(--ink-primary)]">
                                   {item.authorName}
                                 </span>
@@ -1066,12 +1057,7 @@ export function TaskDetailView({
                 className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
               >
                 {task.assigneeId ? (
-                  <span
-                    className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-amber-400 to-rose-500 text-2xs font-semibold text-white"
-                    aria-hidden="true"
-                  >
-                    {assigneeLabel.slice(0, 1).toUpperCase()}
-                  </span>
+                  <Avatar name={assigneeLabel} size="xs" />
                 ) : (
                   <UserRound className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
                 )}

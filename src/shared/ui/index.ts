@@ -12,3 +12,12 @@
 
 export { Modal, type ModalProps } from './Modal';
 export { useFocusTrap } from './useFocusTrap';
+export {
+  Avatar,
+  AvatarGroup,
+  type AvatarProps,
+  type AvatarGroupItem,
+  type AvatarSize,
+  type AvatarShape,
+  type AvatarPresence,
+} from './Avatar';
