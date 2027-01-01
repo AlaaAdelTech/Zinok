@@ -334,31 +334,37 @@ export function formatAgentChatLabel(responsibleMemberName: string): string {
 export const COPILOT_CATEGORIES: Array<{
   id: CopilotThreadCategory;
   labelAr: string;
+  labelEn: string;
   badgeClass: string;
 }> = [
   {
     id: 'support',
     labelAr: 'دعم فني',
+    labelEn: 'Support',
     badgeClass: 'bg-sky-500/12 text-sky-700 dark:text-sky-300',
   },
   {
     id: 'sales',
     labelAr: 'مبيعات',
+    labelEn: 'Sales',
     badgeClass: 'bg-[#FF6700]/12 text-[#FF6700]',
   },
   {
     id: 'orders',
     labelAr: 'طلبات',
+    labelEn: 'Orders',
     badgeClass: 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300',
   },
   {
     id: 'follow_up',
     labelAr: 'متابعة',
+    labelEn: 'Follow-up',
     badgeClass: 'bg-amber-500/12 text-amber-700 dark:text-amber-300',
   },
   {
     id: 'general',
     labelAr: 'عام',
+    labelEn: 'General',
     badgeClass: 'bg-[var(--surface-active)] text-[var(--ink-secondary)]',
   },
 ];

@@ -133,9 +133,11 @@ persistence task (see §8).
 - **Locale-aware labels:** `ChannelBadge`, `StatusDotLabel`, the customer avatar tooltip and the
   inbox modal close label all read `labelAr`/`labelEn` from the channel and status metadata
   according to the workspace locale.
-- **Still Arabic-only:** four inbox components have no locale branch at all —
-  `InboxModals` (110 Arabic lines), `InboxSideProfilePanel` (76), `CustomerProfileView` (69)
-  and `InboxAgentDrawer` (64). In English mode they still render Arabic. Tracked in §8.
+- **Shared locale hook:** `src/features/inbox/useInboxLocale.ts` exports `useInboxLocale()` and
+  `useInboxIsArabic()`, so every inbox component derives the locale identically.
+- **Still Arabic-only:** three inbox components have no locale branch at all —
+  `InboxModals` (110 Arabic lines), `InboxSideProfilePanel` (76) and `CustomerProfileView` (69).
+  In English mode they still render Arabic. Tracked in §8.
   (`OnboardingFlow`'s one Arabic line is a data sentinel compared against the default display
   name, not user-facing copy.)
 
@@ -237,9 +239,8 @@ Notes:
 2. Replace the seven `animate={{ height: 'auto' }}` transitions with `grid-template-rows`.
 3. Finish the primitive layer: `Button`, `IconButton`, `Field`, `Popover`, `Tooltip`,
    `Skeleton`, `Toast`, `EmptyState`. `Modal`, `useFocusTrap`, `Avatar` and `AvatarGroup` are done.
-4. i18n cleanup, remaining: give the four Arabic-only inbox components a locale branch —
-   InboxModals (110 lines), InboxSideProfilePanel (76), CustomerProfileView (69),
-   InboxAgentDrawer (64).
+4. i18n cleanup, remaining: give the three Arabic-only inbox components a locale branch —
+   InboxModals (110 lines), InboxSideProfilePanel (76), CustomerProfileView (69).
 6. Accessibility: migrate the remaining dialogs to the shared `Modal`. 21 components still
    declare `aria-modal="true"` on a hand-rolled shell with no focus trap.
 7. Enforce a bundle budget in CI (entry chunk is now 1,522 kB / 458 kB gzip).

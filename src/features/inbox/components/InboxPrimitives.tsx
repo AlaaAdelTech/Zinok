@@ -15,8 +15,7 @@ import {
   Send,
 } from 'lucide-react';
 import { cn } from '../../../utils/cn';
-import { useWorkspaceStore } from '../../../store/useWorkspaceStore';
-import { resolveEffectiveLocale } from '../../onboarding/onboardingLogic';
+import { useInboxLocale } from '../useInboxLocale';
 import {
   CONVERSATION_STATUS_META,
   getChannelMeta,
@@ -45,19 +44,6 @@ export function ChannelIcon({
     default:
       return <Globe className={className} style={{ color: 'var(--theme-accent)' }} />;
   }
-}
-
-/**
- * The inbox module is fully bilingual; every label it renders follows the workspace locale
- * rather than being hardcoded Arabic.
- */
-function useInboxLocale(): 'ar' | 'en' {
-  return useWorkspaceStore((state) =>
-    resolveEffectiveLocale(
-      state.preferredLanguage,
-      typeof navigator !== 'undefined' ? navigator.language : 'ar'
-    )
-  );
 }
 
 export function ChannelBadge({

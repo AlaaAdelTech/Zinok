@@ -13,8 +13,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { cn } from '../../../utils/cn';
-import { useWorkspaceStore } from '../../../store/useWorkspaceStore';
-import { resolveEffectiveLocale } from '../../onboarding/onboardingLogic';
+import { useInboxIsArabic as useIsAr } from '../useInboxLocale';
 import {
   computeCustomerCompletionPercent,
   filterInboxCustomers,
@@ -31,18 +30,6 @@ import type {
   OrderStatus,
 } from '../types';
 import { CustomerAvatar } from './InboxPrimitives';
-
-/** Locale-aware strings: the inbox module is bilingual, so every label follows the workspace. */
-function useIsAr(): boolean {
-  return (
-    useWorkspaceStore((state) =>
-      resolveEffectiveLocale(
-        state.preferredLanguage,
-        typeof navigator !== 'undefined' ? navigator.language : 'ar'
-      )
-    ) === 'ar'
-  );
-}
 
 /* =========================================================================
  * 1. Customers Directory View (screenshot 09)

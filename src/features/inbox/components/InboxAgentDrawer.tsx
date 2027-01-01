@@ -31,6 +31,7 @@ import {
   UserCheck,
 } from 'lucide-react';
 import { cn } from '../../../utils/cn';
+import { useInboxIsArabic } from '../useInboxLocale';
 import {
   buildAgentActivityFeed,
   COPILOT_CATEGORIES,
@@ -93,17 +94,23 @@ interface InboxAgentDrawerProps {
   hideHeaderBar?: boolean;
 }
 
-const CUSTOMER_QUICK_PROMPTS = [
-  'لخص المحادثة',
-  'اقترح رداً للعميل',
-  'اعرض بيانات العميل والحقول',
-];
+const CUSTOMER_QUICK_PROMPTS: Record<'ar' | 'en', string[]> = {
+  ar: ['لخص المحادثة', 'اقترح رداً للعميل', 'اعرض بيانات العميل والحقول'],
+  en: [
+    'Summarise the conversation',
+    'Suggest a reply for the customer',
+    'Show customer data and fields',
+  ],
+};
 
-const GENERAL_QUICK_PROMPTS = [
-  'ملخص الطلبات والمبيعات',
-  'اقترح قالب رد احترافي',
-  'نصائح لإغلاق الصفقة بسرعة',
-];
+const GENERAL_QUICK_PROMPTS: Record<'ar' | 'en', string[]> = {
+  ar: ['ملخص الطلبات والمبيعات', 'اقترح قالب رد احترافي', 'نصائح لإغلاق الصفقة بسرعة'],
+  en: [
+    'Orders and sales summary',
+    'Suggest a professional reply template',
+    'Tips to close the deal quickly',
+  ],
+};
 
 export function InboxAgentDrawer({
   conversation,
@@ -132,6 +139,8 @@ export function InboxAgentDrawer({
   onCollapseDrawer,
   hideHeaderBar,
 }: InboxAgentDrawerProps) {
+  const isAr = useInboxIsArabic();
+  const locale = isAr ? 'ar' : 'en';
   const [draft, setDraft] = useState('');
   const [streamView, setStreamView] = useState<StreamViewMode>('all');
   const [historyOpen, setHistoryOpen] = useState(false);
@@ -245,7 +254,7 @@ export function InboxAgentDrawer({
 
   const activeCategoryMeta = activeThread ? getCopilotCategoryMeta(activeThread.category) : null;
   const quickPrompts =
-    activeScope === 'general' ? GENERAL_QUICK_PROMPTS : CUSTOMER_QUICK_PROMPTS;
+    activeScope === 'general' ? GENERAL_QUICK_PROMPTS[locale] : CUSTOMER_QUICK_PROMPTS[locale];
 
   const showDialogue = streamView === 'all' || streamView === 'dialogue';
   const showTracking = streamView === 'all' || streamView === 'tracking';
@@ -262,14 +271,20 @@ export function InboxAgentDrawer({
       >
         <div className="flex min-w-0 items-center gap-1.5 text-sm font-semibold text-[var(--ink-primary)]">
           <Bot className="h-3.5 w-3.5 shrink-0 text-[var(--theme-accent)]" />
-          <span className="truncate">{hideHeaderBar ? 'مساعد الوكيل' : 'شات الوكيل'}</span>
+          <span className="truncate">{hideHeaderBar
+                ? isAr
+                  ? 'مساعد الوكيل'
+                  : 'Agent assistant'
+                : isAr
+                  ? 'شات الوكيل'
+                  : 'Agent chat'}</span>
         </div>
 
         <div className="flex shrink-0 items-center gap-1">
           <button
             type="button"
             onClick={() => setHistoryOpen((prev) => !prev)}
-            title="المحادثات السابقة والجلسات العامة والأرشيف"
+            title={isAr ? 'المحادثات السابقة والجلسات العامة والأرشيف' : 'Past threads, general sessions and archive'}
             className={cn(
               'inline-flex h-7 items-center gap-1 rounded-lg border px-2 text-xs font-medium transition',
               historyOpen
@@ -278,7 +293,7 @@ export function InboxAgentDrawer({
             )}
           >
             <History className="h-3.5 w-3.5 shrink-0" />
-            <span>السجل</span>
+            <span>{isAr ? 'السجل' : 'History'}</span>
             <ChevronDown
               className={cn('h-3 w-3 transition-transform', historyOpen && 'rotate-180')}
             />
@@ -294,9 +309,15 @@ export function InboxAgentDrawer({
               setHistoryOpen(false);
             }}
             title={
-              activeScope === 'general' ? 'جلسة عامة جديدة' : 'محادثة عميل جديدة'
+              activeScope === 'general'
+                ? isAr
+                  ? 'جلسة عامة جديدة'
+                  : 'New general session'
+                : isAr
+                  ? 'محادثة عميل جديدة'
+                  : 'New customer thread'
             }
-            aria-label="محادثة وكيل جديدة"
+            aria-label={isAr ? 'محادثة وكيل جديدة' : 'New agent thread'}
             className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-secondary)] hover:border-[var(--theme-accent)] hover:text-[var(--theme-accent)]"
           >
             <Plus className="h-3.5 w-3.5" />
@@ -306,8 +327,8 @@ export function InboxAgentDrawer({
             <button
               type="button"
               onClick={onCollapseDrawer}
-              title="إخفاء شات الوكيل"
-              aria-label="إخفاء شات الوكيل"
+              title={isAr ? 'إخفاء شات الوكيل' : 'Hide agent chat'}
+              aria-label={isAr ? 'إخفاء شات الوكيل' : 'Hide agent chat'}
               className="hidden h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] lg:inline-flex"
             >
               <PanelLeftClose className="h-3.5 w-3.5 rotate-180" />
@@ -328,7 +349,7 @@ export function InboxAgentDrawer({
               <div className="space-y-2 border-b border-[var(--border-hairline)] p-2.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-sm font-bold text-[var(--ink-primary)]">
-                    سجل محادثات الوكيل
+                    {isAr ? 'سجل محادثات الوكيل' : 'Agent thread history'}
                   </span>
                   <div className="inline-flex rounded-lg bg-[var(--surface-sidebar)] p-0.5 text-2xs">
                     <button
@@ -341,7 +362,7 @@ export function InboxAgentDrawer({
                           : 'text-[var(--ink-muted)]'
                       )}
                     >
-                      النشطة ({activeCount})
+                      {isAr ? 'النشطة' : 'Active'} ({activeCount})
                     </button>
                     <button
                       type="button"
@@ -353,7 +374,7 @@ export function InboxAgentDrawer({
                           : 'text-[var(--ink-muted)]'
                       )}
                     >
-                      الأرشيف ({archivedCount})
+                      {isAr ? 'الأرشيف' : 'Archived'} ({archivedCount})
                     </button>
                   </div>
                 </div>
@@ -362,9 +383,9 @@ export function InboxAgentDrawer({
                 <div className="grid grid-cols-3 gap-1 rounded-lg bg-[var(--surface-sidebar)] p-0.5 text-2xs">
                   {(
                     [
-                      ['all', 'الكل'],
-                      ['general', 'جلسات عامة'],
-                      ['customer', 'عملاء'],
+                      ['all', isAr ? 'الكل' : 'All'],
+                      ['general', isAr ? 'جلسات عامة' : 'General'],
+                      ['customer', isAr ? 'عملاء' : 'Customers'],
                     ] as const
                   ).map(([id, label]) => (
                     <button
@@ -396,7 +417,7 @@ export function InboxAgentDrawer({
                   className="flex h-7.5 w-full items-center justify-center gap-1 rounded-lg border border-dashed border-[var(--theme-accent)]/45 bg-[var(--theme-accent)]/6 text-xs font-semibold text-[var(--theme-accent)] hover:bg-[var(--theme-accent)]/12"
                 >
                   <Plus className="h-3.5 w-3.5" />
-                  <span>جلسة عامة جديدة (خاصة بك)</span>
+                  <span>{isAr ? 'جلسة عامة جديدة (خاصة بك)' : 'New private general session'}</span>
                 </button>
 
                 {/* Search */}
@@ -406,7 +427,7 @@ export function InboxAgentDrawer({
                     type="text"
                     value={historyQuery}
                     onChange={(e) => setHistoryQuery(e.target.value)}
-                    placeholder="ابحث في محادثات الوكيل..."
+                    placeholder={isAr ? 'ابحث في محادثات الوكيل...' : 'Search agent threads...'}
                     className="h-8 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] ps-7 pe-2.5 text-xs focus:border-[var(--theme-accent)] focus:bg-[var(--surface-card)] focus:outline-none"
                   />
                 </div>
@@ -423,7 +444,7 @@ export function InboxAgentDrawer({
                         : 'bg-[var(--surface-sidebar)] text-[var(--ink-secondary)]'
                     )}
                   >
-                    الكل
+                    {isAr ? 'الكل' : 'All'}
                   </button>
                   {COPILOT_CATEGORIES.map((cat) => (
                     <button
@@ -437,7 +458,7 @@ export function InboxAgentDrawer({
                           : 'bg-[var(--surface-sidebar)] text-[var(--ink-secondary)]'
                       )}
                     >
-                      {cat.labelAr}
+                      {isAr ? cat.labelAr : cat.labelEn}
                     </button>
                   ))}
                 </div>
@@ -450,7 +471,10 @@ export function InboxAgentDrawer({
                       onChange={(e) => setScopeCurrentConv(e.target.checked)}
                       className="h-3.5 w-3.5 rounded accent-[var(--theme-accent)]"
                     />
-                    <span>عرض المحادثات المرتبطة بـ {customer.name} فقط</span>
+                    <span>
+                      {isAr ? 'عرض المحادثات المرتبطة بـ' : 'Show only threads linked to'}{' '}
+                      {customer.name}
+                    </span>
                   </label>
                 )}
               </div>
@@ -460,8 +484,12 @@ export function InboxAgentDrawer({
                 {filteredHistory.length === 0 ? (
                   <div className="p-5 text-center text-xs text-[var(--ink-muted)]">
                     {showArchived
-                      ? 'لا توجد محادثات مؤرشفة مطابقة.'
-                      : 'لا توجد محادثات سابقة مطابقة.'}
+                      ? isAr
+                        ? 'لا توجد محادثات مؤرشفة مطابقة.'
+                        : 'No matching archived threads.'
+                      : isAr
+                        ? 'لا توجد محادثات سابقة مطابقة.'
+                        : 'No matching past threads.'}
                   </div>
                 ) : (
                   filteredHistory.map((th) => {
@@ -505,12 +533,12 @@ export function InboxAgentDrawer({
                               {thScope === 'general' ? (
                                 <>
                                   <ShieldCheck className="h-2.5 w-2.5" />
-                                  <span>جلسة عامة</span>
+                                  <span>{isAr ? 'جلسة عامة' : 'General session'}</span>
                                 </>
                               ) : (
                                 <>
                                   <MessageSquare className="h-2.5 w-2.5" />
-                                  <span>عميل</span>
+                                  <span>{isAr ? 'عميل' : 'Customer'}</span>
                                 </>
                               )}
                             </span>
@@ -520,9 +548,9 @@ export function InboxAgentDrawer({
                                 catMeta.badgeClass
                               )}
                             >
-                              {catMeta.labelAr}
+                              {isAr ? catMeta.labelAr : catMeta.labelEn}
                             </span>
-                            <span className="tabular-nums">{th.messages.length} رسائل</span>
+                            <span className="tabular-nums">{th.messages.length} {isAr ? 'رسائل' : 'messages'}</span>
                           </div>
                         </button>
 
@@ -536,7 +564,7 @@ export function InboxAgentDrawer({
                                 e.target.value as CopilotThreadCategory
                               )
                             }
-                            aria-label="تصنيف المحادثة"
+                            aria-label={isAr ? 'تصنيف المحادثة' : 'Thread category'}
                             className="h-6 rounded border border-[var(--border-hairline)] bg-[var(--surface-card)] px-1.5 text-2xs text-[var(--ink-secondary)]"
                           >
                             {COPILOT_CATEGORIES.map((c) => (
@@ -550,7 +578,15 @@ export function InboxAgentDrawer({
                             <button
                               type="button"
                               onClick={() => onToggleArchiveThread(th.id)}
-                              title={th.archived ? 'استعادة من الأرشيف' : 'نقل للأرشيف'}
+                              title={
+                                th.archived
+                                  ? isAr
+                                    ? 'استعادة من الأرشيف'
+                                    : 'Restore from archive'
+                                  : isAr
+                                    ? 'نقل للأرشيف'
+                                    : 'Move to archive'
+                              }
                               className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--ink-muted)] hover:bg-[var(--surface-active)] hover:text-[var(--ink-primary)]"
                             >
                               {th.archived ? (
@@ -562,7 +598,7 @@ export function InboxAgentDrawer({
                             <button
                               type="button"
                               onClick={() => onDeleteThread(th.id)}
-                              title="حذف المحادثة"
+                              title={isAr ? 'حذف المحادثة' : 'Delete thread'}
                               className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--ink-muted)] hover:bg-rose-500/10 hover:text-rose-600"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
@@ -585,20 +621,24 @@ export function InboxAgentDrawer({
           <select
             value={activeAgent?.id ?? ''}
             onChange={(e) => onSelectAgent(e.target.value)}
-            aria-label="اختيار الوكيل"
+            aria-label={isAr ? 'اختيار الوكيل' : 'Choose agent'}
             className="h-8 flex-1 min-w-0 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-sm font-medium text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
           >
             {myAgents.map((ag) => (
               <option key={ag.id} value={ag.id}>
-                {ag.name} {ag.isDefault ? '(افتراضي)' : ''}
+                {ag.name} {ag.isDefault ? (isAr ? '(افتراضي)' : '(default)') : ''}
               </option>
             ))}
           </select>
           <button
             type="button"
             onClick={onOpenAgentsSettings}
-            aria-label="إدارة أو استضافة وكلاء من مساحتك"
-            title="إنشاء أو استضافة وكلاء من مساحتك"
+            aria-label={
+              isAr ? 'إدارة أو استضافة وكلاء من مساحتك' : 'Manage or host agents from your workspace'
+            }
+            title={
+              isAr ? 'إنشاء أو استضافة وكلاء من مساحتك' : 'Create or host agents from your workspace'
+            }
             className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-secondary)] hover:border-[var(--theme-accent)] hover:text-[var(--theme-accent)]"
           >
             <Settings2 className="h-3.5 w-3.5" />
@@ -610,7 +650,7 @@ export function InboxAgentDrawer({
           <div className="flex items-center justify-between gap-2 rounded-lg border border-[var(--border-hairline)]/70 bg-[var(--surface-card)]/80 px-2.5 py-1.5 text-xs text-[var(--ink-secondary)]">
             <span className="inline-flex items-center gap-1.5 min-w-0">
               <UserCheck className="h-3.5 w-3.5 shrink-0 text-[var(--theme-accent)]" />
-              <span className="truncate">يظهر في الشات:</span>
+              <span className="truncate">{isAr ? 'يظهر في الشات:' : 'Appears in chat:'}</span>
             </span>
             <span
               dir="ltr"
@@ -634,7 +674,7 @@ export function InboxAgentDrawer({
             )}
           >
             <ShieldCheck className="h-3 w-3 shrink-0" />
-            <span className="truncate">جلسة عامة</span>
+            <span className="truncate">{isAr ? 'جلسة عامة' : 'General session'}</span>
           </button>
           <button
             type="button"
@@ -642,8 +682,10 @@ export function InboxAgentDrawer({
             onClick={() => handleSwitchMode('customer')}
             title={
               conversation && customer
-                ? `نطاق خاص بالعميل: ${customer.name}`
-                : 'اختر محادثة عميل لتفعيل هذا النطاق'
+                ? `${isAr ? 'نطاق خاص بالعميل' : 'Customer-only scope'}: ${customer.name}`
+                : isAr
+                  ? 'اختر محادثة عميل لتفعيل هذا النطاق'
+                  : 'Pick a customer conversation to enable this scope'
             }
             className={cn(
               'inline-flex items-center justify-center gap-1 rounded-md px-2 py-1 font-semibold transition disabled:opacity-45 disabled:cursor-not-allowed',
@@ -653,7 +695,7 @@ export function InboxAgentDrawer({
             )}
           >
             <MessageSquare className="h-3 w-3 shrink-0" />
-            <span className="truncate">{customer ? customer.name : 'عميل محدد'}</span>
+            <span className="truncate">{customer ? customer.name : isAr ? 'عميل محدد' : 'Selected customer'}</span>
           </button>
         </div>
 
@@ -666,9 +708,11 @@ export function InboxAgentDrawer({
           >
             <Sparkles className="mt-0.5 h-3 w-3 shrink-0 text-[var(--theme-accent)]" />
             <span className="leading-snug">
-              تعمل على الوكيل الافتراضي{' '}
-              <strong className="text-[var(--ink-primary)]">Zinok Customer</strong> — اضغط هنا
-              لاستضافة وكلاء من مساحتك.
+              {isAr ? 'تعمل على الوكيل الافتراضي' : 'You are using the default agent'}{' '}
+              <strong className="text-[var(--ink-primary)]">Zinok Customer</strong> —{' '}
+              {isAr
+                ? 'اضغط هنا لاستضافة وكلاء من مساحتك.'
+                : 'click here to host agents from your workspace.'}
             </span>
           </button>
         )}
@@ -677,9 +721,9 @@ export function InboxAgentDrawer({
         <div className="flex items-center justify-between gap-1 rounded-lg bg-[var(--surface-active)]/60 p-0.5 text-2xs">
           {(
             [
-              ['all', 'الكل', Sparkles],
-              ['dialogue', 'الحوار', MessageSquare],
-              ['tracking', `تتبع الوكيل (${activityFeed.length})`, Activity],
+              ['all', isAr ? 'الكل' : 'All', Sparkles],
+              ['dialogue', isAr ? 'الحوار' : 'Dialogue', MessageSquare],
+              ['tracking', `${isAr ? 'تتبع الوكيل' : 'Agent tracking'} (${activityFeed.length})`, Activity],
             ] as const
           ).map(([id, label, Icon]) => (
             <button
@@ -712,7 +756,7 @@ export function InboxAgentDrawer({
                   activeCategoryMeta.badgeClass
                 )}
               >
-                {activeCategoryMeta.labelAr}
+                {isAr ? activeCategoryMeta.labelAr : activeCategoryMeta.labelEn}
               </span>
             )}
           </div>
@@ -730,8 +774,10 @@ export function InboxAgentDrawer({
                   <Activity className="h-3 w-3 text-[var(--theme-accent)]" />
                   <span>
                     {activeScope === 'customer' && customer
-                      ? `تتبع نشاط الوكيل مع ${customer.name}`
-                      : 'آخر رسائل ومهام الوكيل'}
+                      ? `${isAr ? 'تتبع نشاط الوكيل مع' : 'Agent activity with'} ${customer.name}`
+                      : isAr
+                        ? 'آخر رسائل ومهام الوكيل'
+                        : 'Latest agent replies and missions'}
                   </span>
                 </span>
                 <span className="tabular-nums">{activityFeed.length}</span>
@@ -742,7 +788,11 @@ export function InboxAgentDrawer({
               streamView === 'tracking' ? (
                 <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[var(--border-hairline)] py-8 px-3 text-center text-xs text-[var(--ink-muted)]">
                   <Activity className="mb-2 h-6 w-6 opacity-50" />
-                  <span>لا توجد ردود أو توكيلات مسجلة للوكيل حتى الآن.</span>
+                  <span>
+                    {isAr
+                      ? 'لا توجد ردود أو توكيلات مسجلة للوكيل حتى الآن.'
+                      : 'No agent replies or delegations recorded yet.'}
+                  </span>
                 </div>
               ) : null
             ) : (
@@ -806,7 +856,7 @@ export function InboxAgentDrawer({
                             className="inline-flex items-center gap-0.5 text-emerald-700 hover:underline dark:text-emerald-400"
                           >
                             <CheckCircle2 className="h-3 w-3" />
-                            <span>إنجاز</span>
+                            <span>{isAr ? 'إنجاز' : 'Complete'}</span>
                           </button>
                         )}
                         {item.conversationId && onOpenConversation && item.conversationId !== conversation?.id && (
@@ -815,7 +865,7 @@ export function InboxAgentDrawer({
                             onClick={() => onOpenConversation(item.conversationId!)}
                             className="inline-flex items-center gap-0.5 font-medium text-[var(--theme-accent)] hover:underline"
                           >
-                            <span>فتح</span>
+                            <span>{isAr ? 'فتح' : 'Open'}</span>
                             <ArrowUpRight className="h-3 w-3" />
                           </button>
                         )}
@@ -829,7 +879,7 @@ export function InboxAgentDrawer({
                     onClick={() => setStreamView('tracking')}
                     className="w-full rounded-lg border border-dashed border-[var(--border-hairline)] py-1 text-2xs font-medium text-[var(--ink-secondary)] hover:border-[var(--theme-accent)]/45 hover:text-[var(--theme-accent)]"
                   >
-                    عرض كل نشاط الوكيل ({activityFeed.length})
+                    {isAr ? 'عرض كل نشاط الوكيل' : 'Show all agent activity'} ({activityFeed.length})
                   </button>
                 )}
               </div>
@@ -846,12 +896,19 @@ export function InboxAgentDrawer({
                   {activeScope === 'general' ? (
                     <>
                       <ShieldCheck className="h-3 w-3 text-violet-600 dark:text-violet-400" />
-                      <span>جلسة عامة خاصة بينك وبين الوكيل</span>
+                      <span>
+                        {isAr
+                          ? 'جلسة عامة خاصة بينك وبين الوكيل'
+                          : 'Private general session between you and the agent'}
+                      </span>
                     </>
                   ) : (
                     <>
                       <MessageSquare className="h-3 w-3 text-[var(--theme-accent)]" />
-                      <span>حوار الوكيل حول {customer?.name ?? 'العميل'}</span>
+                      <span>
+                        {isAr ? 'حوار الوكيل حول' : 'Agent dialogue about'}{' '}
+                        {customer?.name ?? (isAr ? 'العميل' : 'the customer')}
+                      </span>
                     </>
                   )}
                 </span>
@@ -863,8 +920,12 @@ export function InboxAgentDrawer({
                 <Bot className="mb-2 h-7 w-7 text-[var(--ink-muted)]/60" strokeWidth={1.6} />
                 <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
                   {activeScope === 'general'
-                    ? 'مساحة نقاش عامة خاصة بك مع الوكيل للعصف الذهني، كتابة القوالب، أو مراجعة الأداء دون الارتباط بعميل محدد.'
-                    : 'تحدث مع الوكيل حول هذه المحادثة — تُحفظ كل اقتراحاتك في «السجل» ولا تُرسل للعميل تلقائياً.'}
+                    ? isAr
+                      ? 'مساحة نقاش عامة خاصة بك مع الوكيل للعصف الذهني، كتابة القوالب، أو مراجعة الأداء دون الارتباط بعميل محدد.'
+                      : 'A private space between you and the agent for brainstorming, drafting templates or reviewing performance — not tied to any customer.'
+                    : isAr
+                      ? 'تحدث مع الوكيل حول هذه المحادثة — تُحفظ كل اقتراحاتك في «السجل» ولا تُرسل للعميل تلقائياً.'
+                      : 'Talk to the agent about this conversation — every suggestion is kept in History and never sent to the customer automatically.'}
                 </p>
                 <div className="mt-3 flex flex-wrap justify-center gap-1.5">
                   {quickPrompts.map((q) => (
@@ -890,7 +951,7 @@ export function InboxAgentDrawer({
                       className="inline-flex items-center gap-1 rounded-lg border border-[var(--theme-accent)]/35 bg-[var(--theme-accent)]/8 px-2.5 py-1 text-xs font-medium text-[var(--theme-accent)] transition hover:bg-[var(--theme-accent)]/15"
                     >
                       <Target className="h-3 w-3" />
-                      <span>توكيل بمهمة</span>
+                      <span>{isAr ? 'توكيل بمهمة' : 'Delegate a task'}</span>
                     </button>
                   )}
                 </div>
@@ -926,7 +987,9 @@ export function InboxAgentDrawer({
                         className="mt-2 inline-flex items-center gap-1 rounded-md bg-[var(--theme-accent)]/10 px-2 py-1 text-2xs font-semibold text-[var(--theme-accent)] hover:bg-[var(--theme-accent)]/20"
                       >
                         <Send className="h-2.5 w-2.5" />
-                        <span>إدراج في صندوق الرد (للمراجعة)</span>
+                        <span>
+                          {isAr ? 'إدراج في صندوق الرد (للمراجعة)' : 'Insert into reply box (for review)'}
+                        </span>
                       </button>
                     )}
                   </div>
@@ -969,8 +1032,12 @@ export function InboxAgentDrawer({
             }}
             placeholder={
               activeScope === 'general'
-                ? 'ناقش الوكيل في جلسة عامة خاصة...'
-                : 'تحدث مع الوكيل أو وجّهه لصياغة رد...'
+                ? isAr
+                  ? 'ناقش الوكيل في جلسة عامة خاصة...'
+                  : 'Discuss with the agent in a private general session...'
+                : isAr
+                  ? 'تحدث مع الوكيل أو وجّهه لصياغة رد...'
+                  : 'Talk to the agent, or direct it to draft a reply...'
             }
             className="min-w-0 flex-1 bg-transparent text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
           />
@@ -978,7 +1045,7 @@ export function InboxAgentDrawer({
             type="button"
             onClick={handleSubmit}
             disabled={!draft.trim()}
-            aria-label="إرسال للوكيل"
+            aria-label={isAr ? 'إرسال للوكيل' : 'Send to agent'}
             className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--theme-accent)] text-white transition hover:bg-[var(--theme-accent-hover)] disabled:opacity-40"
           >
             <Send className="h-3.5 w-3.5" />
