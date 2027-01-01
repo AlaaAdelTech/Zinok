@@ -223,10 +223,12 @@ Notes:
 4. Finish the primitive layer: `Button`, `IconButton`, `Field`, `Popover`, `Tooltip`,
    `Skeleton`, `Toast`, `EmptyState`. `Modal`, `useFocusTrap`, `Avatar` and `AvatarGroup` are done.
 5. i18n cleanup: move inline Arabic literals into bundles so English mode is complete.
-7. Accessibility: migrate the remaining dialogs to the shared `Modal`. 21 components still
+6. Accessibility: migrate the remaining dialogs to the shared `Modal`. 21 components still
    declare `aria-modal="true"` on a hand-rolled shell with no focus trap.
-8. Self-host the three font families (remove the render-blocking Google Fonts request).
-9. Enforce a bundle budget in CI (entry chunk is now 1,522 kB / 458 kB gzip).
+7. Enforce a bundle budget in CI (entry chunk is now 1,522 kB / 458 kB gzip).
+8. Surface `agent.coverImage` in the agent avatar.
+9. Drop the `latin` subset of the display face if a Latin-free heading pass lands (472 kB of
+   fonts are versioned; the browser only downloads the subset a page needs).
 
 ---
 
@@ -313,6 +315,25 @@ the overflow into a `+N` chip.
 Migrated: `CustomerAvatar` (now a thin wrapper that only adds the channel badge),
 the Settings profile avatar, and the three task-assignee avatars. `ZinokLogo` stays the agent
 identity — it is the brand mascot, not a fallback avatar.
+
+### Fonts
+
+Self-hosted since Phase 6. `src/styles/fonts.css` (imported first from `src/index.css`) declares
+16 `@font-face` blocks covering only the `arabic` and `latin` subsets of the three families —
+`cyrillic`, `cyrillic-ext`, `greek` and `vietnamese` were dropped as dead weight. The files live
+in `src/assets/fonts/` and Vite emits them content-hashed into `dist/assets/`.
+
+- `index.html` no longer references `fonts.googleapis.com`; the two `preconnect` hints are gone
+  too, so the first paint no longer waits on a third-party origin.
+- Readex Pro and JetBrains Mono are variable fonts: Google serves one file per subset for every
+  requested weight, so the 16 declarations resolve to 11 unique files.
+- The browser only downloads the subsets a page actually needs, because each face carries a
+  `unicode-range`.
+
+The `copy-unbundled-src-assets` Vite plugin was removed at the same time. It copied all of
+`src/assets` into `dist/src/assets` so root-relative `/src/assets/...` URLs would resolve — but
+no such URL exists anywhere in the source, and with the fonts in place it was duplicating
+524 kB into every build.
 
 ### Rules
 
