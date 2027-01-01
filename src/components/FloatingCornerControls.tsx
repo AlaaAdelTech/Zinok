@@ -8,6 +8,7 @@ import {
   Settings,
 } from 'lucide-react';
 import { useWorkspaceStore } from '../store/useWorkspaceStore';
+import { resolveEffectiveLocale } from '../features/onboarding/onboardingLogic';
 import { cn } from '../utils/cn';
 import { DURATION } from '../lib/motion';
 
@@ -15,10 +16,17 @@ export function FloatingCornerControls() {
   const {
     activeView,
     settings,
+    preferredLanguage,
     isCustomizeHomeOpen,
     updateSettings,
     setModal,
   } = useWorkspaceStore();
+
+  const isAr =
+    resolveEffectiveLocale(
+      preferredLanguage,
+      typeof navigator !== 'undefined' ? navigator.language : 'ar'
+    ) === 'ar';
 
   const [displayOpen, setDisplayOpen] = useState(false);
   const displayRef = useRef<HTMLDivElement>(null);
@@ -42,7 +50,7 @@ export function FloatingCornerControls() {
         <button
           type="button"
           onClick={() => setModal('mobileSidebar', true)}
-          aria-label="فتح القائمة الجانبية"
+          aria-label={isAr ? 'فتح القائمة الجانبية' : 'Open sidebar'}
           className="fixed right-3 top-3 z-30 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)]/90 text-[var(--ink-secondary)] shadow-sm backdrop-blur-sm transition hover:text-[var(--ink-primary)] lg:hidden"
         >
           <Menu className="h-5 w-5" />
@@ -61,7 +69,15 @@ export function FloatingCornerControls() {
             }
             setDisplayOpen((v) => !v);
           }}
-          aria-label={activeView === 'home' ? 'Customize home' : 'خيارات العرض والمظهر'}
+          aria-label={
+            activeView === 'home'
+              ? isAr
+                ? 'تخصيص الصفحة الرئيسية'
+                : 'Customize home'
+              : isAr
+                ? 'خيارات العرض والمظهر'
+                : 'Display and appearance options'
+          }
           aria-expanded={activeView === 'home' ? isCustomizeHomeOpen : displayOpen}
           className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
         >
@@ -78,17 +94,19 @@ export function FloatingCornerControls() {
               className="popover-surface absolute left-0 top-10 w-64 rounded-2xl p-3 space-y-3"
             >
               <div className="text-sm font-semibold text-[var(--ink-primary)]">
-                خيارات العرض
+                {isAr ? 'خيارات العرض' : 'Display options'}
               </div>
 
               {/* Theme toggle */}
               <div className="flex items-center justify-between gap-2">
-                <span className="text-sm text-[var(--ink-secondary)]">المظهر</span>
+                <span className="text-sm text-[var(--ink-secondary)]">
+                  {isAr ? 'المظهر' : 'Theme'}
+                </span>
                 <div className="inline-flex rounded-lg bg-[var(--surface-sidebar)] p-0.5">
                   <button
                     type="button"
                     onClick={() => updateSettings({ theme: 'light' })}
-                    aria-label="الوضع الفاتح"
+                    aria-label={isAr ? 'الوضع الفاتح' : 'Light mode'}
                     className={cn(
                       'inline-flex h-7 w-8 items-center justify-center rounded-md transition',
                       settings.theme === 'light'
@@ -101,7 +119,7 @@ export function FloatingCornerControls() {
                   <button
                     type="button"
                     onClick={() => updateSettings({ theme: 'dark' })}
-                    aria-label="الوضع الداكن"
+                    aria-label={isAr ? 'الوضع الداكن' : 'Dark mode'}
                     className={cn(
                       'inline-flex h-7 w-8 items-center justify-center rounded-md transition',
                       settings.theme === 'dark'
@@ -115,7 +133,7 @@ export function FloatingCornerControls() {
               </div>
 
               <label className="flex cursor-pointer items-center justify-between text-sm text-[var(--ink-secondary)]">
-                <span>شريط النماذج الجديدة</span>
+                <span>{isAr ? 'شريط النماذج الجديدة' : 'New models strip'}</span>
                 <input
                   type="checkbox"
                   checked={settings.showNewStrip}
@@ -125,7 +143,7 @@ export function FloatingCornerControls() {
               </label>
 
               <label className="flex cursor-pointer items-center justify-between text-sm text-[var(--ink-secondary)]">
-                <span>فقاعة ترحيب الوكيل</span>
+                <span>{isAr ? 'فقاعة ترحيب الوكيل' : 'Agent welcome bubble'}</span>
                 <input
                   type="checkbox"
                   checked={settings.showMascotBubble}
@@ -144,7 +162,7 @@ export function FloatingCornerControls() {
                   className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                 >
                   <Settings className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
-                  <span>فتح كافة الإعدادات</span>
+                  <span>{isAr ? 'فتح كافة الإعدادات' : 'Open all settings'}</span>
                 </button>
               </div>
             </m.div>

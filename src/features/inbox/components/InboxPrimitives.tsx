@@ -47,6 +47,19 @@ export function ChannelIcon({
   }
 }
 
+/**
+ * The inbox module is fully bilingual; every label it renders follows the workspace locale
+ * rather than being hardcoded Arabic.
+ */
+function useInboxLocale(): 'ar' | 'en' {
+  return useWorkspaceStore((state) =>
+    resolveEffectiveLocale(
+      state.preferredLanguage,
+      typeof navigator !== 'undefined' ? navigator.language : 'ar'
+    )
+  );
+}
+
 export function ChannelBadge({
   channel,
   subtle = false,
@@ -54,6 +67,7 @@ export function ChannelBadge({
   channel: InboxChannelId;
   subtle?: boolean;
 }) {
+  const locale = useInboxLocale();
   const meta = getChannelMeta(channel);
   return (
     <span
@@ -63,12 +77,13 @@ export function ChannelBadge({
       )}
     >
       <ChannelIcon channel={channel} className="h-3 w-3 shrink-0" />
-      <span>{meta.labelAr}</span>
+      <span>{locale === 'ar' ? meta.labelAr : meta.labelEn}</span>
     </span>
   );
 }
 
 export function StatusDotLabel({ status }: { status: ConversationStatus }) {
+  const locale = useInboxLocale();
   const meta = CONVERSATION_STATUS_META[status];
   return (
     <span className={cn('inline-flex items-center gap-1 text-xs font-medium', meta.textClass)}>
@@ -76,7 +91,7 @@ export function StatusDotLabel({ status }: { status: ConversationStatus }) {
         className="h-1.5 w-1.5 rounded-full shrink-0"
         style={{ backgroundColor: meta.dotColor }}
       />
-      <span>{meta.labelAr}</span>
+      <span>{locale === 'ar' ? meta.labelAr : meta.labelEn}</span>
     </span>
   );
 }
@@ -101,8 +116,16 @@ export function CustomerAvatar({
   sourceChannel?: InboxChannelId | null;
   showChannelBadge?: boolean;
 }) {
+  const locale = useInboxLocale();
+  const channelLabel = sourceChannel
+    ? locale === 'ar'
+      ? getChannelMeta(sourceChannel).labelAr
+      : getChannelMeta(sourceChannel).labelEn
+    : '';
   const badgeTitle = sourceChannel
-    ? `صورة مسحوبة تلقائياً من ${getChannelMeta(sourceChannel).labelAr}`
+    ? locale === 'ar'
+      ? `صورة مسحوبة تلقائياً من ${channelLabel}`
+      : `Avatar pulled automatically from ${channelLabel}`
     : undefined;
 
   return (
@@ -168,15 +191,8 @@ export function InboxModalShell({
   maxWidth?: string;
   children: ReactNode;
 }) {
-  const dir =
-    useWorkspaceStore((state) =>
-      resolveEffectiveLocale(
-        state.preferredLanguage,
-        typeof navigator !== 'undefined' ? navigator.language : 'ar'
-      )
-    ) === 'ar'
-      ? 'rtl'
-      : 'ltr';
+  const locale = useInboxLocale();
+  const dir = locale === 'ar' ? 'rtl' : 'ltr';
 
   return (
     <Modal
@@ -185,7 +201,7 @@ export function InboxModalShell({
       title={title}
       description={description}
       maxWidth={maxWidth}
-      closeLabel="إغلاق"
+      closeLabel={locale === 'ar' ? 'إغلاق' : 'Close'}
     >
       <div dir={dir}>{children}</div>
     </Modal>

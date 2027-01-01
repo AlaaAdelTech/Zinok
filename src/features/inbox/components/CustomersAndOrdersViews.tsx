@@ -13,6 +13,8 @@ import {
   Trash2,
 } from 'lucide-react';
 import { cn } from '../../../utils/cn';
+import { useWorkspaceStore } from '../../../store/useWorkspaceStore';
+import { resolveEffectiveLocale } from '../../onboarding/onboardingLogic';
 import {
   computeCustomerCompletionPercent,
   filterInboxCustomers,
@@ -30,6 +32,18 @@ import type {
 } from '../types';
 import { CustomerAvatar } from './InboxPrimitives';
 
+/** Locale-aware strings: the inbox module is bilingual, so every label follows the workspace. */
+function useIsAr(): boolean {
+  return (
+    useWorkspaceStore((state) =>
+      resolveEffectiveLocale(
+        state.preferredLanguage,
+        typeof navigator !== 'undefined' ? navigator.language : 'ar'
+      )
+    ) === 'ar'
+  );
+}
+
 /* =========================================================================
  * 1. Customers Directory View (screenshot 09)
  * ========================================================================= */
@@ -45,6 +59,7 @@ export function CustomersDirectoryView({
   onOpenAddCustomer: () => void;
 }) {
   const [query, setQuery] = useState('');
+  const isAr = useIsAr();
 
   const filtered = useMemo(
     () => filterInboxCustomers(customers, query),
@@ -69,10 +84,12 @@ export function CustomersDirectoryView({
         <header className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="font-display text-2xl font-bold text-[var(--ink-primary)]">
-              دليل العملاء
+              {isAr ? 'دليل العملاء' : 'Customers directory'}
             </h1>
             <p className="mt-0.5 text-sm text-[var(--ink-muted)]">
-              ملف موحد لكل عميل يجمع القنوات والطلبات والعناوين والملاحظات.
+              {isAr
+                ? 'ملف موحد لكل عميل يجمع القنوات والطلبات والعناوين والملاحظات.'
+                : 'One profile per customer, gathering channels, orders, addresses and notes.'}
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -82,7 +99,7 @@ export function CustomersDirectoryView({
               className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
             >
               <Download className="h-3.5 w-3.5" />
-              <span>تصدير JSON</span>
+              <span>{isAr ? 'تصدير JSON' : 'Export JSON'}</span>
             </button>
             <button
               type="button"
@@ -90,7 +107,7 @@ export function CustomersDirectoryView({
               className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--theme-accent)] px-4 text-sm font-medium text-white hover:bg-[var(--theme-accent-hover)]"
             >
               <Plus className="h-4 w-4" />
-              <span>إضافة عميل</span>
+              <span>{isAr ? 'إضافة عميل' : 'Add customer'}</span>
             </button>
           </div>
         </header>
@@ -101,7 +118,11 @@ export function CustomersDirectoryView({
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="ابحث بالاسم أو الهاتف أو البريد أو الوسوم..."
+            placeholder={
+              isAr
+                ? 'ابحث بالاسم أو الهاتف أو البريد أو الوسوم...'
+                : 'Search by name, phone, email or tag...'
+            }
             className="h-9.5 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] ps-9 pe-3 text-md focus:border-[var(--theme-accent)] focus:outline-none"
           />
         </div>
@@ -110,12 +131,14 @@ export function CustomersDirectoryView({
           <table className="w-full min-w-[640px] text-md">
             <thead>
               <tr className="border-b border-[var(--border-hairline)] bg-[var(--surface-sidebar)]/65 text-sm text-[var(--ink-muted)]">
-                <th className="px-4 py-3 text-start font-medium">العميل</th>
-                <th className="px-4 py-3 text-start font-medium">التواصل</th>
-                <th className="px-4 py-3 text-start font-medium">المدينة</th>
-                <th className="px-4 py-3 text-start font-medium">الطلبات</th>
-                <th className="px-4 py-3 text-start font-medium">القيمة</th>
-                <th className="px-4 py-3 text-end font-medium">الاكتمال</th>
+                <th className="px-4 py-3 text-start font-medium">{isAr ? 'العميل' : 'Customer'}</th>
+                <th className="px-4 py-3 text-start font-medium">{isAr ? 'التواصل' : 'Contact'}</th>
+                <th className="px-4 py-3 text-start font-medium">{isAr ? 'المدينة' : 'City'}</th>
+                <th className="px-4 py-3 text-start font-medium">{isAr ? 'الطلبات' : 'Orders'}</th>
+                <th className="px-4 py-3 text-start font-medium">{isAr ? 'القيمة' : 'Value'}</th>
+                <th className="px-4 py-3 text-end font-medium">
+                  {isAr ? 'الاكتمال' : 'Completion'}
+                </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--border-hairline)]/70">
@@ -160,7 +183,7 @@ export function CustomersDirectoryView({
               {filtered.length === 0 && (
                 <tr>
                   <td colSpan={6} className="px-4 py-10 text-center text-[var(--ink-muted)]">
-                    لا توجد نتائج مطابقة للبحث.
+                    {isAr ? 'لا توجد نتائج مطابقة للبحث.' : 'No results match your search.'}
                   </td>
                 </tr>
               )}
@@ -196,6 +219,7 @@ export function OrdersManagementView({
 }) {
   const [statusFilter, setStatusFilter] = useState<'all' | OrderStatus>('all');
   const [storeFilter, setStoreFilter] = useState<'all' | 'direct' | string>('all');
+  const isAr = useIsAr();
 
   const scopedCustomer = scopedCustomerId
     ? customers.find((c) => c.id === scopedCustomerId) ?? null
@@ -217,38 +241,38 @@ export function OrdersManagementView({
         <header className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="font-display text-2xl font-bold text-[var(--ink-primary)]">
-              إدارة الطلبات
+              {isAr ? 'إدارة الطلبات' : 'Orders management'}
             </h1>
             <p className="mt-0.5 text-sm text-[var(--ink-muted)]">
-              عرض موحد لجميع طلبات العملاء مع إمكانية اختيار المتجر المربوط وتحديث الحالة فوراً.
+              {isAr ? 'عرض موحد لجميع طلبات العملاء مع إمكانية اختيار المتجر المربوط وتحديث الحالة فوراً.' : 'One view of every customer order, with store filtering and instant status updates.'}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <select
               value={storeFilter}
               onChange={(e) => setStoreFilter(e.target.value)}
-              aria-label="تصفية حسب المتجر"
+              aria-label={isAr ? 'تصفية حسب المتجر' : 'Filter by store'}
               className="h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-sm"
             >
-              <option value="all">كل المتاجر</option>
+              <option value="all">{isAr ? 'كل المتاجر' : 'All stores'}</option>
               {stores.map((s) => (
                 <option key={s.id} value={s.id}>
                   {s.name}
                 </option>
               ))}
-              <option value="direct">طلبات مباشرة</option>
+              <option value="direct">{isAr ? 'طلبات مباشرة' : 'Direct orders'}</option>
             </select>
 
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as 'all' | OrderStatus)}
-              aria-label="تصفية حسب الحالة"
+              aria-label={isAr ? 'تصفية حسب الحالة' : 'Filter by status'}
               className="h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-sm"
             >
-              <option value="all">الكل</option>
+              <option value="all">{isAr ? 'الكل' : 'All'}</option>
               {(Object.keys(ORDER_STATUS_META) as OrderStatus[]).map((st) => (
                 <option key={st} value={st}>
-                  {ORDER_STATUS_META[st].labelAr}
+                  {isAr ? ORDER_STATUS_META[st].labelAr : ORDER_STATUS_META[st].labelEn}
                 </option>
               ))}
             </select>
@@ -259,7 +283,7 @@ export function OrdersManagementView({
               className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--theme-accent)] px-4 text-sm font-medium text-white hover:bg-[var(--theme-accent-hover)]"
             >
               <Plus className="h-4 w-4" />
-              <span>طلب جديد</span>
+              <span>{isAr ? 'طلب جديد' : 'New order'}</span>
             </button>
           </div>
         </header>
@@ -268,14 +292,14 @@ export function OrdersManagementView({
         {scopedCustomer && (
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--theme-accent)]/25 bg-[var(--theme-accent)]/6 px-4 py-2.5 text-sm">
             <span className="font-medium text-[#c24d00] dark:text-orange-300">
-              طلبات العميل الحالي فقط ({scopedCustomer.name})
+              {isAr ? 'طلبات العميل الحالي فقط' : 'Orders for the current customer only'} ({scopedCustomer.name})
             </span>
             <button
               type="button"
               onClick={onClearCustomerScope}
               className="rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 py-1 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
             >
-              عرض كل الطلبات
+              {isAr ? 'عرض كل الطلبات' : 'Show all orders'}
             </button>
           </div>
         )}
@@ -283,9 +307,9 @@ export function OrdersManagementView({
         {filtered.length === 0 ? (
           <div className="flex min-h-[45vh] flex-col items-center justify-center text-center">
             <ShoppingBag className="mb-3 h-10 w-10 text-[var(--ink-muted)]/60" strokeWidth={1.6} />
-            <h2 className="text-xl font-bold text-[var(--ink-primary)]">لا توجد طلبات مسجلة</h2>
+            <h2 className="text-xl font-bold text-[var(--ink-primary)]">{isAr ? 'لا توجد طلبات مسجلة' : 'No orders yet'}</h2>
             <p className="mt-1 text-md text-[var(--ink-muted)]">
-              أضف الطلبات من داخل الملف الموحد لأي عميل أو عبر زر «طلب جديد» أعلاه.
+              {isAr ? 'أضف الطلبات من داخل الملف الموحد لأي عميل أو عبر زر «طلب جديد» أعلاه.' : 'Add orders from any customer profile, or with the New order button above.'}
             </p>
           </div>
         ) : (
@@ -319,8 +343,8 @@ export function OrdersManagementView({
                       <span className="text-sm text-[var(--ink-muted)]">× {ord.quantity}</span>
                     </div>
                     <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--ink-muted)]">
-                      <span>العميل: {cust?.name ?? '—'}</span>
-                      {ord.shippingCity && <span>المدينة: {ord.shippingCity}</span>}
+                      <span>{isAr ? 'العميل' : 'Customer'}: {cust?.name ?? '—'}</span>
+                      {ord.shippingCity && <span>{isAr ? 'المدينة' : 'City'}: {ord.shippingCity}</span>}
                       {ord.trackingNumber && (
                         <span dir="ltr" className="font-mono">
                           #{ord.trackingNumber}
@@ -337,19 +361,19 @@ export function OrdersManagementView({
                     <select
                       value={ord.status}
                       onChange={(e) => onUpdateStatus(ord.id, e.target.value as OrderStatus)}
-                      aria-label="تحديث حالة الطلب"
+                      aria-label={isAr ? 'تحديث حالة الطلب' : 'Update order status'}
                       className="h-8 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2 text-sm"
                     >
                       {(Object.keys(ORDER_STATUS_META) as OrderStatus[]).map((st) => (
                         <option key={st} value={st}>
-                          {ORDER_STATUS_META[st].labelAr}
+                          {isAr ? ORDER_STATUS_META[st].labelAr : ORDER_STATUS_META[st].labelEn}
                         </option>
                       ))}
                     </select>
                     <button
                       type="button"
                       onClick={() => onDeleteOrder(ord.id)}
-                      aria-label="حذف الطلب"
+                      aria-label={isAr ? 'حذف الطلب' : 'Delete order'}
                       className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-rose-500/25 bg-rose-500/5 text-rose-600 hover:bg-rose-500/12"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
