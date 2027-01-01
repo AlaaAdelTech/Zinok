@@ -34,7 +34,7 @@ function SegmentedToggle<T extends string | number>({
     <div
       role="group"
       aria-label={ariaLabel}
-      className="inline-flex items-center rounded-[10px] bg-[var(--surface-active)]/75 p-0.5 text-[12.5px]"
+      className="inline-flex items-center rounded-lg bg-[var(--surface-active)]/75 p-0.5 text-sm"
     >
       {options.map((opt) => {
         const active = value === opt.value;
@@ -45,9 +45,9 @@ function SegmentedToggle<T extends string | number>({
             aria-pressed={active}
             onClick={() => onChange(opt.value)}
             className={cn(
-              'h-[26px] rounded-[8px] px-2.5 font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
+              'h-[26px] rounded-lg px-2.5 font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
               active
-                ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
+                ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-elevation-1'
                 : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
             )}
           >
@@ -67,10 +67,10 @@ function EmptyDataState({ isAr }: { isAr: boolean }) {
         strokeWidth={1.35}
         aria-hidden="true"
       />
-      <p className="text-[13.5px] font-semibold text-[var(--ink-primary)]">
+      <p className="text-md font-semibold text-[var(--ink-primary)]">
         {isAr ? 'لا توجد بيانات' : 'No Data'}
       </p>
-      <p className="mt-1 text-[12.5px] text-[var(--ink-muted)]">
+      <p className="mt-1 text-sm text-[var(--ink-muted)]">
         {isAr
           ? 'لا توجد بيانات متاحة للاختيار الحالي.'
           : "There's no data available for your selection."}
@@ -151,7 +151,7 @@ function UsageBarChart({
               x={padLeft - 8}
               y={tick.y + 4}
               textAnchor="end"
-              className="fill-[var(--ink-muted)] text-[10px] font-mono tabular-nums"
+              className="fill-[var(--ink-muted)] text-2xs font-mono tabular-nums"
             >
               {tick.label}
             </text>
@@ -188,7 +188,7 @@ function UsageBarChart({
                   x={padLeft + idx * slotW + slotW / 2}
                   y={height - 10}
                   textAnchor="middle"
-                  className="fill-[var(--ink-muted)] text-[10px] font-mono tabular-nums"
+                  className="fill-[var(--ink-muted)] text-2xs font-mono tabular-nums"
                 >
                   {pt.label}
                 </text>
@@ -233,11 +233,11 @@ export function AgentStatisticsTab({
       {/* Card 1: Controls + Summary KPIs */}
       <section
         aria-label={isAr ? 'ملخص الاستخدام' : 'Usage summary'}
-        className="rounded-[16px] border border-[var(--border-hairline)] bg-[var(--surface-card)] p-5 sm:p-6"
+        className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-5 sm:p-6"
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <span className="text-[12.5px] font-medium text-[var(--ink-muted)]">
+            <span className="text-sm font-medium text-[var(--ink-muted)]">
               {isAr ? 'البُعد الزمني' : 'Dimension'}
             </span>
             <SegmentedToggle<StatsDimension>
@@ -252,7 +252,7 @@ export function AgentStatisticsTab({
           </div>
 
           <div className="flex items-center gap-2.5">
-            <span className="text-[12.5px] font-medium text-[var(--ink-muted)]">
+            <span className="text-sm font-medium text-[var(--ink-muted)]">
               {isAr ? 'النطاق الزمني' : 'Time range'}
             </span>
             <SegmentedToggle<StatsTimeRangeDays>
@@ -269,22 +269,22 @@ export function AgentStatisticsTab({
 
         <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-10">
           <div>
-            <div className="text-[13px] font-semibold text-[var(--ink-primary)]">
+            <div className="text-md font-semibold text-[var(--ink-primary)]">
               {isAr ? `استخدام المنصة · ${rangeBadge}` : `Platform usage · ${rangeBadge}`}
             </div>
-            <div className="mt-2 font-display text-[24px] font-bold tracking-[-0.02em] text-[var(--ink-primary)] tabular-nums">
+            <div className="mt-2 font-display text-3xl font-bold tracking-[-0.02em] text-[var(--ink-primary)] tabular-nums">
               {formatUsdCost(stats.totalCost)}
             </div>
           </div>
 
           <div>
-            <div className="text-[13px] font-semibold text-[var(--ink-primary)]">
+            <div className="text-md font-semibold text-[var(--ink-primary)]">
               {isAr ? `التوكنات · ${rangeBadge}` : `Token · ${rangeBadge}`}
             </div>
-            <div className="mt-2 font-display text-[24px] font-bold tracking-[-0.02em] text-[var(--ink-primary)] tabular-nums">
+            <div className="mt-2 font-display text-3xl font-bold tracking-[-0.02em] text-[var(--ink-primary)] tabular-nums">
               {stats.totalTokens.toLocaleString()}
             </div>
-            <div className="mt-2.5 space-y-0.5 text-[12px] text-[var(--ink-muted)] tabular-nums">
+            <div className="mt-2.5 space-y-0.5 text-sm text-[var(--ink-muted)] tabular-nums">
               <div>
                 {isAr
                   ? `المدخلات ${stats.inputTokens.toLocaleString()} · المخرجات ${stats.outputTokens.toLocaleString()}`
@@ -303,10 +303,10 @@ export function AgentStatisticsTab({
       {/* Card 2: Usage over time */}
       <section
         aria-label={isAr ? 'الاستخدام عبر الزمن' : 'Usage over time'}
-        className="rounded-[16px] border border-[var(--border-hairline)] bg-[var(--surface-card)] p-5 sm:p-6"
+        className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-5 sm:p-6"
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-display text-[15px] font-semibold text-[var(--ink-primary)]">
+          <h2 className="font-display text-lg font-semibold text-[var(--ink-primary)]">
             {isAr ? 'الاستخدام عبر الزمن' : 'Usage over time'}
           </h2>
           <SegmentedToggle<StatsMetricMode>
@@ -332,14 +332,14 @@ export function AgentStatisticsTab({
       {/* Card 3: Usage by model */}
       <section
         aria-label={isAr ? 'الاستخدام حسب النموذج' : 'Usage by model'}
-        className="rounded-[16px] border border-[var(--border-hairline)] bg-[var(--surface-card)] p-5 sm:p-6"
+        className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-5 sm:p-6"
       >
-        <h2 className="mb-4 font-display text-[15px] font-semibold text-[var(--ink-primary)]">
+        <h2 className="mb-4 font-display text-lg font-semibold text-[var(--ink-primary)]">
           {isAr ? 'الاستخدام حسب النموذج' : 'Usage by model'}
         </h2>
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[520px] border-collapse text-[12.5px]">
+          <table className="w-full min-w-[520px] border-collapse text-sm">
             <thead>
               <tr className="border-b border-[var(--border-hairline)] bg-[var(--surface-subtle)]/80 text-[var(--ink-secondary)]">
                 <th scope="col" className="px-3 py-2.5 text-start font-medium">
@@ -366,7 +366,7 @@ export function AgentStatisticsTab({
                     key={row.modelId}
                     className="transition-colors hover:bg-[var(--surface-subtle)]/50"
                   >
-                    <td className="px-3 py-3 font-mono text-[12px] font-medium text-[var(--ink-primary)]">
+                    <td className="px-3 py-3 font-mono text-sm font-medium text-[var(--ink-primary)]">
                       <span dir="ltr">{row.modelId}</span>
                     </td>
                     <td className="px-3 py-3 text-[var(--ink-secondary)]">

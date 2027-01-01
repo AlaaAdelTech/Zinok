@@ -49,7 +49,7 @@ export function MemoryListView({
           >
             <div>
               <div className="flex items-start justify-between gap-2">
-                <h3 className="text-[14px] font-semibold leading-snug text-[var(--ink-primary)]">
+                <h3 className="text-lg font-semibold leading-snug text-[var(--ink-primary)]">
                   {item.title}
                 </h3>
                 <button
@@ -61,11 +61,11 @@ export function MemoryListView({
                   <Trash2 className="h-3.5 w-3.5" strokeWidth={1.75} />
                 </button>
               </div>
-              <p className="mt-2 line-clamp-4 text-[13px] leading-relaxed text-[var(--ink-secondary)]">
+              <p className="mt-2 line-clamp-4 text-md leading-relaxed text-[var(--ink-secondary)]">
                 {item.content}
               </p>
             </div>
-            <div className="mt-3 flex items-center justify-between text-[11.5px] text-[var(--ink-muted)]">
+            <div className="mt-3 flex items-center justify-between text-xs text-[var(--ink-muted)]">
               <span>{renderMeta(item)}</span>
               <span className="tabular-nums">{item.updatedAt}</span>
             </div>
@@ -85,14 +85,14 @@ export function MemoryListView({
           >
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
-                <h3 className="text-[14px] font-semibold text-[var(--ink-primary)]">
+                <h3 className="text-lg font-semibold text-[var(--ink-primary)]">
                   {item.title}
                 </h3>
-                <span className="text-[12px] text-[var(--ink-muted)]">
+                <span className="text-sm text-[var(--ink-muted)]">
                   {renderMeta(item)} · <span className="tabular-nums">{item.updatedAt}</span>
                 </span>
               </div>
-              <p className="mt-1 text-[13px] leading-relaxed text-[var(--ink-secondary)]">
+              <p className="mt-1 text-md leading-relaxed text-[var(--ink-secondary)]">
                 {item.content}
               </p>
             </div>
@@ -116,7 +116,7 @@ export function MemoryListView({
     <div className="space-y-6">
       {groups.map((group) => (
         <section key={group.date} className="space-y-2.5">
-          <h3 className="text-[12px] font-medium tabular-nums text-[var(--ink-muted)]">
+          <h3 className="text-sm font-medium tabular-nums text-[var(--ink-muted)]">
             {group.date}
           </h3>
           <div className="space-y-2.5">
@@ -127,14 +127,14 @@ export function MemoryListView({
               >
                 <div className="min-w-0 flex-1 text-start">
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                    <h4 className="text-[14px] font-semibold text-[var(--ink-primary)]">
+                    <h4 className="text-lg font-semibold text-[var(--ink-primary)]">
                       {item.title}
                     </h4>
-                    <span className="text-[12px] text-[var(--ink-muted)]">
+                    <span className="text-sm text-[var(--ink-muted)]">
                       {renderMeta(item)}
                     </span>
                   </div>
-                  <p className="mt-1 text-[13.5px] leading-relaxed text-[var(--ink-secondary)]">
+                  <p className="mt-1 text-md leading-relaxed text-[var(--ink-secondary)]">
                     {item.content}
                   </p>
                 </div>

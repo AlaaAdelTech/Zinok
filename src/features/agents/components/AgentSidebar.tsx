@@ -96,7 +96,7 @@ export function AgentSidebar({
 
   const navItemClass = (isActive: boolean) =>
     cn(
-      'flex h-[34px] w-full items-center gap-2.5 rounded-[9px] px-2.5 text-start text-[13.5px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
+      'flex h-[34px] w-full items-center gap-2.5 rounded-lg px-2.5 text-start text-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
       isActive
         ? 'bg-[var(--surface-active)] font-medium text-[var(--ink-primary)]'
         : 'font-normal text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -128,12 +128,12 @@ export function AgentSidebar({
             aria-haspopup="dialog"
             aria-label={isAr ? 'تبديل الوكيل' : 'Switch agent'}
             className={cn(
-              'flex min-w-0 flex-1 items-center gap-2 rounded-[9px] px-1.5 py-1 text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
+              'flex min-w-0 flex-1 items-center gap-2 rounded-lg px-1.5 py-1 text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
               switcherOpen ? 'bg-[var(--surface-active)]' : 'hover:bg-[var(--surface-hover)]'
             )}
           >
             <ZinokLogo color={agent.color} size="xs" />
-            <span className="truncate font-display text-[13.5px] font-semibold text-[var(--ink-primary)]">
+            <span className="truncate font-display text-md font-semibold text-[var(--ink-primary)]">
               {agent.name}
             </span>
             <ChevronsUpDown className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)]" strokeWidth={1.8} />
@@ -161,7 +161,7 @@ export function AgentSidebar({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 4, scale: 0.98 }}
               transition={{ duration: 0.13 }}
-              className="popover-surface absolute top-[48px] start-2.5 z-50 w-[232px] overflow-hidden rounded-[14px]"
+              className="popover-surface absolute top-[48px] start-2.5 z-50 w-[232px] overflow-hidden rounded-2xl"
             >
               <div className="flex items-center gap-2 border-b border-[var(--border-hairline)] px-2.5 py-2">
                 <Search className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)]" />
@@ -172,13 +172,13 @@ export function AgentSidebar({
                   onChange={(e) => setSwitcherQuery(e.target.value)}
                   placeholder={isAr ? 'ابحث عن وكيل...' : 'Search agent...'}
                   aria-label={isAr ? 'بحث في الوكلاء' : 'Search agents'}
-                  className="w-full bg-transparent text-[12.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+                  className="w-full bg-transparent text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
                 />
               </div>
 
               <div className="max-h-[220px] overflow-y-auto p-1.5 space-y-0.5">
                 {filteredAgents.length === 0 ? (
-                  <p className="px-2 py-4 text-center text-[12px] text-[var(--ink-muted)]">
+                  <p className="px-2 py-4 text-center text-sm text-[var(--ink-muted)]">
                     {isAr ? 'لا يوجد وكلاء مطابقون' : 'No matching agents'}
                   </p>
                 ) : (
@@ -193,7 +193,7 @@ export function AgentSidebar({
                           setSwitcherOpen(false);
                         }}
                         className={cn(
-                          'flex w-full items-center gap-2 rounded-[8px] px-2 py-1.5 text-start text-[12.5px] transition-colors',
+                          'flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-start text-sm transition-colors',
                           isCurrent
                             ? 'bg-[var(--surface-active)] font-semibold text-[var(--ink-primary)]'
                             : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -214,7 +214,7 @@ export function AgentSidebar({
                     setSwitcherOpen(false);
                     onAddAgent();
                   }}
-                  className="flex w-full items-center gap-2 rounded-[8px] px-2 py-1.5 text-start text-[12.5px] font-medium text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                  className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-start text-sm font-medium text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span>{isAr ? 'إضافة وكيل' : 'Add agent'}</span>
@@ -285,7 +285,7 @@ export function AgentSidebar({
             type="button"
             onClick={() => setTopicsOpen((open) => !open)}
             aria-expanded={topicsOpen}
-            className="flex w-full items-center gap-1 rounded-md px-2 py-1 text-start text-[12px] font-medium text-[var(--ink-muted)] transition-colors hover:text-[var(--ink-primary)]"
+            className="flex w-full items-center gap-1 rounded-md px-2 py-1 text-start text-sm font-medium text-[var(--ink-muted)] transition-colors hover:text-[var(--ink-primary)]"
           >
             <span>{isAr ? 'المواضيع' : 'Topics'}</span>
             <ChevronDown
@@ -311,7 +311,7 @@ export function AgentSidebar({
                     <div
                       key={topic.id}
                       className={cn(
-                        'group flex h-[32px] items-center justify-between rounded-[8px] px-2 transition-colors',
+                        'group flex h-[32px] items-center justify-between rounded-lg px-2 transition-colors',
                         isActive
                           ? 'bg-[var(--surface-active)] text-[var(--ink-primary)]'
                           : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -320,7 +320,7 @@ export function AgentSidebar({
                       <button
                         type="button"
                         onClick={() => onSelectTopic(topic.id)}
-                        className="flex min-w-0 flex-1 items-center gap-2 text-start text-[12.5px] focus-visible:outline-none"
+                        className="flex min-w-0 flex-1 items-center gap-2 text-start text-sm focus-visible:outline-none"
                       >
                         <span className="truncate font-medium">{topic.title}</span>
                       </button>
@@ -339,7 +339,7 @@ export function AgentSidebar({
                 <button
                   type="button"
                   onClick={onStartNewTopic}
-                  className="flex h-[32px] w-full items-center gap-2 rounded-[8px] px-2 text-start text-[12.5px] text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                  className="flex h-[32px] w-full items-center gap-2 rounded-lg px-2 text-start text-sm text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                 >
                   <Plus className="h-3.5 w-3.5 shrink-0" />
                   <span>{isAr ? 'بدء موضوع جديد' : 'Start new topic'}</span>

@@ -43,7 +43,7 @@ export function AppDetailView({
       <button
         type="button"
         onClick={onBack}
-        className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-[13px] font-medium text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+        className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-md font-medium text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
       >
         <ChevronLeft className={cn('h-4 w-4', isRtl && 'rotate-180')} strokeWidth={1.8} />
         <span>{t('marketModule.common.back')}</span>
@@ -53,16 +53,16 @@ export function AppDetailView({
       <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-4">
           <div
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[var(--border-hairline)] text-[15px] font-bold shadow-xs"
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[var(--border-hairline)] text-lg font-bold shadow-xs"
             style={{ backgroundColor: app.iconBg, color: app.iconFg }}
           >
             {app.iconGlyph}
           </div>
           <div>
-            <h1 dir="auto" className="font-display text-[20px] font-semibold text-[var(--ink-primary)]">
+            <h1 dir="auto" className="font-display text-2xl font-semibold text-[var(--ink-primary)]">
               {app.name}
             </h1>
-            <p dir="auto" className="mt-0.5 text-[13.5px] text-[var(--ink-secondary)]">
+            <p dir="auto" className="mt-0.5 text-md text-[var(--ink-secondary)]">
               {description}
             </p>
           </div>
@@ -72,7 +72,7 @@ export function AppDetailView({
           type="button"
           onClick={() => onToggleSave(app.id)}
           className={cn(
-            'inline-flex h-9 items-center gap-1.5 rounded-lg border px-3.5 text-[12.5px] font-medium transition',
+            'inline-flex h-9 items-center gap-1.5 rounded-lg border px-3.5 text-sm font-medium transition',
             isSaved
               ? 'border-[var(--border-strong)] bg-[var(--surface-active)] text-[var(--ink-primary)]'
               : 'border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -95,7 +95,7 @@ export function AppDetailView({
       {/* Connections section */}
       <section className="mt-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-[15.5px] font-semibold text-[var(--ink-primary)]">
+          <h2 className="text-xl font-semibold text-[var(--ink-primary)]">
             {t('marketModule.appDetail.connections')}
           </h2>
 
@@ -108,7 +108,7 @@ export function AppDetailView({
                 : undefined
             }
             className={cn(
-              'inline-flex h-9 items-center gap-1.5 rounded-lg px-3.5 text-[12.5px] font-medium transition',
+              'inline-flex h-9 items-center gap-1.5 rounded-lg px-3.5 text-sm font-medium transition',
               app.configured
                 ? 'bg-[var(--ink-primary)] text-[var(--surface-card)] hover:opacity-90'
                 : 'cursor-not-allowed bg-[var(--ink-muted)]/60 text-white'
@@ -119,11 +119,11 @@ export function AppDetailView({
           </button>
         </div>
 
-        <p className="mt-3 text-[13px] leading-relaxed text-[var(--ink-secondary)]">
+        <p className="mt-3 text-md leading-relaxed text-[var(--ink-secondary)]">
           {t('marketModule.appDetail.unconfiguredNotice', { name: app.name })}
         </p>
 
-        <div className="mt-4 rounded-xl bg-[var(--surface-sidebar)]/80 px-6 py-9 text-center text-[13.5px] text-[var(--ink-secondary)]">
+        <div className="mt-4 rounded-xl bg-[var(--surface-sidebar)]/80 px-6 py-9 text-center text-md text-[var(--ink-secondary)]">
           {t('marketModule.appDetail.emptyWorkspace', { name: app.name })}
         </div>
 
@@ -132,7 +132,7 @@ export function AppDetailView({
             type="button"
             onClick={() => setGuideOpen((v) => !v)}
             aria-expanded={guideOpen}
-            className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-[13px] font-medium text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+            className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-md font-medium text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
           >
             <BookOpen className="h-4 w-4" strokeWidth={1.75} />
             <span>
@@ -143,7 +143,7 @@ export function AppDetailView({
           </button>
 
           {guideOpen && (
-            <div className="mt-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)] p-4 text-[13px]">
+            <div className="mt-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)] p-4 text-md">
               <h3 className="font-semibold text-[var(--ink-primary)]">
                 {t('marketModule.appDetail.guideTitle', { name: app.name })}
               </h3>
@@ -152,7 +152,7 @@ export function AppDetailView({
               </p>
               <div
                 dir="ltr"
-                className="mt-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3 font-mono text-[12px] text-[var(--ink-primary)]"
+                className="mt-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3 font-mono text-sm text-[var(--ink-primary)]"
               >
                 {envVars.map((envName) => (
                   <div key={envName} className="leading-6">
@@ -160,7 +160,7 @@ export function AppDetailView({
                   </div>
                 ))}
               </div>
-              <p className="mt-2.5 text-[12px] text-[var(--ink-muted)]" dir="ltr">
+              <p className="mt-2.5 text-sm text-[var(--ink-muted)]" dir="ltr">
                 {t('marketModule.appDetail.guideDocsLink', { name: app.name })}: {app.docsUrl}
               </p>
             </div>

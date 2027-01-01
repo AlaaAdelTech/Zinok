@@ -54,7 +54,7 @@ export function WorksView() {
               type="button"
               onClick={() => setTab(item.id)}
               className={cn(
-                'rounded-lg px-3 py-1.5 text-[12.5px] font-medium transition whitespace-nowrap',
+                'rounded-lg px-3 py-1.5 text-sm font-medium transition whitespace-nowrap',
                 tab === item.id
                   ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-sm'
                   : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -84,7 +84,7 @@ export function WorksView() {
             type="button"
             onClick={() => setAgentFilter('all')}
             className={cn(
-              'rounded-lg px-3 py-1 text-[12px] font-medium transition',
+              'rounded-lg px-3 py-1 text-sm font-medium transition',
               agentFilter === 'all'
                 ? 'bg-[var(--surface-active)] text-[var(--ink-primary)]'
                 : 'text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -98,7 +98,7 @@ export function WorksView() {
               type="button"
               onClick={() => setAgentFilter(ag.id)}
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[12px] font-medium transition',
+                'inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-sm font-medium transition',
                 agentFilter === ag.id
                   ? 'bg-[var(--surface-active)] text-[var(--ink-primary)]'
                   : 'text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -122,13 +122,13 @@ export function WorksView() {
             ) : (
               <>
                 <AlertCircle className="mb-3 h-9 w-9 text-rose-500/80" strokeWidth={1.6} />
-                <p className="text-[13.5px] font-medium text-[var(--ink-primary)]">
+                <p className="text-md font-medium text-[var(--ink-primary)]">
                   {t('libraryModule.works.artifactsFailed')}
                 </p>
                 <button
                   type="button"
                   onClick={triggerArtifactsRetry}
-                  className="mt-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 py-1.5 text-[12.5px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                  className="mt-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 py-1.5 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                 >
                   {t('libraryModule.common.retry')}
                 </button>
@@ -138,10 +138,10 @@ export function WorksView() {
         ) : items.length === 0 ? (
           <div className="flex min-h-[55vh] flex-col items-center justify-center text-center">
             <Box className="mb-3 h-9 w-9 text-[var(--ink-muted)]/70" strokeWidth={1.6} />
-            <h2 className="text-[14.5px] font-semibold text-[var(--ink-primary)]">
+            <h2 className="text-lg font-semibold text-[var(--ink-primary)]">
               {t('libraryModule.works.emptyTitle')}
             </h2>
-            <p className="mt-1 max-w-sm text-[12.5px] text-[var(--ink-muted)]">
+            <p className="mt-1 max-w-sm text-sm text-[var(--ink-muted)]">
               {t('libraryModule.works.emptyDesc')}
             </p>
           </div>
@@ -163,31 +163,31 @@ export function WorksView() {
                       )}
                     </span>
                     {item.status && (
-                      <span className="rounded bg-[var(--surface-card)] px-1.5 py-0.5 text-[10.5px] font-medium capitalize text-[var(--ink-secondary)] border border-[var(--border-hairline)]">
+                      <span className="rounded bg-[var(--surface-card)] px-1.5 py-0.5 text-2xs font-medium capitalize text-[var(--ink-secondary)] border border-[var(--border-hairline)]">
                         {item.status}
                       </span>
                     )}
                   </div>
-                  <p className="line-clamp-3 text-[11.5px] leading-relaxed text-[var(--ink-muted)]">
+                  <p className="line-clamp-3 text-xs leading-relaxed text-[var(--ink-muted)]">
                     {item.bodyPreview}
                   </p>
                 </div>
 
                 {/* Metadata Footer */}
                 <div className="p-3.5">
-                  <div className="text-[11px] font-medium text-[var(--ink-muted)]">
+                  <div className="text-xs font-medium text-[var(--ink-muted)]">
                     {item.keyLabel}
                   </div>
-                  <h3 className="mt-0.5 line-clamp-1 text-[13.5px] font-semibold text-[var(--ink-primary)]">
+                  <h3 className="mt-0.5 line-clamp-1 text-md font-semibold text-[var(--ink-primary)]">
                     {item.title}
                   </h3>
-                  <div className="mt-2.5 flex items-center gap-2 text-[11.5px] text-[var(--ink-muted)]">
+                  <div className="mt-2.5 flex items-center gap-2 text-xs text-[var(--ink-muted)]">
                     <ZinokLogo color={item.agentColor} size="xs" className="h-4 w-4" />
                     <span className="font-medium text-[var(--ink-secondary)]">{item.agentName}</span>
                     <span>·</span>
                     <span className="tabular-nums">{item.tokensLabel}</span>
                   </div>
-                  <div className="mt-1.5 flex items-center justify-between text-[11px] text-[var(--ink-muted)]">
+                  <div className="mt-1.5 flex items-center justify-between text-xs text-[var(--ink-muted)]">
                     <span className="truncate">{item.excerpt}</span>
                     <span className="shrink-0 tabular-nums ms-2">
                       {t('libraryModule.works.createdLabel', { date: item.createdAt })}

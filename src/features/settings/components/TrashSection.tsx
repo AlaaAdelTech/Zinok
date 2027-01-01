@@ -39,7 +39,7 @@ export function TrashSection() {
 
   return (
     <div className="space-y-4">
-      <p className="text-[13px] text-[var(--ink-muted)]">
+      <p className="text-md text-[var(--ink-muted)]">
         {t('settingsModule.trash.notice')}
       </p>
 
@@ -60,7 +60,7 @@ export function TrashSection() {
                 type="button"
                 onClick={() => setKindFilter(opt.id)}
                 className={cn(
-                  'rounded-md px-2.5 py-1 text-[12px] font-medium transition',
+                  'rounded-md px-2.5 py-1 text-sm font-medium transition',
                   kindFilter === opt.id
                     ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-xs'
                     : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -75,7 +75,7 @@ export function TrashSection() {
             value={projectFilter}
             onChange={(e) => setProjectFilter(e.target.value)}
             aria-label={t('settingsModule.trash.allProjects')}
-            className="h-8 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-[12.5px] text-[var(--ink-primary)]"
+            className="h-8 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-sm text-[var(--ink-primary)]"
           >
             <option value="all">{t('settingsModule.trash.allProjects')}</option>
             {projects.map((p) => (
@@ -90,7 +90,7 @@ export function TrashSection() {
           type="button"
           disabled={settingsExtended.trashItems.length === 0}
           onClick={() => setConfirmEmpty(true)}
-          className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-red-300/80 bg-[var(--surface-card)] px-3 text-[12.5px] font-medium text-red-500 transition hover:bg-red-500/10 disabled:cursor-not-allowed disabled:opacity-45"
+          className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-red-300/80 bg-[var(--surface-card)] px-3 text-sm font-medium text-red-500 transition hover:bg-red-500/10 disabled:cursor-not-allowed disabled:opacity-45"
         >
           <Trash2 className="h-3.5 w-3.5" />
           <span>{t('settingsModule.trash.emptyBtn')}</span>
@@ -104,10 +104,10 @@ export function TrashSection() {
             <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--surface-hover)] text-[var(--ink-muted)]">
               <Trash2 className="h-6 w-6" strokeWidth={1.6} />
             </div>
-            <h2 className="mt-4 text-[16px] font-semibold text-[var(--ink-primary)]">
+            <h2 className="mt-4 text-xl font-semibold text-[var(--ink-primary)]">
               {t('settingsModule.trash.emptyTitle')}
             </h2>
-            <p className="mt-2 max-w-[420px] text-[13.5px] leading-[1.6] text-[var(--ink-secondary)]">
+            <p className="mt-2 max-w-[420px] text-md leading-relaxed text-[var(--ink-secondary)]">
               {t('settingsModule.trash.emptyDesc')}
             </p>
           </div>
@@ -116,10 +116,10 @@ export function TrashSection() {
             {filtered.map((item) => (
               <div key={item.id} className="flex items-center justify-between gap-3 px-4 py-3">
                 <div className="min-w-0">
-                  <div className="truncate text-[13.5px] font-medium text-[var(--ink-primary)]">
+                  <div className="truncate text-md font-medium text-[var(--ink-primary)]">
                     {item.title}
                   </div>
-                  <div className="mt-0.5 text-[11.5px] text-[var(--ink-muted)]">
+                  <div className="mt-0.5 text-xs text-[var(--ink-muted)]">
                     {item.kind} · {item.deletedAt}
                   </div>
                 </div>
@@ -127,7 +127,7 @@ export function TrashSection() {
                   <button
                     type="button"
                     onClick={() => handleRestore(item.id)}
-                    className="inline-flex h-7 items-center gap-1 rounded-md border border-[var(--border-hairline)] px-2.5 text-[12px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                    className="inline-flex h-7 items-center gap-1 rounded-md border border-[var(--border-hairline)] px-2.5 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                   >
                     <RotateCcw className="h-3 w-3" />
                     <span>{t('settingsModule.trash.restore')}</span>
@@ -135,7 +135,7 @@ export function TrashSection() {
                   <button
                     type="button"
                     onClick={() => handleRemove(item.id)}
-                    className="inline-flex h-7 items-center rounded-md px-2 text-[12px] font-medium text-red-500 hover:bg-red-500/10"
+                    className="inline-flex h-7 items-center rounded-md px-2 text-sm font-medium text-red-500 hover:bg-red-500/10"
                   >
                     {t('settingsModule.trash.deleteForever')}
                   </button>
@@ -152,14 +152,14 @@ export function TrashSection() {
         onClose={() => setConfirmEmpty(false)}
         isRtl={isRtl}
       >
-        <p className="text-[13px] text-[var(--ink-secondary)]">
+        <p className="text-md text-[var(--ink-secondary)]">
           {t('settingsModule.trash.emptyConfirmDesc')}
         </p>
         <div className="mt-5 flex justify-end gap-2">
           <button
             type="button"
             onClick={() => setConfirmEmpty(false)}
-            className="inline-flex h-8 items-center rounded-lg border border-[var(--border-hairline)] px-3.5 text-[12.5px] font-medium text-[var(--ink-primary)]"
+            className="inline-flex h-8 items-center rounded-lg border border-[var(--border-hairline)] px-3.5 text-sm font-medium text-[var(--ink-primary)]"
           >
             {t('settingsModule.cancel')}
           </button>
@@ -170,7 +170,7 @@ export function TrashSection() {
               setConfirmEmpty(false);
               showToast(t('settingsModule.trash.emptiedToast'));
             }}
-            className="inline-flex h-8 items-center rounded-lg bg-red-600 px-3.5 text-[12.5px] font-medium text-white hover:bg-red-700"
+            className="inline-flex h-8 items-center rounded-lg bg-red-600 px-3.5 text-sm font-medium text-white hover:bg-red-700"
           >
             {t('settingsModule.trash.emptyBtn')}
           </button>

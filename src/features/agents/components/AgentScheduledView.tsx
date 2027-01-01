@@ -101,7 +101,7 @@ export function AgentScheduledView({
           >
             <Menu className="h-4 w-4" />
           </button>
-          <h1 className="truncate font-display text-[14.5px] font-semibold text-[var(--ink-primary)]">
+          <h1 className="truncate font-display text-lg font-semibold text-[var(--ink-primary)]">
             {isAr ? 'المجدولة' : 'Scheduled'}
           </h1>
         </div>
@@ -110,7 +110,7 @@ export function AgentScheduledView({
         <div
           role="tablist"
           aria-label={isAr ? 'طريقة عرض المهام المجدولة' : 'Scheduled view mode'}
-          className="inline-flex items-center rounded-[10px] bg-[var(--surface-subtle)] p-[3px]"
+          className="inline-flex items-center rounded-lg bg-[var(--surface-subtle)] p-[3px]"
         >
           <button
             type="button"
@@ -118,9 +118,9 @@ export function AgentScheduledView({
             aria-selected={layout === 'list'}
             onClick={() => setLayout('list')}
             className={cn(
-              'inline-flex h-[26px] items-center gap-1.5 rounded-[7px] px-2.5 text-[12.5px] transition-all whitespace-nowrap',
+              'inline-flex h-[26px] items-center gap-1.5 rounded-md px-2.5 text-sm transition-all whitespace-nowrap',
               layout === 'list'
-                ? 'bg-[var(--surface-card)] font-medium text-[var(--ink-primary)] shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
+                ? 'bg-[var(--surface-card)] font-medium text-[var(--ink-primary)] shadow-elevation-1'
                 : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
             )}
           >
@@ -134,9 +134,9 @@ export function AgentScheduledView({
             aria-selected={layout === 'calendar'}
             onClick={() => setLayout('calendar')}
             className={cn(
-              'inline-flex h-[26px] items-center gap-1.5 rounded-[7px] px-2.5 text-[12.5px] transition-all whitespace-nowrap',
+              'inline-flex h-[26px] items-center gap-1.5 rounded-md px-2.5 text-sm transition-all whitespace-nowrap',
               layout === 'calendar'
-                ? 'bg-[var(--surface-card)] font-medium text-[var(--ink-primary)] shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
+                ? 'bg-[var(--surface-card)] font-medium text-[var(--ink-primary)] shadow-elevation-1'
                 : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
             )}
           >
@@ -157,7 +157,7 @@ export function AgentScheduledView({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={isAr ? 'بحث في المجدولة...' : 'Search scheduled...'}
                 aria-label={isAr ? 'بحث في المهام المجدولة' : 'Search scheduled tasks'}
-                className="w-24 bg-transparent text-[12px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none sm:w-32"
+                className="w-24 bg-transparent text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none sm:w-32"
               />
               <button
                 type="button"
@@ -199,7 +199,7 @@ export function AgentScheduledView({
             </button>
 
             {filterOpen && (
-              <div className="popover-surface absolute top-9 end-0 z-40 w-[148px] rounded-[12px] p-1">
+              <div className="popover-surface absolute top-9 end-0 z-40 w-[148px] rounded-xl p-1">
                 {(['all', 'enabled', 'paused'] as const).map((opt) => (
                   <button
                     key={opt}
@@ -208,7 +208,7 @@ export function AgentScheduledView({
                       setStatusFilter(opt);
                       setFilterOpen(false);
                     }}
-                    className="flex w-full items-center justify-between gap-2 rounded-[8px] px-2.5 py-1.5 text-[12px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                    className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                   >
                     <span>{isAr ? FILTER_LABELS[opt].ar : FILTER_LABELS[opt].en}</span>
                     {statusFilter === opt && <Check className="h-3 w-3 text-[var(--theme-accent)]" />}

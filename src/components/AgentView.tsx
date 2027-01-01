@@ -368,11 +368,11 @@ export function AgentView() {
                   onChange={(e) => setRenameDraft(e.target.value)}
                   onBlur={commitTopicRename}
                   aria-label={isAr ? 'تسمية الموضوع' : 'Rename topic'}
-                  className="h-7 rounded-md border border-[var(--border-strong)] bg-[var(--surface-card)] px-2 text-[13.5px] font-semibold text-[var(--ink-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--theme-accent)]/30"
+                  className="h-7 rounded-md border border-[var(--border-strong)] bg-[var(--surface-card)] px-2 text-md font-semibold text-[var(--ink-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--theme-accent)]/30"
                 />
               </form>
             ) : (
-              <h1 className="truncate font-display text-[14px] font-semibold text-[var(--ink-primary)]">
+              <h1 className="truncate font-display text-lg font-semibold text-[var(--ink-primary)]">
                 {headerTitle}
               </h1>
             )}
@@ -397,13 +397,13 @@ export function AgentView() {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 4, scale: 0.98 }}
                       transition={{ duration: 0.12 }}
-                      className="popover-surface absolute top-8 start-0 z-40 w-[184px] rounded-[12px] p-1"
+                      className="popover-surface absolute top-8 start-0 z-40 w-[184px] rounded-xl p-1"
                     >
                       <button
                         type="button"
                         role="menuitem"
                         onClick={handleStartNewTopic}
-                        className="flex w-full items-center gap-2 rounded-[8px] px-2.5 py-1.5 text-start text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                        className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-start text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                       >
                         <Plus className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
                         <span>{isAr ? 'موضوع جديد' : 'New topic'}</span>
@@ -419,7 +419,7 @@ export function AgentView() {
                               setRenamingTopic(true);
                               setTopicMenuOpen(false);
                             }}
-                            className="flex w-full items-center gap-2 rounded-[8px] px-2.5 py-1.5 text-start text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                            className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-start text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                           >
                             <Pencil className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
                             <span>{isAr ? 'إعادة تسمية' : 'Rename topic'}</span>
@@ -431,7 +431,7 @@ export function AgentView() {
                               deleteConversation(activeTopic.id);
                               setTopicMenuOpen(false);
                             }}
-                            className="flex w-full items-center gap-2 rounded-[8px] px-2.5 py-1.5 text-start text-[12.5px] text-red-600 hover:bg-red-500/10"
+                            className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-start text-sm text-red-600 hover:bg-red-500/10"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                             <span>{isAr ? 'حذف الموضوع' : 'Delete topic'}</span>
@@ -493,10 +493,10 @@ export function AgentView() {
                       className="space-y-3"
                     >
                       <ZinokLogo color={activeAgent.color} size="md" animated className="h-12 w-12" />
-                      <h2 className="font-display text-[22px] font-bold tracking-[-0.015em] text-[var(--ink-primary)] sm:text-[24px]">
+                      <h2 className="font-display text-3xl font-bold tracking-[-0.015em] text-[var(--ink-primary)] sm:text-3xl">
                         {activeAgent.name}
                       </h2>
-                      <p className="text-[14px] leading-relaxed text-[var(--ink-secondary)]">
+                      <p className="text-lg leading-relaxed text-[var(--ink-secondary)]">
                         {greeting.prefix}
                         <strong className="font-semibold text-[var(--ink-primary)]">
                           {greeting.name}
@@ -527,7 +527,7 @@ export function AgentView() {
                             <div
                               className={
                                 isUser
-                                  ? 'max-w-[85%] rounded-2xl bg-[var(--surface-active)] px-4 py-3 text-[14px] leading-relaxed text-[var(--ink-primary)]'
+                                  ? 'max-w-[85%] rounded-2xl bg-[var(--surface-active)] px-4 py-3 text-lg leading-relaxed text-[var(--ink-primary)]'
                                   : 'min-w-0 flex-1'
                               }
                             >
@@ -537,12 +537,12 @@ export function AgentView() {
                                 </p>
                               ) : (
                                 <div>
-                                  <div className="mb-1 flex items-center gap-2 text-[12px] text-[var(--ink-muted)]">
+                                  <div className="mb-1 flex items-center gap-2 text-sm text-[var(--ink-muted)]">
                                     <span className="font-semibold text-[var(--ink-primary)]">
                                       {activeAgent.name}
                                     </span>
                                     <span aria-hidden="true">·</span>
-                                    <span dir="ltr" className="font-mono text-[11px]">
+                                    <span dir="ltr" className="font-mono text-xs">
                                       {msg.modelId}
                                     </span>
                                   </div>
@@ -551,7 +551,7 @@ export function AgentView() {
                                     <button
                                       type="button"
                                       onClick={() => handleCopy(msg.id, msg.content)}
-                                      className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11.5px] text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                                      className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                                     >
                                       {copiedId === msg.id ? (
                                         <Check className="h-3.5 w-3.5 text-emerald-600" />
@@ -568,7 +568,7 @@ export function AgentView() {
                                       <button
                                         type="button"
                                         onClick={regenerateLastReply}
-                                        className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11.5px] text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                                        className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                                       >
                                         <RefreshCw className="h-3 w-3" />
                                         <span>{isAr ? 'إعادة التوليد' : 'Regenerate'}</span>
@@ -584,7 +584,7 @@ export function AgentView() {
                     </AnimatePresence>
 
                     {isGenerating && (
-                      <div className="flex items-center gap-3 text-[13px] text-[var(--ink-muted)]">
+                      <div className="flex items-center gap-3 text-md text-[var(--ink-muted)]">
                         <ZinokLogo color={activeAgent.color} size="sm" animated />
                         <span>{isAr ? 'جارٍ إعداد الإجابة...' : 'Preparing response...'}</span>
                       </div>
@@ -677,10 +677,10 @@ export function AgentView() {
             <div className="mx-auto max-w-[760px] space-y-6">
               <div className="flex items-center justify-between gap-4">
                 <div>
-                  <h2 className="font-display text-[18px] font-semibold">
+                  <h2 className="font-display text-2xl font-semibold">
                     {isAr ? `مهارات ${activeAgent.name}` : `${activeAgent.name} skills`}
                   </h2>
-                  <p className="mt-1 text-[13px] text-[var(--ink-muted)]">
+                  <p className="mt-1 text-md text-[var(--ink-muted)]">
                     {isAr
                       ? 'تحكم في المهارات المتاحة للوكيل أثناء العمل.'
                       : 'Enable or disable skills available to this agent.'}
@@ -689,7 +689,7 @@ export function AgentView() {
                 <button
                   type="button"
                   onClick={() => setActiveView('skills')}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--surface-active)] px-3 text-[12.5px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--surface-active)] px-3 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                 >
                   <Boxes className="h-3.5 w-3.5" />
                   <span>{isAr ? 'كل المهارات' : 'All skills'}</span>
@@ -700,13 +700,13 @@ export function AgentView() {
                 {skills.map((skill) => (
                   <div
                     key={skill.id}
-                    className="flex items-center justify-between gap-4 rounded-[14px] border border-[var(--border-hairline)] bg-[var(--surface-card)] px-4 py-3"
+                    className="flex items-center justify-between gap-4 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] px-4 py-3"
                   >
                     <div className="min-w-0">
-                      <div className="font-medium text-[13.5px] text-[var(--ink-primary)]">
+                      <div className="font-medium text-md text-[var(--ink-primary)]">
                         {skill.name}
                       </div>
-                      <p className="mt-0.5 truncate text-[12.5px] text-[var(--ink-muted)]">
+                      <p className="mt-0.5 truncate text-sm text-[var(--ink-muted)]">
                         {skill.description}
                       </p>
                     </div>
@@ -726,7 +726,7 @@ export function AgentView() {
                       }}
                       aria-pressed={skill.enabled}
                       className={cn(
-                        'inline-flex h-7 shrink-0 items-center rounded-lg px-2.5 text-[12px] font-medium transition-colors',
+                        'inline-flex h-7 shrink-0 items-center rounded-lg px-2.5 text-sm font-medium transition-colors',
                         skill.enabled
                           ? 'bg-[var(--theme-accent)]/12 text-[var(--theme-accent)]'
                           : 'bg-[var(--surface-active)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'

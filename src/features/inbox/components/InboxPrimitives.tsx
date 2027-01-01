@@ -58,7 +58,7 @@ export function ChannelBadge({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 rounded-md text-[11px] font-medium whitespace-nowrap',
+        'inline-flex items-center gap-1 rounded-md text-xs font-medium whitespace-nowrap',
         subtle ? 'text-[var(--ink-secondary)]' : cn('px-2 py-0.5', meta.bgClass, meta.textClass)
       )}
     >
@@ -71,7 +71,7 @@ export function ChannelBadge({
 export function StatusDotLabel({ status }: { status: ConversationStatus }) {
   const meta = CONVERSATION_STATUS_META[status];
   return (
-    <span className={cn('inline-flex items-center gap-1 text-[11px] font-medium', meta.textClass)}>
+    <span className={cn('inline-flex items-center gap-1 text-xs font-medium', meta.textClass)}>
       <span
         className="h-1.5 w-1.5 rounded-full shrink-0"
         style={{ backgroundColor: meta.dotColor }}
@@ -105,12 +105,12 @@ export function CustomerAvatar({
   const initial = (name.trim().charAt(0) || 'ع').toUpperCase();
   const dims =
     size === 'xs'
-      ? 'h-6 w-6 text-[11px]'
+      ? 'h-6 w-6 text-xs'
       : size === 'sm'
-        ? 'h-8 w-8 text-[12px]'
+        ? 'h-8 w-8 text-sm'
         : size === 'lg'
-          ? 'h-12 w-12 text-[18px]'
-          : 'h-9 w-9 text-[13.5px]';
+          ? 'h-12 w-12 text-2xl'
+          : 'h-9 w-9 text-md';
   const showImage = Boolean(avatarUrl && !imgFailed);
   const badgeTitle = sourceChannel
     ? `صورة مسحوبة تلقائياً من ${getChannelMeta(sourceChannel).labelAr}`
@@ -163,7 +163,7 @@ export function AgentAttributionBadge({
 }) {
   const cleanName = responsibleMemberName.trim() || 'Team';
   return (
-    <div className="mb-1 inline-flex items-center gap-1.5 text-[11px]">
+    <div className="mb-1 inline-flex items-center gap-1.5 text-xs">
       <span
         dir="ltr"
         className="inline-flex items-center gap-1 rounded-md bg-[var(--theme-accent)]/12 px-2 py-0.5 font-semibold text-[var(--theme-accent)]"
@@ -235,11 +235,11 @@ export function InboxModalShell({
           >
             <div className="flex items-start justify-between gap-3 border-b border-[var(--border-hairline)] px-5 py-4">
               <div>
-                <h2 className="font-display text-[16px] font-bold text-[var(--ink-primary)]">
+                <h2 className="font-display text-xl font-bold text-[var(--ink-primary)]">
                   {title}
                 </h2>
                 {description && (
-                  <p className="mt-1 text-[12.5px] leading-relaxed text-[var(--ink-muted)]">
+                  <p className="mt-1 text-sm leading-relaxed text-[var(--ink-muted)]">
                     {description}
                   </p>
                 )}

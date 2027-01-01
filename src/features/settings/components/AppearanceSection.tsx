@@ -123,7 +123,7 @@ export function AppearanceSection() {
                   </div>
                   <span
                     className={cn(
-                      'text-[12px] font-medium',
+                      'text-sm font-medium',
                       active ? 'text-[var(--ink-primary)]' : 'text-[var(--ink-muted)]'
                     )}
                   >
@@ -140,7 +140,7 @@ export function AppearanceSection() {
             value={preferredLanguage}
             onChange={(e) => setPreferredLanguage(e.target.value as LanguagePreference)}
             aria-label={t('settingsModule.appearance.language')}
-            className="h-9 min-w-[160px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
+            className="h-9 min-w-[160px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-md text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
           >
             <option value="auto">{t('settingsModule.appearance.langAuto')}</option>
             <option value="ar">{t('settingsModule.appearance.langAr')}</option>
@@ -160,7 +160,7 @@ export function AppearanceSection() {
                   onClick={() => updateAppearance({ responseAnimation: opt.id })}
                   aria-pressed={active}
                   className={cn(
-                    'inline-flex h-7 items-center gap-1.5 rounded-md px-2.5 text-[12px] font-medium transition',
+                    'inline-flex h-7 items-center gap-1.5 rounded-md px-2.5 text-sm font-medium transition',
                     active
                       ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-xs'
                       : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -189,7 +189,7 @@ export function AppearanceSection() {
                   onClick={() => updateAppearance({ interfaceDensity: opt.id })}
                   aria-pressed={active}
                   className={cn(
-                    'inline-flex h-7 items-center gap-1.5 rounded-md px-2.5 text-[12px] font-medium transition',
+                    'inline-flex h-7 items-center gap-1.5 rounded-md px-2.5 text-sm font-medium transition',
                     active
                       ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-xs'
                       : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'

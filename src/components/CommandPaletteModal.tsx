@@ -412,7 +412,7 @@ export function CommandPaletteModal() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: -6 }}
             transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-            className="popover-surface relative z-10 flex w-full max-w-[660px] flex-col overflow-hidden rounded-[20px]"
+            className="popover-surface relative z-10 flex w-full max-w-[660px] flex-col overflow-hidden rounded-3xl"
           >
             {/* 1. Search Input Header */}
             <div className="flex items-center gap-2.5 border-b border-[var(--border-hairline)] px-4 py-3">
@@ -424,12 +424,12 @@ export function CommandPaletteModal() {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={isAr ? 'أدخل أمراً أو ابحث...' : 'Enter a command or search...'}
                 aria-label={isAr ? 'أدخل أمراً أو ابحث' : 'Enter a command or search'}
-                className="min-w-0 flex-1 bg-transparent text-[14.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+                className="min-w-0 flex-1 bg-transparent text-lg text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
               />
               <button
                 type="button"
                 onClick={() => setModal('search', false)}
-                className="shrink-0 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2 py-0.5 font-mono text-[10.5px] font-medium text-[var(--ink-muted)] transition hover:text-[var(--ink-primary)]"
+                className="shrink-0 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2 py-0.5 font-mono text-2xs font-medium text-[var(--ink-muted)] transition hover:text-[var(--ink-primary)]"
               >
                 ESC
               </button>
@@ -454,7 +454,7 @@ export function CommandPaletteModal() {
                         setOpenDropdown(null);
                       }}
                       className={cn(
-                        'rounded-[8px] px-2.5 py-1 text-[12.5px] transition-colors',
+                        'rounded-lg px-2.5 py-1 text-sm transition-colors',
                         selected
                           ? 'border border-[var(--border-hairline)] bg-[var(--surface-active)] font-semibold text-[var(--ink-primary)]'
                           : 'border border-transparent text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -471,7 +471,7 @@ export function CommandPaletteModal() {
                     onClick={() => setOpenDropdown((d) => (d === 'more' ? null : 'more'))}
                     aria-expanded={openDropdown === 'more'}
                     className={cn(
-                      'inline-flex items-center gap-1 rounded-[8px] px-2.5 py-1 text-[12.5px] transition-colors',
+                      'inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-sm transition-colors',
                       isMoreTabActive
                         ? 'border border-[var(--border-hairline)] bg-[var(--surface-active)] font-semibold text-[var(--ink-primary)]'
                         : 'border border-transparent text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -499,7 +499,7 @@ export function CommandPaletteModal() {
                             setActiveTab(tab);
                             setOpenDropdown(null);
                           }}
-                          className="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                          className="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                         >
                           <span>{isAr ? TAB_LABELS[tab].ar : TAB_LABELS[tab].en}</span>
                           {activeTab === tab && <Check className="h-3.5 w-3.5 text-[var(--theme-accent)]" />}
@@ -510,13 +510,13 @@ export function CommandPaletteModal() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-1 text-[12px] text-[var(--ink-secondary)]">
+              <div className="flex items-center gap-1 text-sm text-[var(--ink-secondary)]">
                 {/* Time range selector */}
                 <div className="relative">
                   <button
                     type="button"
                     onClick={() => setOpenDropdown((d) => (d === 'time' ? null : 'time'))}
-                    className="inline-flex items-center gap-1 rounded-[8px] px-2 py-1 hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                    className="inline-flex items-center gap-1 rounded-lg px-2 py-1 hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                   >
                     <Clock className="h-3.5 w-3.5 opacity-75" />
                     <span>{isAr ? TIME_LABELS[timeRange].ar : TIME_LABELS[timeRange].en}</span>
@@ -531,7 +531,7 @@ export function CommandPaletteModal() {
                             setTimeRange(range);
                             setOpenDropdown(null);
                           }}
-                          className="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-[12px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                          className="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                         >
                           <span>{isAr ? TIME_LABELS[range].ar : TIME_LABELS[range].en}</span>
                           {timeRange === range && <Check className="h-3 w-3 text-[var(--theme-accent)]" />}
@@ -546,7 +546,7 @@ export function CommandPaletteModal() {
                   <button
                     type="button"
                     onClick={() => setOpenDropdown((d) => (d === 'sort' ? null : 'sort'))}
-                    className="inline-flex items-center gap-1 rounded-[8px] px-2 py-1 hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                    className="inline-flex items-center gap-1 rounded-lg px-2 py-1 hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                   >
                     <ArrowUpDown className="h-3.5 w-3.5 opacity-75" />
                     <span>{isAr ? SORT_LABELS[sortOrder].ar : SORT_LABELS[sortOrder].en}</span>
@@ -561,7 +561,7 @@ export function CommandPaletteModal() {
                             setSortOrder(order);
                             setOpenDropdown(null);
                           }}
-                          className="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-[12px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                          className="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                         >
                           <span>{isAr ? SORT_LABELS[order].ar : SORT_LABELS[order].en}</span>
                           {sortOrder === order && <Check className="h-3 w-3 text-[var(--theme-accent)]" />}
@@ -576,7 +576,7 @@ export function CommandPaletteModal() {
             {/* 3. Scrollable Results List */}
             <div ref={listRef} className="max-h-[420px] overflow-y-auto px-2 py-2">
               {items.length === 0 ? (
-                <div className="py-12 text-center text-[13.5px] text-[var(--ink-muted)]">
+                <div className="py-12 text-center text-md text-[var(--ink-muted)]">
                   {query.trim()
                     ? isAr
                       ? `لا توجد نتائج مطابقة لـ «${query}»`
@@ -598,7 +598,7 @@ export function CommandPaletteModal() {
                   return (
                     <div key={item.id}>
                       {showNavigateHeader && (
-                        <div className="px-3 pt-2.5 pb-1 text-[11.5px] font-medium text-[var(--ink-muted)]">
+                        <div className="px-3 pt-2.5 pb-1 text-xs font-medium text-[var(--ink-muted)]">
                           {isAr ? 'التنقل' : 'Navigate'}
                         </div>
                       )}
@@ -608,7 +608,7 @@ export function CommandPaletteModal() {
                         onMouseEnter={() => setActiveIndex(idx)}
                         onClick={() => executeItem(item)}
                         className={cn(
-                          'flex h-[40px] w-full items-center gap-3 rounded-[10px] px-3 text-start text-[13.5px] transition-colors',
+                          'flex h-[40px] w-full items-center gap-3 rounded-lg px-3 text-start text-md transition-colors',
                           isActive
                             ? 'bg-[var(--surface-active)] text-[var(--ink-primary)]'
                             : 'text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]'
@@ -627,7 +627,7 @@ export function CommandPaletteModal() {
                           <span className="truncate">{item.label}</span>
                         </span>
                         {item.subtitle && item.kind !== 'search-more' && (
-                          <span className="shrink-0 text-[11.5px] text-[var(--ink-muted)]">
+                          <span className="shrink-0 text-xs text-[var(--ink-muted)]">
                             {item.subtitle}
                           </span>
                         )}
@@ -639,7 +639,7 @@ export function CommandPaletteModal() {
             </div>
 
             {/* 4. Keyboard Hint Footer */}
-            <div className="flex items-center justify-center gap-5 border-t border-[var(--border-hairline)] bg-[var(--surface-card)] px-4 py-2 text-[11.5px] text-[var(--ink-muted)]">
+            <div className="flex items-center justify-center gap-5 border-t border-[var(--border-hairline)] bg-[var(--surface-card)] px-4 py-2 text-xs text-[var(--ink-muted)]">
               <span className="inline-flex items-center gap-1">
                 <CornerDownLeft className="h-3 w-3" />
                 <span>{isAr ? 'فتح' : 'Open'}</span>
@@ -649,7 +649,7 @@ export function CommandPaletteModal() {
                 <span>{isAr ? 'تحديد' : 'Select'}</span>
               </span>
               <span className="inline-flex items-center gap-1">
-                <span className="font-mono text-[11px]">Tab</span>
+                <span className="font-mono text-xs">Tab</span>
                 <span>{isAr ? 'تصفية' : 'Filter'}</span>
               </span>
             </div>

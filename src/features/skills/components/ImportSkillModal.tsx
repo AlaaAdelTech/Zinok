@@ -256,7 +256,7 @@ export function ImportSkillModal({
             <div className="flex items-center justify-between gap-3">
               <h2
                 id="import-skill-dialog-title"
-                className="text-[15.5px] font-semibold text-[var(--ink-primary)]"
+                className="text-xl font-semibold text-[var(--ink-primary)]"
               >
                 {t('skillsModule.import.title')}
               </h2>
@@ -281,7 +281,7 @@ export function ImportSkillModal({
                     type="button"
                     onClick={() => switchTab(tab.id)}
                     className={cn(
-                      'inline-flex h-8 items-center justify-center gap-1.5 rounded-lg text-[12.5px] font-medium transition whitespace-nowrap',
+                      'inline-flex h-8 items-center justify-center gap-1.5 rounded-lg text-sm font-medium transition whitespace-nowrap',
                       active
                         ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-sm'
                         : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -313,28 +313,28 @@ export function ImportSkillModal({
                       }}
                       placeholder={t('skillsModule.import.githubPlaceholder')}
                       aria-label={t('skillsModule.import.tabGithub')}
-                      className="h-10 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] ps-9 pe-3 text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--border-strong)] focus:outline-none"
+                      className="h-10 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] ps-9 pe-3 text-md text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--border-strong)] focus:outline-none"
                     />
                   </div>
 
                   {error && (
-                    <p role="alert" className="text-[12px] text-rose-600">
+                    <p role="alert" className="text-sm text-rose-600">
                       {error}
                     </p>
                   )}
 
                   {notice && (
-                    <p className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-3 py-2 text-[12px] leading-relaxed text-[var(--ink-secondary)]">
+                    <p className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-3 py-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
                       {notice}
                     </p>
                   )}
 
                   {parsedGithubDraft && (
                     <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3">
-                      <div dir="auto" className="text-[13px] font-semibold text-[var(--ink-primary)]">
+                      <div dir="auto" className="text-md font-semibold text-[var(--ink-primary)]">
                         {parsedGithubDraft.name}
                       </div>
-                      <p dir="auto" className="mt-0.5 text-[12px] text-[var(--ink-secondary)]">
+                      <p dir="auto" className="mt-0.5 text-sm text-[var(--ink-secondary)]">
                         {parsedGithubDraft.description}
                       </p>
                     </div>
@@ -346,14 +346,14 @@ export function ImportSkillModal({
                         <button
                           type="button"
                           onClick={onClose}
-                          className="h-9 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] px-4 text-[12.5px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                          className="h-9 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] px-4 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                         >
                           {t('skillsModule.import.cancel')}
                         </button>
                         <button
                           type="button"
                           onClick={handleConfirmGithubImport}
-                          className="h-9 rounded-xl bg-[var(--theme-accent)] px-4 text-[12.5px] font-medium text-white transition hover:bg-[var(--theme-accent-hover)]"
+                          className="h-9 rounded-xl bg-[var(--theme-accent)] px-4 text-sm font-medium text-white transition hover:bg-[var(--theme-accent-hover)]"
                         >
                           {t('skillsModule.import.importAction')}
                         </button>
@@ -363,7 +363,7 @@ export function ImportSkillModal({
                         type="button"
                         disabled={!githubReady || busy}
                         onClick={handleParseGithub}
-                        className="h-9 rounded-xl bg-[var(--ink-primary)] px-4 text-[12.5px] font-medium text-[var(--surface-card)] transition hover:opacity-90 disabled:opacity-45"
+                        className="h-9 rounded-xl bg-[var(--ink-primary)] px-4 text-sm font-medium text-[var(--surface-card)] transition hover:opacity-90 disabled:opacity-45"
                       >
                         {busy ? t('skillsModule.import.parsing') : t('skillsModule.import.parseSkills')}
                       </button>
@@ -377,7 +377,7 @@ export function ImportSkillModal({
                   <div>
                     <label
                       htmlFor="import-skill-url-input"
-                      className="mb-1.5 block text-[13px] font-medium text-[var(--ink-primary)]"
+                      className="mb-1.5 block text-md font-medium text-[var(--ink-primary)]"
                     >
                       {t('skillsModule.import.linkLabel')}
                     </label>
@@ -394,16 +394,16 @@ export function ImportSkillModal({
                           setError('');
                         }}
                         placeholder={t('skillsModule.import.linkPlaceholder')}
-                        className="h-10 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] ps-9 pe-3 text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--border-strong)] focus:outline-none"
+                        className="h-10 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] ps-9 pe-3 text-md text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--border-strong)] focus:outline-none"
                       />
                     </div>
-                    <p className="mt-2 text-[12px] text-[var(--ink-muted)]">
+                    <p className="mt-2 text-sm text-[var(--ink-muted)]">
                       {t('skillsModule.import.linkHint')}
                     </p>
                   </div>
 
                   {error && (
-                    <p role="alert" className="text-[12px] text-rose-600">
+                    <p role="alert" className="text-sm text-rose-600">
                       {error}
                     </p>
                   )}
@@ -412,7 +412,7 @@ export function ImportSkillModal({
                     <button
                       type="button"
                       onClick={onClose}
-                      className="h-9 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] px-4 text-[12.5px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                      className="h-9 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] px-4 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                     >
                       {t('skillsModule.import.cancel')}
                     </button>
@@ -420,7 +420,7 @@ export function ImportSkillModal({
                       type="button"
                       disabled={!linkReady || busy}
                       onClick={handleLinkImport}
-                      className="h-9 rounded-xl bg-[var(--ink-primary)] px-4 text-[12.5px] font-medium text-[var(--surface-card)] transition hover:opacity-90 disabled:opacity-45"
+                      className="h-9 rounded-xl bg-[var(--ink-primary)] px-4 text-sm font-medium text-[var(--surface-card)] transition hover:opacity-90 disabled:opacity-45"
                     >
                       {busy ? t('skillsModule.import.parsing') : t('skillsModule.import.importAction')}
                     </button>
@@ -462,26 +462,26 @@ export function ImportSkillModal({
                     )}
                   >
                     <Upload className="h-5 w-5 text-[var(--ink-primary)]" strokeWidth={1.85} />
-                    <span className="mt-3 text-[13.5px] font-semibold text-[var(--ink-primary)]">
+                    <span className="mt-3 text-md font-semibold text-[var(--ink-primary)]">
                       {t('skillsModule.import.fileDropTitle')}
                     </span>
-                    <span className="mt-1 text-[12px] text-[var(--ink-muted)]">
+                    <span className="mt-1 text-sm text-[var(--ink-muted)]">
                       {t('skillsModule.import.fileTypes')}
                     </span>
                   </button>
 
-                  <p className="text-[12px] text-[var(--ink-muted)]">
+                  <p className="text-sm text-[var(--ink-muted)]">
                     {t('skillsModule.import.fileHint')}
                   </p>
 
                   {notice && (
-                    <p className="text-[12px] font-medium text-emerald-700 dark:text-emerald-400">
+                    <p className="text-sm font-medium text-emerald-700 dark:text-emerald-400">
                       {notice}
                     </p>
                   )}
 
                   {error && (
-                    <p role="alert" className="text-[12px] text-rose-600">
+                    <p role="alert" className="text-sm text-rose-600">
                       {error}
                     </p>
                   )}
@@ -490,7 +490,7 @@ export function ImportSkillModal({
                     <button
                       type="button"
                       onClick={onClose}
-                      className="h-9 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] px-4 text-[12.5px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                      className="h-9 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] px-4 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                     >
                       {t('skillsModule.import.cancel')}
                     </button>
@@ -498,7 +498,7 @@ export function ImportSkillModal({
                       type="button"
                       disabled={!fileReady || busy}
                       onClick={handleFileImport}
-                      className="h-9 rounded-xl bg-[var(--ink-primary)] px-4 text-[12.5px] font-medium text-[var(--surface-card)] transition hover:opacity-90 disabled:opacity-45"
+                      className="h-9 rounded-xl bg-[var(--ink-primary)] px-4 text-sm font-medium text-[var(--surface-card)] transition hover:opacity-90 disabled:opacity-45"
                     >
                       {t('skillsModule.import.importAction')}
                     </button>

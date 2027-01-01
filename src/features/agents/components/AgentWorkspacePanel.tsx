@@ -47,7 +47,7 @@ export function AgentWorkspacePanel({
     >
       <section
         aria-label={isAr ? 'لوحة مساحة العمل' : 'Workspace panel'}
-        className="rounded-[18px] border border-[var(--border-hairline)] bg-[var(--surface-card)] px-5 py-7 shadow-[0_1px_3px_rgba(20,18,14,0.03)]"
+        className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] px-5 py-7 shadow-elevation-1"
       >
         {/* Empty or Active Status Block */}
         {!activeTopic || activeTopic.messages.length === 0 ? (
@@ -55,10 +55,10 @@ export function AgentWorkspacePanel({
             <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl text-[var(--ink-muted)]/75">
               <Boxes className="h-8 w-8" strokeWidth={1.35} />
             </div>
-            <h2 className="font-display text-[14.5px] font-semibold text-[var(--ink-primary)]">
+            <h2 className="font-display text-lg font-semibold text-[var(--ink-primary)]">
               {isAr ? 'جاهز للعمل' : 'Ready to work'}
             </h2>
-            <p className="mt-1.5 max-w-[215px] text-[12.5px] leading-relaxed text-[var(--ink-muted)]">
+            <p className="mt-1.5 max-w-[215px] text-sm leading-relaxed text-[var(--ink-muted)]">
               {isAr
                 ? 'ستظهر أنشطة مساحة العمل والمخرجات هنا أثناء عمل الوكيل.'
                 : 'Workspace activity and outputs will appear here as the agent works.'}
@@ -67,14 +67,14 @@ export function AgentWorkspacePanel({
         ) : (
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-[13.5px] font-semibold text-[var(--ink-primary)]">
+              <h2 className="font-display text-md font-semibold text-[var(--ink-primary)]">
                 {isAr ? 'نشاط الموضوع الحالي' : 'Topic activity'}
               </h2>
-              <span className="rounded-md bg-[var(--surface-active)] px-2 py-0.5 font-mono text-[11px] text-[var(--ink-secondary)]">
+              <span className="rounded-md bg-[var(--surface-active)] px-2 py-0.5 font-mono text-xs text-[var(--ink-secondary)]">
                 {activeTopic.messages.length}
               </span>
             </div>
-            <div className="space-y-2 rounded-[12px] bg-[var(--surface-subtle)] p-3 text-[12px] text-[var(--ink-secondary)]">
+            <div className="space-y-2 rounded-xl bg-[var(--surface-subtle)] p-3 text-sm text-[var(--ink-secondary)]">
               <div className="flex items-center gap-2">
                 <MessageSquare className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)]" />
                 <span className="truncate">{activeTopic.title}</span>
@@ -98,7 +98,7 @@ export function AgentWorkspacePanel({
           <button
             type="button"
             onClick={onOpenSkills}
-            className="flex w-full items-center justify-between rounded-[10px] px-2.5 py-2 text-start text-[13px] font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
+            className="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-start text-md font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
           >
             <span className="flex items-center gap-2.5">
               <Boxes className="h-4 w-4 text-[var(--ink-muted)]" strokeWidth={1.7} />
@@ -106,7 +106,7 @@ export function AgentWorkspacePanel({
             </span>
             <span className="flex items-center gap-1.5">
               {activeSkillsCount > 0 && (
-                <span className="font-mono text-[11px] text-[var(--ink-muted)]">
+                <span className="font-mono text-xs text-[var(--ink-muted)]">
                   {activeSkillsCount}
                 </span>
               )}
@@ -117,7 +117,7 @@ export function AgentWorkspacePanel({
           <button
             type="button"
             onClick={onOpenKnowledgeBase}
-            className="flex w-full items-center justify-between rounded-[10px] px-2.5 py-2 text-start text-[13px] font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
+            className="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-start text-md font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
           >
             <span className="flex items-center gap-2.5">
               <Library className="h-4 w-4 text-[var(--ink-muted)]" strokeWidth={1.7} />
@@ -125,7 +125,7 @@ export function AgentWorkspacePanel({
             </span>
             <span className="flex items-center gap-1.5">
               {knowledgeBaseCount > 0 && (
-                <span className="font-mono text-[11px] text-[var(--ink-muted)]">
+                <span className="font-mono text-xs text-[var(--ink-muted)]">
                   {knowledgeBaseCount}
                 </span>
               )}

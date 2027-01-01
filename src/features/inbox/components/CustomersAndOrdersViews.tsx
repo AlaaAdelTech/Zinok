@@ -68,10 +68,10 @@ export function CustomersDirectoryView({
       <div className="mx-auto max-w-[1040px] space-y-5">
         <header className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="font-display text-[20px] font-bold text-[var(--ink-primary)]">
+            <h1 className="font-display text-2xl font-bold text-[var(--ink-primary)]">
               دليل العملاء
             </h1>
-            <p className="mt-0.5 text-[12.5px] text-[var(--ink-muted)]">
+            <p className="mt-0.5 text-sm text-[var(--ink-muted)]">
               ملف موحد لكل عميل يجمع القنوات والطلبات والعناوين والملاحظات.
             </p>
           </div>
@@ -79,7 +79,7 @@ export function CustomersDirectoryView({
             <button
               type="button"
               onClick={exportJson}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
             >
               <Download className="h-3.5 w-3.5" />
               <span>تصدير JSON</span>
@@ -87,7 +87,7 @@ export function CustomersDirectoryView({
             <button
               type="button"
               onClick={onOpenAddCustomer}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--theme-accent)] px-4 text-[12.5px] font-medium text-white hover:bg-[var(--theme-accent-hover)]"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--theme-accent)] px-4 text-sm font-medium text-white hover:bg-[var(--theme-accent-hover)]"
             >
               <Plus className="h-4 w-4" />
               <span>إضافة عميل</span>
@@ -102,14 +102,14 @@ export function CustomersDirectoryView({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="ابحث بالاسم أو الهاتف أو البريد أو الوسوم..."
-            className="h-9.5 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] ps-9 pe-3 text-[13px] focus:border-[var(--theme-accent)] focus:outline-none"
+            className="h-9.5 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] ps-9 pe-3 text-md focus:border-[var(--theme-accent)] focus:outline-none"
           />
         </div>
 
         <div className="overflow-x-auto rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)]">
-          <table className="w-full min-w-[640px] text-[13px]">
+          <table className="w-full min-w-[640px] text-md">
             <thead>
-              <tr className="border-b border-[var(--border-hairline)] bg-[var(--surface-sidebar)]/65 text-[12px] text-[var(--ink-muted)]">
+              <tr className="border-b border-[var(--border-hairline)] bg-[var(--surface-sidebar)]/65 text-sm text-[var(--ink-muted)]">
                 <th className="px-4 py-3 text-start font-medium">العميل</th>
                 <th className="px-4 py-3 text-start font-medium">التواصل</th>
                 <th className="px-4 py-3 text-start font-medium">المدينة</th>
@@ -216,10 +216,10 @@ export function OrdersManagementView({
       <div className="mx-auto max-w-[1040px] space-y-5">
         <header className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="font-display text-[20px] font-bold text-[var(--ink-primary)]">
+            <h1 className="font-display text-2xl font-bold text-[var(--ink-primary)]">
               إدارة الطلبات
             </h1>
-            <p className="mt-0.5 text-[12.5px] text-[var(--ink-muted)]">
+            <p className="mt-0.5 text-sm text-[var(--ink-muted)]">
               عرض موحد لجميع طلبات العملاء مع إمكانية اختيار المتجر المربوط وتحديث الحالة فوراً.
             </p>
           </div>
@@ -228,7 +228,7 @@ export function OrdersManagementView({
               value={storeFilter}
               onChange={(e) => setStoreFilter(e.target.value)}
               aria-label="تصفية حسب المتجر"
-              className="h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-[12.5px]"
+              className="h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-sm"
             >
               <option value="all">كل المتاجر</option>
               {stores.map((s) => (
@@ -243,7 +243,7 @@ export function OrdersManagementView({
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as 'all' | OrderStatus)}
               aria-label="تصفية حسب الحالة"
-              className="h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-[12.5px]"
+              className="h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-sm"
             >
               <option value="all">الكل</option>
               {(Object.keys(ORDER_STATUS_META) as OrderStatus[]).map((st) => (
@@ -256,7 +256,7 @@ export function OrdersManagementView({
             <button
               type="button"
               onClick={onOpenPlaceOrder}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--theme-accent)] px-4 text-[12.5px] font-medium text-white hover:bg-[var(--theme-accent-hover)]"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--theme-accent)] px-4 text-sm font-medium text-white hover:bg-[var(--theme-accent-hover)]"
             >
               <Plus className="h-4 w-4" />
               <span>طلب جديد</span>
@@ -266,14 +266,14 @@ export function OrdersManagementView({
 
         {/* Scoped banner matching screenshot 08 */}
         {scopedCustomer && (
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--theme-accent)]/25 bg-[var(--theme-accent)]/6 px-4 py-2.5 text-[12.5px]">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--theme-accent)]/25 bg-[var(--theme-accent)]/6 px-4 py-2.5 text-sm">
             <span className="font-medium text-[#c24d00] dark:text-orange-300">
               طلبات العميل الحالي فقط ({scopedCustomer.name})
             </span>
             <button
               type="button"
               onClick={onClearCustomerScope}
-              className="rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 py-1 text-[12px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+              className="rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 py-1 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
             >
               عرض كل الطلبات
             </button>
@@ -283,8 +283,8 @@ export function OrdersManagementView({
         {filtered.length === 0 ? (
           <div className="flex min-h-[45vh] flex-col items-center justify-center text-center">
             <ShoppingBag className="mb-3 h-10 w-10 text-[var(--ink-muted)]/60" strokeWidth={1.6} />
-            <h2 className="text-[16px] font-bold text-[var(--ink-primary)]">لا توجد طلبات مسجلة</h2>
-            <p className="mt-1 text-[13px] text-[var(--ink-muted)]">
+            <h2 className="text-xl font-bold text-[var(--ink-primary)]">لا توجد طلبات مسجلة</h2>
+            <p className="mt-1 text-md text-[var(--ink-muted)]">
               أضف الطلبات من داخل الملف الموحد لأي عميل أو عبر زر «طلب جديد» أعلاه.
             </p>
           </div>
@@ -300,25 +300,25 @@ export function OrdersManagementView({
                 >
                   <div className="min-w-0 space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span dir="ltr" className="font-mono text-[13.5px] font-bold text-[var(--ink-primary)]">
+                      <span dir="ltr" className="font-mono text-md font-bold text-[var(--ink-primary)]">
                         {ord.orderNumber}
                       </span>
-                      <span className={cn('rounded-md px-2 py-0.5 text-[11px] font-medium', meta.badgeClass)}>
+                      <span className={cn('rounded-md px-2 py-0.5 text-xs font-medium', meta.badgeClass)}>
                         {meta.labelAr}
                       </span>
-                      <span className="inline-flex items-center gap-1 rounded-md bg-[var(--surface-active)] px-2 py-0.5 text-[11px] text-[var(--ink-secondary)]">
+                      <span className="inline-flex items-center gap-1 rounded-md bg-[var(--surface-active)] px-2 py-0.5 text-xs text-[var(--ink-secondary)]">
                         <Store className="h-3 w-3" />
                         <span>{ord.storeName}</span>
                       </span>
                     </div>
-                    <div className="text-[13.5px] font-medium text-[var(--ink-primary)]">
+                    <div className="text-md font-medium text-[var(--ink-primary)]">
                       {ord.productName}{' '}
                       {ord.variant && (
-                        <span className="text-[12px] text-[var(--ink-muted)]">· {ord.variant}</span>
+                        <span className="text-sm text-[var(--ink-muted)]">· {ord.variant}</span>
                       )}{' '}
-                      <span className="text-[12px] text-[var(--ink-muted)]">× {ord.quantity}</span>
+                      <span className="text-sm text-[var(--ink-muted)]">× {ord.quantity}</span>
                     </div>
-                    <div className="flex flex-wrap items-center gap-3 text-[11.5px] text-[var(--ink-muted)]">
+                    <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--ink-muted)]">
                       <span>العميل: {cust?.name ?? '—'}</span>
                       {ord.shippingCity && <span>المدينة: {ord.shippingCity}</span>}
                       {ord.trackingNumber && (
@@ -331,14 +331,14 @@ export function OrdersManagementView({
                   </div>
 
                   <div className="flex items-center gap-2.5">
-                    <div className="font-display text-[15px] font-bold text-[var(--ink-primary)] tabular-nums">
+                    <div className="font-display text-lg font-bold text-[var(--ink-primary)] tabular-nums">
                       {formatCurrency(ord.totalAmount, ord.currency)}
                     </div>
                     <select
                       value={ord.status}
                       onChange={(e) => onUpdateStatus(ord.id, e.target.value as OrderStatus)}
                       aria-label="تحديث حالة الطلب"
-                      className="h-8 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2 text-[12px]"
+                      className="h-8 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2 text-sm"
                     >
                       {(Object.keys(ORDER_STATUS_META) as OrderStatus[]).map((st) => (
                         <option key={st} value={st}>

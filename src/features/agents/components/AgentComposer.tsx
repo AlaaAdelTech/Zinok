@@ -203,9 +203,9 @@ export function AgentComposer({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 4, scale: 0.98 }}
             transition={{ duration: 0.12 }}
-            className="popover-surface absolute bottom-full start-0 z-40 mb-2 w-[240px] overflow-hidden rounded-[14px] p-1.5"
+            className="popover-surface absolute bottom-full start-0 z-40 mb-2 w-[240px] overflow-hidden rounded-2xl p-1.5"
           >
-            <div className="px-2 py-1 text-[11px] font-medium text-[var(--ink-muted)]">
+            <div className="px-2 py-1 text-xs font-medium text-[var(--ink-muted)]">
               {isAr ? 'إسناد مهمة إلى وكيل' : 'Assign task to agent'}
             </div>
             {mentionCandidates.map((item) => (
@@ -215,7 +215,7 @@ export function AgentComposer({
                 role="option"
                 aria-selected={false}
                 onClick={() => handlePickMention(item.name)}
-                className="flex w-full items-center gap-2 rounded-[9px] px-2 py-1.5 text-start text-[12.5px] text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)]"
+                className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-start text-sm text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)]"
               >
                 <ZinokLogo color={item.color} size="xs" />
                 <span className="truncate font-medium">{item.name}</span>
@@ -226,11 +226,11 @@ export function AgentComposer({
       </AnimatePresence>
 
       {/* Main Composer Card (marker 7) */}
-      <div className="composer-surface rounded-[18px] transition-shadow duration-200 focus-within:border-[var(--border-strong)]">
+      <div className="composer-surface rounded-2xl transition-shadow duration-200 focus-within:border-[var(--border-strong)]">
         {(attachments.length > 0 || goalMode) && (
           <div className="flex flex-wrap items-center gap-2 border-b border-[var(--border-hairline)] px-4 pt-3 pb-2">
             {goalMode && (
-              <span className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--theme-accent)]/10 px-2.5 py-1 text-[12px] font-medium text-[var(--theme-accent)]">
+              <span className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--theme-accent)]/10 px-2.5 py-1 text-sm font-medium text-[var(--theme-accent)]">
                 <Target className="h-3.5 w-3.5" />
                 <span>{isAr ? 'وضع الهدف' : 'Goal mode'}</span>
                 <button
@@ -245,7 +245,7 @@ export function AgentComposer({
             {attachments.map((att) => (
               <span
                 key={att.id}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--surface-active)] px-2.5 py-1 text-[12px] text-[var(--ink-primary)]"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--surface-active)] px-2.5 py-1 text-sm text-[var(--ink-primary)]"
               >
                 <Paperclip className="h-3 w-3 text-[var(--ink-muted)]" />
                 <span className="max-w-[160px] truncate">{att.name}</span>
@@ -292,7 +292,7 @@ export function AgentComposer({
           }
           aria-label={isAr ? 'حقل رسالة الوكيل' : 'Agent prompt input'}
           rows={2}
-          className="block w-full resize-none bg-transparent px-4 pt-3.5 pb-1.5 text-[14px] leading-relaxed text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+          className="block w-full resize-none bg-transparent px-4 pt-3.5 pb-1.5 text-lg leading-relaxed text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
         />
 
         {/* Composer Inner Toolbar */}
@@ -316,13 +316,13 @@ export function AgentComposer({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 4, scale: 0.98 }}
                   transition={{ duration: 0.12 }}
-                  className="popover-surface absolute bottom-10 start-0 z-40 w-[212px] rounded-[14px] p-1.5"
+                  className="popover-surface absolute bottom-10 start-0 z-40 w-[212px] rounded-2xl p-1.5"
                 >
                   <button
                     type="button"
                     role="menuitem"
                     onClick={() => fileInputRef.current?.click()}
-                    className="flex w-full items-center gap-2.5 rounded-[9px] px-2.5 py-2 text-start text-[13px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                    className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-md font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                   >
                     <FileUp className="h-4 w-4 shrink-0 text-[var(--ink-secondary)]" />
                     <span>{isAr ? 'رفع ملف أو صورة' : 'Upload file or image'}</span>
@@ -335,7 +335,7 @@ export function AgentComposer({
                       setOpenMenu(null);
                       textareaRef.current?.focus();
                     }}
-                    className="flex w-full items-center justify-between gap-2 rounded-[9px] px-2.5 py-2 text-start text-[13px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                    className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-start text-md font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                   >
                     <span className="inline-flex items-center gap-2.5">
                       <Target className="h-4 w-4 shrink-0 text-[var(--ink-secondary)]" />
@@ -357,14 +357,14 @@ export function AgentComposer({
                 aria-expanded={openMenu === 'model'}
                 aria-label={isAr ? `النموذج الحالي ${selectedModelShort}` : `Model ${selectedModelShort}`}
                 className={cn(
-                  'inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-[12.5px] text-[var(--ink-primary)] transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
+                  'inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-sm text-[var(--ink-primary)] transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
                   openMenu === 'model' ? 'bg-[var(--surface-active)]' : 'hover:bg-[var(--surface-hover)]'
                 )}
               >
                 <span dir="ltr" className="max-w-[140px] truncate font-medium sm:max-w-none">
                   {selectedModelShort}
                 </span>
-                <span className="text-[12px] text-[var(--ink-muted)]">
+                <span className="text-sm text-[var(--ink-muted)]">
                   {isAr ? activeEffort.ar : activeEffort.en}
                 </span>
                 <ChevronDown className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)]" />
@@ -418,7 +418,7 @@ export function AgentComposer({
             onClick={() => setOpenMenu(openMenu === 'env' ? null : 'env')}
             aria-expanded={openMenu === 'env'}
             aria-label={isAr ? 'اختيار بيئة التنفيذ' : 'Select execution environment'}
-            className="inline-flex h-7 items-center gap-1.5 rounded-lg px-2 text-[12px] text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+            className="inline-flex h-7 items-center gap-1.5 rounded-lg px-2 text-sm text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
           >
             <GitBranch className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
             <span>{getExecutionEnvLabel(environment, isAr ? 'ar' : 'en')}</span>
@@ -433,7 +433,7 @@ export function AgentComposer({
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 4, scale: 0.98 }}
                 transition={{ duration: 0.12 }}
-                className="popover-surface absolute bottom-8 start-0 z-40 w-[236px] rounded-[12px] p-1"
+                className="popover-surface absolute bottom-8 start-0 z-40 w-[236px] rounded-xl p-1"
               >
                 {ENV_OPTIONS.map((envId) => (
                   <button
@@ -445,7 +445,7 @@ export function AgentComposer({
                       setOpenMenu(null);
                     }}
                     className={cn(
-                      'flex w-full items-center justify-between rounded-[8px] px-2.5 py-1.5 text-start text-[12.5px] transition-colors',
+                      'flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-start text-sm transition-colors',
                       environment === envId
                         ? 'bg-[var(--surface-active)] font-medium text-[var(--ink-primary)]'
                         : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]'
@@ -467,7 +467,7 @@ export function AgentComposer({
             onClick={() => setOpenMenu(openMenu === 'mode' ? null : 'mode')}
             aria-expanded={openMenu === 'mode'}
             aria-label={isAr ? 'وضع التشغيل' : 'Execution mode'}
-            className="inline-flex h-7 items-center gap-1 rounded-lg px-2 text-[12px] font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+            className="inline-flex h-7 items-center gap-1 rounded-lg px-2 text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
           >
             <span>{getExecutionModeLabel(executionMode, isAr ? 'ar' : 'en')}</span>
             <ChevronDown className="h-3 w-3 shrink-0 text-[var(--ink-muted)]" />
@@ -481,7 +481,7 @@ export function AgentComposer({
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 4, scale: 0.98 }}
                 transition={{ duration: 0.12 }}
-                className="popover-surface absolute bottom-8 end-0 z-40 w-[160px] rounded-[12px] p-1"
+                className="popover-surface absolute bottom-8 end-0 z-40 w-[160px] rounded-xl p-1"
               >
                 {MODE_OPTIONS.map((modeId) => (
                   <button
@@ -493,7 +493,7 @@ export function AgentComposer({
                       setOpenMenu(null);
                     }}
                     className={cn(
-                      'flex w-full items-center justify-between rounded-[8px] px-2.5 py-1.5 text-start text-[12.5px] transition-colors',
+                      'flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-start text-sm transition-colors',
                       executionMode === modeId
                         ? 'bg-[var(--surface-active)] font-medium text-[var(--ink-primary)]'
                         : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]'

@@ -78,7 +78,7 @@ export function SignUpStep({
 
   return (
     <div className="w-full max-w-[420px]">
-      <h1 className="font-display text-[28px] font-bold leading-[1.2] tracking-[-0.02em] text-[var(--ink-primary)] sm:text-[30px]">
+      <h1 className="font-display text-4xl font-bold leading-tight tracking-[-0.02em] text-[var(--ink-primary)] sm:text-4xl">
         {copy.signUp.title}
       </h1>
 
@@ -92,7 +92,7 @@ export function SignUpStep({
         />
       </div>
 
-      <div className="my-5 flex items-center gap-3 text-[11.5px] font-medium text-[var(--ink-muted)]">
+      <div className="my-5 flex items-center gap-3 text-xs font-medium text-[var(--ink-muted)]">
         <span className="h-px flex-1 bg-[var(--border-hairline)]" aria-hidden="true" />
         <span>{copy.signInEmail.orDivider}</span>
         <span className="h-px flex-1 bg-[var(--border-hairline)]" aria-hidden="true" />
@@ -121,7 +121,7 @@ export function SignUpStep({
               }}
               placeholder={copy.signUp.emailPlaceholder}
               className={cn(
-                'h-11 w-full rounded-[10px] border bg-[var(--surface-card)] ps-10 pe-3.5 text-[14px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] transition-colors focus:outline-none',
+                'h-11 w-full rounded-lg border bg-[var(--surface-card)] ps-10 pe-3.5 text-lg text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] transition-colors focus:outline-none',
                 errorCode === 'email_required' ||
                   errorCode === 'email_invalid' ||
                   errorCode === 'account_exists'
@@ -153,7 +153,7 @@ export function SignUpStep({
               }}
               placeholder={copy.signUp.passwordPlaceholder}
               className={cn(
-                'h-11 w-full rounded-[10px] border bg-[var(--surface-subtle)] ps-10 pe-10 text-[14px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] transition-colors focus:bg-[var(--surface-card)] focus:outline-none',
+                'h-11 w-full rounded-lg border bg-[var(--surface-subtle)] ps-10 pe-10 text-lg text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] transition-colors focus:bg-[var(--surface-card)] focus:outline-none',
                 errorCode === 'password_required' || errorCode === 'password_too_short'
                   ? 'border-red-500 ring-2 ring-red-500/15'
                   : 'border-[var(--border-hairline)] focus:border-[var(--ink-primary)]'
@@ -199,7 +199,7 @@ export function SignUpStep({
               }}
               placeholder={copy.signUp.confirmPasswordPlaceholder}
               className={cn(
-                'h-11 w-full rounded-[10px] border bg-[var(--surface-subtle)] ps-10 pe-10 text-[14px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] transition-colors focus:bg-[var(--surface-card)] focus:outline-none',
+                'h-11 w-full rounded-lg border bg-[var(--surface-subtle)] ps-10 pe-10 text-lg text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] transition-colors focus:bg-[var(--surface-card)] focus:outline-none',
                 errorCode === 'password_mismatch'
                   ? 'border-red-500 ring-2 ring-red-500/15'
                   : 'border-[var(--border-hairline)] focus:border-[var(--ink-primary)]'
@@ -243,7 +243,7 @@ export function SignUpStep({
         {errorCode && (
           <p
             role="alert"
-            className="text-[12.5px] font-medium leading-relaxed text-red-600 dark:text-red-400"
+            className="text-sm font-medium leading-relaxed text-red-600 dark:text-red-400"
           >
             {copy.errors[errorCode]}
           </p>
@@ -252,13 +252,13 @@ export function SignUpStep({
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex h-11 w-full items-center justify-center rounded-[10px] bg-[var(--ink-primary)] px-5 text-[14px] font-semibold text-[var(--surface-canvas)] transition hover:opacity-90 active:scale-[0.99] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/50"
+          className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-[var(--ink-primary)] px-5 text-lg font-semibold text-[var(--surface-canvas)] transition hover:opacity-90 active:scale-[0.99] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/50"
         >
           {copy.signUp.submitButton}
         </button>
       </form>
 
-      <p className="mt-5 text-center text-[13px] text-[var(--ink-muted)]">
+      <p className="mt-5 text-center text-md text-[var(--ink-muted)]">
         {copy.signUp.hasAccount}{' '}
         <button
           type="button"

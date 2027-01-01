@@ -277,7 +277,7 @@ export function TaskDetailView({
           <button
             type="button"
             onClick={onBackToAllTasks ?? onBack}
-            className="shrink-0 rounded-md px-1.5 py-1 text-[13px] font-medium text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+            className="shrink-0 rounded-md px-1.5 py-1 text-md font-medium text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
           >
             {isAr ? 'كل المهام' : 'All tasks'}
           </button>
@@ -289,7 +289,7 @@ export function TaskDetailView({
               <button
                 type="button"
                 onClick={onBack}
-                className="shrink-0 rounded-md px-1.5 py-1 text-[13px] font-medium text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                className="shrink-0 rounded-md px-1.5 py-1 text-md font-medium text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
               >
                 {agentName}
               </button>
@@ -299,10 +299,10 @@ export function TaskDetailView({
 
           <div className="flex min-w-0 items-center gap-2">
             <TaskStatusIcon status={task.status} className="h-3.5 w-3.5 shrink-0" />
-            <span className="shrink-0 font-mono text-[12.5px] font-medium text-[var(--ink-secondary)] tabular-nums">
+            <span className="shrink-0 font-mono text-sm font-medium text-[var(--ink-secondary)] tabular-nums">
               {task.key}
             </span>
-            <span className="truncate text-[13.5px] font-semibold text-[var(--ink-primary)]">
+            <span className="truncate text-md font-semibold text-[var(--ink-primary)]">
               {task.title}
             </span>
           </div>
@@ -398,7 +398,7 @@ export function TaskDetailView({
                     onDuplicateTask(task);
                     setOpenMenu(null);
                   }}
-                  className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                  className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                 >
                   <Plus className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
                   <span>{t('tasksModule.row.duplicate')}</span>
@@ -411,7 +411,7 @@ export function TaskDetailView({
                     setOpenMenu(null);
                     onBack();
                   }}
-                  className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-rose-600 hover:bg-rose-500/10"
+                  className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm text-rose-600 hover:bg-rose-500/10"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                   <span>{t('tasksModule.row.delete')}</span>
@@ -444,7 +444,7 @@ export function TaskDetailView({
           <div className="mx-auto max-w-[780px] px-5 py-6 sm:px-9">
             {/* Part of goal link (when linked) */}
             {linkedGoal && (
-              <div className="mb-3 flex flex-wrap items-center gap-2.5 text-[12.5px]">
+              <div className="mb-3 flex flex-wrap items-center gap-2.5 text-sm">
                 <span className="text-[var(--ink-muted)]">
                   {isAr ? 'جزء من الهدف' : 'Part of goal'}
                 </span>
@@ -456,20 +456,20 @@ export function TaskDetailView({
             )}
 
             {/* Task Title */}
-            <h1 className="font-display text-[22px] font-bold tracking-[-0.02em] leading-snug text-[var(--ink-primary)] sm:text-[24px]">
+            <h1 className="font-display text-3xl font-bold tracking-[-0.02em] leading-snug text-[var(--ink-primary)] sm:text-3xl">
               {task.title}
             </h1>
 
             {/* Action Bar: Scheduled mode ("Cancel schedule" + countdown) or Standard Run/Acceptance */}
             {task.status === 'scheduled' ? (
               <div className="mt-4 flex flex-wrap items-center gap-3" data-detail-popover>
-                <div className="relative inline-flex items-stretch rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+                <div className="relative inline-flex items-stretch rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-elevation-1">
                   <button
                     type="button"
                     onClick={() =>
                       onUpdateTask(task.id, { status: 'backlog', scheduleLabel: null })
                     }
-                    className="inline-flex h-8 items-center gap-1.5 rounded-s-lg px-3 text-[13px] font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)]"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-s-lg px-3 text-md font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)]"
                   >
                     <CalendarX2 className="h-3.5 w-3.5 text-[var(--ink-secondary)]" strokeWidth={1.85} />
                     <span>{isAr ? 'إلغاء الجدولة' : 'Cancel schedule'}</span>
@@ -498,7 +498,7 @@ export function TaskDetailView({
                           onRunTask(task.id);
                           setOpenMenu(null);
                         }}
-                        className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                        className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                       >
                         <Play className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
                         <span>{isAr ? 'تشغيل الآن' : 'Run now'}</span>
@@ -510,7 +510,7 @@ export function TaskDetailView({
                           onUpdateTask(task.id, { status: 'backlog', scheduleLabel: null });
                           setOpenMenu(null);
                         }}
-                        className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                        className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                       >
                         <CalendarX2 className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
                         <span>{isAr ? 'إلغاء الجدولة' : 'Cancel schedule'}</span>
@@ -519,7 +519,7 @@ export function TaskDetailView({
                   )}
                 </div>
 
-                <div className="flex flex-wrap items-center gap-1.5 text-[12.5px]">
+                <div className="flex flex-wrap items-center gap-1.5 text-sm">
                   <TaskStatusIcon status="scheduled" className="h-3.5 w-3.5 shrink-0" />
                   <span className="font-medium text-[var(--ink-secondary)]">
                     {t('tasksModule.statuses.scheduled')}
@@ -534,7 +534,7 @@ export function TaskDetailView({
                 <button
                   type="button"
                   onClick={() => onRunTask(task.id)}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--ink-primary)] px-3.5 text-[13px] font-medium text-[var(--surface-canvas)] transition-opacity hover:opacity-90"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--ink-primary)] px-3.5 text-md font-medium text-[var(--surface-canvas)] transition-opacity hover:opacity-90"
                 >
                   <Play className="h-3.5 w-3.5" strokeWidth={2} />
                   <span>{isAr ? 'تشغيل' : 'Run'}</span>
@@ -543,13 +543,13 @@ export function TaskDetailView({
                 <button
                   type="button"
                   onClick={() => setAcceptanceReportOpen(true)}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] font-medium text-[var(--ink-primary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)]"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-md font-medium text-[var(--ink-primary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)]"
                 >
                   <ExternalLink className="h-3.5 w-3.5 text-[var(--ink-secondary)]" strokeWidth={1.85} />
                   <span>{isAr ? 'تقرير القبول' : 'Acceptance report'}</span>
                 </button>
 
-                <span className="inline-flex items-center gap-1.5 px-1 text-[12.5px] text-[var(--ink-muted)]">
+                <span className="inline-flex items-center gap-1.5 px-1 text-sm text-[var(--ink-muted)]">
                   <TaskStatusIcon
                     status={
                       task.verificationStatus === 'verified'
@@ -568,7 +568,7 @@ export function TaskDetailView({
             {/* Instruction Section */}
             <section className="mt-7" aria-label={isAr ? 'التعليمات' : 'Instruction'}>
               <div className="mb-3 flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-[13px] font-semibold text-[var(--ink-secondary)]">
+                <div className="flex items-center gap-2 text-md font-semibold text-[var(--ink-secondary)]">
                   <AlignLeft className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
                   <span>{isAr ? 'التعليمات' : 'Instruction'}</span>
                 </div>
@@ -578,7 +578,7 @@ export function TaskDetailView({
                     type="button"
                     onClick={() => setEditingInstruction(true)}
                     aria-label={isAr ? 'تعديل التعليمات' : 'Edit instruction'}
-                    className="inline-flex h-6 items-center gap-1 rounded-md px-2 text-[11.5px] text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                    className="inline-flex h-6 items-center gap-1 rounded-md px-2 text-xs text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                   >
                     <Pencil className="h-3 w-3" />
                     <span>{isAr ? 'تعديل' : 'Edit'}</span>
@@ -593,7 +593,7 @@ export function TaskDetailView({
                     autoFocus
                     value={instructionDraft}
                     onChange={(e) => setInstructionDraft(e.target.value)}
-                    className="w-full resize-y bg-transparent text-[13.5px] leading-relaxed text-[var(--ink-primary)] focus:outline-none"
+                    className="w-full resize-y bg-transparent text-md leading-relaxed text-[var(--ink-primary)] focus:outline-none"
                   />
                   <div className="flex items-center justify-end gap-2">
                     <button
@@ -602,14 +602,14 @@ export function TaskDetailView({
                         setInstructionDraft(task.instruction);
                         setEditingInstruction(false);
                       }}
-                      className="h-7 rounded-lg px-2.5 text-[12px] text-[var(--ink-muted)] hover:bg-[var(--surface-hover)]"
+                      className="h-7 rounded-lg px-2.5 text-sm text-[var(--ink-muted)] hover:bg-[var(--surface-hover)]"
                     >
                       {isAr ? 'إلغاء' : 'Cancel'}
                     </button>
                     <button
                       type="button"
                       onClick={handleSaveInstruction}
-                      className="h-7 rounded-lg bg-[var(--ink-primary)] px-3 text-[12px] font-medium text-[var(--surface-canvas)] hover:opacity-90"
+                      className="h-7 rounded-lg bg-[var(--ink-primary)] px-3 text-sm font-medium text-[var(--surface-canvas)] hover:opacity-90"
                     >
                       {isAr ? 'حفظ' : 'Save'}
                     </button>
@@ -619,7 +619,7 @@ export function TaskDetailView({
                 <div className="relative">
                   <div
                     className={cn(
-                      'whitespace-pre-wrap text-[13.5px] leading-[1.7] text-[var(--ink-primary)]',
+                      'whitespace-pre-wrap text-md leading-relaxed text-[var(--ink-primary)]',
                       isLongInstruction && !instructionExpanded && 'max-h-[220px] overflow-hidden'
                     )}
                   >
@@ -642,7 +642,7 @@ export function TaskDetailView({
                       <button
                         type="button"
                         onClick={() => setInstructionExpanded((prev) => !prev)}
-                        className="relative z-10 inline-flex h-7 items-center gap-1 rounded-full border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 text-[12px] font-medium text-[var(--ink-secondary)] shadow-xs transition hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+                        className="relative z-10 inline-flex h-7 items-center gap-1 rounded-full border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 text-sm font-medium text-[var(--ink-secondary)] shadow-xs transition hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
                       >
                         {instructionExpanded ? (
                           <>
@@ -669,7 +669,7 @@ export function TaskDetailView({
                   type="button"
                   onClick={() => setAcceptanceOpen((prev) => !prev)}
                   aria-expanded={acceptanceOpen}
-                  className="inline-flex items-center gap-2 text-[13px] font-semibold text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                  className="inline-flex items-center gap-2 text-md font-semibold text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
                 >
                   <ShieldCheck className="h-4 w-4 text-[var(--ink-muted)]" />
                   <span>{isAr ? 'القبول' : 'Acceptance'}</span>
@@ -685,7 +685,7 @@ export function TaskDetailView({
                   <button
                     type="button"
                     onClick={() => setAcceptanceReportOpen(true)}
-                    className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[12px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                    className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                   >
                     <ExternalLink className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
                     <span>{isAr ? 'تقرير القبول' : 'Acceptance report'}</span>
@@ -702,7 +702,7 @@ export function TaskDetailView({
               </div>
 
               {acceptanceOpen && (
-                <div className="mt-3 flex items-baseline gap-3 text-[12.5px]">
+                <div className="mt-3 flex items-baseline gap-3 text-sm">
                   <span className="shrink-0 font-medium text-[var(--ink-muted)]">
                     {isAr ? 'هدف القبول' : 'Acceptance goal'}
                   </span>
@@ -715,11 +715,11 @@ export function TaskDetailView({
 
             {/* Subtasks Section */}
             <section className="mt-6 border-t border-[var(--border-hairline)] pt-5">
-              <div className="mb-3 flex items-center gap-2 text-[13px] font-semibold text-[var(--ink-secondary)]">
+              <div className="mb-3 flex items-center gap-2 text-md font-semibold text-[var(--ink-secondary)]">
                 <ListTodo className="h-4 w-4 text-[var(--ink-muted)]" />
                 <span>{isAr ? 'المهام الفرعية' : 'Subtasks'}</span>
                 {subtasks.length > 0 && (
-                  <span className="text-[12px] font-normal text-[var(--ink-muted)] tabular-nums">
+                  <span className="text-sm font-normal text-[var(--ink-muted)] tabular-nums">
                     {subtasks.filter((s) => s.completed).length}/{subtasks.length}
                   </span>
                 )}
@@ -749,7 +749,7 @@ export function TaskDetailView({
                         </span>
                         <span
                           className={cn(
-                            'truncate text-[13px]',
+                            'truncate text-md',
                             sub.completed
                               ? 'text-[var(--ink-muted)] line-through'
                               : 'text-[var(--ink-primary)]'
@@ -790,13 +790,13 @@ export function TaskDetailView({
                       }
                     }}
                     placeholder={isAr ? 'اكتب عنوان المهمة الفرعية...' : 'Sub-task title...'}
-                    className="h-8 flex-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--border-strong)] focus:outline-none"
+                    className="h-8 flex-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-md text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--border-strong)] focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={handleSubmitSubtask}
                     disabled={!subtaskDraft.trim()}
-                    className="h-8 rounded-lg bg-[var(--ink-primary)] px-3 text-[12px] font-medium text-[var(--surface-canvas)] disabled:opacity-40"
+                    className="h-8 rounded-lg bg-[var(--ink-primary)] px-3 text-sm font-medium text-[var(--surface-canvas)] disabled:opacity-40"
                   >
                     {isAr ? 'إضافة' : 'Add'}
                   </button>
@@ -806,7 +806,7 @@ export function TaskDetailView({
                       setAddingSubtask(false);
                       setSubtaskDraft('');
                     }}
-                    className="h-8 rounded-lg px-2 text-[12px] text-[var(--ink-muted)] hover:bg-[var(--surface-hover)]"
+                    className="h-8 rounded-lg px-2 text-sm text-[var(--ink-muted)] hover:bg-[var(--surface-hover)]"
                   >
                     {isAr ? 'إلغاء' : 'Cancel'}
                   </button>
@@ -815,7 +815,7 @@ export function TaskDetailView({
                 <button
                   type="button"
                   onClick={() => setAddingSubtask(true)}
-                  className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-[12.5px] font-medium text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                  className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-sm font-medium text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span>{isAr ? 'إضافة مهمة فرعية' : 'Add sub-task'}</span>
@@ -830,11 +830,11 @@ export function TaskDetailView({
                   type="button"
                   onClick={() => setActivitiesOpen((prev) => !prev)}
                   aria-expanded={activitiesOpen}
-                  className="inline-flex items-center gap-2 text-[13px] font-semibold text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                  className="inline-flex items-center gap-2 text-md font-semibold text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
                 >
                   <MessageSquare className="h-4 w-4 text-[var(--ink-muted)]" />
                   <span>{isAr ? 'الأنشطة' : 'Activities'}</span>
-                  <span className="text-[12.5px] font-normal text-[var(--ink-muted)] tabular-nums">
+                  <span className="text-sm font-normal text-[var(--ink-muted)] tabular-nums">
                     {activities.length}
                   </span>
                   <ChevronDown
@@ -849,9 +849,9 @@ export function TaskDetailView({
               {activitiesOpen && (
                 <div className="space-y-4">
                   {/* Comment Composer */}
-                  <div className="flex items-center gap-2.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 py-2.5 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+                  <div className="flex items-center gap-2.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 py-2.5 shadow-elevation-1">
                     <span
-                      className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-amber-400 to-rose-500 text-[11px] font-semibold text-white"
+                      className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-amber-400 to-rose-500 text-xs font-semibold text-white"
                       aria-hidden="true"
                     >
                       {assigneeLabel.slice(0, 1).toUpperCase()}
@@ -873,7 +873,7 @@ export function TaskDetailView({
                           : 'Leave a comment, or @ a teammate — comments also guide the next run...'
                       }
                       aria-label={isAr ? 'إضافة تعليق' : 'Leave a comment'}
-                      className="min-w-0 flex-1 bg-transparent text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+                      className="min-w-0 flex-1 bg-transparent text-md text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
                     />
 
                     <button
@@ -907,21 +907,21 @@ export function TaskDetailView({
                                   status={item.status ?? 'pending_review'}
                                   className="h-3.5 w-3.5"
                                 />
-                                <span className="truncate text-[13px] font-semibold text-[var(--ink-primary)]">
+                                <span className="truncate text-md font-semibold text-[var(--ink-primary)]">
                                   {item.summary ?? task.title}
                                 </span>
                                 {item.runNumber !== undefined && (
-                                  <span className="font-mono text-[12px] text-[var(--ink-muted)] tabular-nums">
+                                  <span className="font-mono text-sm text-[var(--ink-muted)] tabular-nums">
                                     #{item.runNumber}
                                   </span>
                                 )}
                                 {item.loopLabel && (
-                                  <span className="rounded-md bg-[var(--surface-subtle)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--ink-secondary)]">
+                                  <span className="rounded-md bg-[var(--surface-subtle)] px-1.5 py-0.5 text-xs font-medium text-[var(--ink-secondary)]">
                                     {item.loopLabel}
                                   </span>
                                 )}
                                 {item.durationLabel && (
-                                  <span className="text-[11.5px] text-[var(--ink-muted)] tabular-nums">
+                                  <span className="text-xs text-[var(--ink-muted)] tabular-nums">
                                     · {item.durationLabel}
                                   </span>
                                 )}
@@ -929,12 +929,12 @@ export function TaskDetailView({
 
                               <div className="flex shrink-0 items-center gap-2">
                                 {item.verificationLabel && (
-                                  <span className="inline-flex items-center gap-1 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2 py-0.5 text-[11.5px] text-[var(--ink-secondary)]">
+                                  <span className="inline-flex items-center gap-1 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2 py-0.5 text-xs text-[var(--ink-secondary)]">
                                     <TaskStatusIcon status="backlog" className="h-3 w-3" />
                                     <span>{item.verificationLabel}</span>
                                   </span>
                                 )}
-                                <span className="text-[12px] text-[var(--ink-muted)]">
+                                <span className="text-sm text-[var(--ink-muted)]">
                                   {formatRelativeTaskTime(item.createdAt, locale)}
                                 </span>
                               </div>
@@ -952,20 +952,20 @@ export function TaskDetailView({
                             <div className="flex items-center justify-between gap-2">
                               <div className="flex items-center gap-2">
                                 <span
-                                  className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-br from-amber-400 to-rose-500 text-[10px] font-semibold text-white"
+                                  className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-br from-amber-400 to-rose-500 text-2xs font-semibold text-white"
                                   aria-hidden="true"
                                 >
                                   {item.authorName.slice(0, 1).toUpperCase()}
                                 </span>
-                                <span className="text-[12.5px] font-semibold text-[var(--ink-primary)]">
+                                <span className="text-sm font-semibold text-[var(--ink-primary)]">
                                   {item.authorName}
                                 </span>
                               </div>
-                              <span className="text-[11.5px] text-[var(--ink-muted)]">
+                              <span className="text-xs text-[var(--ink-muted)]">
                                 {formatRelativeTaskTime(item.createdAt, locale)}
                               </span>
                             </div>
-                            <p className="mt-1.5 ps-7 text-[13px] leading-relaxed text-[var(--ink-secondary)]">
+                            <p className="mt-1.5 ps-7 text-md leading-relaxed text-[var(--ink-secondary)]">
                               {item.summary}
                             </p>
                           </div>
@@ -975,7 +975,7 @@ export function TaskDetailView({
                       return (
                         <div
                           key={item.id}
-                          className="flex items-center gap-2 px-1 text-[12.5px] text-[var(--ink-muted)]"
+                          className="flex items-center gap-2 px-1 text-sm text-[var(--ink-muted)]"
                         >
                           <PlusCircle className="h-3.5 w-3.5 shrink-0" />
                           <span>
@@ -1003,7 +1003,7 @@ export function TaskDetailView({
         >
           {/* Properties */}
           <section className="space-y-1.5">
-            <h2 className="px-2 text-[12px] font-medium text-[var(--ink-muted)]">
+            <h2 className="px-2 text-sm font-medium text-[var(--ink-muted)]">
               {isAr ? 'الخصائص' : 'Properties'}
             </h2>
 
@@ -1013,7 +1013,7 @@ export function TaskDetailView({
                 type="button"
                 onClick={() => setOpenMenu((m) => (m === 'status' ? null : 'status'))}
                 aria-expanded={openMenu === 'status'}
-                className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-[12.5px] font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
+                className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
               >
                 <TaskStatusIcon status={task.status} className="h-3.5 w-3.5" />
                 <span>{t(`tasksModule.statuses.${task.status}`)}</span>
@@ -1030,7 +1030,7 @@ export function TaskDetailView({
                         setOpenMenu(null);
                       }}
                       className={cn(
-                        'flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] hover:bg-[var(--surface-hover)]',
+                        'flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm hover:bg-[var(--surface-hover)]',
                         task.status === st
                           ? 'bg-[var(--surface-subtle)] font-medium text-[var(--ink-primary)]'
                           : 'text-[var(--ink-secondary)]'
@@ -1063,11 +1063,11 @@ export function TaskDetailView({
                 type="button"
                 onClick={() => setOpenMenu((m) => (m === 'assignee' ? null : 'assignee'))}
                 aria-expanded={openMenu === 'assignee'}
-                className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-[12.5px] font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
+                className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
               >
                 {task.assigneeId ? (
                   <span
-                    className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-amber-400 to-rose-500 text-[9px] font-semibold text-white"
+                    className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-amber-400 to-rose-500 text-2xs font-semibold text-white"
                     aria-hidden="true"
                   >
                     {assigneeLabel.slice(0, 1).toUpperCase()}
@@ -1088,7 +1088,7 @@ export function TaskDetailView({
                       onUpdateTask(task.id, { assigneeId: currentUserLabel || 'user-local' });
                       setOpenMenu(null);
                     }}
-                    className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                    className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                   >
                     <span className="truncate">{currentUserLabel || (isAr ? 'أنت' : 'You')}</span>
                     {Boolean(task.assigneeId) && <Check className="h-3.5 w-3.5 text-[var(--theme-accent)]" />}
@@ -1099,7 +1099,7 @@ export function TaskDetailView({
                       onUpdateTask(task.id, { assigneeId: null });
                       setOpenMenu(null);
                     }}
-                    className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]"
+                    className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]"
                   >
                     <span>{t('tasksModule.pickers.unassigned')}</span>
                     {!task.assigneeId && <Check className="h-3.5 w-3.5 text-[var(--theme-accent)]" />}
@@ -1115,7 +1115,7 @@ export function TaskDetailView({
                 onClick={() => setOpenMenu((m) => (m === 'schedule' ? null : 'schedule'))}
                 aria-expanded={openMenu === 'schedule'}
                 className={cn(
-                  'flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-[12.5px] font-medium transition hover:bg-[var(--surface-hover)]',
+                  'flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-medium transition hover:bg-[var(--surface-hover)]',
                   task.scheduleLabel
                     ? 'text-[var(--ink-primary)]'
                     : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -1141,7 +1141,7 @@ export function TaskDetailView({
                           onUpdateTask(task.id, { scheduleLabel: value });
                           setOpenMenu(null);
                         }}
-                        className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                        className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                       >
                         <span className="truncate">{label}</span>
                         {selected && <Check className="h-3.5 w-3.5 text-[var(--theme-accent)]" />}
@@ -1155,7 +1155,7 @@ export function TaskDetailView({
 
           {/* Execution */}
           <section className="space-y-1.5">
-            <h2 className="px-2 text-[12px] font-medium text-[var(--ink-muted)]">
+            <h2 className="px-2 text-sm font-medium text-[var(--ink-muted)]">
               {isAr ? 'التنفيذ' : 'Execution'}
             </h2>
 
@@ -1171,7 +1171,7 @@ export function TaskDetailView({
                 type="button"
                 onClick={() => setOpenMenu((m) => (m === 'model' ? null : 'model'))}
                 aria-expanded={openMenu === 'model'}
-                className="flex w-full items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-[12.5px] font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
+                className="flex w-full items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-sm font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
               >
                 <span className="flex min-w-0 items-center gap-2">
                   <ModelGlyph glyph={selectedModel.glyph} className="h-4 w-4 shrink-0" />
@@ -1192,7 +1192,7 @@ export function TaskDetailView({
                           onUpdateTask(task.id, { modelId: model.id });
                           setOpenMenu(null);
                         }}
-                        className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                        className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                       >
                         <span className="flex min-w-0 items-center gap-2">
                           <ModelGlyph glyph={model.glyph} className="h-4 w-4 shrink-0" />
@@ -1209,7 +1209,7 @@ export function TaskDetailView({
 
           {/* Labels */}
           <section className="space-y-1.5">
-            <h2 className="px-2 text-[12px] font-medium text-[var(--ink-muted)]">
+            <h2 className="px-2 text-sm font-medium text-[var(--ink-muted)]">
               {t('tasksModule.pickers.labels')}
             </h2>
             <LabelsPicker
@@ -1227,7 +1227,7 @@ export function TaskDetailView({
 
           {/* Project */}
           <section className="space-y-1.5">
-            <h2 className="px-2 text-[12px] font-medium text-[var(--ink-muted)]">
+            <h2 className="px-2 text-sm font-medium text-[var(--ink-muted)]">
               {t('tasksModule.pickers.project')}
             </h2>
             <ProjectPicker
@@ -1240,7 +1240,7 @@ export function TaskDetailView({
           {/* Goal linker (shown when workspace has goals) */}
           {goals.length > 0 && (
             <section className="space-y-1.5">
-              <h2 className="px-2 text-[12px] font-medium text-[var(--ink-muted)]">
+              <h2 className="px-2 text-sm font-medium text-[var(--ink-muted)]">
                 {isAr ? 'الهدف المرتبط' : 'Goal'}
               </h2>
               <div className="relative">
@@ -1248,7 +1248,7 @@ export function TaskDetailView({
                   type="button"
                   onClick={() => setOpenMenu((m) => (m === 'goal' ? null : 'goal'))}
                   aria-expanded={openMenu === 'goal'}
-                  className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-[12.5px] font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
+                  className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
                 >
                   <GoalTargetIcon className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
                   <span className="truncate">
@@ -1264,7 +1264,7 @@ export function TaskDetailView({
                         onUpdateTask(task.id, { goalId: null });
                         setOpenMenu(null);
                       }}
-                      className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]"
+                      className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]"
                     >
                       <span>{isAr ? 'بدون هدف' : 'No goal'}</span>
                       {!task.goalId && <Check className="h-3.5 w-3.5 text-[var(--theme-accent)]" />}
@@ -1277,7 +1277,7 @@ export function TaskDetailView({
                           onUpdateTask(task.id, { goalId: g.id });
                           setOpenMenu(null);
                         }}
-                        className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                        className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                       >
                         <span className="truncate">{g.title}</span>
                         {task.goalId === g.id && (
@@ -1318,7 +1318,7 @@ export function TaskDetailView({
               <div className="flex items-center justify-between border-b border-[var(--border-hairline)] pb-3">
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="h-4 w-4 text-[var(--ink-secondary)]" />
-                  <h3 className="font-display text-[15px] font-semibold text-[var(--ink-primary)]">
+                  <h3 className="font-display text-lg font-semibold text-[var(--ink-primary)]">
                     {isAr ? 'تقرير القبول والتحقق' : 'Acceptance report'}
                   </h3>
                 </div>
@@ -1332,9 +1332,9 @@ export function TaskDetailView({
                 </button>
               </div>
 
-              <div className="mt-4 space-y-3 text-[13px]">
+              <div className="mt-4 space-y-3 text-md">
                 <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)] p-3.5">
-                  <div className="text-[11.5px] font-medium text-[var(--ink-muted)]">
+                  <div className="text-xs font-medium text-[var(--ink-muted)]">
                     {isAr ? 'حالة التحقق الحالية' : 'Current verification status'}
                   </div>
                   <div className="mt-1 flex items-center gap-2 font-medium text-[var(--ink-primary)]">
@@ -1353,10 +1353,10 @@ export function TaskDetailView({
                 </div>
 
                 <div>
-                  <div className="text-[12px] font-medium text-[var(--ink-muted)]">
+                  <div className="text-sm font-medium text-[var(--ink-muted)]">
                     {isAr ? 'نطاق التحقق' : 'Acceptance goal'}
                   </div>
-                  <p className="mt-1 text-[13px] leading-relaxed text-[var(--ink-secondary)]">
+                  <p className="mt-1 text-md leading-relaxed text-[var(--ink-secondary)]">
                     {acceptanceSummary}
                   </p>
                 </div>
@@ -1368,7 +1368,7 @@ export function TaskDetailView({
                       onUpdateTask(task.id, { verificationStatus: 'verified', status: 'completed' });
                       setAcceptanceReportOpen(false);
                     }}
-                    className="h-8 rounded-lg bg-[var(--ink-primary)] px-3.5 text-[12.5px] font-medium text-[var(--surface-canvas)] hover:opacity-90"
+                    className="h-8 rounded-lg bg-[var(--ink-primary)] px-3.5 text-sm font-medium text-[var(--surface-canvas)] hover:opacity-90"
                   >
                     {isAr ? 'اعتماد القبول' : 'Mark verified'}
                   </button>

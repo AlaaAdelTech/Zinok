@@ -17,7 +17,7 @@ function renderInline(text: string, keyPrefix: string) {
         <code
           key={key}
           dir="ltr"
-          className="rounded bg-[var(--surface-active)] px-1.5 py-0.5 font-mono text-[12.5px] text-[var(--ink-primary)]"
+          className="rounded bg-[var(--surface-active)] px-1.5 py-0.5 font-mono text-sm text-[var(--ink-primary)]"
         >
           {part.slice(1, -1)}
         </code>
@@ -41,18 +41,18 @@ function CodeBlock({ code, lang }: { code: string; lang: string }) {
       dir="ltr"
       className="my-3 overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)] text-left"
     >
-      <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-3 py-1.5 text-[11.5px] text-[var(--ink-muted)]">
+      <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-3 py-1.5 text-xs text-[var(--ink-muted)]">
         <span className="font-mono">{lang || 'code'}</span>
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+          className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
         >
           {copied ? <Check className="h-3 w-3 text-emerald-600" /> : <Copy className="h-3 w-3" />}
           <span>{copied ? 'Copied' : 'Copy'}</span>
         </button>
       </div>
-      <pre className="overflow-x-auto p-3.5 font-mono text-[12.5px] leading-relaxed text-[var(--ink-primary)]">
+      <pre className="overflow-x-auto p-3.5 font-mono text-sm leading-relaxed text-[var(--ink-primary)]">
         <code>{code}</code>
       </pre>
     </div>
@@ -66,7 +66,7 @@ export function MarkdownMessage({ content }: { content: string }) {
   const segments = content.split(/(```[\s\S]*?```)/g);
 
   return (
-    <div dir="auto" className="space-y-2 text-[14.5px] leading-7 text-[var(--ink-primary)]">
+    <div dir="auto" className="space-y-2 text-lg leading-7 text-[var(--ink-primary)]">
       {segments.map((segment, sIdx) => {
         if (segment.startsWith('```') && segment.endsWith('```')) {
           const inner = segment.slice(3, -3);
@@ -87,7 +87,7 @@ export function MarkdownMessage({ content }: { content: string }) {
                 return (
                   <blockquote
                     key={`q-${lIdx}`}
-                    className="rounded-lg bg-[var(--surface-subtle)] px-3.5 py-2 text-[13.5px] text-[var(--ink-secondary)]"
+                    className="rounded-lg bg-[var(--surface-subtle)] px-3.5 py-2 text-md text-[var(--ink-secondary)]"
                   >
                     {renderInline(trimmed.slice(2), `q-${sIdx}-${lIdx}`)}
                   </blockquote>
@@ -98,7 +98,7 @@ export function MarkdownMessage({ content }: { content: string }) {
                 const match = trimmed.match(/^(\d+\.)\s+(.*)$/);
                 return (
                   <div key={`ol-${lIdx}`} className="flex items-start gap-2">
-                    <span className="mt-0.5 font-mono text-[12.5px] font-medium text-[var(--theme-accent)] tabular-nums">
+                    <span className="mt-0.5 font-mono text-sm font-medium text-[var(--theme-accent)] tabular-nums">
                       {match?.[1]}
                     </span>
                     <p className="flex-1">{renderInline(match?.[2] ?? '', `ol-${sIdx}-${lIdx}`)}</p>

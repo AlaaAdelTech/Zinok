@@ -78,7 +78,7 @@ function CredentialToggleSwitch({
       <span
         aria-hidden="true"
         className={cn(
-          'h-[17px] w-[17px] rounded-full bg-white shadow-[0_1px_2px_rgba(0,0,0,0.16)] transition-transform dark:bg-[#18181B]',
+          'h-[17px] w-[17px] rounded-full bg-white shadow-elevation-1 transition-transform dark:bg-[#18181B]',
           !checked && 'dark:bg-zinc-200',
           checked
             ? isAr
@@ -175,10 +175,10 @@ export function AgentCredentialsTab({
     <div className="mx-auto max-w-[820px] pb-10">
       {/* Page Title & Opt-Out Explanation */}
       <div className="mb-7">
-        <h1 className="font-display text-[25px] font-bold tracking-[-0.025em] text-[var(--ink-primary)] sm:text-[27px]">
+        <h1 className="font-display text-3xl font-bold tracking-[-0.025em] text-[var(--ink-primary)] sm:text-4xl">
           {isAr ? 'بيانات الاعتماد' : 'Credentials'}
         </h1>
-        <p className="mt-1.5 text-[13.5px] leading-relaxed text-[var(--ink-muted)]">
+        <p className="mt-1.5 text-md leading-relaxed text-[var(--ink-muted)]">
           {isAr
             ? 'جميع بيانات الاعتماد، بما فيها الجديدة، مفعّلة افتراضياً. أوقف أي منها لإخفائها عن هذا الوكيل ومنعه من تحميلها.'
             : 'All credentials, including new ones, are on by default. Turn one off to hide it from this agent and prevent it from loading the credential.'}
@@ -190,17 +190,17 @@ export function AgentCredentialsTab({
         <section
           role="alert"
           aria-live="polite"
-          className="flex min-h-[260px] flex-col items-center justify-center rounded-[16px] border border-[var(--border-hairline)] bg-[var(--surface-card)] px-6 py-14 text-center"
+          className="flex min-h-[260px] flex-col items-center justify-center rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] px-6 py-14 text-center"
         >
           <AlertTriangle
             className="mb-4 h-7 w-7 text-[var(--ink-muted)]"
             strokeWidth={1.6}
             aria-hidden="true"
           />
-          <h2 className="font-display text-[15.5px] font-semibold text-[var(--ink-primary)]">
+          <h2 className="font-display text-xl font-semibold text-[var(--ink-primary)]">
             {isAr ? 'تعذّر التحميل' : 'Failed to load'}
           </h2>
-          <p className="mt-2 max-w-[420px] text-[13px] leading-relaxed text-[var(--ink-muted)]">
+          <p className="mt-2 max-w-[420px] text-md leading-relaxed text-[var(--ink-muted)]">
             {isAr
               ? 'عذراً، يبدو أن الخادم يواجه بعض الصعوبات ولا يمكنه إتمام طلبك مؤقتاً. يرجى المحاولة مرة أخرى لاحقاً.'
               : 'Sorry, the server seems to be experiencing some difficulties and is temporarily unable to complete your request. Please try again later.'}
@@ -209,7 +209,7 @@ export function AgentCredentialsTab({
             type="button"
             onClick={handleReload}
             disabled={isReloading}
-            className="mt-5 inline-flex h-8 items-center gap-1.5 rounded-[9px] border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 text-[12.5px] font-medium text-[var(--ink-primary)] shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-colors hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40 disabled:opacity-60"
+            className="mt-5 inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 text-sm font-medium text-[var(--ink-primary)] shadow-elevation-1 transition-colors hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40 disabled:opacity-60"
           >
             <RotateCw
               className={cn('h-3.5 w-3.5 text-[var(--ink-secondary)]', isReloading && 'animate-spin')}
@@ -222,16 +222,16 @@ export function AgentCredentialsTab({
       ) : (
         <section
           aria-label={isAr ? 'قائمة بيانات الاعتماد' : 'Available credentials'}
-          className="overflow-hidden rounded-[16px] border border-[var(--border-hairline)] bg-[var(--surface-card)]"
+          className="overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)]"
         >
           {/* Card Toolbar */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-hairline)] px-4 py-3 sm:px-5">
             <div className="flex flex-wrap items-baseline gap-2.5">
-              <h2 className="text-[13.5px] font-semibold text-[var(--ink-primary)]">
+              <h2 className="text-md font-semibold text-[var(--ink-primary)]">
                 {isAr ? 'بيانات اعتماد هذا الوكيل' : "This agent's credentials"}
               </h2>
               <span
-                className="text-[12.5px] text-[var(--ink-muted)] tabular-nums"
+                className="text-sm text-[var(--ink-muted)] tabular-nums"
                 aria-live="polite"
               >
                 {isAr
@@ -240,7 +240,7 @@ export function AgentCredentialsTab({
               </span>
             </div>
 
-            <div className="flex items-center gap-1.5 text-[12px] font-medium">
+            <div className="flex items-center gap-1.5 text-sm font-medium">
               <button
                 type="button"
                 onClick={() => handleBulkSet(true)}
@@ -276,14 +276,14 @@ export function AgentCredentialsTab({
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={isAr ? 'بحث في بيانات الاعتماد...' : 'Search credentials...'}
                 aria-label={isAr ? 'بحث في بيانات الاعتماد' : 'Search credentials'}
-                className="h-8 w-full rounded-[9px] border border-[var(--border-hairline)] bg-[var(--surface-card)] ps-8 pe-3 text-[12.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--theme-accent)] focus:outline-none"
+                className="h-8 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] ps-8 pe-3 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--theme-accent)] focus:outline-none"
               />
             </div>
 
             <div
               role="group"
               aria-label={isAr ? 'تصفية حسب الحالة' : 'Filter by status'}
-              className="flex items-center gap-0.5 rounded-[9px] bg-[var(--surface-active)]/70 p-0.5 text-[12px]"
+              className="flex items-center gap-0.5 rounded-lg bg-[var(--surface-active)]/70 p-0.5 text-sm"
             >
               {(
                 [
@@ -298,9 +298,9 @@ export function AgentCredentialsTab({
                   aria-pressed={filter === tab.id}
                   onClick={() => setFilter(tab.id)}
                   className={cn(
-                    'rounded-[7px] px-2.5 py-1 font-medium transition-colors whitespace-nowrap',
+                    'rounded-md px-2.5 py-1 font-medium transition-colors whitespace-nowrap',
                     filter === tab.id
-                      ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
+                      ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-elevation-1'
                       : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
                   )}
                 >
@@ -313,7 +313,7 @@ export function AgentCredentialsTab({
           {/* Credentials List */}
           {filteredCredentials.length === 0 ? (
             <div className="px-6 py-12 text-center">
-              <p className="text-[13px] text-[var(--ink-muted)]">
+              <p className="text-md text-[var(--ink-muted)]">
                 {isAr
                   ? 'لا توجد بيانات اعتماد مطابقة للتصفية الحالية.'
                   : 'No credentials match the current filter.'}
@@ -324,7 +324,7 @@ export function AgentCredentialsTab({
                   setQuery('');
                   setFilter('all');
                 }}
-                className="mt-3 inline-flex h-8 items-center rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                className="mt-3 inline-flex h-8 items-center rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
               >
                 {isAr ? 'إعادة ضبط التصفية' : 'Reset filter'}
               </button>
@@ -352,7 +352,7 @@ export function AgentCredentialsTab({
                   >
                     <span
                       className={cn(
-                        'inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px]',
+                        'inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg',
                         cred.tintBg,
                         cred.tintColor,
                         !enabled && 'opacity-55'
@@ -364,18 +364,18 @@ export function AgentCredentialsTab({
 
                     <div className={cn('min-w-0 flex-1', !enabled && 'opacity-70')}>
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                        <span className="truncate text-[13.5px] font-semibold text-[var(--ink-primary)]">
+                        <span className="truncate text-md font-semibold text-[var(--ink-primary)]">
                           {name}
                         </span>
-                        <span className="text-[11.5px] font-medium text-[var(--ink-muted)]">
+                        <span className="text-xs font-medium text-[var(--ink-muted)]">
                           {sourceLabel}
                         </span>
                       </div>
-                      <p className="mt-0.5 text-[12.5px] leading-relaxed text-[var(--ink-muted)]">
+                      <p className="mt-0.5 text-sm leading-relaxed text-[var(--ink-muted)]">
                         {desc}
                       </p>
-                      <div className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11.5px] text-[var(--ink-muted)]">
-                        <span dir="ltr" className="font-mono text-[11px]">
+                      <div className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs text-[var(--ink-muted)]">
+                        <span dir="ltr" className="font-mono text-xs">
                           {scope}
                         </span>
                         <span aria-hidden="true">·</span>
@@ -386,7 +386,7 @@ export function AgentCredentialsTab({
                     <div className="flex shrink-0 items-center gap-3 self-center">
                       <span
                         className={cn(
-                          'hidden text-[11.5px] font-medium sm:inline',
+                          'hidden text-xs font-medium sm:inline',
                           enabled
                             ? 'text-emerald-700 dark:text-emerald-400'
                             : 'text-[var(--ink-muted)]'
@@ -419,7 +419,7 @@ export function AgentCredentialsTab({
           )}
 
           {/* Footer Note */}
-          <div className="flex items-center gap-2 border-t border-[var(--border-hairline)] bg-[var(--surface-subtle)]/40 px-4 py-2.5 text-[11.5px] text-[var(--ink-muted)] sm:px-5">
+          <div className="flex items-center gap-2 border-t border-[var(--border-hairline)] bg-[var(--surface-subtle)]/40 px-4 py-2.5 text-xs text-[var(--ink-muted)] sm:px-5">
             <ShieldCheck className="h-3.5 w-3.5 shrink-0" strokeWidth={1.8} aria-hidden="true" />
             <span>
               {isAr

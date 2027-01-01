@@ -218,7 +218,7 @@ export function OnboardingFlow({ onFinished }: OnboardingFlowProps) {
               className="popover-surface relative z-10 w-full max-w-md rounded-2xl p-5"
             >
               <div className="flex items-center justify-between border-b border-[var(--border-hairline)] pb-3">
-                <h2 className="font-display text-[16px] font-semibold text-[var(--ink-primary)]">
+                <h2 className="font-display text-xl font-semibold text-[var(--ink-primary)]">
                   {activePolicy === 'terms'
                     ? copy.policies.termsTitle
                     : copy.policies.privacyTitle}
@@ -232,7 +232,7 @@ export function OnboardingFlow({ onFinished }: OnboardingFlowProps) {
                   <X className="h-4 w-4" />
                 </button>
               </div>
-              <div className="mt-4 space-y-2.5 text-[13.5px] leading-relaxed text-[var(--ink-secondary)]">
+              <div className="mt-4 space-y-2.5 text-md leading-relaxed text-[var(--ink-secondary)]">
                 {(activePolicy === 'terms'
                   ? copy.policies.termsBody
                   : copy.policies.privacyBody
@@ -244,7 +244,7 @@ export function OnboardingFlow({ onFinished }: OnboardingFlowProps) {
                 <button
                   type="button"
                   onClick={() => setActivePolicy(null)}
-                  className="inline-flex h-9 items-center justify-center rounded-lg bg-[var(--ink-primary)] px-4 text-[13px] font-medium text-[var(--surface-canvas)] hover:opacity-90"
+                  className="inline-flex h-9 items-center justify-center rounded-lg bg-[var(--ink-primary)] px-4 text-md font-medium text-[var(--surface-canvas)] hover:opacity-90"
                 >
                   {copy.common.close}
                 </button>

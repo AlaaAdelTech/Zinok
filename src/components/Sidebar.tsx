@@ -404,7 +404,7 @@ export function Sidebar() {
     return (
       <div
         className={cn(
-          'group/header mb-1 flex h-8 items-center justify-between rounded-[8px] px-2 transition-colors',
+          'group/header mb-1 flex h-8 items-center justify-between rounded-lg px-2 transition-colors',
           isMenuOpen ? 'bg-[var(--surface-hover)]' : 'hover:bg-[var(--surface-hover)]'
         )}
       >
@@ -412,7 +412,7 @@ export function Sidebar() {
           type="button"
           onClick={() => toggleSection(id)}
           aria-expanded={expanded}
-          className="inline-flex min-w-0 flex-1 items-center gap-1.5 py-1 text-[12px] font-medium text-[var(--ink-muted)] transition-colors hover:text-[var(--ink-primary)]"
+          className="inline-flex min-w-0 flex-1 items-center gap-1.5 py-1 text-sm font-medium text-[var(--ink-muted)] transition-colors hover:text-[var(--ink-primary)]"
         >
           <span className="truncate">{label}</span>
           <ChevronDown
@@ -519,7 +519,7 @@ export function Sidebar() {
                         }
                       }}
                       placeholder={isAr ? 'اسم المشروع...' : 'Project name...'}
-                      className="h-8 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface-card)] px-2.5 text-[12.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--theme-accent)] focus:outline-none"
+                      className="h-8 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface-card)] px-2.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--theme-accent)] focus:outline-none"
                     />
                   </form>
                 )}
@@ -528,7 +528,7 @@ export function Sidebar() {
                   <button
                     type="button"
                     onClick={() => setCreatingProject(true)}
-                    className="flex h-9 w-full items-center gap-2 rounded-[10px] px-2.5 text-[13px] text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                    className="flex h-9 w-full items-center gap-2 rounded-lg px-2.5 text-md text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                   >
                     <Plus className="h-4 w-4 shrink-0" />
                     <span className="truncate">
@@ -542,10 +542,10 @@ export function Sidebar() {
                       key={project.id}
                       type="button"
                       onClick={() => openProject(project.id)}
-                      className="flex h-8 w-full items-center gap-2 rounded-[9px] px-2.5 text-start text-[12.5px] text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                      className="flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-start text-sm text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                     >
                       <span
-                        className="h-4 w-4 shrink-0 rounded-[5px] border border-black/5"
+                        className="h-4 w-4 shrink-0 rounded-sm border border-black/5"
                         style={{ backgroundColor: project.logoColor }}
                       />
                       <span className="truncate">{project.name}</span>
@@ -556,7 +556,7 @@ export function Sidebar() {
                       key={folder.id}
                       type="button"
                       onClick={() => setActiveView('library')}
-                      className="flex h-8 w-full items-center gap-2 rounded-[9px] px-2.5 text-start text-[12.5px] text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                      className="flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-start text-sm text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                     >
                       <Folder className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)]" />
                       <span className="truncate">{folder.name}</span>
@@ -605,7 +605,7 @@ export function Sidebar() {
                     <div
                       key={agent.id}
                       className={cn(
-                        'group flex h-9 items-center justify-between rounded-[10px] px-2 transition-colors',
+                        'group flex h-9 items-center justify-between rounded-lg px-2 transition-colors',
                         isActive
                           ? 'text-[var(--ink-primary)]'
                           : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -614,7 +614,7 @@ export function Sidebar() {
                       <button
                         type="button"
                         onClick={() => openAgentPage(agent.id)}
-                        className="flex flex-1 items-center gap-2.5 overflow-hidden rounded-md py-1 text-start text-[13.5px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
+                        className="flex flex-1 items-center gap-2.5 overflow-hidden rounded-md py-1 text-start text-md font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
                       >
                         <ZinokLogo color={agent.color} size="xs" />
                         <span className="truncate">{agent.name}</span>
@@ -637,7 +637,7 @@ export function Sidebar() {
                 <button
                   type="button"
                   onClick={() => setModal('addAgent', true)}
-                  className="mt-0.5 flex h-9 w-full items-center gap-2.5 rounded-[10px] px-2.5 text-[13px] text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
+                  className="mt-0.5 flex h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-md text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
                 >
                   <Plus className="h-4 w-4 shrink-0" />
                   <span>{isAr ? 'إضافة وكيل' : 'Add agent'}</span>
@@ -673,7 +673,7 @@ export function Sidebar() {
                   <div
                     key={conv.id}
                     className={cn(
-                      'group flex h-8 items-center justify-between rounded-[9px] px-2.5 transition-colors',
+                      'group flex h-8 items-center justify-between rounded-lg px-2.5 transition-colors',
                       isSelected
                         ? 'bg-[var(--surface-active)] text-[var(--ink-primary)]'
                         : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]'
@@ -682,7 +682,7 @@ export function Sidebar() {
                     <button
                       type="button"
                       onClick={() => openConversation(conv.id)}
-                      className="flex-1 truncate text-start text-[12.5px]"
+                      className="flex-1 truncate text-start text-sm"
                     >
                       {conv.title}
                     </button>
@@ -714,7 +714,7 @@ export function Sidebar() {
             onOpenView: () => setActiveView('library'),
           })}
           {expanded && (
-            <p className="px-2.5 py-1 text-[12px] text-[var(--ink-muted)]">
+            <p className="px-2.5 py-1 text-sm text-[var(--ink-muted)]">
               {isAr ? 'لا توجد عناصر مفضلة بعد.' : 'No favorites yet.'}
             </p>
           )}
@@ -733,7 +733,7 @@ export function Sidebar() {
             onOpenView: () => setActiveView('inbox'),
           })}
           {expanded && (
-            <p className="px-2.5 py-1 text-[12px] text-[var(--ink-muted)]">
+            <p className="px-2.5 py-1 text-sm text-[var(--ink-muted)]">
               {isAr ? 'لا توجد قنوات مفعّلة حالياً.' : 'No active channels.'}
             </p>
           )}
@@ -771,14 +771,14 @@ export function Sidebar() {
               aria-expanded={accountOpen}
               aria-haspopup="menu"
               aria-label={isAr ? 'حساب المستخدم' : 'User account'}
-              className="flex h-9 max-w-full items-center gap-2 rounded-[10px] px-1.5 text-[13.5px] font-semibold text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
+              className="flex h-9 max-w-full items-center gap-2 rounded-lg px-1.5 text-md font-semibold text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
             >
               {authUser?.photoURL ? (
                 <img
                   src={authUser.photoURL}
                   alt={displayAccountName}
                   referrerPolicy="no-referrer"
-                  className="h-6 w-6 shrink-0 rounded-[7px] border border-[var(--border-hairline)] object-cover"
+                  className="h-6 w-6 shrink-0 rounded-md border border-[var(--border-hairline)] object-cover"
                 />
               ) : (
                 <PixelMosaicLogo className="h-6 w-6 shrink-0" />
@@ -822,7 +822,7 @@ export function Sidebar() {
             onClick={() => setActiveView('home')}
             aria-current={activeView === 'home' ? 'page' : undefined}
             className={cn(
-              'relative flex h-9 w-full items-center gap-2.5 rounded-[10px] px-2.5 text-[13.5px] font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
+              'relative flex h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-md font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
               activeView === 'home'
                 ? 'bg-[var(--surface-active)] font-semibold text-[var(--ink-primary)]'
                 : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -849,7 +849,7 @@ export function Sidebar() {
                 onClick={() => setActiveView(item.id)}
                 aria-current={isActive ? 'page' : undefined}
                 className={cn(
-                  'relative flex h-9 w-full items-center gap-2.5 rounded-[10px] px-2.5 text-[13.5px] font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
+                  'relative flex h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-md font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
                   isActive
                     ? 'bg-[var(--surface-active)] font-semibold text-[var(--ink-primary)]'
                     : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -875,7 +875,7 @@ export function Sidebar() {
             aria-expanded={moreOpen}
             aria-haspopup="menu"
             className={cn(
-              'flex h-9 w-full items-center gap-2.5 rounded-[10px] px-2.5 text-[13.5px] font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
+              'flex h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-md font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
               moreOpen || isActiveViewInMore
                 ? 'bg-[var(--surface-active)] font-semibold text-[var(--ink-primary)]'
                 : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -926,7 +926,7 @@ export function Sidebar() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 4, scale: 0.97 }}
                 transition={{ duration: 0.14 }}
-                className="popover-surface absolute bottom-10 right-0 left-auto z-50 w-[198px] rounded-[16px] p-1.5"
+                className="popover-surface absolute bottom-10 right-0 left-auto z-50 w-[198px] rounded-2xl p-1.5"
               >
                 <button
                   type="button"
@@ -935,7 +935,7 @@ export function Sidebar() {
                     setHelpOpen(false);
                     openHelpCenter('docs');
                   }}
-                  className="flex w-full items-center gap-2.5 rounded-[10px] px-3 py-2 text-start text-[13px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                  className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-start text-md font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                 >
                   <BookOpen className="h-4 w-4 text-[var(--ink-secondary)]" strokeWidth={1.75} />
                   <span>{isAr ? 'التوثيق' : 'Documentation'}</span>
@@ -947,7 +947,7 @@ export function Sidebar() {
                     setHelpOpen(false);
                     openHelpCenter('contact');
                   }}
-                  className="flex w-full items-center gap-2.5 rounded-[10px] px-3 py-2 text-start text-[13px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                  className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-start text-md font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                 >
                   <Feather className="h-4 w-4 text-[var(--ink-secondary)]" strokeWidth={1.75} />
                   <span>{isAr ? 'تواصل معنا' : 'Contact us'}</span>
@@ -962,7 +962,7 @@ export function Sidebar() {
                     setHelpOpen(false);
                     openHelpCenter('changelog');
                   }}
-                  className="flex w-full items-center gap-2.5 rounded-[10px] px-3 py-2 text-start text-[13px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                  className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-start text-md font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                 >
                   <History className="h-4 w-4 text-[var(--ink-secondary)]" strokeWidth={1.75} />
                   <span>{isAr ? 'سجل التغييرات' : 'Changelog'}</span>
@@ -974,7 +974,7 @@ export function Sidebar() {
                     setHelpOpen(false);
                     openHelpCenter('download');
                   }}
-                  className="flex w-full items-center gap-2.5 rounded-[10px] px-3 py-2 text-start text-[13px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                  className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-start text-md font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                 >
                   <Download className="h-4 w-4 text-[var(--ink-secondary)]" strokeWidth={1.75} />
                   <span>{isAr ? 'احصل على التطبيق' : 'Get app'}</span>
@@ -989,7 +989,7 @@ export function Sidebar() {
                     setHelpOpen(false);
                     openHelpCenter('community');
                   }}
-                  className="flex w-full items-center gap-2.5 rounded-[10px] px-3 py-2 text-start text-[13px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                  className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-start text-md font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                 >
                   <MessageCircle className="h-4 w-4 text-[var(--ink-secondary)]" strokeWidth={1.75} />
                   <span>Discord</span>
@@ -1001,7 +1001,7 @@ export function Sidebar() {
                     setHelpOpen(false);
                     openHelpCenter('community');
                   }}
-                  className="flex w-full items-center gap-2.5 rounded-[10px] px-3 py-2 text-start text-[13px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                  className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-start text-md font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                 >
                   <Code2 className="h-4 w-4 text-[var(--ink-secondary)]" strokeWidth={1.75} />
                   <span>GitHub</span>
@@ -1092,7 +1092,7 @@ export function Sidebar() {
             exit={{ opacity: 0, y: 4, scale: 0.97 }}
             transition={{ duration: 0.14 }}
             style={{ top: accountAnchor.top, left: accountAnchor.left }}
-            className="popover-surface fixed z-50 w-[264px] rounded-[18px] p-3 space-y-2.5"
+            className="popover-surface fixed z-50 w-[264px] rounded-2xl p-3 space-y-2.5"
           >
             {/* Profile header + Theme toggle icon */}
             <div className="flex items-center justify-between gap-2 px-0.5">
@@ -1102,18 +1102,18 @@ export function Sidebar() {
                     src={authUser.photoURL}
                     alt={displayAccountName}
                     referrerPolicy="no-referrer"
-                    className="h-9 w-9 shrink-0 rounded-[9px] border border-[var(--border-hairline)] object-cover"
+                    className="h-9 w-9 shrink-0 rounded-lg border border-[var(--border-hairline)] object-cover"
                   />
                 ) : (
                   <PixelMosaicLogo className="h-9 w-9 shrink-0" />
                 )}
                 <div className="min-w-0">
-                  <div className="truncate text-[13.5px] font-semibold text-[var(--ink-primary)]">
+                  <div className="truncate text-md font-semibold text-[var(--ink-primary)]">
                     {displayAccountName}
                   </div>
                   <div
                     dir={authUser?.email ? 'ltr' : undefined}
-                    className="truncate text-start text-[11.5px] text-[var(--ink-muted)]"
+                    className="truncate text-start text-xs text-[var(--ink-muted)]"
                   >
                     {accountSubtitle}
                   </div>
@@ -1152,26 +1152,26 @@ export function Sidebar() {
             {/* 3 Stat Tiles: Agents / Topics / Messages */}
             <div className="grid grid-cols-3 gap-1.5">
               <div className="rounded-xl bg-[var(--surface-subtle)] px-2.5 py-2 text-start">
-                <div className="text-[14px] font-semibold tabular-nums text-[var(--ink-primary)]">
+                <div className="text-lg font-semibold tabular-nums text-[var(--ink-primary)]">
                   {agents.length}
                 </div>
-                <div className="text-[11px] text-[var(--ink-muted)]">
+                <div className="text-xs text-[var(--ink-muted)]">
                   {isAr ? 'الوكلاء' : 'Agents'}
                 </div>
               </div>
               <div className="rounded-xl bg-[var(--surface-subtle)] px-2.5 py-2 text-start">
-                <div className="text-[14px] font-semibold tabular-nums text-[var(--ink-primary)]">
+                <div className="text-lg font-semibold tabular-nums text-[var(--ink-primary)]">
                   {totalTopicsCount}
                 </div>
-                <div className="text-[11px] text-[var(--ink-muted)]">
+                <div className="text-xs text-[var(--ink-muted)]">
                   {isAr ? 'المواضيع' : 'Topics'}
                 </div>
               </div>
               <div className="rounded-xl bg-[var(--surface-subtle)] px-2.5 py-2 text-start">
-                <div className="text-[14px] font-semibold tabular-nums text-[var(--ink-primary)]">
+                <div className="text-lg font-semibold tabular-nums text-[var(--ink-primary)]">
                   {totalMessagesCount}
                 </div>
-                <div className="text-[11px] text-[var(--ink-muted)]">
+                <div className="text-xs text-[var(--ink-muted)]">
                   {isAr ? 'الرسائل' : 'Messages'}
                 </div>
               </div>
@@ -1186,7 +1186,7 @@ export function Sidebar() {
                   setAccountOpen(false);
                   setModal('settings', true);
                 }}
-                className="flex w-full items-center gap-2.5 rounded-[10px] px-2.5 py-2 text-start text-[13px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-md font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
               >
                 <SlidersHorizontal className="h-4 w-4 text-[var(--ink-secondary)]" strokeWidth={1.75} />
                 <span>{isAr ? 'الإعدادات' : 'Settings'}</span>
@@ -1199,7 +1199,7 @@ export function Sidebar() {
                   setAccountOpen(false);
                   openHelpCenter('download');
                 }}
-                className="flex w-full items-center gap-2.5 rounded-[10px] px-2.5 py-2 text-start text-[13px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-md font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
               >
                 <Download className="h-4 w-4 text-[var(--ink-secondary)]" strokeWidth={1.75} />
                 <span>{isAr ? 'احصل على التطبيق' : 'Get app'}</span>
@@ -1213,7 +1213,7 @@ export function Sidebar() {
                     setAccountOpen(false);
                     signOut(locale);
                   }}
-                  className="flex w-full items-center gap-2.5 rounded-[10px] px-2.5 py-2 text-start text-[13px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                  className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-md font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                 >
                   <LogOut className="h-4 w-4 text-[var(--ink-secondary)]" strokeWidth={1.75} />
                   <span>{isAr ? 'تسجيل الخروج' : 'Sign out'}</span>
@@ -1226,7 +1226,7 @@ export function Sidebar() {
                     setAccountOpen(false);
                     openAuth();
                   }}
-                  className="flex w-full items-center gap-2.5 rounded-[10px] px-2.5 py-2 text-start text-[13px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                  className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-md font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                 >
                   <LogIn className="h-4 w-4 text-[var(--theme-accent)]" strokeWidth={1.75} />
                   <span>{isAr ? 'تسجيل الدخول' : 'Sign in'}</span>
@@ -1250,7 +1250,7 @@ export function Sidebar() {
             exit={{ opacity: 0, scale: 0.96, x: moreAnchor.isMobile ? 0 : 8 }}
             transition={{ duration: 0.14, ease: [0.16, 1, 0.3, 1] }}
             style={{ top: moreAnchor.top, left: moreAnchor.left }}
-            className="popover-surface fixed z-50 w-[224px] rounded-[16px] p-1.5"
+            className="popover-surface fixed z-50 w-[224px] rounded-2xl p-1.5"
           >
             {hiddenNavItems.map((item) => {
               const meta = NAV_META[item.id];
@@ -1266,7 +1266,7 @@ export function Sidebar() {
                     setMoreOpen(false);
                   }}
                   className={cn(
-                    'flex w-full items-center gap-2.5 rounded-[10px] px-3 py-2 text-start text-[13.5px] font-medium transition-colors',
+                    'flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-start text-md font-medium transition-colors',
                     isActive
                       ? 'bg-[var(--surface-active)] text-[var(--ink-primary)]'
                       : 'text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]'
@@ -1290,7 +1290,7 @@ export function Sidebar() {
                 setModal('mobileSidebar', false);
                 setModal('customizeSidebar', true);
               }}
-              className="flex w-full items-center gap-2.5 rounded-[10px] px-3 py-2 text-start text-[13.5px] font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)]"
+              className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-start text-md font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)]"
             >
               <SlidersHorizontal
                 className="h-4 w-4 shrink-0 text-[var(--ink-secondary)]"
@@ -1315,7 +1315,7 @@ export function Sidebar() {
             exit={{ opacity: 0, scale: 0.96, y: -4 }}
             transition={{ duration: 0.13 }}
             style={{ top: sectionMenu.top, left: sectionMenu.left }}
-            className="popover-surface fixed z-50 w-[204px] rounded-[16px] p-1.5"
+            className="popover-surface fixed z-50 w-[204px] rounded-2xl p-1.5"
           >
             {/* Show count row + submenu */}
             <div className="relative">
@@ -1323,20 +1323,20 @@ export function Sidebar() {
                 type="button"
                 role="menuitem"
                 onClick={() => setShowLimitSubmenu((open) => !open)}
-                className="flex w-full items-center justify-between gap-2 rounded-[10px] px-3 py-2 text-start text-[13px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                className="flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-start text-md font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
               >
                 <span className="inline-flex items-center gap-2.5">
                   <Hash className="h-4 w-4 text-[var(--ink-secondary)]" strokeWidth={1.75} />
                   <span>{isAr ? 'إظهار' : 'Show'}</span>
                 </span>
-                <span className="inline-flex items-center gap-1 text-[12px] text-[var(--ink-muted)] tabular-nums">
+                <span className="inline-flex items-center gap-1 text-sm text-[var(--ink-muted)] tabular-nums">
                   <span>{activeSectionLimit === 0 ? (isAr ? 'الكل' : 'All') : activeSectionLimit}</span>
                   <ChevronRight className={cn('h-3.5 w-3.5', isAr && 'rotate-180')} />
                 </span>
               </button>
 
               {showLimitSubmenu && (
-                <div className="mt-0.5 space-y-0.5 rounded-[10px] bg-[var(--surface-subtle)] p-1">
+                <div className="mt-0.5 space-y-0.5 rounded-lg bg-[var(--surface-subtle)] p-1">
                   {SECTION_LIMIT_OPTIONS.map((opt) => (
                     <button
                       key={opt}
@@ -1349,7 +1349,7 @@ export function Sidebar() {
                         setShowLimitSubmenu(false);
                         setSectionMenu(null);
                       }}
-                      className="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                      className="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                     >
                       <span>{opt === 0 ? (isAr ? 'الكل' : 'All') : opt}</span>
                       {activeSectionLimit === opt && <Check className="h-3.5 w-3.5 text-[var(--theme-accent)]" />}
@@ -1369,7 +1369,7 @@ export function Sidebar() {
                 );
                 setSectionMenu(null);
               }}
-              className="flex w-full items-center gap-2.5 rounded-[10px] px-3 py-2 text-start text-[13px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)] disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-start text-md font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <ArrowUp className="h-4 w-4 text-[var(--ink-secondary)]" strokeWidth={1.75} />
               <span>{isAr ? 'تحريك لأعلى' : 'Move up'}</span>
@@ -1385,7 +1385,7 @@ export function Sidebar() {
                 );
                 setSectionMenu(null);
               }}
-              className="flex w-full items-center gap-2.5 rounded-[10px] px-3 py-2 text-start text-[13px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)] disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-start text-md font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <ArrowDown className="h-4 w-4 text-[var(--ink-secondary)]" strokeWidth={1.75} />
               <span>{isAr ? 'تحريك لأسفل' : 'Move down'}</span>
@@ -1399,7 +1399,7 @@ export function Sidebar() {
                 updateSidebarSections(hideSection(sidebarLayout.sections, sectionMenu.id));
                 setSectionMenu(null);
               }}
-              className="flex w-full items-center gap-2.5 rounded-[10px] px-3 py-2 text-start text-[13px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)] disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-start text-md font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <EyeOff className="h-4 w-4 text-[var(--ink-secondary)]" strokeWidth={1.75} />
               <span>{isAr ? 'إخفاء القسم' : 'Hide section'}</span>
@@ -1414,7 +1414,7 @@ export function Sidebar() {
                 setSectionMenu(null);
                 setModal('customizeSidebar', true);
               }}
-              className="flex w-full items-center gap-2.5 rounded-[10px] px-3 py-2 text-start text-[13px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+              className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-start text-md font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
             >
               <SlidersHorizontal className="h-4 w-4 text-[var(--ink-secondary)]" strokeWidth={1.75} />
               <span>{isAr ? 'تخصيص الشريط الجانبي' : 'Customize sidebar'}</span>

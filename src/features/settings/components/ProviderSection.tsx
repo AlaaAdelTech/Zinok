@@ -91,22 +91,22 @@ export function ProviderSection() {
               className="flex min-w-0 items-center gap-2.5 text-start"
             >
               <span
-                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[11px] font-bold"
+                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-bold"
                 style={{ backgroundColor: provider.markBg, color: provider.markText }}
               >
                 {provider.markLabel}
               </span>
-              <span className="truncate text-[14px] font-semibold text-[var(--ink-primary)] hover:underline">
+              <span className="truncate text-lg font-semibold text-[var(--ink-primary)] hover:underline">
                 {provider.name}
               </span>
             </button>
             {provider.badge && (
-              <span className="shrink-0 rounded-md border border-blue-200/80 bg-blue-50/70 px-1.5 py-0.5 text-[10.5px] font-medium text-blue-600 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-300">
+              <span className="shrink-0 rounded-md border border-blue-200/80 bg-blue-50/70 px-1.5 py-0.5 text-2xs font-medium text-blue-600 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-300">
                 {provider.badge}
               </span>
             )}
           </div>
-          <p className="mt-2.5 line-clamp-2 text-[12.5px] leading-[1.45] text-[var(--ink-secondary)]">
+          <p className="mt-2.5 line-clamp-2 text-sm leading-normal text-[var(--ink-secondary)]">
             {isRtl ? provider.description.ar : provider.description.en}
           </p>
         </div>
@@ -142,7 +142,7 @@ export function ProviderSection() {
               placeholder={t('settingsModule.provider.searchPlaceholder')}
               aria-label={t('settingsModule.provider.searchPlaceholder')}
               className={cn(
-                'h-8 w-full rounded-lg bg-[var(--surface-hover)]/80 text-[12.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none',
+                'h-8 w-full rounded-lg bg-[var(--surface-hover)]/80 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none',
                 isRtl ? 'pr-8 pl-2' : 'pl-8 pr-2'
               )}
             />
@@ -163,7 +163,7 @@ export function ProviderSection() {
             type="button"
             onClick={() => setSelectedId('all')}
             className={cn(
-              'flex shrink-0 items-center gap-2 rounded-lg px-2.5 py-2 text-[13px] font-medium transition md:w-full',
+              'flex shrink-0 items-center gap-2 rounded-lg px-2.5 py-2 text-md font-medium transition md:w-full',
               selectedId === 'all'
                 ? 'bg-[var(--surface-active)] text-[var(--ink-primary)]'
                 : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -175,7 +175,7 @@ export function ProviderSection() {
 
           {enabled.length > 0 && (
             <div className="hidden md:block">
-              <div className="px-2.5 pt-2.5 pb-1 text-[11px] font-medium text-[var(--ink-muted)]">
+              <div className="px-2.5 pt-2.5 pb-1 text-xs font-medium text-[var(--ink-muted)]">
                 {t('settingsModule.provider.enabled')}
               </div>
               <div className="space-y-0.5">
@@ -185,7 +185,7 @@ export function ProviderSection() {
                     type="button"
                     onClick={() => setSelectedId(p.id)}
                     className={cn(
-                      'flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] font-medium transition',
+                      'flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm font-medium transition',
                       selectedId === p.id
                         ? 'bg-[var(--surface-active)] text-[var(--ink-primary)]'
                         : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -193,7 +193,7 @@ export function ProviderSection() {
                   >
                     <span className="flex min-w-0 items-center gap-2">
                       <span
-                        className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded text-[9.5px] font-bold"
+                        className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded text-2xs font-bold"
                         style={{ backgroundColor: p.markBg, color: p.markText }}
                       >
                         {p.markLabel}
@@ -209,7 +209,7 @@ export function ProviderSection() {
 
           {disabled.length > 0 && (
             <div className="hidden md:block">
-              <div className="px-2.5 pt-3 pb-1 text-[11px] font-medium text-[var(--ink-muted)]">
+              <div className="px-2.5 pt-3 pb-1 text-xs font-medium text-[var(--ink-muted)]">
                 {t('settingsModule.provider.disabled')}
               </div>
               <div className="space-y-0.5">
@@ -219,14 +219,14 @@ export function ProviderSection() {
                     type="button"
                     onClick={() => setSelectedId(p.id)}
                     className={cn(
-                      'flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] font-medium transition',
+                      'flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm font-medium transition',
                       selectedId === p.id
                         ? 'bg-[var(--surface-active)] text-[var(--ink-primary)]'
                         : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
                     )}
                   >
                     <span
-                      className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded text-[9.5px] font-bold"
+                      className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded text-2xs font-bold"
                       style={{ backgroundColor: p.markBg, color: p.markText }}
                     >
                       {p.markLabel}
@@ -247,7 +247,7 @@ export function ProviderSection() {
             <button
               type="button"
               onClick={() => setSelectedId('all')}
-              className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[var(--ink-secondary)] transition hover:text-[var(--ink-primary)]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--ink-secondary)] transition hover:text-[var(--ink-primary)]"
             >
               {isRtl ? <ArrowRight className="h-3.5 w-3.5" /> : <ArrowLeft className="h-3.5 w-3.5" />}
               <span>{t('settingsModule.provider.backToAll')}</span>
@@ -275,7 +275,7 @@ export function ProviderSection() {
                     value={selectedProvider.apiKey ?? ''}
                     onChange={(e) => patchProvider(selectedProvider.id, { apiKey: e.target.value })}
                     placeholder={t('settingsModule.provider.apiKeyPlaceholder')}
-                    className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] pe-9 ps-3 text-[12.5px] text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] pe-9 ps-3 text-sm text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
                   />
                   <button
                     type="button"
@@ -295,7 +295,7 @@ export function ProviderSection() {
                   value={selectedProvider.baseUrl ?? ''}
                   onChange={(e) => patchProvider(selectedProvider.id, { baseUrl: e.target.value })}
                   placeholder={t('settingsModule.provider.baseUrlPlaceholder')}
-                  className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none sm:w-[290px]"
+                  className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-sm text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none sm:w-[290px]"
                 />
               </SettingsRow>
 
@@ -303,7 +303,7 @@ export function ProviderSection() {
                 <button
                   type="button"
                   onClick={() => showToast(t('settingsModule.provider.saved'))}
-                  className="inline-flex h-8 items-center rounded-lg bg-[var(--ink-primary)] px-4 text-[12.5px] font-medium text-[var(--surface-card)] hover:opacity-90"
+                  className="inline-flex h-8 items-center rounded-lg bg-[var(--ink-primary)] px-4 text-sm font-medium text-[var(--surface-card)] hover:opacity-90"
                 >
                   {t('settingsModule.save')}
                 </button>
@@ -313,7 +313,7 @@ export function ProviderSection() {
         ) : (
           <div className="mx-auto max-w-[960px] space-y-6">
             {enabled.length === 0 && disabled.length === 0 && (
-              <div className="py-16 text-center text-[13.5px] text-[var(--ink-muted)]">
+              <div className="py-16 text-center text-md text-[var(--ink-muted)]">
                 {t('settingsModule.provider.noMatches')}
               </div>
             )}
@@ -321,10 +321,10 @@ export function ProviderSection() {
             {enabled.length > 0 && (
               <section>
                 <div className="mb-3 flex items-center gap-2">
-                  <h2 className="text-[15px] font-semibold text-[var(--ink-primary)]">
+                  <h2 className="text-lg font-semibold text-[var(--ink-primary)]">
                     {t('settingsModule.provider.enabled')}
                   </h2>
-                  <span className="rounded-md bg-[var(--surface-hover)] px-1.5 py-0.5 text-[11.5px] font-medium text-[var(--ink-secondary)] tabular-nums">
+                  <span className="rounded-md bg-[var(--surface-hover)] px-1.5 py-0.5 text-xs font-medium text-[var(--ink-secondary)] tabular-nums">
                     {enabled.length}
                   </span>
                 </div>
@@ -337,10 +337,10 @@ export function ProviderSection() {
             {disabled.length > 0 && (
               <section>
                 <div className="mb-3 flex items-center gap-2">
-                  <h2 className="text-[15px] font-semibold text-[var(--ink-primary)]">
+                  <h2 className="text-lg font-semibold text-[var(--ink-primary)]">
                     {t('settingsModule.provider.disabled')}
                   </h2>
-                  <span className="rounded-md bg-[var(--surface-hover)] px-1.5 py-0.5 text-[11.5px] font-medium text-[var(--ink-secondary)] tabular-nums">
+                  <span className="rounded-md bg-[var(--surface-hover)] px-1.5 py-0.5 text-xs font-medium text-[var(--ink-secondary)] tabular-nums">
                     {disabled.length}
                   </span>
                 </div>
@@ -362,7 +362,7 @@ export function ProviderSection() {
       >
         <div className="space-y-3">
           <div>
-            <label className="mb-1 block text-[12px] font-medium text-[var(--ink-secondary)]">
+            <label className="mb-1 block text-sm font-medium text-[var(--ink-secondary)]">
               {t('settingsModule.provider.providerName')}
             </label>
             <input
@@ -370,11 +370,11 @@ export function ProviderSection() {
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
               placeholder="OpenAI Compatible"
-              className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
+              className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-md text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
             />
           </div>
           <div>
-            <label className="mb-1 block text-[12px] font-medium text-[var(--ink-secondary)]">
+            <label className="mb-1 block text-sm font-medium text-[var(--ink-secondary)]">
               {t('settingsModule.provider.baseUrl')}
             </label>
             <input
@@ -383,32 +383,32 @@ export function ProviderSection() {
               value={newBaseUrl}
               onChange={(e) => setNewBaseUrl(e.target.value)}
               placeholder="https://api.example.com/v1"
-              className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
+              className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-md text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
             />
           </div>
           <div>
-            <label className="mb-1 block text-[12px] font-medium text-[var(--ink-secondary)]">
+            <label className="mb-1 block text-sm font-medium text-[var(--ink-secondary)]">
               {t('settingsModule.provider.providerDesc')}
             </label>
             <input
               type="text"
               value={newDesc}
               onChange={(e) => setNewDesc(e.target.value)}
-              className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
+              className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-md text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
             />
           </div>
           <div className="flex justify-end gap-2 pt-2">
             <button
               type="button"
               onClick={() => setAddOpen(false)}
-              className="inline-flex h-8 items-center rounded-lg border border-[var(--border-hairline)] px-3.5 text-[12.5px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+              className="inline-flex h-8 items-center rounded-lg border border-[var(--border-hairline)] px-3.5 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
             >
               {t('settingsModule.cancel')}
             </button>
             <button
               type="button"
               onClick={handleAddCustom}
-              className="inline-flex h-8 items-center rounded-lg bg-[var(--ink-primary)] px-3.5 text-[12.5px] font-medium text-[var(--surface-card)] hover:opacity-90"
+              className="inline-flex h-8 items-center rounded-lg bg-[var(--ink-primary)] px-3.5 text-sm font-medium text-[var(--surface-card)] hover:opacity-90"
             >
               {t('settingsModule.create')}
             </button>

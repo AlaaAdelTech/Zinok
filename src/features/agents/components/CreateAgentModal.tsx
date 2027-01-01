@@ -124,7 +124,7 @@ export function CreateAgentModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: 6 }}
             transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-            className="popover-surface relative z-10 w-full max-w-[464px] overflow-hidden rounded-[20px] p-5"
+            className="popover-surface relative z-10 w-full max-w-[464px] overflow-hidden rounded-3xl p-5"
           >
             {/* Header */}
             <div className="mb-4 flex items-center justify-between gap-2">
@@ -139,7 +139,7 @@ export function CreateAgentModal({
                     <BackIcon className="h-4 w-4" />
                   </button>
                 )}
-                <h2 className="font-display text-[15.5px] font-semibold text-[var(--ink-primary)]">
+                <h2 className="font-display text-xl font-semibold text-[var(--ink-primary)]">
                   {cliStep
                     ? isAr
                       ? 'وكلاء الجهاز المحلي (CLI)'
@@ -178,7 +178,7 @@ export function CreateAgentModal({
                     <div className="min-w-0 flex-1">
                       <label
                         htmlFor="create-agent-name"
-                        className="mb-1.5 block text-[12px] font-medium text-[var(--ink-secondary)]"
+                        className="mb-1.5 block text-sm font-medium text-[var(--ink-secondary)]"
                       >
                         {isAr ? 'الاسم' : 'Name'}
                       </label>
@@ -192,7 +192,7 @@ export function CreateAgentModal({
                             if (error) setError('');
                           }}
                           placeholder={isAr ? 'أدخل اسم الوكيل' : 'Enter agent name'}
-                          className="h-9 w-full rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] ps-3 pe-9 text-[13.5px] font-medium text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--ink-primary)] focus:outline-none"
+                          className="h-9 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface-card)] ps-3 pe-9 text-md font-medium text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--ink-primary)] focus:outline-none"
                         />
                         <button
                           type="button"
@@ -207,13 +207,13 @@ export function CreateAgentModal({
                           <Dices className="h-3.5 w-3.5" strokeWidth={1.75} />
                         </button>
                       </div>
-                      {error && <p className="mt-1 text-[11.5px] text-red-600">{error}</p>}
+                      {error && <p className="mt-1 text-xs text-red-600">{error}</p>}
                     </div>
                   </div>
 
                   {/* Device Section */}
                   <div className="space-y-2">
-                    <div className="text-[12px] font-medium text-[var(--ink-secondary)]">
+                    <div className="text-sm font-medium text-[var(--ink-secondary)]">
                       {isAr ? 'الجهاز' : 'Device'}
                     </div>
 
@@ -223,7 +223,7 @@ export function CreateAgentModal({
                       onClick={() => setDevice('auto')}
                       aria-pressed={device === 'auto'}
                       className={cn(
-                        'flex w-full items-start gap-3 rounded-[12px] border p-3.5 text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
+                        'flex w-full items-start gap-3 rounded-xl border p-3.5 text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
                         device === 'auto'
                           ? 'border-[var(--ink-primary)] bg-[var(--surface-card)]'
                           : 'border-[var(--border-hairline)] bg-[var(--surface-card)] hover:border-[var(--border-strong)]'
@@ -233,10 +233,10 @@ export function CreateAgentModal({
                         <GitBranch className="h-4 w-4" strokeWidth={1.75} />
                       </span>
                       <div className="min-w-0">
-                        <div className="text-[13.5px] font-semibold text-[var(--ink-primary)]">
+                        <div className="text-md font-semibold text-[var(--ink-primary)]">
                           {isAr ? 'تلقائي' : 'Auto'}
                         </div>
-                        <p className="mt-0.5 text-[12px] leading-relaxed text-[var(--ink-muted)]">
+                        <p className="mt-0.5 text-sm leading-relaxed text-[var(--ink-muted)]">
                           {isAr
                             ? 'يستخدم جهازك المتصل، أو البيئة السحابية المؤقتة عند عدم توفره.'
                             : 'Uses your online device, or the cloud sandbox when none is.'}
@@ -250,7 +250,7 @@ export function CreateAgentModal({
                       onClick={() => setDevice('cloud')}
                       aria-pressed={device === 'cloud'}
                       className={cn(
-                        'flex w-full items-start gap-3 rounded-[12px] border p-3.5 text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
+                        'flex w-full items-start gap-3 rounded-xl border p-3.5 text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
                         device === 'cloud'
                           ? 'border-[var(--ink-primary)] bg-[var(--surface-card)]'
                           : 'border-[var(--border-hairline)] bg-[var(--surface-card)] hover:border-[var(--border-strong)]'
@@ -261,14 +261,14 @@ export function CreateAgentModal({
                       </span>
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-[13.5px] font-semibold text-[var(--ink-primary)]">
+                          <span className="text-md font-semibold text-[var(--ink-primary)]">
                             {isAr ? 'بيئة سحابية مؤقتة' : 'Cloud sandbox'}
                           </span>
-                          <span className="rounded-md bg-emerald-500/12 px-1.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
+                          <span className="rounded-md bg-emerald-500/12 px-1.5 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
                             {isAr ? 'مجاني حالياً' : 'Free for now'}
                           </span>
                         </div>
-                        <p className="mt-0.5 text-[12px] leading-relaxed text-[var(--ink-muted)]">
+                        <p className="mt-0.5 text-sm leading-relaxed text-[var(--ink-muted)]">
                           {isAr
                             ? 'بيئة مؤقتة تُحذف ملفاتها تلقائياً عند انتهاء الجلسة.'
                             : 'A temporary environment; its files are discarded when the session ends.'}
@@ -278,7 +278,7 @@ export function CreateAgentModal({
                   </div>
 
                   {/* Divider */}
-                  <div className="flex items-center gap-3 py-0.5 text-[11.5px] text-[var(--ink-muted)]">
+                  <div className="flex items-center gap-3 py-0.5 text-xs text-[var(--ink-muted)]">
                     <div className="h-px flex-1 bg-[var(--border-hairline)]" />
                     <span>{isAr ? 'أو' : 'or'}</span>
                     <div className="h-px flex-1 bg-[var(--border-hairline)]" />
@@ -292,7 +292,7 @@ export function CreateAgentModal({
                       setCliStep(true);
                     }}
                     className={cn(
-                      'flex w-full items-center justify-between gap-3 rounded-[12px] border p-3.5 text-start transition-colors hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
+                      'flex w-full items-center justify-between gap-3 rounded-xl border p-3.5 text-start transition-colors hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
                       device === 'cli'
                         ? 'border-[var(--ink-primary)] bg-[var(--surface-subtle)]'
                         : 'border-[var(--border-hairline)] bg-[var(--surface-subtle)]/70'
@@ -303,7 +303,7 @@ export function CreateAgentModal({
                         {CLI_AGENT_PRESETS.slice(0, 3).map((preset) => (
                           <span
                             key={preset.id}
-                            className="inline-flex h-6 w-6 items-center justify-center rounded-full border-2 border-[var(--surface-card)] text-[10px] font-bold text-white"
+                            className="inline-flex h-6 w-6 items-center justify-center rounded-full border-2 border-[var(--surface-card)] text-2xs font-bold text-white"
                             style={{ backgroundColor: preset.badgeBg }}
                           >
                             {preset.short}
@@ -311,12 +311,12 @@ export function CreateAgentModal({
                         ))}
                       </div>
                       <div className="min-w-0">
-                        <div className="text-[13px] font-semibold text-[var(--ink-primary)]">
+                        <div className="text-md font-semibold text-[var(--ink-primary)]">
                           {isAr
                             ? 'استخدام Claude Code وCodex والمزيد'
                             : 'Use Claude Code, Codex, and more'}
                         </div>
-                        <p className="mt-0.5 text-[11.5px] leading-snug text-[var(--ink-muted)]">
+                        <p className="mt-0.5 text-xs leading-snug text-[var(--ink-muted)]">
                           {isAr
                             ? 'يعمل بوكيل مثبّت مسبقاً على جهازك الشخصي.'
                             : 'Runs with an agent already installed on your own device.'}
@@ -328,7 +328,7 @@ export function CreateAgentModal({
                 </>
               ) : (
                 <div className="space-y-2">
-                  <p className="text-[12.5px] text-[var(--ink-muted)]">
+                  <p className="text-sm text-[var(--ink-muted)]">
                     {isAr
                       ? 'اختر الوكيل المحلي الذي تريد ربطه:'
                       : 'Choose the local agent runtime to connect:'}
@@ -345,23 +345,23 @@ export function CreateAgentModal({
                         }}
                         aria-pressed={isSelected}
                         className={cn(
-                          'flex w-full items-start gap-3 rounded-[12px] border p-3 text-start transition-colors',
+                          'flex w-full items-start gap-3 rounded-xl border p-3 text-start transition-colors',
                           isSelected
                             ? 'border-[var(--ink-primary)] bg-[var(--surface-subtle)]'
                             : 'border-[var(--border-hairline)] bg-[var(--surface-card)] hover:border-[var(--border-strong)]'
                         )}
                       >
                         <span
-                          className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[12px] font-bold text-white"
+                          className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-sm font-bold text-white"
                           style={{ backgroundColor: preset.badgeBg }}
                         >
                           <Terminal className="h-4 w-4" />
                         </span>
                         <div className="min-w-0">
-                          <div className="text-[13.5px] font-semibold text-[var(--ink-primary)]">
+                          <div className="text-md font-semibold text-[var(--ink-primary)]">
                             {preset.name}
                           </div>
-                          <p className="mt-0.5 text-[12px] text-[var(--ink-muted)]">
+                          <p className="mt-0.5 text-sm text-[var(--ink-muted)]">
                             {isAr ? preset.descriptionAr : preset.descriptionEn}
                           </p>
                         </div>
@@ -376,14 +376,14 @@ export function CreateAgentModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="inline-flex h-9 items-center justify-center rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] px-4 text-[13px] font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)]"
+                  className="inline-flex h-9 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-4 text-md font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)]"
                 >
                   {isAr ? 'إلغاء' : 'Cancel'}
                 </button>
                 <button
                   type="submit"
                   disabled={!name.trim()}
-                  className="inline-flex h-9 items-center justify-center rounded-[10px] bg-[var(--ink-primary)] px-4 text-[13px] font-medium text-[var(--surface-canvas)] transition-opacity hover:opacity-90 disabled:opacity-40"
+                  className="inline-flex h-9 items-center justify-center rounded-lg bg-[var(--ink-primary)] px-4 text-md font-medium text-[var(--surface-canvas)] transition-opacity hover:opacity-90 disabled:opacity-40"
                 >
                   {isAr ? 'إنشاء' : 'Create'}
                 </button>

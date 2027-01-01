@@ -62,10 +62,10 @@ export function ForgotPasswordStep({
 
   return (
     <div className="w-full max-w-[420px]">
-      <h1 className="font-display text-[26px] font-bold leading-[1.25] tracking-[-0.02em] text-[var(--ink-primary)] sm:text-[28px]">
+      <h1 className="font-display text-3xl font-bold leading-snug tracking-[-0.02em] text-[var(--ink-primary)] sm:text-4xl">
         {copy.forgotPassword.title}
       </h1>
-      <p className="mt-2 text-[13.5px] leading-relaxed text-[var(--ink-secondary)]">
+      <p className="mt-2 text-md leading-relaxed text-[var(--ink-secondary)]">
         {copy.forgotPassword.subtitle}
       </p>
 
@@ -73,7 +73,7 @@ export function ForgotPasswordStep({
         <div className="mt-6 space-y-4">
           <div
             role="status"
-            className="flex items-start gap-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-[13px] text-emerald-700 dark:text-emerald-400"
+            className="flex items-start gap-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-md text-emerald-700 dark:text-emerald-400"
           >
             <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{copy.forgotPassword.successMessage}</span>
@@ -81,7 +81,7 @@ export function ForgotPasswordStep({
           <button
             type="button"
             onClick={onBackToSignIn}
-            className="inline-flex h-11 w-full items-center justify-center rounded-[10px] bg-[var(--ink-primary)] px-5 text-[14px] font-semibold text-[var(--surface-canvas)] transition hover:opacity-90"
+            className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-[var(--ink-primary)] px-5 text-lg font-semibold text-[var(--surface-canvas)] transition hover:opacity-90"
           >
             {copy.forgotPassword.backToSignIn}
           </button>
@@ -102,7 +102,7 @@ export function ForgotPasswordStep({
                 if (errorCode) setErrorCode(null);
               }}
               placeholder={copy.forgotPassword.emailPlaceholder}
-              className="h-11 w-full rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] ps-10 pe-3.5 text-[14px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--ink-primary)] focus:outline-none"
+              className="h-11 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface-card)] ps-10 pe-3.5 text-lg text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--ink-primary)] focus:outline-none"
             />
           </div>
 
@@ -120,7 +120,7 @@ export function ForgotPasswordStep({
                 if (errorCode) setErrorCode(null);
               }}
               placeholder={copy.forgotPassword.newPasswordPlaceholder}
-              className="h-11 w-full rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-subtle)] ps-10 pe-10 text-[14px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--ink-primary)] focus:bg-[var(--surface-card)] focus:outline-none"
+              className="h-11 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] ps-10 pe-10 text-lg text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--ink-primary)] focus:bg-[var(--surface-card)] focus:outline-none"
             />
             <button
               type="button"
@@ -154,14 +154,14 @@ export function ForgotPasswordStep({
                 if (errorCode) setErrorCode(null);
               }}
               placeholder={copy.forgotPassword.confirmPasswordPlaceholder}
-              className="h-11 w-full rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-subtle)] ps-10 pe-3.5 text-[14px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--ink-primary)] focus:bg-[var(--surface-card)] focus:outline-none"
+              className="h-11 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] ps-10 pe-3.5 text-lg text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--ink-primary)] focus:bg-[var(--surface-card)] focus:outline-none"
             />
           </div>
 
           {errorCode && (
             <p
               role="alert"
-              className="text-[12.5px] font-medium leading-relaxed text-red-600 dark:text-red-400"
+              className="text-sm font-medium leading-relaxed text-red-600 dark:text-red-400"
             >
               {copy.errors[errorCode]}
             </p>
@@ -169,7 +169,7 @@ export function ForgotPasswordStep({
 
           <button
             type="submit"
-            className="inline-flex h-11 w-full items-center justify-center rounded-[10px] bg-[var(--ink-primary)] px-5 text-[14px] font-semibold text-[var(--surface-canvas)] transition hover:opacity-90"
+            className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-[var(--ink-primary)] px-5 text-lg font-semibold text-[var(--surface-canvas)] transition hover:opacity-90"
           >
             {copy.forgotPassword.submitButton}
           </button>
@@ -178,7 +178,7 @@ export function ForgotPasswordStep({
             <button
               type="button"
               onClick={onBackToSignIn}
-              className="text-[13px] text-[var(--ink-muted)] underline decoration-[var(--border-strong)] underline-offset-2 transition-colors hover:text-[var(--ink-primary)]"
+              className="text-md text-[var(--ink-muted)] underline decoration-[var(--border-strong)] underline-offset-2 transition-colors hover:text-[var(--ink-primary)]"
             >
               {copy.forgotPassword.backToSignIn}
             </button>

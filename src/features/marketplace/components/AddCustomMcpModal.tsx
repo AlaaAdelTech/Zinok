@@ -211,7 +211,7 @@ export function AddCustomMcpModal({
         <div className="flex items-center justify-between px-6 pt-4 pb-2.5">
           <h2
             id="add-mcp-modal-title"
-            className="font-display text-[16px] font-semibold text-[var(--ink-primary)]"
+            className="font-display text-xl font-semibold text-[var(--ink-primary)]"
           >
             {t('marketModule.addMcpModal.title')}
           </h2>
@@ -234,7 +234,7 @@ export function AddCustomMcpModal({
               setWarningMsg(null);
               setMode((m) => (m === 'form' ? 'json' : 'form'));
             }}
-            className="flex h-9 w-full items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] text-[13px] font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
+            className="flex h-9 w-full items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] text-md font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
           >
             {mode === 'form'
               ? t('marketModule.addMcpModal.importJsonToggle')
@@ -247,7 +247,7 @@ export function AddCustomMcpModal({
           {errorMsg && (
             <div
               role="alert"
-              className="mb-3 flex items-start gap-2 rounded-xl border border-rose-500/30 bg-rose-500/8 px-3.5 py-2.5 text-[12.5px] text-rose-700 dark:text-rose-300"
+              className="mb-3 flex items-start gap-2 rounded-xl border border-rose-500/30 bg-rose-500/8 px-3.5 py-2.5 text-sm text-rose-700 dark:text-rose-300"
             >
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{errorMsg}</span>
@@ -255,7 +255,7 @@ export function AddCustomMcpModal({
           )}
 
           {warningMsg && (
-            <div className="mb-3 flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-2.5 text-[12.5px] text-amber-800 dark:text-amber-300">
+            <div className="mb-3 flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-2.5 text-sm text-amber-800 dark:text-amber-300">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{warningMsg}</span>
             </div>
@@ -263,7 +263,7 @@ export function AddCustomMcpModal({
 
           {mode === 'json' ? (
             <form id="mcp-json-form" onSubmit={handleSubmitJson} className="space-y-3">
-              <p className="text-[12.5px] text-[var(--ink-secondary)]">
+              <p className="text-sm text-[var(--ink-secondary)]">
                 {t('marketModule.addMcpModal.jsonHint')}
               </p>
               <textarea
@@ -272,14 +272,14 @@ export function AddCustomMcpModal({
                 onChange={(e) => setJsonRaw(e.target.value)}
                 rows={10}
                 placeholder={t('marketModule.addMcpModal.jsonPlaceholder')}
-                className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)] p-3.5 font-mono text-[12.5px] leading-relaxed text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--border-strong)] focus:outline-none"
+                className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)] p-3.5 font-mono text-sm leading-relaxed text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--border-strong)] focus:outline-none"
               />
             </form>
           ) : (
             <form id="mcp-custom-form" onSubmit={handleSubmitForm} className="space-y-3.5">
               {/* MCP Type */}
               <div>
-                <div className="mb-1.5 flex items-center gap-1.5 text-[13px] font-semibold text-[var(--ink-primary)]">
+                <div className="mb-1.5 flex items-center gap-1.5 text-md font-semibold text-[var(--ink-primary)]">
                   <span>{t('marketModule.addMcpModal.mcpTypeLabel')}</span>
                   <span className="text-rose-500">*</span>
                 </div>
@@ -289,10 +289,10 @@ export function AddCustomMcpModal({
                       <div className="flex items-center gap-2">
                         <Radio className="h-4 w-4 text-[var(--ink-primary)]" strokeWidth={1.9} />
                         <div>
-                          <div className="text-[13px] font-semibold text-[var(--ink-primary)]">
+                          <div className="text-md font-semibold text-[var(--ink-primary)]">
                             {t('marketModule.addMcpModal.httpTitle')}
                           </div>
-                          <div className="text-[11.5px] text-[var(--ink-muted)]">
+                          <div className="text-xs text-[var(--ink-muted)]">
                             {t('marketModule.addMcpModal.httpSubtitle')}
                           </div>
                         </div>
@@ -301,7 +301,7 @@ export function AddCustomMcpModal({
                         <Check className="h-3 w-3" strokeWidth={2.5} />
                       </span>
                     </div>
-                    <ul className="mt-3 space-y-1.5 text-[12px] text-[var(--ink-secondary)]">
+                    <ul className="mt-3 space-y-1.5 text-sm text-[var(--ink-secondary)]">
                       <li className="flex items-center gap-1.5">
                         <Check className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
                         <span>{t('marketModule.addMcpModal.httpBullet1')}</span>
@@ -320,15 +320,15 @@ export function AddCustomMcpModal({
                     <div className="flex items-center gap-2">
                       <Terminal className="h-4 w-4 text-[var(--ink-muted)]" strokeWidth={1.8} />
                       <div>
-                        <div className="text-[13px] font-semibold text-[var(--ink-secondary)]">
+                        <div className="text-md font-semibold text-[var(--ink-secondary)]">
                           {t('marketModule.addMcpModal.stdioTitle')}
                         </div>
-                        <div className="text-[11.5px] text-[var(--ink-muted)]">
+                        <div className="text-xs text-[var(--ink-muted)]">
                           {t('marketModule.addMcpModal.stdioSubtitle')}
                         </div>
                       </div>
                     </div>
-                    <ul className="mt-3 space-y-1.5 text-[12px] text-[var(--ink-muted)]">
+                    <ul className="mt-3 space-y-1.5 text-sm text-[var(--ink-muted)]">
                       <li className="flex items-center gap-1.5">
                         <Check className="h-3.5 w-3.5 shrink-0 text-emerald-500/70" />
                         <span>{t('marketModule.addMcpModal.stdioBullet1')}</span>
@@ -338,7 +338,7 @@ export function AddCustomMcpModal({
                         <span>{t('marketModule.addMcpModal.stdioBullet2')}</span>
                       </li>
                     </ul>
-                    <div className="mt-3 text-[11.5px] font-medium text-amber-600 dark:text-amber-400">
+                    <div className="mt-3 text-xs font-medium text-amber-600 dark:text-amber-400">
                       {t('marketModule.addMcpModal.stdioDesktopOnly')}
                     </div>
                   </div>
@@ -349,14 +349,14 @@ export function AddCustomMcpModal({
               <div>
                 <label
                   htmlFor="mcp-display-name"
-                  className="flex items-center gap-2 text-[13px] font-semibold text-[var(--ink-primary)]"
+                  className="flex items-center gap-2 text-md font-semibold text-[var(--ink-primary)]"
                 >
                   <span>{t('marketModule.addMcpModal.displayName')}</span>
-                  <code className="rounded bg-[var(--surface-sidebar)] px-1.5 py-0.5 font-mono text-[11px] font-normal text-[var(--ink-secondary)]">
+                  <code className="rounded bg-[var(--surface-sidebar)] px-1.5 py-0.5 font-mono text-xs font-normal text-[var(--ink-secondary)]">
                     name
                   </code>
                 </label>
-                <p className="mt-0.5 text-[12px] text-[var(--ink-muted)]">
+                <p className="mt-0.5 text-sm text-[var(--ink-muted)]">
                   {t('marketModule.addMcpModal.displayNameHint')}
                 </p>
                 <input
@@ -366,7 +366,7 @@ export function AddCustomMcpModal({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder={t('marketModule.addMcpModal.displayNamePlaceholder')}
-                  className="mt-2 h-10 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--border-strong)] focus:outline-none"
+                  className="mt-2 h-10 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-md text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--border-strong)] focus:outline-none"
                 />
               </div>
 
@@ -374,15 +374,15 @@ export function AddCustomMcpModal({
               <div>
                 <label
                   htmlFor="mcp-identifier"
-                  className="flex items-center gap-2 text-[13px] font-semibold text-[var(--ink-primary)]"
+                  className="flex items-center gap-2 text-md font-semibold text-[var(--ink-primary)]"
                 >
                   <span>{t('marketModule.addMcpModal.identifier')}</span>
                   <span className="text-rose-500">*</span>
-                  <code className="rounded bg-[var(--surface-sidebar)] px-1.5 py-0.5 font-mono text-[11px] font-normal text-[var(--ink-secondary)]">
+                  <code className="rounded bg-[var(--surface-sidebar)] px-1.5 py-0.5 font-mono text-xs font-normal text-[var(--ink-secondary)]">
                     identifier
                   </code>
                 </label>
-                <p className="mt-0.5 text-[12px] text-[var(--ink-muted)]">
+                <p className="mt-0.5 text-sm text-[var(--ink-muted)]">
                   {t('marketModule.addMcpModal.identifierHint')}
                 </p>
                 <input
@@ -392,7 +392,7 @@ export function AddCustomMcpModal({
                   value={identifier}
                   onChange={(e) => setIdentifier(e.target.value)}
                   placeholder={t('marketModule.addMcpModal.identifierPlaceholder')}
-                  className="mt-2 h-10 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 font-mono text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--border-strong)] focus:outline-none"
+                  className="mt-2 h-10 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 font-mono text-md text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--border-strong)] focus:outline-none"
                 />
               </div>
 
@@ -401,11 +401,11 @@ export function AddCustomMcpModal({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <label
                     htmlFor="mcp-url"
-                    className="flex items-center gap-2 text-[13px] font-semibold text-[var(--ink-primary)]"
+                    className="flex items-center gap-2 text-md font-semibold text-[var(--ink-primary)]"
                   >
                     <span>{t('marketModule.addMcpModal.endpointUrl')}</span>
                     <span className="text-rose-500">*</span>
-                    <code className="rounded bg-[var(--surface-sidebar)] px-1.5 py-0.5 font-mono text-[11px] font-normal text-[var(--ink-secondary)]">
+                    <code className="rounded bg-[var(--surface-sidebar)] px-1.5 py-0.5 font-mono text-xs font-normal text-[var(--ink-secondary)]">
                       url
                     </code>
                   </label>
@@ -413,7 +413,7 @@ export function AddCustomMcpModal({
                     type="button"
                     onClick={handleTestConnection}
                     disabled={testState === 'testing'}
-                    className="inline-flex items-center gap-1 text-[12px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                    className="inline-flex items-center gap-1 text-sm font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
                   >
                     {testState === 'testing' && <Loader2 className="h-3 w-3 animate-spin" />}
                     <span>
@@ -423,7 +423,7 @@ export function AddCustomMcpModal({
                     </span>
                   </button>
                 </div>
-                <p className="mt-0.5 text-[12px] text-[var(--ink-muted)]">
+                <p className="mt-0.5 text-sm text-[var(--ink-muted)]">
                   {t('marketModule.addMcpModal.endpointUrlHint')}
                 </p>
                 <input
@@ -436,15 +436,15 @@ export function AddCustomMcpModal({
                     setTestState('idle');
                   }}
                   placeholder={t('marketModule.addMcpModal.endpointUrlPlaceholder')}
-                  className="mt-2 h-10 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 font-mono text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--border-strong)] focus:outline-none"
+                  className="mt-2 h-10 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 font-mono text-md text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--border-strong)] focus:outline-none"
                 />
                 {testState === 'ok' && (
-                  <p className="mt-1.5 text-[12px] text-emerald-600 dark:text-emerald-400">
+                  <p className="mt-1.5 text-sm text-emerald-600 dark:text-emerald-400">
                     {t('marketModule.addMcpModal.testOk')}
                   </p>
                 )}
                 {testState === 'cors' && (
-                  <p className="mt-1.5 text-[12px] text-amber-700 dark:text-amber-400">
+                  <p className="mt-1.5 text-sm text-amber-700 dark:text-amber-400">
                     {t('marketModule.addMcpModal.testCors')}
                   </p>
                 )}
@@ -452,10 +452,10 @@ export function AddCustomMcpModal({
 
               {/* Auth Type */}
               <div>
-                <div className="text-[13px] font-semibold text-[var(--ink-primary)]">
+                <div className="text-md font-semibold text-[var(--ink-primary)]">
                   {t('marketModule.addMcpModal.authType')}
                 </div>
-                <p className="mt-0.5 text-[12px] text-[var(--ink-muted)]">
+                <p className="mt-0.5 text-sm text-[var(--ink-muted)]">
                   {t('marketModule.addMcpModal.authTypeHint')}
                 </p>
                 <div className="mt-2.5 flex flex-wrap items-center gap-5">
@@ -468,7 +468,7 @@ export function AddCustomMcpModal({
                   ).map((opt) => (
                     <label
                       key={opt.value}
-                      className="inline-flex cursor-pointer items-center gap-2 text-[13px] text-[var(--ink-primary)]"
+                      className="inline-flex cursor-pointer items-center gap-2 text-md text-[var(--ink-primary)]"
                     >
                       <input
                         type="radio"
@@ -485,7 +485,7 @@ export function AddCustomMcpModal({
                 {authType === 'api_key' && (
                   <div className="mt-3 grid gap-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)] p-3.5 sm:grid-cols-2">
                     <div>
-                      <label className="text-[12px] font-medium text-[var(--ink-secondary)]">
+                      <label className="text-sm font-medium text-[var(--ink-secondary)]">
                         {t('marketModule.addMcpModal.apiKeyHeaderLabel')}
                       </label>
                       <input
@@ -493,11 +493,11 @@ export function AddCustomMcpModal({
                         dir="ltr"
                         value={apiKeyHeader}
                         onChange={(e) => setApiKeyHeader(e.target.value)}
-                        className="mt-1 h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 font-mono text-[12.5px] text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
+                        className="mt-1 h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 font-mono text-sm text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="text-[12px] font-medium text-[var(--ink-secondary)]">
+                      <label className="text-sm font-medium text-[var(--ink-secondary)]">
                         {t('marketModule.addMcpModal.apiKeyValueLabel')}
                       </label>
                       <input
@@ -506,7 +506,7 @@ export function AddCustomMcpModal({
                         value={apiKeyValue}
                         onChange={(e) => setApiKeyValue(e.target.value)}
                         placeholder={t('marketModule.addMcpModal.apiKeyValuePlaceholder')}
-                        className="mt-1 h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 font-mono text-[12.5px] text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
+                        className="mt-1 h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 font-mono text-sm text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -519,7 +519,7 @@ export function AddCustomMcpModal({
                   type="button"
                   onClick={() => setAdvancedOpen((v) => !v)}
                   aria-expanded={advancedOpen}
-                  className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--ink-primary)]"
+                  className="inline-flex items-center gap-1.5 text-md font-semibold text-[var(--ink-primary)]"
                 >
                   {advancedOpen ? (
                     <ChevronDown className="h-4 w-4 text-[var(--ink-muted)]" />
@@ -532,7 +532,7 @@ export function AddCustomMcpModal({
                 {advancedOpen && (
                   <div className="mt-3 space-y-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)] p-4">
                     <div>
-                      <label className="text-[12px] font-medium text-[var(--ink-secondary)]">
+                      <label className="text-sm font-medium text-[var(--ink-secondary)]">
                         {t('marketModule.addMcpModal.descriptionLabel')}
                       </label>
                       <input
@@ -541,11 +541,11 @@ export function AddCustomMcpModal({
                         value={description}
                         onChange={(e) => setDescription(e.target.value)}
                         placeholder={t('marketModule.addMcpModal.descriptionPlaceholder')}
-                        className="mt-1 h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
+                        className="mt-1 h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-sm text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="text-[12px] font-medium text-[var(--ink-secondary)]">
+                      <label className="text-sm font-medium text-[var(--ink-secondary)]">
                         {t('marketModule.addMcpModal.headersLabel')}
                       </label>
                       <textarea
@@ -554,11 +554,11 @@ export function AddCustomMcpModal({
                         value={headersRaw}
                         onChange={(e) => setHeadersRaw(e.target.value)}
                         placeholder={t('marketModule.addMcpModal.headersPlaceholder')}
-                        className="mt-1 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] p-2.5 font-mono text-[12px] text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
+                        className="mt-1 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] p-2.5 font-mono text-sm text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="text-[12px] font-medium text-[var(--ink-secondary)]">
+                      <label className="text-sm font-medium text-[var(--ink-secondary)]">
                         {t('marketModule.addMcpModal.timeoutLabel')}
                       </label>
                       <input
@@ -568,7 +568,7 @@ export function AddCustomMcpModal({
                         dir="ltr"
                         value={timeoutMs}
                         onChange={(e) => setTimeoutMs(e.target.value)}
-                        className="mt-1 h-9 w-36 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 font-mono text-[12.5px] text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
+                        className="mt-1 h-9 w-36 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 font-mono text-sm text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -583,14 +583,14 @@ export function AddCustomMcpModal({
           <button
             type="button"
             onClick={resetAndClose}
-            className="inline-flex h-9 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-4 text-[13px] font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
+            className="inline-flex h-9 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-4 text-md font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
           >
             {t('marketModule.common.cancel')}
           </button>
           <button
             type="submit"
             form={mode === 'json' ? 'mcp-json-form' : 'mcp-custom-form'}
-            className="inline-flex h-9 items-center justify-center rounded-lg bg-[var(--ink-primary)] px-5 text-[13px] font-medium text-[var(--surface-card)] transition hover:opacity-90"
+            className="inline-flex h-9 items-center justify-center rounded-lg bg-[var(--ink-primary)] px-5 text-md font-medium text-[var(--surface-card)] transition hover:opacity-90"
           >
             {mode === 'json'
               ? t('marketModule.addMcpModal.importJsonSubmit')

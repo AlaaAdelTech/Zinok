@@ -239,7 +239,7 @@ export default function App() {
                 role="status"
                 aria-live="polite"
                 dir="auto"
-                className="popover-surface fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-xl px-4 py-2 text-[13px] font-medium text-[var(--ink-primary)] whitespace-nowrap"
+                className="popover-surface fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-xl px-4 py-2 text-md font-medium text-[var(--ink-primary)] whitespace-nowrap"
               >
                 {toastMessage}
               </motion.div>

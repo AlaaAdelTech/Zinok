@@ -26,10 +26,10 @@ export function SubscriptionAccountsSection() {
         <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--surface-hover)] text-[var(--ink-muted)]">
           <Gauge className="h-6 w-6" strokeWidth={1.6} />
         </div>
-        <h2 className="mt-4 text-[16px] font-semibold text-[var(--ink-primary)]">
+        <h2 className="mt-4 text-xl font-semibold text-[var(--ink-primary)]">
           {t('settingsModule.subscriptions.emptyTitle')}
         </h2>
-        <p className="mt-2 max-w-[440px] text-[13.5px] leading-[1.6] text-[var(--ink-secondary)]">
+        <p className="mt-2 max-w-[440px] text-md leading-relaxed text-[var(--ink-secondary)]">
           {t('settingsModule.subscriptions.emptyDesc')}
         </p>
       </div>

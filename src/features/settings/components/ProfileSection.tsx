@@ -105,7 +105,7 @@ export function ProfileSection() {
       <SettingsCard title={t('settingsModule.profile.accountCard')}>
         {/* Avatar */}
         <div className="flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center">
-          <div className="w-[140px] shrink-0 text-[13.5px] font-medium text-[var(--ink-primary)]">
+          <div className="w-[140px] shrink-0 text-md font-medium text-[var(--ink-primary)]">
             {t('settingsModule.profile.avatar')}
           </div>
           <div className="flex flex-1 items-center justify-end">
@@ -119,7 +119,7 @@ export function ProfileSection() {
             ) : (
               <div
                 aria-hidden="true"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-[var(--theme-accent)] via-amber-500 to-rose-500 text-[14px] font-semibold text-white shadow-xs"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-[var(--theme-accent)] via-amber-500 to-rose-500 text-lg font-semibold text-white shadow-xs"
               >
                 {displayInitial}
               </div>
@@ -131,7 +131,7 @@ export function ProfileSection() {
         <div className="flex flex-col gap-2 px-4 py-3.5 sm:flex-row sm:items-center">
           <label
             htmlFor="profile-fullname"
-            className="w-[140px] shrink-0 text-[13.5px] font-medium text-[var(--ink-primary)]"
+            className="w-[140px] shrink-0 text-md font-medium text-[var(--ink-primary)]"
           >
             {t('settingsModule.profile.fullname')}
           </label>
@@ -141,7 +141,7 @@ export function ProfileSection() {
             value={settings.displayName}
             onChange={(e) => updateSettings({ displayName: e.target.value })}
             placeholder={t('settingsModule.profile.fullnamePlaceholder')}
-            className="h-9 w-full max-w-[300px] rounded-lg border border-transparent bg-[var(--surface-hover)]/80 px-3 text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] transition focus:border-[var(--border-strong)] focus:bg-[var(--surface-card)] focus:outline-none"
+            className="h-9 w-full max-w-[300px] rounded-lg border border-transparent bg-[var(--surface-hover)]/80 px-3 text-md text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] transition focus:border-[var(--border-strong)] focus:bg-[var(--surface-card)] focus:outline-none"
           />
         </div>
 
@@ -149,7 +149,7 @@ export function ProfileSection() {
         <div className="flex flex-col gap-2 px-4 py-3.5 sm:flex-row sm:items-center">
           <label
             htmlFor="profile-username"
-            className="w-[140px] shrink-0 text-[13.5px] font-medium text-[var(--ink-primary)]"
+            className="w-[140px] shrink-0 text-md font-medium text-[var(--ink-primary)]"
           >
             {t('settingsModule.profile.username')}
           </label>
@@ -168,7 +168,7 @@ export function ProfileSection() {
             }
             placeholder={t('settingsModule.profile.usernamePlaceholder')}
             className={cn(
-              'h-9 w-full max-w-[300px] rounded-lg border border-transparent bg-[var(--surface-hover)]/80 px-3 text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] transition focus:border-[var(--border-strong)] focus:bg-[var(--surface-card)] focus:outline-none',
+              'h-9 w-full max-w-[300px] rounded-lg border border-transparent bg-[var(--surface-hover)]/80 px-3 text-md text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] transition focus:border-[var(--border-strong)] focus:bg-[var(--surface-card)] focus:outline-none',
               isRtl ? 'text-right' : 'text-left'
             )}
           />
@@ -178,7 +178,7 @@ export function ProfileSection() {
         <div className="flex flex-col gap-2 px-4 py-3.5 sm:flex-row sm:items-center">
           <label
             htmlFor="profile-bio"
-            className="w-[140px] shrink-0 text-[13.5px] font-medium text-[var(--ink-primary)]"
+            className="w-[140px] shrink-0 text-md font-medium text-[var(--ink-primary)]"
           >
             {t('settingsModule.profile.bio')}
           </label>
@@ -195,13 +195,13 @@ export function ProfileSection() {
               })
             }
             placeholder={t('settingsModule.profile.bioPlaceholder')}
-            className="h-9 w-full max-w-[300px] rounded-lg border border-transparent bg-[var(--surface-hover)]/80 px-3 text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] transition focus:border-[var(--border-strong)] focus:bg-[var(--surface-card)] focus:outline-none"
+            className="h-9 w-full max-w-[300px] rounded-lg border border-transparent bg-[var(--surface-hover)]/80 px-3 text-md text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] transition focus:border-[var(--border-strong)] focus:bg-[var(--surface-card)] focus:outline-none"
           />
         </div>
 
         {/* Interests (18 chips synced with store userInterests) */}
         <div className="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-start">
-          <div className="w-[140px] shrink-0 pt-1 text-[13.5px] font-medium text-[var(--ink-primary)]">
+          <div className="w-[140px] shrink-0 pt-1 text-md font-medium text-[var(--ink-primary)]">
             {t('settingsModule.profile.interests')}
           </div>
           <div className="flex flex-1 flex-wrap gap-2">
@@ -215,7 +215,7 @@ export function ProfileSection() {
                   onClick={() => toggleUserInterest(opt.id as InterestId)}
                   aria-pressed={selected}
                   className={cn(
-                    'inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-[12.5px] font-medium transition',
+                    'inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-sm font-medium transition',
                     selected
                       ? 'border-[var(--border-strong)] bg-[var(--surface-active)] text-[var(--ink-primary)]'
                       : 'border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -231,7 +231,7 @@ export function ProfileSection() {
 
         {/* Password */}
         <div className="flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center">
-          <div className="w-[140px] shrink-0 text-[13.5px] font-medium text-[var(--ink-primary)]">
+          <div className="w-[140px] shrink-0 text-md font-medium text-[var(--ink-primary)]">
             {t('settingsModule.profile.password')}
           </div>
           <div className="flex flex-1 items-center justify-end">
@@ -241,7 +241,7 @@ export function ProfileSection() {
                 openAuth();
                 showToast(t('settingsModule.profile.resetPasswordSent'));
               }}
-              className="inline-flex h-8 items-center rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
+              className="inline-flex h-8 items-center rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-sm font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
             >
               {t('settingsModule.profile.resetPassword')}
             </button>
@@ -250,24 +250,24 @@ export function ProfileSection() {
 
         {/* Passkeys */}
         <div className="flex flex-col gap-2 px-4 py-3.5 sm:flex-row sm:items-start">
-          <div className="w-[140px] shrink-0 pt-0.5 text-[13.5px] font-medium text-[var(--ink-primary)]">
+          <div className="w-[140px] shrink-0 pt-0.5 text-md font-medium text-[var(--ink-primary)]">
             {t('settingsModule.profile.passkeys')}
           </div>
           <div className="flex-1 space-y-2">
-            <p className="text-[12.5px] text-[var(--ink-muted)]">
+            <p className="text-sm text-[var(--ink-muted)]">
               {t('settingsModule.profile.passkeysDesc')}
             </p>
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={handleAddPasskey}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-sm font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>{t('settingsModule.profile.addPasskey')}</span>
               </button>
               {settingsExtended.profile.passkeysCount > 0 && (
-                <span className="text-[12px] text-[var(--ink-muted)]">
+                <span className="text-sm text-[var(--ink-muted)]">
                   {settingsExtended.profile.passkeysCount}
                 </span>
               )}
@@ -277,14 +277,14 @@ export function ProfileSection() {
 
         {/* Email address */}
         <div className="flex flex-col gap-2 px-4 py-3.5 sm:flex-row sm:items-center">
-          <div className="w-[140px] shrink-0 text-[13.5px] font-medium text-[var(--ink-primary)]">
+          <div className="w-[140px] shrink-0 text-md font-medium text-[var(--ink-primary)]">
             {t('settingsModule.profile.email')}
           </div>
           <div className="flex flex-1 items-center justify-between gap-3">
             <span
               dir="ltr"
               className={cn(
-                'truncate text-[13px] text-[var(--ink-primary)]',
+                'truncate text-md text-[var(--ink-primary)]',
                 isRtl ? 'text-right' : 'text-left'
               )}
             >
@@ -296,7 +296,7 @@ export function ProfileSection() {
                 setEmailDraft(authUser?.email ?? emailDraft);
                 setEmailModalOpen(true);
               }}
-              className="shrink-0 text-[12.5px] font-medium text-[var(--ink-primary)] transition hover:opacity-75"
+              className="shrink-0 text-sm font-medium text-[var(--ink-primary)] transition hover:opacity-75"
             >
               {t('settingsModule.profile.updateEmail')}
             </button>
@@ -305,10 +305,10 @@ export function ProfileSection() {
 
         {/* Connected accounts */}
         <div className="flex flex-col gap-2 px-4 py-3.5 sm:flex-row sm:items-center">
-          <div className="w-[140px] shrink-0 text-[13.5px] font-medium text-[var(--ink-primary)]">
+          <div className="w-[140px] shrink-0 text-md font-medium text-[var(--ink-primary)]">
             {t('settingsModule.profile.connectedAccounts')}
           </div>
-          <div className="flex-1 text-[12.5px] text-[var(--ink-muted)]">
+          <div className="flex-1 text-sm text-[var(--ink-muted)]">
             {authUser?.provider === 'google'
               ? 'Google'
               : t('settingsModule.profile.connectedNone')}
@@ -323,7 +323,7 @@ export function ProfileSection() {
           <button
             type="button"
             onClick={() => setSignOutAllOpen(true)}
-            className="inline-flex h-8 items-center rounded-lg border border-red-300/80 bg-[var(--surface-card)] px-3 text-[12px] font-medium text-red-500 transition hover:bg-red-500/10"
+            className="inline-flex h-8 items-center rounded-lg border border-red-300/80 bg-[var(--surface-card)] px-3 text-sm font-medium text-red-500 transition hover:bg-red-500/10"
           >
             {t('settingsModule.profile.signOutAll')}
           </button>
@@ -336,14 +336,14 @@ export function ProfileSection() {
             </div>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[13.5px] font-medium text-[var(--ink-primary)]">
+                <span className="text-md font-medium text-[var(--ink-primary)]">
                   Zinok Web
                 </span>
-                <span className="rounded-md bg-[var(--surface-active)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--ink-secondary)]">
+                <span className="rounded-md bg-[var(--surface-active)] px-1.5 py-0.5 text-xs font-medium text-[var(--ink-secondary)]">
                   {t('settingsModule.profile.thisDevice')}
                 </span>
               </div>
-              <div className="mt-0.5 text-[12px] text-[var(--ink-muted)]">
+              <div className="mt-0.5 text-sm text-[var(--ink-muted)]">
                 {t('settingsModule.profile.currentBrowser')}
               </div>
             </div>
@@ -353,7 +353,7 @@ export function ProfileSection() {
             <button
               type="button"
               onClick={() => signOut(isRtl ? 'ar' : 'en')}
-              className="inline-flex h-8 items-center rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
+              className="inline-flex h-8 items-center rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-sm font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
             >
               {t('settingsModule.profile.signOut')}
             </button>
@@ -361,7 +361,7 @@ export function ProfileSection() {
             <button
               type="button"
               onClick={() => openAuth()}
-              className="inline-flex h-8 items-center rounded-lg bg-[var(--ink-primary)] px-3 text-[12.5px] font-medium text-[var(--surface-card)] transition hover:opacity-90"
+              className="inline-flex h-8 items-center rounded-lg bg-[var(--ink-primary)] px-3 text-sm font-medium text-[var(--surface-card)] transition hover:opacity-90"
             >
               {t('settingsModule.profile.signIn')}
             </button>
@@ -383,20 +383,20 @@ export function ProfileSection() {
             value={emailDraft}
             onChange={(e) => setEmailDraft(e.target.value)}
             placeholder="name@example.com"
-            className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
+            className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-md text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
           />
           <div className="flex items-center justify-end gap-2">
             <button
               type="button"
               onClick={() => setEmailModalOpen(false)}
-              className="inline-flex h-8 items-center rounded-lg border border-[var(--border-hairline)] px-3.5 text-[12.5px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+              className="inline-flex h-8 items-center rounded-lg border border-[var(--border-hairline)] px-3.5 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
             >
               {t('settingsModule.cancel')}
             </button>
             <button
               type="button"
               onClick={handleSaveEmail}
-              className="inline-flex h-8 items-center rounded-lg bg-[var(--ink-primary)] px-3.5 text-[12.5px] font-medium text-[var(--surface-card)] hover:opacity-90"
+              className="inline-flex h-8 items-center rounded-lg bg-[var(--ink-primary)] px-3.5 text-sm font-medium text-[var(--surface-card)] hover:opacity-90"
             >
               {t('settingsModule.save')}
             </button>
@@ -411,14 +411,14 @@ export function ProfileSection() {
         onClose={() => setSignOutAllOpen(false)}
         isRtl={isRtl}
       >
-        <p className="text-[13px] leading-relaxed text-[var(--ink-secondary)]">
+        <p className="text-md leading-relaxed text-[var(--ink-secondary)]">
           {t('settingsModule.profile.signOutAllConfirmDesc')}
         </p>
         <div className="mt-5 flex items-center justify-end gap-2">
           <button
             type="button"
             onClick={() => setSignOutAllOpen(false)}
-            className="inline-flex h-8 items-center rounded-lg border border-[var(--border-hairline)] px-3.5 text-[12.5px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+            className="inline-flex h-8 items-center rounded-lg border border-[var(--border-hairline)] px-3.5 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
           >
             {t('settingsModule.cancel')}
           </button>
@@ -428,7 +428,7 @@ export function ProfileSection() {
               setSignOutAllOpen(false);
               signOut(isRtl ? 'ar' : 'en');
             }}
-            className="inline-flex h-8 items-center rounded-lg bg-red-600 px-3.5 text-[12.5px] font-medium text-white hover:bg-red-700"
+            className="inline-flex h-8 items-center rounded-lg bg-red-600 px-3.5 text-sm font-medium text-white hover:bg-red-700"
           >
             {t('settingsModule.profile.signOut')}
           </button>

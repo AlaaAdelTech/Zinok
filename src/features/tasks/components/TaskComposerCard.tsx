@@ -136,7 +136,7 @@ export function TaskComposerCard({
           }}
           placeholder={t('tasksModule.composer.placeholder')}
           aria-label={t('tasksModule.composer.placeholder')}
-          className="h-7 flex-1 bg-transparent text-[13.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+          className="h-7 flex-1 bg-transparent text-md text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
         />
         <button
           type="button"
@@ -167,7 +167,7 @@ export function TaskComposerCard({
                 {attachments.map((att) => (
                   <span
                     key={att.id}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2 py-1 text-[11.5px] text-[var(--ink-secondary)]"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2 py-1 text-xs text-[var(--ink-secondary)]"
                   >
                     <span className="max-w-[160px] truncate">{att.name}</span>
                     <button
@@ -220,7 +220,7 @@ export function TaskComposerCard({
                     disabled={!canSubmit}
                     onClick={() => commit(defaultStatus)}
                     className={cn(
-                      'inline-flex h-8 items-center rounded-lg bg-[var(--theme-accent)] px-3.5 text-[12.5px] font-medium text-white transition whitespace-nowrap',
+                      'inline-flex h-8 items-center rounded-lg bg-[var(--theme-accent)] px-3.5 text-sm font-medium text-white transition whitespace-nowrap',
                       canSubmit
                         ? 'hover:bg-[var(--theme-accent-hover)]'
                         : 'opacity-50 cursor-not-allowed'
@@ -251,7 +251,7 @@ export function TaskComposerCard({
                           type="button"
                           disabled={!canSubmit}
                           onClick={() => commit('in_progress')}
-                          className="flex w-full items-center rounded-lg px-2.5 py-2 text-[12.5px] text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)] disabled:opacity-45"
+                          className="flex w-full items-center rounded-lg px-2.5 py-2 text-sm text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)] disabled:opacity-45"
                         >
                           {t('tasksModule.composer.createAndStart')}
                         </button>
@@ -259,7 +259,7 @@ export function TaskComposerCard({
                           type="button"
                           disabled={!canSubmit}
                           onClick={() => commit('pending_review')}
-                          className="flex w-full items-center rounded-lg px-2.5 py-2 text-[12.5px] text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)] disabled:opacity-45"
+                          className="flex w-full items-center rounded-lg px-2.5 py-2 text-sm text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)] disabled:opacity-45"
                         >
                           {t('tasksModule.composer.createInReview')}
                         </button>

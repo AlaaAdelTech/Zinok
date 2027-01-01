@@ -235,7 +235,7 @@ export function AgentSettingsView({
 
   const tabItemClass = (isActive: boolean) =>
     cn(
-      'flex h-[34px] w-full items-center gap-2.5 rounded-[9px] px-2.5 text-start text-[13px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
+      'flex h-[34px] w-full items-center gap-2.5 rounded-lg px-2.5 text-start text-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
       isActive
         ? 'bg-[var(--surface-active)] font-medium text-[var(--ink-primary)]'
         : 'font-normal text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -256,7 +256,7 @@ export function AgentSettingsView({
         <button
           type="button"
           onClick={onBackToChat}
-          className="flex h-8 w-full items-center gap-1.5 rounded-[9px] px-2 text-start text-[12.5px] font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+          className="flex h-8 w-full items-center gap-1.5 rounded-lg px-2 text-start text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
         >
           <BackIcon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.9} />
           <span>{isAr ? 'العودة للمحادثة' : 'Back to chat'}</span>
@@ -267,10 +267,10 @@ export function AgentSettingsView({
             type="button"
             onClick={() => setSwitcherOpen((open) => !open)}
             aria-expanded={switcherOpen}
-            className="flex h-9 w-full items-center gap-2 rounded-[9px] px-2 text-start transition-colors hover:bg-[var(--surface-hover)]"
+            className="flex h-9 w-full items-center gap-2 rounded-lg px-2 text-start transition-colors hover:bg-[var(--surface-hover)]"
           >
             <ZinokLogo color={agent.color} size="xs" />
-            <span className="truncate font-display text-[13.5px] font-semibold text-[var(--ink-primary)]">
+            <span className="truncate font-display text-md font-semibold text-[var(--ink-primary)]">
               {agent.name}
             </span>
             <ChevronsUpDown className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)]" />
@@ -284,7 +284,7 @@ export function AgentSettingsView({
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 4, scale: 0.98 }}
                 transition={{ duration: 0.12 }}
-                className="popover-surface absolute top-10 start-0 z-50 w-[232px] overflow-hidden rounded-[14px]"
+                className="popover-surface absolute top-10 start-0 z-50 w-[232px] overflow-hidden rounded-2xl"
               >
                 <div className="flex items-center gap-2 border-b border-[var(--border-hairline)] px-2.5 py-2">
                   <Search className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
@@ -293,7 +293,7 @@ export function AgentSettingsView({
                     value={switcherQuery}
                     onChange={(e) => setSwitcherQuery(e.target.value)}
                     placeholder={isAr ? 'ابحث عن وكيل...' : 'Search agent...'}
-                    className="w-full bg-transparent text-[12.5px] focus:outline-none"
+                    className="w-full bg-transparent text-sm focus:outline-none"
                   />
                 </div>
                 <div className="max-h-[200px] overflow-y-auto p-1.5 space-y-0.5">
@@ -306,7 +306,7 @@ export function AgentSettingsView({
                         setSwitcherOpen(false);
                       }}
                       className={cn(
-                        'flex w-full items-center gap-2 rounded-[8px] px-2 py-1.5 text-start text-[12.5px]',
+                        'flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-start text-sm',
                         item.id === agent.id
                           ? 'bg-[var(--surface-active)] font-semibold text-[var(--ink-primary)]'
                           : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]'
@@ -341,7 +341,7 @@ export function AgentSettingsView({
 
         {SETTINGS_GROUPS.map((group) => (
           <div key={group.labelEn} className="space-y-0.5">
-            <div className="px-2.5 pb-1 text-[11px] font-medium text-[var(--ink-muted)]">
+            <div className="px-2.5 pb-1 text-xs font-medium text-[var(--ink-muted)]">
               {isAr ? group.labelAr : group.labelEn}
             </div>
             {group.items.map((item) => {
@@ -485,7 +485,7 @@ export function AgentSettingsView({
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 4, scale: 0.98 }}
                     transition={{ duration: 0.12 }}
-                    className="popover-surface absolute top-9 end-0 z-40 w-[190px] rounded-[12px] p-1"
+                    className="popover-surface absolute top-9 end-0 z-40 w-[190px] rounded-xl p-1"
                   >
                     <button
                       type="button"
@@ -495,7 +495,7 @@ export function AgentSettingsView({
                         setIsEditing(true);
                         setMoreMenuOpen(false);
                       }}
-                      className="flex w-full items-center gap-2 rounded-[8px] px-2.5 py-1.5 text-start text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                      className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-start text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                     >
                       <Pencil className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
                       <span>{isAr ? 'تعديل الملف' : 'Edit profile'}</span>
@@ -507,7 +507,7 @@ export function AgentSettingsView({
                         setMoreMenuOpen(false);
                         coverInputRef.current?.click();
                       }}
-                      className="flex w-full items-center gap-2 rounded-[8px] px-2.5 py-1.5 text-start text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                      className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-start text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                     >
                       <ImagePlus className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
                       <span>{isAr ? 'رفع صورة غلاف' : 'Upload background'}</span>
@@ -520,7 +520,7 @@ export function AgentSettingsView({
                           onUpdateAgent(agent.id, { coverImage: undefined });
                           setMoreMenuOpen(false);
                         }}
-                        className="flex w-full items-center gap-2 rounded-[8px] px-2.5 py-1.5 text-start text-[12.5px] text-red-600 hover:bg-red-500/10"
+                        className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-start text-sm text-red-600 hover:bg-red-500/10"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                         <span>{isAr ? 'إزالة الغلاف' : 'Remove cover'}</span>
@@ -568,7 +568,7 @@ export function AgentSettingsView({
               {/* Cover Image Zone (subtle & clean, reveals upload on hover) */}
               <div
                 className={cn(
-                  'group relative overflow-hidden rounded-[16px] transition-colors',
+                  'group relative overflow-hidden rounded-2xl transition-colors',
                   agent.coverImage ? 'h-36 border border-[var(--border-hairline)]' : 'h-8 hover:bg-[var(--surface-subtle)]'
                 )}
               >
@@ -583,7 +583,7 @@ export function AgentSettingsView({
                   type="button"
                   onClick={() => coverInputRef.current?.click()}
                   className={cn(
-                    'absolute end-2 top-1/2 -translate-y-1/2 inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)]/90 px-2.5 py-1 text-[11.5px] font-medium text-[var(--ink-secondary)] opacity-0 backdrop-blur-sm transition-opacity hover:text-[var(--ink-primary)] group-hover:opacity-100 focus:opacity-100'
+                    'absolute end-2 top-1/2 -translate-y-1/2 inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)]/90 px-2.5 py-1 text-xs font-medium text-[var(--ink-secondary)] opacity-0 backdrop-blur-sm transition-opacity hover:text-[var(--ink-primary)] group-hover:opacity-100 focus:opacity-100'
                   )}
                 >
                   <ImagePlus className="h-3.5 w-3.5" />
@@ -598,13 +598,13 @@ export function AgentSettingsView({
                 {isEditing ? (
                   <form
                     onSubmit={handleSaveProfile}
-                    className="space-y-3 rounded-[14px] border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/70 p-4"
+                    className="space-y-3 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/70 p-4"
                   >
                     <div className="grid gap-3 sm:grid-cols-2">
                       <div>
                         <label
                           htmlFor="profile-edit-name"
-                          className="mb-1 block text-[12px] font-medium text-[var(--ink-secondary)]"
+                          className="mb-1 block text-sm font-medium text-[var(--ink-secondary)]"
                         >
                           {isAr ? 'الاسم' : 'Name'}
                         </label>
@@ -613,13 +613,13 @@ export function AgentSettingsView({
                           type="text"
                           value={draftName}
                           onChange={(e) => setDraftName(e.target.value)}
-                          className="h-9 w-full rounded-[9px] border border-[var(--border-strong)] bg-[var(--surface-card)] px-3 text-[13.5px] text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
+                          className="h-9 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface-card)] px-3 text-md text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
                         />
                       </div>
                       <div>
                         <label
                           htmlFor="profile-edit-handle"
-                          className="mb-1 block text-[12px] font-medium text-[var(--ink-secondary)]"
+                          className="mb-1 block text-sm font-medium text-[var(--ink-secondary)]"
                         >
                           {isAr ? 'المعرّف' : 'Handle'}
                         </label>
@@ -629,7 +629,7 @@ export function AgentSettingsView({
                           type="text"
                           value={draftHandle}
                           onChange={(e) => setDraftHandle(e.target.value)}
-                          className="h-9 w-full rounded-[9px] border border-[var(--border-strong)] bg-[var(--surface-card)] px-3 font-mono text-[13px] text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
+                          className="h-9 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface-card)] px-3 font-mono text-md text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
                         />
                       </div>
                     </div>
@@ -637,7 +637,7 @@ export function AgentSettingsView({
                     <div>
                       <label
                         htmlFor="profile-edit-desc"
-                        className="mb-1 block text-[12px] font-medium text-[var(--ink-secondary)]"
+                        className="mb-1 block text-sm font-medium text-[var(--ink-secondary)]"
                       >
                         {isAr ? 'الوصف' : 'Description'}
                       </label>
@@ -647,7 +647,7 @@ export function AgentSettingsView({
                         onChange={(e) => setDraftDescription(e.target.value)}
                         rows={2}
                         placeholder={isAr ? 'أضف وصفاً موجزاً لهذا الوكيل...' : 'Add a short description...'}
-                        className="w-full rounded-[9px] border border-[var(--border-strong)] bg-[var(--surface-card)] p-2.5 text-[13px] text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
+                        className="w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface-card)] p-2.5 text-md text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
                       />
                     </div>
 
@@ -655,13 +655,13 @@ export function AgentSettingsView({
                       <button
                         type="button"
                         onClick={() => setIsEditing(false)}
-                        className="h-8 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] font-medium text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]"
+                        className="h-8 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-sm font-medium text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]"
                       >
                         {isAr ? 'إلغاء' : 'Cancel'}
                       </button>
                       <button
                         type="submit"
-                        className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--ink-primary)] px-3.5 text-[12.5px] font-medium text-[var(--surface-canvas)] hover:opacity-90"
+                        className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--ink-primary)] px-3.5 text-sm font-medium text-[var(--surface-canvas)] hover:opacity-90"
                       >
                         <Check className="h-3.5 w-3.5" />
                         <span>{isAr ? 'حفظ' : 'Save'}</span>
@@ -671,25 +671,25 @@ export function AgentSettingsView({
                 ) : (
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                      <h1 className="font-display text-[26px] font-bold tracking-[-0.02em] text-[var(--ink-primary)]">
+                      <h1 className="font-display text-3xl font-bold tracking-[-0.02em] text-[var(--ink-primary)]">
                         {agent.name}
                       </h1>
 
                       <button
                         type="button"
                         onClick={() => setIsEditing(true)}
-                        className="inline-flex h-8 items-center gap-1.5 rounded-[9px] border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] font-medium text-[var(--ink-primary)] shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-colors hover:bg-[var(--surface-hover)]"
+                        className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-sm font-medium text-[var(--ink-primary)] shadow-elevation-1 transition-colors hover:bg-[var(--surface-hover)]"
                       >
                         <Pencil className="h-3.5 w-3.5 text-[var(--ink-secondary)]" strokeWidth={1.75} />
                         <span>{isAr ? 'تعديل الملف' : 'Edit profile'}</span>
                       </button>
                     </div>
 
-                    <p dir="ltr" className="mt-1 font-mono text-[13px] text-[var(--ink-muted)] text-start">
+                    <p dir="ltr" className="mt-1 font-mono text-md text-[var(--ink-muted)] text-start">
                       {handleSlug}
                     </p>
 
-                    <p className="mt-3 text-[13.5px] text-[var(--ink-muted)]">
+                    <p className="mt-3 text-md text-[var(--ink-muted)]">
                       {agent.description?.trim()
                         ? agent.description
                         : isAr
@@ -701,7 +701,7 @@ export function AgentSettingsView({
               </div>
 
               {/* Metrics Summary Card */}
-              <div className="grid grid-cols-2 overflow-hidden rounded-[14px] border border-[var(--border-hairline)] bg-[var(--surface-card)] sm:grid-cols-4">
+              <div className="grid grid-cols-2 overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] sm:grid-cols-4">
                 {[
                   {
                     value: metrics.totalTokens.toLocaleString(),
@@ -729,10 +729,10 @@ export function AgentSettingsView({
                       idx > 0 && 'sm:border-s sm:border-[var(--border-hairline)]'
                     )}
                   >
-                    <div className="font-display text-[20px] font-semibold text-[var(--ink-primary)] tabular-nums">
+                    <div className="font-display text-2xl font-semibold text-[var(--ink-primary)] tabular-nums">
                       {stat.value}
                     </div>
-                    <div className="mt-1 text-[12px] text-[var(--ink-muted)]">
+                    <div className="mt-1 text-sm text-[var(--ink-muted)]">
                       {stat.label}
                     </div>
                   </div>
@@ -742,13 +742,13 @@ export function AgentSettingsView({
               {/* Token Activity Yearly Heatmap */}
               <section
                 aria-label={isAr ? 'نشاط التوكنات' : 'Token activity'}
-                className="rounded-[14px] border border-[var(--border-hairline)] bg-[var(--surface-card)] p-5"
+                className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-5"
               >
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="font-display text-[14.5px] font-semibold text-[var(--ink-primary)]">
+                  <h2 className="font-display text-lg font-semibold text-[var(--ink-primary)]">
                     {isAr ? 'نشاط التوكنات' : 'Token activity'}
                   </h2>
-                  <span className="text-[12.5px] text-[var(--ink-muted)] tabular-nums">
+                  <span className="text-sm text-[var(--ink-muted)] tabular-nums">
                     {isAr
                       ? `${metrics.totalTokens.toLocaleString()} توكن خلال العام الماضي`
                       : `${metrics.totalTokens.toLocaleString()} tokens in the past year`}
@@ -757,7 +757,7 @@ export function AgentSettingsView({
 
                 <div className="overflow-x-auto pb-1">
                   <div className="min-w-[660px]">
-                    <div className="mb-2 grid grid-cols-12 px-0.5 text-[11px] font-medium text-[var(--ink-secondary)]">
+                    <div className="mb-2 grid grid-cols-12 px-0.5 text-xs font-medium text-[var(--ink-secondary)]">
                       {months.map((m) => (
                         <span key={m}>{m}</span>
                       ))}
@@ -773,7 +773,7 @@ export function AgentSettingsView({
                           {col.map((level, dIdx) => (
                             <span
                               key={`${wIdx}-${dIdx}`}
-                              className={cn('aspect-square w-full rounded-[2px]', HEATMAP_COLORS[level])}
+                              className={cn('aspect-square w-full rounded-xs', HEATMAP_COLORS[level])}
                               aria-hidden="true"
                             />
                           ))}
@@ -783,12 +783,12 @@ export function AgentSettingsView({
                   </div>
                 </div>
 
-                <div className="mt-3 flex items-center justify-end gap-1.5 text-[11px] text-[var(--ink-muted)]">
+                <div className="mt-3 flex items-center justify-end gap-1.5 text-xs text-[var(--ink-muted)]">
                   <span>{isAr ? 'غير نشط' : 'Inactive'}</span>
                   {HEATMAP_COLORS.map((cls, idx) => (
                     <span
                       key={idx}
-                      className={cn('h-[10px] w-[10px] rounded-[2px]', cls)}
+                      className={cn('h-[10px] w-[10px] rounded-xs', cls)}
                       aria-hidden="true"
                     />
                   ))}
@@ -858,17 +858,17 @@ export function AgentSettingsView({
             />
           ) : (
             <div className="mx-auto max-w-[760px] pt-6">
-              <div className="rounded-[16px] border border-[var(--border-hairline)] bg-[var(--surface-card)] p-8 text-center">
+              <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-8 text-center">
                 {activeTabMeta && (
                   <activeTabMeta.icon
                     className="mx-auto mb-3 h-7 w-7 text-[var(--ink-muted)]"
                     strokeWidth={1.5}
                   />
                 )}
-                <h2 className="font-display text-[17px] font-semibold text-[var(--ink-primary)]">
+                <h2 className="font-display text-xl font-semibold text-[var(--ink-primary)]">
                   {activeTabMeta ? (isAr ? activeTabMeta.ar : activeTabMeta.en) : ''}
                 </h2>
-                <p className="mt-1.5 text-[13px] text-[var(--ink-muted)]">
+                <p className="mt-1.5 text-md text-[var(--ink-muted)]">
                   {isAr
                     ? `إعدادات هذا القسم الخاصة بالوكيل ${agent.name} جاهزة للإضافة.`
                     : `${activeTabMeta?.en ?? 'Section'} settings for ${agent.name} are ready to be configured.`}
@@ -876,7 +876,7 @@ export function AgentSettingsView({
                 <button
                   type="button"
                   onClick={() => setActiveTab('profile')}
-                  className="mt-4 inline-flex h-8 items-center rounded-lg bg-[var(--surface-active)] px-3 text-[12.5px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                  className="mt-4 inline-flex h-8 items-center rounded-lg bg-[var(--surface-active)] px-3 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                 >
                   {isAr ? 'العودة للملف التعريفي' : 'Back to Profile'}
                 </button>

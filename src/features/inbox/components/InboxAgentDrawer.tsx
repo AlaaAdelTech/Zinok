@@ -259,7 +259,7 @@ export function InboxAgentDrawer({
         )}
         ref={historyRef}
       >
-        <div className="flex min-w-0 items-center gap-1.5 text-[12px] font-semibold text-[var(--ink-primary)]">
+        <div className="flex min-w-0 items-center gap-1.5 text-sm font-semibold text-[var(--ink-primary)]">
           <Bot className="h-3.5 w-3.5 shrink-0 text-[var(--theme-accent)]" />
           <span className="truncate">{hideHeaderBar ? 'مساعد الوكيل' : 'شات الوكيل'}</span>
         </div>
@@ -270,7 +270,7 @@ export function InboxAgentDrawer({
             onClick={() => setHistoryOpen((prev) => !prev)}
             title="المحادثات السابقة والجلسات العامة والأرشيف"
             className={cn(
-              'inline-flex h-7 items-center gap-1 rounded-lg border px-2 text-[11px] font-medium transition',
+              'inline-flex h-7 items-center gap-1 rounded-lg border px-2 text-xs font-medium transition',
               historyOpen
                 ? 'border-[var(--theme-accent)] bg-[var(--theme-accent)]/10 text-[var(--theme-accent)]'
                 : 'border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-secondary)] hover:border-[var(--theme-accent)]/50 hover:text-[var(--ink-primary)]'
@@ -326,10 +326,10 @@ export function InboxAgentDrawer({
             >
               <div className="space-y-2 border-b border-[var(--border-hairline)] p-2.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[12px] font-bold text-[var(--ink-primary)]">
+                  <span className="text-sm font-bold text-[var(--ink-primary)]">
                     سجل محادثات الوكيل
                   </span>
-                  <div className="inline-flex rounded-lg bg-[var(--surface-sidebar)] p-0.5 text-[10.5px]">
+                  <div className="inline-flex rounded-lg bg-[var(--surface-sidebar)] p-0.5 text-2xs">
                     <button
                       type="button"
                       onClick={() => setShowArchived(false)}
@@ -358,7 +358,7 @@ export function InboxAgentDrawer({
                 </div>
 
                 {/* Scope Filter Tabs (All / General Private / Customer-Linked) */}
-                <div className="grid grid-cols-3 gap-1 rounded-lg bg-[var(--surface-sidebar)] p-0.5 text-[10.5px]">
+                <div className="grid grid-cols-3 gap-1 rounded-lg bg-[var(--surface-sidebar)] p-0.5 text-2xs">
                   {(
                     [
                       ['all', 'الكل'],
@@ -392,7 +392,7 @@ export function InboxAgentDrawer({
                     onCreateThread({ scope: 'general', category: 'general' });
                     setHistoryOpen(false);
                   }}
-                  className="flex h-7.5 w-full items-center justify-center gap-1 rounded-lg border border-dashed border-[var(--theme-accent)]/45 bg-[var(--theme-accent)]/6 text-[11px] font-semibold text-[var(--theme-accent)] hover:bg-[var(--theme-accent)]/12"
+                  className="flex h-7.5 w-full items-center justify-center gap-1 rounded-lg border border-dashed border-[var(--theme-accent)]/45 bg-[var(--theme-accent)]/6 text-xs font-semibold text-[var(--theme-accent)] hover:bg-[var(--theme-accent)]/12"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span>جلسة عامة جديدة (خاصة بك)</span>
@@ -406,7 +406,7 @@ export function InboxAgentDrawer({
                     value={historyQuery}
                     onChange={(e) => setHistoryQuery(e.target.value)}
                     placeholder="ابحث في محادثات الوكيل..."
-                    className="h-8 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] ps-7 pe-2.5 text-[11.5px] focus:border-[var(--theme-accent)] focus:bg-[var(--surface-card)] focus:outline-none"
+                    className="h-8 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] ps-7 pe-2.5 text-xs focus:border-[var(--theme-accent)] focus:bg-[var(--surface-card)] focus:outline-none"
                   />
                 </div>
 
@@ -416,7 +416,7 @@ export function InboxAgentDrawer({
                     type="button"
                     onClick={() => setHistoryCategory('all')}
                     className={cn(
-                      'rounded-md px-2 py-0.5 text-[10.5px] font-medium transition',
+                      'rounded-md px-2 py-0.5 text-2xs font-medium transition',
                       historyCategory === 'all'
                         ? 'bg-[var(--theme-accent)]/12 text-[var(--theme-accent)]'
                         : 'bg-[var(--surface-sidebar)] text-[var(--ink-secondary)]'
@@ -430,7 +430,7 @@ export function InboxAgentDrawer({
                       type="button"
                       onClick={() => setHistoryCategory(cat.id)}
                       className={cn(
-                        'rounded-md px-2 py-0.5 text-[10.5px] font-medium transition',
+                        'rounded-md px-2 py-0.5 text-2xs font-medium transition',
                         historyCategory === cat.id
                           ? 'bg-[var(--theme-accent)]/12 text-[var(--theme-accent)]'
                           : 'bg-[var(--surface-sidebar)] text-[var(--ink-secondary)]'
@@ -442,7 +442,7 @@ export function InboxAgentDrawer({
                 </div>
 
                 {conversation && customer && (
-                  <label className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] text-[var(--ink-secondary)]">
+                  <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-[var(--ink-secondary)]">
                     <input
                       type="checkbox"
                       checked={scopeCurrentConv}
@@ -457,7 +457,7 @@ export function InboxAgentDrawer({
               {/* Threads List */}
               <div className="flex-1 overflow-y-auto divide-y divide-[var(--border-hairline)]/60 p-1">
                 {filteredHistory.length === 0 ? (
-                  <div className="p-5 text-center text-[11.5px] text-[var(--ink-muted)]">
+                  <div className="p-5 text-center text-xs text-[var(--ink-muted)]">
                     {showArchived
                       ? 'لا توجد محادثات مؤرشفة مطابقة.'
                       : 'لا توجد محادثات سابقة مطابقة.'}
@@ -485,14 +485,14 @@ export function InboxAgentDrawer({
                           className="w-full text-start"
                         >
                           <div className="flex items-start justify-between gap-2">
-                            <span className="min-w-0 truncate text-[12px] font-semibold text-[var(--ink-primary)]">
+                            <span className="min-w-0 truncate text-sm font-semibold text-[var(--ink-primary)]">
                               {th.title}
                             </span>
-                            <span className="shrink-0 whitespace-nowrap text-[10px] text-[var(--ink-muted)] tabular-nums">
+                            <span className="shrink-0 whitespace-nowrap text-2xs text-[var(--ink-muted)] tabular-nums">
                               {formatInboxTime(th.updatedAt)}
                             </span>
                           </div>
-                          <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[10px] text-[var(--ink-muted)]">
+                          <div className="mt-1 flex flex-wrap items-center gap-1.5 text-2xs text-[var(--ink-muted)]">
                             <span
                               className={cn(
                                 'inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 font-medium',
@@ -536,7 +536,7 @@ export function InboxAgentDrawer({
                               )
                             }
                             aria-label="تصنيف المحادثة"
-                            className="h-6 rounded border border-[var(--border-hairline)] bg-[var(--surface-card)] px-1.5 text-[10.5px] text-[var(--ink-secondary)]"
+                            className="h-6 rounded border border-[var(--border-hairline)] bg-[var(--surface-card)] px-1.5 text-2xs text-[var(--ink-secondary)]"
                           >
                             {COPILOT_CATEGORIES.map((c) => (
                               <option key={c.id} value={c.id}>
@@ -585,7 +585,7 @@ export function InboxAgentDrawer({
             value={activeAgent?.id ?? ''}
             onChange={(e) => onSelectAgent(e.target.value)}
             aria-label="اختيار الوكيل"
-            className="h-8 flex-1 min-w-0 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-[12px] font-medium text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
+            className="h-8 flex-1 min-w-0 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-sm font-medium text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
           >
             {myAgents.map((ag) => (
               <option key={ag.id} value={ag.id}>
@@ -606,7 +606,7 @@ export function InboxAgentDrawer({
 
         {/* Chat-facing attribution badge preview */}
         {activeAgent && (
-          <div className="flex items-center justify-between gap-2 rounded-lg border border-[var(--border-hairline)]/70 bg-[var(--surface-card)]/80 px-2.5 py-1.5 text-[11px] text-[var(--ink-secondary)]">
+          <div className="flex items-center justify-between gap-2 rounded-lg border border-[var(--border-hairline)]/70 bg-[var(--surface-card)]/80 px-2.5 py-1.5 text-xs text-[var(--ink-secondary)]">
             <span className="inline-flex items-center gap-1.5 min-w-0">
               <UserCheck className="h-3.5 w-3.5 shrink-0 text-[var(--theme-accent)]" />
               <span className="truncate">يظهر في الشات:</span>
@@ -621,7 +621,7 @@ export function InboxAgentDrawer({
         )}
 
         {/* Scope Mode Switcher: Private General Session vs Active Customer */}
-        <div className="grid grid-cols-2 gap-1 rounded-lg bg-[var(--surface-card)] p-0.5 border border-[var(--border-hairline)]/70 text-[11px]">
+        <div className="grid grid-cols-2 gap-1 rounded-lg bg-[var(--surface-card)] p-0.5 border border-[var(--border-hairline)]/70 text-xs">
           <button
             type="button"
             onClick={() => handleSwitchMode('general')}
@@ -661,7 +661,7 @@ export function InboxAgentDrawer({
           <button
             type="button"
             onClick={onOpenAgentsSettings}
-            className="flex w-full items-start gap-2 rounded-lg border border-dashed border-[var(--theme-accent)]/35 bg-[var(--theme-accent)]/5 px-2.5 py-1.5 text-start text-[10.5px] text-[var(--ink-secondary)] transition hover:bg-[var(--theme-accent)]/10"
+            className="flex w-full items-start gap-2 rounded-lg border border-dashed border-[var(--theme-accent)]/35 bg-[var(--theme-accent)]/5 px-2.5 py-1.5 text-start text-2xs text-[var(--ink-secondary)] transition hover:bg-[var(--theme-accent)]/10"
           >
             <Sparkles className="mt-0.5 h-3 w-3 shrink-0 text-[var(--theme-accent)]" />
             <span className="leading-snug">
@@ -673,7 +673,7 @@ export function InboxAgentDrawer({
         )}
 
         {/* Unified Timeline Filter Tabs: All / Dialogue / Agent Tracking */}
-        <div className="flex items-center justify-between gap-1 rounded-lg bg-[var(--surface-active)]/60 p-0.5 text-[10.5px]">
+        <div className="flex items-center justify-between gap-1 rounded-lg bg-[var(--surface-active)]/60 p-0.5 text-2xs">
           {(
             [
               ['all', 'الكل', Sparkles],
@@ -700,14 +700,14 @@ export function InboxAgentDrawer({
 
         {/* Active thread title & category indicator */}
         {activeThread && (
-          <div className="flex items-center justify-between gap-2 px-0.5 text-[10.5px] text-[var(--ink-muted)]">
+          <div className="flex items-center justify-between gap-2 px-0.5 text-2xs text-[var(--ink-muted)]">
             <span className="truncate font-medium text-[var(--ink-secondary)]">
               {activeThread.title}
             </span>
             {activeCategoryMeta && (
               <span
                 className={cn(
-                  'shrink-0 rounded px-1.5 py-0.5 text-[10px] font-medium',
+                  'shrink-0 rounded px-1.5 py-0.5 text-2xs font-medium',
                   activeCategoryMeta.badgeClass
                 )}
               >
@@ -724,7 +724,7 @@ export function InboxAgentDrawer({
         {showTracking && (
           <div className="space-y-2">
             {streamView === 'all' && activityFeed.length > 0 && (
-              <div className="flex items-center justify-between text-[10.5px] font-semibold text-[var(--ink-muted)]">
+              <div className="flex items-center justify-between text-2xs font-semibold text-[var(--ink-muted)]">
                 <span className="inline-flex items-center gap-1">
                   <Activity className="h-3 w-3 text-[var(--theme-accent)]" />
                   <span>
@@ -739,7 +739,7 @@ export function InboxAgentDrawer({
 
             {activityFeed.length === 0 ? (
               streamView === 'tracking' ? (
-                <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[var(--border-hairline)] py-8 px-3 text-center text-[11.5px] text-[var(--ink-muted)]">
+                <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[var(--border-hairline)] py-8 px-3 text-center text-xs text-[var(--ink-muted)]">
                   <Activity className="mb-2 h-6 w-6 opacity-50" />
                   <span>لا توجد ردود أو توكيلات مسجلة للوكيل حتى الآن.</span>
                 </div>
@@ -750,7 +750,7 @@ export function InboxAgentDrawer({
                   <div
                     key={item.id}
                     className={cn(
-                      'rounded-xl border p-2.5 text-[11.5px] space-y-1.5',
+                      'rounded-xl border p-2.5 text-xs space-y-1.5',
                       item.kind === 'mission'
                         ? 'border-[var(--theme-accent)]/25 bg-[var(--theme-accent)]/5'
                         : 'border-[var(--border-hairline)] bg-[var(--surface-card)]/90'
@@ -765,13 +765,13 @@ export function InboxAgentDrawer({
                         )}
                         <span
                           dir="ltr"
-                          className="truncate rounded bg-[var(--theme-accent)]/10 px-1.5 py-0.5 text-[10px] font-semibold text-[var(--theme-accent)]"
+                          className="truncate rounded bg-[var(--theme-accent)]/10 px-1.5 py-0.5 text-2xs font-semibold text-[var(--theme-accent)]"
                         >
                           {item.agentChatLabel}
                         </span>
                         <span
                           className={cn(
-                            'shrink-0 rounded px-1.5 py-0.5 text-[9.5px] font-medium',
+                            'shrink-0 rounded px-1.5 py-0.5 text-2xs font-medium',
                             item.kind === 'mission' && !item.missionCompleted
                               ? 'bg-amber-500/12 text-amber-700 dark:text-amber-300'
                               : 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
@@ -780,7 +780,7 @@ export function InboxAgentDrawer({
                           {item.statusLabel}
                         </span>
                       </div>
-                      <span className="shrink-0 whitespace-nowrap text-[10px] text-[var(--ink-muted)] tabular-nums">
+                      <span className="shrink-0 whitespace-nowrap text-2xs text-[var(--ink-muted)] tabular-nums">
                         {formatInboxTime(item.createdAt)}
                       </span>
                     </div>
@@ -789,7 +789,7 @@ export function InboxAgentDrawer({
                       {item.content}
                     </p>
 
-                    <div className="flex items-center justify-between gap-2 pt-0.5 text-[10.5px] text-[var(--ink-muted)]">
+                    <div className="flex items-center justify-between gap-2 pt-0.5 text-2xs text-[var(--ink-muted)]">
                       <div className="flex min-w-0 items-center gap-1.5">
                         <span className="truncate font-medium text-[var(--ink-secondary)]">
                           {item.customerName}
@@ -826,7 +826,7 @@ export function InboxAgentDrawer({
                   <button
                     type="button"
                     onClick={() => setStreamView('tracking')}
-                    className="w-full rounded-lg border border-dashed border-[var(--border-hairline)] py-1 text-[10.5px] font-medium text-[var(--ink-secondary)] hover:border-[var(--theme-accent)]/45 hover:text-[var(--theme-accent)]"
+                    className="w-full rounded-lg border border-dashed border-[var(--border-hairline)] py-1 text-2xs font-medium text-[var(--ink-secondary)] hover:border-[var(--theme-accent)]/45 hover:text-[var(--theme-accent)]"
                   >
                     عرض كل نشاط الوكيل ({activityFeed.length})
                   </button>
@@ -840,7 +840,7 @@ export function InboxAgentDrawer({
         {showDialogue && (
           <div className="space-y-2.5">
             {streamView === 'all' && (
-              <div className="flex items-center justify-between border-t border-[var(--border-hairline)]/50 pt-2 text-[10.5px] font-semibold text-[var(--ink-muted)]">
+              <div className="flex items-center justify-between border-t border-[var(--border-hairline)]/50 pt-2 text-2xs font-semibold text-[var(--ink-muted)]">
                 <span className="inline-flex items-center gap-1">
                   {activeScope === 'general' ? (
                     <>
@@ -860,7 +860,7 @@ export function InboxAgentDrawer({
             {!activeThread || activeThread.messages.length === 0 ? (
               <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[var(--border-hairline)] py-5 px-3 text-center">
                 <Bot className="mb-2 h-7 w-7 text-[var(--ink-muted)]/60" strokeWidth={1.6} />
-                <p className="text-[11.5px] leading-relaxed text-[var(--ink-muted)]">
+                <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
                   {activeScope === 'general'
                     ? 'مساحة نقاش عامة خاصة بك مع الوكيل للعصف الذهني، كتابة القوالب، أو مراجعة الأداء دون الارتباط بعميل محدد.'
                     : 'تحدث مع الوكيل حول هذه المحادثة — تُحفظ كل اقتراحاتك في «السجل» ولا تُرسل للعميل تلقائياً.'}
@@ -877,7 +877,7 @@ export function InboxAgentDrawer({
                           activeScope === 'customer' && conversation ? 'customer' : 'general'
                         )
                       }
-                      className="rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 py-1 text-[11px] font-medium text-[var(--ink-secondary)] transition hover:border-[var(--theme-accent)] hover:text-[var(--theme-accent)]"
+                      className="rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 py-1 text-xs font-medium text-[var(--ink-secondary)] transition hover:border-[var(--theme-accent)] hover:text-[var(--theme-accent)]"
                     >
                       {q}
                     </button>
@@ -886,7 +886,7 @@ export function InboxAgentDrawer({
                     <button
                       type="button"
                       onClick={onOpenDelegateModal}
-                      className="inline-flex items-center gap-1 rounded-lg border border-[var(--theme-accent)]/35 bg-[var(--theme-accent)]/8 px-2.5 py-1 text-[11px] font-medium text-[var(--theme-accent)] transition hover:bg-[var(--theme-accent)]/15"
+                      className="inline-flex items-center gap-1 rounded-lg border border-[var(--theme-accent)]/35 bg-[var(--theme-accent)]/8 px-2.5 py-1 text-xs font-medium text-[var(--theme-accent)] transition hover:bg-[var(--theme-accent)]/15"
                     >
                       <Target className="h-3 w-3" />
                       <span>توكيل بمهمة</span>
@@ -900,19 +900,19 @@ export function InboxAgentDrawer({
                   <div
                     key={m.id}
                     className={cn(
-                      'rounded-xl p-2.5 text-[12px] leading-relaxed',
+                      'rounded-xl p-2.5 text-sm leading-relaxed',
                       m.role === 'user'
                         ? 'bg-[var(--surface-active)] text-[var(--ink-primary)] ms-5'
                         : 'border border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-primary)] me-2'
                     )}
                   >
                     {m.role === 'assistant' && (
-                      <div className="mb-1 flex items-center justify-between gap-2 text-[10.5px] font-semibold text-[var(--theme-accent)]">
+                      <div className="mb-1 flex items-center justify-between gap-2 text-2xs font-semibold text-[var(--theme-accent)]">
                         <span className="inline-flex items-center gap-1">
                           <Sparkles className="h-3 w-3" />
                           <span>{m.agentName ?? activeAgent?.name ?? 'Zinok Customer'}</span>
                         </span>
-                        <span className="font-normal text-[10px] text-[var(--ink-muted)] tabular-nums">
+                        <span className="font-normal text-2xs text-[var(--ink-muted)] tabular-nums">
                           {formatInboxTime(m.createdAt)}
                         </span>
                       </div>
@@ -922,7 +922,7 @@ export function InboxAgentDrawer({
                       <button
                         type="button"
                         onClick={() => onInsertDraftToComposer(m.content)}
-                        className="mt-2 inline-flex items-center gap-1 rounded-md bg-[var(--theme-accent)]/10 px-2 py-1 text-[10.5px] font-semibold text-[var(--theme-accent)] hover:bg-[var(--theme-accent)]/20"
+                        className="mt-2 inline-flex items-center gap-1 rounded-md bg-[var(--theme-accent)]/10 px-2 py-1 text-2xs font-semibold text-[var(--theme-accent)] hover:bg-[var(--theme-accent)]/20"
                       >
                         <Send className="h-2.5 w-2.5" />
                         <span>إدراج في صندوق الرد (للمراجعة)</span>
@@ -944,7 +944,7 @@ export function InboxAgentDrawer({
                           activeScope === 'customer' && conversation ? 'customer' : 'general'
                         )
                       }
-                      className="rounded-md border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2 py-1 text-[10.5px] text-[var(--ink-secondary)] hover:border-[var(--theme-accent)] hover:text-[var(--theme-accent)]"
+                      className="rounded-md border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2 py-1 text-2xs text-[var(--ink-secondary)] hover:border-[var(--theme-accent)] hover:text-[var(--theme-accent)]"
                     >
                       {q}
                     </button>
@@ -971,7 +971,7 @@ export function InboxAgentDrawer({
                 ? 'ناقش الوكيل في جلسة عامة خاصة...'
                 : 'تحدث مع الوكيل أو وجّهه لصياغة رد...'
             }
-            className="min-w-0 flex-1 bg-transparent text-[12px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+            className="min-w-0 flex-1 bg-transparent text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
           />
           <button
             type="button"

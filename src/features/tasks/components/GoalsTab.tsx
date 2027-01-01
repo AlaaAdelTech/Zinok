@@ -361,18 +361,18 @@ export function GoalsTab({
             <GoalTargetIcon className="h-11 w-11" />
           </div>
 
-          <h2 className="font-display text-center text-[22px] font-semibold tracking-tight text-[var(--ink-primary)]">
+          <h2 className="font-display text-center text-3xl font-semibold tracking-tight text-[var(--ink-primary)]">
             {t('goals.emptyTitle')}
           </h2>
 
-          <p className="mt-2.5 max-w-[460px] text-center text-[13.5px] leading-6 text-[var(--ink-muted)]">
+          <p className="mt-2.5 max-w-[460px] text-center text-md leading-6 text-[var(--ink-muted)]">
             {t('goals.emptyDescription')}
           </p>
 
           <button
             type="button"
             onClick={openBlankWizard}
-            className="mt-6 inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--theme-accent)] px-4 text-[13px] font-medium text-white shadow-sm transition hover:bg-[var(--theme-accent-hover)]"
+            className="mt-6 inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--theme-accent)] px-4 text-md font-medium text-white shadow-sm transition hover:bg-[var(--theme-accent-hover)]"
           >
             <Plus className="h-4 w-4" />
             <span>{t('goals.createFirst')}</span>
@@ -381,13 +381,13 @@ export function GoalsTab({
           {/* Examples section */}
           <div className="mt-14 w-full">
             <div className="mb-3 flex items-center justify-between gap-2">
-              <span className="text-[12.5px] font-medium text-[var(--ink-secondary)]">
+              <span className="text-sm font-medium text-[var(--ink-secondary)]">
                 {t('goals.examplesTitle')}
               </span>
               <button
                 type="button"
                 onClick={() => setHowItWorksOpen(true)}
-                className="inline-flex items-center gap-1 text-[12px] text-[var(--ink-muted)] transition hover:text-[var(--ink-primary)]"
+                className="inline-flex items-center gap-1 text-sm text-[var(--ink-muted)] transition hover:text-[var(--ink-primary)]"
               >
                 <HelpCircle className="h-3.5 w-3.5" />
                 <span>{t('goals.howItWorks')}</span>
@@ -406,10 +406,10 @@ export function GoalsTab({
                     {renderExampleIcon(tpl.icon)}
                   </span>
                   <div className="min-w-0">
-                    <div className="text-[11.5px] text-[var(--ink-muted)]">
+                    <div className="text-xs text-[var(--ink-muted)]">
                       {t(tpl.categoryKey)}
                     </div>
-                    <div className="mt-0.5 line-clamp-2 text-[12.5px] font-medium leading-5 text-[var(--ink-primary)]">
+                    <div className="mt-0.5 line-clamp-2 text-sm font-medium leading-5 text-[var(--ink-primary)]">
                       {t(tpl.promptKey)}
                     </div>
                   </div>
@@ -418,7 +418,7 @@ export function GoalsTab({
             </div>
 
             {/* Good vs vague goal hint panel */}
-            <div className="mt-3.5 space-y-2 rounded-xl bg-[var(--surface-subtle)] px-4 py-3 text-[12px] leading-5">
+            <div className="mt-3.5 space-y-2 rounded-xl bg-[var(--surface-subtle)] px-4 py-3 text-sm leading-5">
               <div className="flex items-start gap-2 text-[var(--ink-muted)]">
                 <X className="mt-0.5 h-3.5 w-3.5 shrink-0 text-rose-500" />
                 <span>{t('goals.badExample')}</span>
@@ -436,10 +436,10 @@ export function GoalsTab({
           {/* Toolbar: Goal list (count) + Search + All agents + Status pills + List/Grid toggle */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <h2 className="font-display text-[15px] font-semibold text-[var(--ink-primary)]">
+              <h2 className="font-display text-lg font-semibold text-[var(--ink-primary)]">
                 {isRtl ? 'قائمة الأهداف' : 'Goal list'}
               </h2>
-              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--surface-subtle)] px-1.5 text-[12px] font-medium text-[var(--ink-muted)] tabular-nums">
+              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--surface-subtle)] px-1.5 text-sm font-medium text-[var(--ink-muted)] tabular-nums">
                 {filteredGoals.length}
               </span>
             </div>
@@ -454,7 +454,7 @@ export function GoalsTab({
                   onChange={(e) => setGoalSearch(e.target.value)}
                   placeholder={isRtl ? 'بحث في الأهداف' : 'Search goals'}
                   aria-label={isRtl ? 'بحث في الأهداف' : 'Search goals'}
-                  className="w-full bg-transparent text-[12.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+                  className="w-full bg-transparent text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
                 />
                 {goalSearch && (
                   <button
@@ -474,7 +474,7 @@ export function GoalsTab({
                   type="button"
                   onClick={() => setAgentMenuOpen((v) => !v)}
                   aria-expanded={agentMenuOpen}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-[12.5px] font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-sm font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
                 >
                   <Users className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
                   <span>
@@ -496,7 +496,7 @@ export function GoalsTab({
                         setGoalAgentFilter('all');
                         setAgentMenuOpen(false);
                       }}
-                      className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                      className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                     >
                       <span>{isRtl ? 'كل الوكلاء' : 'All agents'}</span>
                       {goalAgentFilter === 'all' && <Check className="h-3.5 w-3.5 text-[var(--theme-accent)]" />}
@@ -509,7 +509,7 @@ export function GoalsTab({
                           setGoalAgentFilter(ag.id);
                           setAgentMenuOpen(false);
                         }}
-                        className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                        className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                       >
                         <span className="truncate">{ag.name}</span>
                         {goalAgentFilter === ag.id && (
@@ -539,7 +539,7 @@ export function GoalsTab({
                       type="button"
                       onClick={() => setGoalStatusFilter(pill.id)}
                       className={cn(
-                        'h-7 rounded-md px-2.5 text-[12px] font-medium transition whitespace-nowrap',
+                        'h-7 rounded-md px-2.5 text-sm font-medium transition whitespace-nowrap',
                         active
                           ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-xs'
                           : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -588,7 +588,7 @@ export function GoalsTab({
           {/* Filtered Goal List / Grid */}
           {filteredGoals.length === 0 ? (
             <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[var(--border-hairline)] px-6 py-12 text-center">
-              <p className="text-[13.5px] font-medium text-[var(--ink-primary)]">
+              <p className="text-md font-medium text-[var(--ink-primary)]">
                 {isRtl ? 'لا توجد أهداف مطابقة للتصفية' : 'No goals match your filters'}
               </p>
               <button
@@ -598,7 +598,7 @@ export function GoalsTab({
                   setGoalAgentFilter('all');
                   setGoalStatusFilter('all');
                 }}
-                className="mt-2.5 text-[12.5px] font-medium text-[var(--theme-accent)] hover:underline"
+                className="mt-2.5 text-sm font-medium text-[var(--theme-accent)] hover:underline"
               >
                 {isRtl ? 'إعادة ضبط التصفية' : 'Reset filters'}
               </button>
@@ -629,24 +629,24 @@ export function GoalsTab({
                             <button
                               type="button"
                               onClick={() => onSelectGoal(goal.id)}
-                              className="truncate text-start text-[14px] font-semibold text-[var(--ink-primary)] hover:underline"
+                              className="truncate text-start text-lg font-semibold text-[var(--ink-primary)] hover:underline"
                             >
                               {goal.title}
                             </button>
                           ) : (
-                            <h3 className="truncate text-[14px] font-semibold text-[var(--ink-primary)]">
+                            <h3 className="truncate text-lg font-semibold text-[var(--ink-primary)]">
                               {goal.title}
                             </h3>
                           )}
                         </div>
 
-                        <span className="shrink-0 text-[12px] text-[var(--ink-muted)] tabular-nums">
+                        <span className="shrink-0 text-sm text-[var(--ink-muted)] tabular-nums">
                           {ageLabel}
                         </span>
                       </div>
 
                       {goal.context && (
-                        <p className="line-clamp-2 ps-6 text-[13px] text-[var(--ink-muted)]">
+                        <p className="line-clamp-2 ps-6 text-md text-[var(--ink-muted)]">
                           {goal.context}
                         </p>
                       )}
@@ -660,7 +660,7 @@ export function GoalsTab({
                             style={{ width: `${progress.percent}%` }}
                           />
                         </div>
-                        <span className="text-[12px] text-[var(--ink-muted)] tabular-nums">
+                        <span className="text-sm text-[var(--ink-muted)] tabular-nums">
                           {isRtl
                             ? `${progress.done}/${progress.total} مهام منجزة`
                             : `${progress.done}/${progress.total} tasks done`}
@@ -707,19 +707,19 @@ export function GoalsTab({
                           <button
                             type="button"
                             onClick={() => onSelectGoal(goal.id)}
-                            className="truncate text-start text-[14px] font-semibold text-[var(--ink-primary)] hover:underline"
+                            className="truncate text-start text-lg font-semibold text-[var(--ink-primary)] hover:underline"
                           >
                             {goal.title}
                           </button>
                         ) : (
-                          <h3 className="truncate text-[14px] font-semibold text-[var(--ink-primary)]">
+                          <h3 className="truncate text-lg font-semibold text-[var(--ink-primary)]">
                             {goal.title}
                           </h3>
                         )}
                       </div>
 
                       {goal.context && (
-                        <p className="mt-1 truncate ps-[26px] text-[13px] text-[var(--ink-muted)]">
+                        <p className="mt-1 truncate ps-[26px] text-md text-[var(--ink-muted)]">
                           {goal.context}
                         </p>
                       )}
@@ -733,14 +733,14 @@ export function GoalsTab({
                             style={{ width: `${progress.percent}%` }}
                           />
                         </div>
-                        <span className="text-[12px] text-[var(--ink-muted)] tabular-nums">
+                        <span className="text-sm text-[var(--ink-muted)] tabular-nums">
                           {isRtl
                             ? `${progress.done}/${progress.total} مهام منجزة`
                             : `${progress.done}/${progress.total} tasks done`}
                         </span>
                       </div>
 
-                      <span className="w-8 text-end text-[12px] text-[var(--ink-muted)] tabular-nums">
+                      <span className="w-8 text-end text-sm text-[var(--ink-muted)] tabular-nums">
                         {ageLabel}
                       </span>
 
@@ -772,7 +772,7 @@ export function GoalsTab({
                                     );
                                     setOpenGoalMenuId(null);
                                   }}
-                                  className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                                  className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                                 >
                                   <PauseCircle className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
                                   <span>
@@ -792,7 +792,7 @@ export function GoalsTab({
                                     onUpdateGoalStatus(goal.id, 'completed');
                                     setOpenGoalMenuId(null);
                                   }}
-                                  className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                                  className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                                 >
                                   <CheckCircle2 className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
                                   <span>{isRtl ? 'تعيين كمكتمل' : 'Mark completed'}</span>
@@ -807,7 +807,7 @@ export function GoalsTab({
                                     );
                                     setOpenGoalMenuId(null);
                                   }}
-                                  className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                                  className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                                 >
                                   <Archive className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
                                   <span>
@@ -829,7 +829,7 @@ export function GoalsTab({
                                 onDeleteGoal(goal.id);
                                 setOpenGoalMenuId(null);
                               }}
-                              className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-rose-600 hover:bg-rose-500/10"
+                              className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm text-rose-600 hover:bg-rose-500/10"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                               <span>{isRtl ? 'حذف' : 'Delete'}</span>
@@ -866,7 +866,7 @@ export function GoalsTab({
               className="popover-surface w-full max-w-[440px] rounded-2xl p-5"
             >
               <div className="flex items-center justify-between gap-2">
-                <h3 className="font-display text-[16px] font-semibold text-[var(--ink-primary)]">
+                <h3 className="font-display text-xl font-semibold text-[var(--ink-primary)]">
                   {t('goals.howItWorks')}
                 </h3>
                 <button
@@ -878,14 +878,14 @@ export function GoalsTab({
                   <X className="h-4 w-4" />
                 </button>
               </div>
-              <p className="mt-3 text-[13.5px] leading-6 text-[var(--ink-secondary)]">
+              <p className="mt-3 text-md leading-6 text-[var(--ink-secondary)]">
                 {t('goals.howItWorksBody')}
               </p>
               <div className="mt-5 flex justify-end">
                 <button
                   type="button"
                   onClick={() => setHowItWorksOpen(false)}
-                  className="h-8 rounded-lg bg-[var(--theme-accent)] px-4 text-[12.5px] font-medium text-white hover:bg-[var(--theme-accent-hover)]"
+                  className="h-8 rounded-lg bg-[var(--theme-accent)] px-4 text-sm font-medium text-white hover:bg-[var(--theme-accent-hover)]"
                 >
                   {t('goals.close')}
                 </button>
@@ -919,7 +919,7 @@ export function GoalsTab({
                 /* Step 1 of 2 — matching image_339c5a21.png */
                 <>
                   <div className="flex items-start justify-between gap-3 px-6 pt-5 pb-2">
-                    <h2 className="font-display text-[19px] font-semibold text-[var(--ink-primary)]">
+                    <h2 className="font-display text-2xl font-semibold text-[var(--ink-primary)]">
                       {t('goals.wizard.step1Title')}
                     </h2>
                     <button
@@ -942,15 +942,15 @@ export function GoalsTab({
                         if (stepOneError) setStepOneError('');
                       }}
                       placeholder={t('goals.wizard.step1Placeholder')}
-                      className="w-full resize-none bg-transparent text-[14px] leading-6 text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+                      className="w-full resize-none bg-transparent text-lg leading-6 text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
                     />
                     {stepOneError && (
-                      <p className="mt-1 text-[12px] text-rose-600">{stepOneError}</p>
+                      <p className="mt-1 text-sm text-rose-600">{stepOneError}</p>
                     )}
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-hairline)] px-6 py-3.5">
-                    <span className="text-[12px] text-[var(--ink-muted)]">
+                    <span className="text-sm text-[var(--ink-muted)]">
                       {t('goals.wizard.step1Hint')}
                     </span>
                     <div className="flex items-center gap-2">
@@ -961,7 +961,7 @@ export function GoalsTab({
                           setCriteriaDraftFallback(false);
                           setStep(2);
                         }}
-                        className="inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-[12.5px] font-medium text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                        className="inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                       >
                         <Pencil className="h-3.5 w-3.5" />
                         <span>{t('goals.wizard.startBlank')}</span>
@@ -970,7 +970,7 @@ export function GoalsTab({
                         type="button"
                         onClick={handleStepOneNext}
                         className={cn(
-                          'inline-flex h-8 items-center rounded-lg bg-[var(--theme-accent)] px-4 text-[12.5px] font-medium text-white transition',
+                          'inline-flex h-8 items-center rounded-lg bg-[var(--theme-accent)] px-4 text-sm font-medium text-white transition',
                           stepOneText.trim() ? 'hover:bg-[var(--theme-accent-hover)]' : 'opacity-65 hover:opacity-100'
                         )}
                       >
@@ -987,7 +987,7 @@ export function GoalsTab({
                       type="button"
                       onClick={() => setStep(1)}
                       aria-label={t('goals.wizard.backAria')}
-                      className="inline-flex items-center gap-2 rounded-lg px-1.5 py-1 text-[12.5px] text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                      className="inline-flex items-center gap-2 rounded-lg px-1.5 py-1 text-sm text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                     >
                       <BackIcon className="h-3.5 w-3.5" />
                       <span>{t('goals.wizard.step2Label')}</span>
@@ -1009,10 +1009,10 @@ export function GoalsTab({
                         value={goalTitle}
                         onChange={(e) => setGoalTitle(e.target.value)}
                         placeholder={t('goals.wizard.titlePlaceholder')}
-                        className="w-full bg-transparent font-display text-[19px] font-semibold text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+                        className="w-full bg-transparent font-display text-2xl font-semibold text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
                       />
                       {criteriaDraftFallback && (
-                        <div className="flex flex-wrap items-center gap-2.5 text-[12px]">
+                        <div className="flex flex-wrap items-center gap-2.5 text-sm">
                           <span className="text-amber-600 dark:text-amber-400">
                             {isRtl
                               ? 'تعذر صياغة معايير القبول، لذا تم استخدام هدفك كمعيار.'
@@ -1021,7 +1021,7 @@ export function GoalsTab({
                           <button
                             type="button"
                             onClick={handleRegenerateCriteria}
-                            className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[12px] font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
+                            className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-sm font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
                           >
                             <RotateCw className="h-3 w-3" />
                             <span>{isRtl ? 'إعادة التوليد' : 'Regenerate'}</span>
@@ -1033,7 +1033,7 @@ export function GoalsTab({
                         value={goalContext}
                         onChange={(e) => setGoalContext(e.target.value)}
                         placeholder={t('goals.wizard.contextPlaceholder')}
-                        className="w-full resize-none bg-transparent text-[13.5px] leading-6 text-[var(--ink-secondary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+                        className="w-full resize-none bg-transparent text-md leading-6 text-[var(--ink-secondary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
                       />
                     </div>
 
@@ -1042,17 +1042,17 @@ export function GoalsTab({
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-2">
                           <ShieldCheck className="h-4 w-4 text-[var(--ink-secondary)]" />
-                          <span className="text-[13px] font-semibold text-[var(--ink-primary)]">
+                          <span className="text-md font-semibold text-[var(--ink-primary)]">
                             {t('goals.wizard.criteriaTitle')}
                           </span>
-                          <span className="text-[12px] text-[var(--ink-muted)]">
+                          <span className="text-sm text-[var(--ink-muted)]">
                             {t('goals.wizard.criteriaSubtitle')}
                           </span>
                         </div>
                         <button
                           type="button"
                           onClick={openAddCriterion}
-                          className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[12.5px] font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
+                          className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-sm font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
                         >
                           <Plus className="h-3.5 w-3.5" />
                           <span>{t('goals.wizard.addCriterion')}</span>
@@ -1066,16 +1066,16 @@ export function GoalsTab({
                             className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 py-2.5"
                           >
                             <div className="flex min-w-0 flex-1 items-center gap-2.5">
-                              <span className="font-mono text-[11.5px] font-medium text-[var(--ink-muted)] shrink-0">
+                              <span className="font-mono text-xs font-medium text-[var(--ink-muted)] shrink-0">
                                 C{idx + 1}
                               </span>
-                              <span className="truncate text-[13px] font-medium text-[var(--ink-primary)]">
+                              <span className="truncate text-md font-medium text-[var(--ink-primary)]">
                                 {item.title}
                               </span>
                             </div>
                             <div className="flex items-center gap-2 shrink-0">
                               {item.required && (
-                                <span className="rounded bg-blue-500/10 px-2 py-0.5 text-[11px] font-medium text-blue-600 dark:text-blue-400">
+                                <span className="rounded bg-blue-500/10 px-2 py-0.5 text-xs font-medium text-blue-600 dark:text-blue-400">
                                   {t('goals.wizard.required')}
                                 </span>
                               )}
@@ -1105,11 +1105,11 @@ export function GoalsTab({
 
                     {/* Agents */}
                     <section className="space-y-2 border-t border-[var(--border-hairline)] pt-4">
-                      <h3 className="text-[13px] font-semibold text-[var(--ink-primary)]">
+                      <h3 className="text-md font-semibold text-[var(--ink-primary)]">
                         {t('goals.wizard.agentsTitle')}
                       </h3>
                       <div className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 py-1">
-                        <span className="text-[12px] text-[var(--ink-muted)]">
+                        <span className="text-sm text-[var(--ink-muted)]">
                           {t('goals.wizard.planLabel')}
                         </span>
                         <AgentPicker
@@ -1119,19 +1119,19 @@ export function GoalsTab({
                           triggerLabel={t('goals.wizard.chooseMainAgent')}
                         />
                       </div>
-                      <p className="text-[12px] text-[var(--ink-muted)]">
+                      <p className="text-sm text-[var(--ink-muted)]">
                         {t('goals.wizard.agentsHint')}
                       </p>
                     </section>
 
                     {/* Budget */}
                     <section className="space-y-3 border-t border-[var(--border-hairline)] pt-4 pb-2">
-                      <h3 className="text-[13px] font-semibold text-[var(--ink-primary)]">
+                      <h3 className="text-md font-semibold text-[var(--ink-primary)]">
                         {t('goals.wizard.budgetTitle')}
                       </h3>
 
                       <div className="grid gap-3 sm:grid-cols-[120px_140px_1fr] sm:items-center">
-                        <label className="text-[12.5px] text-[var(--ink-secondary)]">
+                        <label className="text-sm text-[var(--ink-secondary)]">
                           {t('goals.wizard.roundBudget')}
                         </label>
                         <div className="flex h-8 items-center justify-between rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2.5">
@@ -1141,21 +1141,21 @@ export function GoalsTab({
                             max={100}
                             value={roundBudget}
                             onChange={(e) => setRoundBudget(Number(e.target.value) || 1)}
-                            className="w-12 bg-transparent text-[13px] text-[var(--ink-primary)] tabular-nums focus:outline-none"
+                            className="w-12 bg-transparent text-md text-[var(--ink-primary)] tabular-nums focus:outline-none"
                           />
-                          <span className="text-[12px] text-[var(--ink-muted)]">
+                          <span className="text-sm text-[var(--ink-muted)]">
                             {t('goals.wizard.roundsUnit')}
                           </span>
                         </div>
-                        <span className="text-[12px] text-[var(--ink-muted)]">
+                        <span className="text-sm text-[var(--ink-muted)]">
                           {t('goals.wizard.roundBudgetHint')}
                         </span>
 
-                        <label className="text-[12.5px] text-[var(--ink-secondary)]">
+                        <label className="text-sm text-[var(--ink-secondary)]">
                           {t('goals.wizard.costBudget')}
                         </label>
                         <div className="flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2.5">
-                          <span className="text-[12.5px] text-[var(--ink-muted)]">$</span>
+                          <span className="text-sm text-[var(--ink-muted)]">$</span>
                           <input
                             type="number"
                             min={0}
@@ -1163,10 +1163,10 @@ export function GoalsTab({
                             value={costBudgetText}
                             onChange={(e) => setCostBudgetText(e.target.value)}
                             placeholder={t('goals.wizard.noCap')}
-                            className="w-full bg-transparent text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] tabular-nums focus:outline-none"
+                            className="w-full bg-transparent text-md text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] tabular-nums focus:outline-none"
                           />
                         </div>
-                        <span className="text-[12px] text-[var(--ink-muted)]">
+                        <span className="text-sm text-[var(--ink-muted)]">
                           {t('goals.wizard.costBudgetHint')}
                         </span>
                       </div>
@@ -1192,7 +1192,7 @@ export function GoalsTab({
                         <Paperclip className="h-4 w-4" />
                       </button>
                       {attachments.length > 0 && (
-                        <span className="text-[12px] text-[var(--ink-muted)] tabular-nums">
+                        <span className="text-sm text-[var(--ink-muted)] tabular-nums">
                           {attachments.length}
                         </span>
                       )}
@@ -1203,7 +1203,7 @@ export function GoalsTab({
                       disabled={!canCreateGoal}
                       onClick={handleSubmitGoal}
                       className={cn(
-                        'inline-flex h-8 items-center rounded-lg bg-[var(--theme-accent)] px-4 text-[12.5px] font-medium text-white transition',
+                        'inline-flex h-8 items-center rounded-lg bg-[var(--theme-accent)] px-4 text-sm font-medium text-white transition',
                         canCreateGoal ? 'hover:bg-[var(--theme-accent-hover)]' : 'opacity-50 cursor-not-allowed'
                       )}
                     >
@@ -1237,7 +1237,7 @@ export function GoalsTab({
               className="popover-surface w-full max-w-[490px] rounded-2xl overflow-hidden"
             >
               <div className="flex items-center justify-between px-5 pt-4 pb-3">
-                <h3 className="font-display text-[15.5px] font-semibold text-[var(--ink-primary)]">
+                <h3 className="font-display text-xl font-semibold text-[var(--ink-primary)]">
                   {editingCriterionId
                     ? t('goals.criterionModal.titleEdit')
                     : t('goals.criterionModal.titleAdd')}
@@ -1254,7 +1254,7 @@ export function GoalsTab({
 
               <div className="space-y-4 px-5 pb-4">
                 <div>
-                  <label className="mb-1.5 block text-[12.5px] font-medium text-[var(--ink-secondary)]">
+                  <label className="mb-1.5 block text-sm font-medium text-[var(--ink-secondary)]">
                     {t('goals.criterionModal.fieldTitle')}
                   </label>
                   <input
@@ -1266,13 +1266,13 @@ export function GoalsTab({
                       if (critError) setCritError('');
                     }}
                     placeholder={t('goals.criterionModal.fieldTitlePlaceholder')}
-                    className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--theme-accent)] focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-md text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--theme-accent)] focus:outline-none"
                   />
-                  {critError && <p className="mt-1 text-[12px] text-rose-600">{critError}</p>}
+                  {critError && <p className="mt-1 text-sm text-rose-600">{critError}</p>}
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-[12.5px] font-medium text-[var(--ink-secondary)]">
+                  <label className="mb-1.5 block text-sm font-medium text-[var(--ink-secondary)]">
                     {t('goals.criterionModal.fieldNotes')}
                   </label>
                   <textarea
@@ -1280,18 +1280,18 @@ export function GoalsTab({
                     value={critNotes}
                     onChange={(e) => setCritNotes(e.target.value)}
                     placeholder={t('goals.criterionModal.fieldNotesPlaceholder')}
-                    className="w-full resize-none rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 py-2 text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--theme-accent)] focus:outline-none"
+                    className="w-full resize-none rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 py-2 text-md text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--theme-accent)] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-[12.5px] font-medium text-[var(--ink-secondary)]">
+                  <label className="mb-1.5 block text-sm font-medium text-[var(--ink-secondary)]">
                     {t('goals.criterionModal.fieldCheckedBy')}
                   </label>
                   <select
                     value={critCheckedBy}
                     onChange={(e) => setCritCheckedBy(e.target.value as 'agent' | 'user')}
-                    className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-md text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
                   >
                     <option value="agent">{t('goals.criterionModal.checkerAgent')}</option>
                     <option value="user">{t('goals.criterionModal.checkerUser')}</option>
@@ -1299,7 +1299,7 @@ export function GoalsTab({
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-[12.5px] font-medium text-[var(--ink-secondary)]">
+                  <label className="mb-1.5 block text-sm font-medium text-[var(--ink-secondary)]">
                     {t('goals.criterionModal.fieldJudgePrompt')}
                   </label>
                   <textarea
@@ -1307,12 +1307,12 @@ export function GoalsTab({
                     value={critJudgePrompt}
                     onChange={(e) => setCritJudgePrompt(e.target.value)}
                     placeholder={t('goals.criterionModal.fieldJudgePlaceholder')}
-                    className="w-full resize-none rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 py-2 text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--theme-accent)] focus:outline-none"
+                    className="w-full resize-none rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 py-2 text-md text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--theme-accent)] focus:outline-none"
                   />
                 </div>
 
                 {/* Required toggle switch */}
-                <label className="flex cursor-pointer items-center gap-2.5 text-[12.5px] text-[var(--ink-primary)]">
+                <label className="flex cursor-pointer items-center gap-2.5 text-sm text-[var(--ink-primary)]">
                   <button
                     type="button"
                     role="switch"
@@ -1344,14 +1344,14 @@ export function GoalsTab({
                 <button
                   type="button"
                   onClick={() => setCriterionModalOpen(false)}
-                  className="h-8 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 text-[12.5px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                  className="h-8 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                 >
                   {t('goals.criterionModal.cancel')}
                 </button>
                 <button
                   type="button"
                   onClick={saveCriterion}
-                  className="h-8 rounded-lg bg-[var(--theme-accent)] px-4 text-[12.5px] font-medium text-white transition hover:bg-[var(--theme-accent-hover)]"
+                  className="h-8 rounded-lg bg-[var(--theme-accent)] px-4 text-sm font-medium text-white transition hover:bg-[var(--theme-accent-hover)]"
                 >
                   {editingCriterionId
                     ? t('goals.criterionModal.save')

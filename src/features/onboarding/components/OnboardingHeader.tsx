@@ -49,7 +49,7 @@ export function OnboardingHeader({
 
   return (
     <header className="sticky top-0 z-30 flex h-14 w-full items-center justify-between bg-[var(--surface-canvas)]/90 px-5 backdrop-blur-sm sm:px-7">
-      <ZinokWordmark className="text-[20px]" />
+      <ZinokWordmark className="text-2xl" />
 
       <div className="flex items-center gap-2">
         {/* Language selector popover */}
@@ -60,7 +60,7 @@ export function OnboardingHeader({
             aria-label={copy.header.languageAria}
             aria-haspopup="menu"
             aria-expanded={langMenuOpen}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[12.5px] font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
           >
             <span className="whitespace-nowrap">
               {copy.header.languageLabel[preferredLanguage]}
@@ -92,7 +92,7 @@ export function OnboardingHeader({
                         setLangMenuOpen(false);
                       }}
                       className={cn(
-                        'flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-start text-[13px] transition-colors',
+                        'flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-start text-md transition-colors',
                         selected
                           ? 'bg-[var(--surface-active)] font-medium text-[var(--ink-primary)]'
                           : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'

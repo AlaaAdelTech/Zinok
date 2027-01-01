@@ -49,7 +49,7 @@ export function NameStep({
     <div className="mx-auto w-full max-w-[540px] py-10">
       <ZinokLogo size="md" animated className="mb-6 h-14 w-14" />
 
-      <h1 className="text-balance font-display text-[26px] font-bold leading-[1.3] tracking-[-0.02em] text-[var(--ink-primary)] sm:text-[30px]">
+      <h1 className="text-balance font-display text-3xl font-bold leading-snug tracking-[-0.02em] text-[var(--ink-primary)] sm:text-4xl">
         {copy.name.title}
       </h1>
 
@@ -60,7 +60,7 @@ export function NameStep({
 
         <div
           className={cn(
-            'flex h-14 items-center gap-3 rounded-[12px] border bg-[var(--surface-card)] px-3.5 shadow-[0_1px_2px_rgba(20,18,14,0.03)] transition-colors',
+            'flex h-14 items-center gap-3 rounded-xl border bg-[var(--surface-card)] px-3.5 shadow-elevation-1 transition-colors',
             error
               ? 'border-red-500 ring-2 ring-red-500/15'
               : 'border-[var(--border-strong)] focus-within:border-[var(--ink-primary)]'
@@ -85,13 +85,13 @@ export function NameStep({
             placeholder={copy.name.placeholder}
             aria-invalid={Boolean(error)}
             aria-describedby={error ? 'onboarding-name-error' : undefined}
-            className="min-w-0 flex-1 bg-transparent text-[18px] font-semibold text-[var(--ink-primary)] placeholder:font-normal placeholder:text-[var(--ink-muted)] focus:outline-none"
+            className="min-w-0 flex-1 bg-transparent text-2xl font-semibold text-[var(--ink-primary)] placeholder:font-normal placeholder:text-[var(--ink-muted)] focus:outline-none"
           />
 
           <button
             type="submit"
             aria-label={copy.name.submitAria}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] bg-[var(--ink-primary)] text-[var(--surface-canvas)] transition hover:opacity-90 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/50"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--ink-primary)] text-[var(--surface-canvas)] transition hover:opacity-90 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/50"
           >
             <SendHorizontal
               className={cn('h-4 w-4', locale === 'ar' && 'rotate-180')}
@@ -104,7 +104,7 @@ export function NameStep({
           <p
             id="onboarding-name-error"
             role="alert"
-            className="mt-2.5 text-[12.5px] font-medium text-red-600 dark:text-red-400"
+            className="mt-2.5 text-sm font-medium text-red-600 dark:text-red-400"
           >
             {error}
           </p>
@@ -115,7 +115,7 @@ export function NameStep({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-[13px] font-medium text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+          className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-md font-medium text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
         >
           <Undo2
             className={cn('h-3.5 w-3.5', locale === 'ar' && 'scale-x-[-1]')}

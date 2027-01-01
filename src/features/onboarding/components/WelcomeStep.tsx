@@ -29,11 +29,11 @@ export function WelcomeStep({
     <div className="mx-auto w-full max-w-[540px] py-6 sm:py-10">
       <ZinokLogo size="md" animated className="mb-6 h-14 w-14" />
 
-      <h1 className="font-display text-[28px] font-bold leading-[1.2] tracking-[-0.02em] text-[var(--ink-primary)] sm:text-[32px]">
+      <h1 className="font-display text-4xl font-bold leading-tight tracking-[-0.02em] text-[var(--ink-primary)] sm:text-4xl">
         {copy.welcome.title}
       </h1>
 
-      <p className="mt-2.5 text-[14.5px] leading-relaxed text-[var(--ink-secondary)]">
+      <p className="mt-2.5 text-lg leading-relaxed text-[var(--ink-secondary)]">
         {copy.welcome.subtitle}
       </p>
 
@@ -48,7 +48,7 @@ export function WelcomeStep({
               className="relative flex items-stretch gap-4"
             >
               <div className="flex shrink-0 flex-col items-center">
-                <span className="relative z-10 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-secondary)] shadow-[0_1px_2px_rgba(20,18,14,0.03)]">
+                <span className="relative z-10 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-secondary)] shadow-elevation-1">
                   <Icon className="h-[18px] w-[18px]" strokeWidth={1.75} />
                 </span>
                 {!isLast && (
@@ -59,10 +59,10 @@ export function WelcomeStep({
                 )}
               </div>
               <div className={cn('pt-0.5 text-start', !isLast && 'pb-5')}>
-                <h2 className="text-[15px] font-semibold leading-snug text-[var(--ink-primary)]">
+                <h2 className="text-lg font-semibold leading-snug text-[var(--ink-primary)]">
                   {feature.title}
                 </h2>
-                <p className="mt-1 text-[13.5px] leading-relaxed text-[var(--ink-secondary)]">
+                <p className="mt-1 text-md leading-relaxed text-[var(--ink-secondary)]">
                   {feature.description}
                 </p>
               </div>
@@ -73,7 +73,7 @@ export function WelcomeStep({
 
       {/* Optional anonymized improvement preference */}
       <div className="mt-8">
-        <p className="text-[13.5px] leading-relaxed text-[var(--ink-secondary)]">
+        <p className="text-md leading-relaxed text-[var(--ink-secondary)]">
           {copy.welcome.privacySummary}
         </p>
 
@@ -98,7 +98,7 @@ export function WelcomeStep({
               )}
             />
           </button>
-          <span className="text-[13px] font-medium text-[var(--ink-primary)]">
+          <span className="text-md font-medium text-[var(--ink-primary)]">
             {copy.welcome.telemetryLabel}
           </span>
         </div>
@@ -109,14 +109,14 @@ export function WelcomeStep({
         <button
           type="button"
           onClick={onStart}
-          className="inline-flex h-11 w-full items-center justify-center rounded-[10px] bg-[var(--ink-primary)] px-7 text-[14px] font-semibold text-[var(--surface-canvas)] transition hover:opacity-90 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/50 sm:w-auto sm:min-w-[216px]"
+          className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-[var(--ink-primary)] px-7 text-lg font-semibold text-[var(--surface-canvas)] transition hover:opacity-90 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/50 sm:w-auto sm:min-w-[216px]"
         >
           {copy.welcome.cta}
         </button>
       </div>
 
       {/* Trust & terms footnote */}
-      <div className="mt-5 flex items-start gap-2 text-[12px] leading-relaxed text-[var(--ink-muted)]">
+      <div className="mt-5 flex items-start gap-2 text-sm leading-relaxed text-[var(--ink-muted)]">
         <ShieldCheck
           className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-500"
           strokeWidth={2}

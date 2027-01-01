@@ -76,13 +76,13 @@ export function FloatingCornerControls() {
               transition={{ duration: 0.14 }}
               className="popover-surface absolute left-0 top-10 w-64 rounded-2xl p-3 space-y-3"
             >
-              <div className="text-[12px] font-semibold text-[var(--ink-primary)]">
+              <div className="text-sm font-semibold text-[var(--ink-primary)]">
                 خيارات العرض
               </div>
 
               {/* Theme toggle */}
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[12.5px] text-[var(--ink-secondary)]">المظهر</span>
+                <span className="text-sm text-[var(--ink-secondary)]">المظهر</span>
                 <div className="inline-flex rounded-lg bg-[var(--surface-sidebar)] p-0.5">
                   <button
                     type="button"
@@ -113,7 +113,7 @@ export function FloatingCornerControls() {
                 </div>
               </div>
 
-              <label className="flex cursor-pointer items-center justify-between text-[12.5px] text-[var(--ink-secondary)]">
+              <label className="flex cursor-pointer items-center justify-between text-sm text-[var(--ink-secondary)]">
                 <span>شريط النماذج الجديدة</span>
                 <input
                   type="checkbox"
@@ -123,7 +123,7 @@ export function FloatingCornerControls() {
                 />
               </label>
 
-              <label className="flex cursor-pointer items-center justify-between text-[12.5px] text-[var(--ink-secondary)]">
+              <label className="flex cursor-pointer items-center justify-between text-sm text-[var(--ink-secondary)]">
                 <span>فقاعة ترحيب الوكيل</span>
                 <input
                   type="checkbox"
@@ -140,7 +140,7 @@ export function FloatingCornerControls() {
                     setDisplayOpen(false);
                     setModal('settings', true);
                   }}
-                  className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                  className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                 >
                   <Settings className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
                   <span>فتح كافة الإعدادات</span>

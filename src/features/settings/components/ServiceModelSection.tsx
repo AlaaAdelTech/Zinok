@@ -37,7 +37,7 @@ export function ServiceModelSection() {
               value={sm.mainModel}
               onChange={(e) => patch({ mainModel: e.target.value })}
               aria-label={t('settingsModule.serviceModel.mainTitle')}
-              className="h-9 min-w-[200px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] font-medium text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
+              className="h-9 min-w-[200px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-md font-medium text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
             >
               {SERVICE_MODEL_OPTIONS.main.map((opt) => (
                 <option key={opt} value={opt}>
@@ -45,7 +45,7 @@ export function ServiceModelSection() {
                 </option>
               ))}
             </select>
-            <span className="text-[11.5px] text-[var(--ink-muted)]">
+            <span className="text-xs text-[var(--ink-muted)]">
               {t('settingsModule.serviceModel.systemRecommended')}
             </span>
           </div>
@@ -54,7 +54,7 @@ export function ServiceModelSection() {
           <button
             type="button"
             onClick={() => setMainExpanded((v) => !v)}
-            className="flex w-full items-center justify-between text-[12.5px] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+            className="flex w-full items-center justify-between text-sm text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
           >
             <span>{t('settingsModule.serviceModel.mainAdvanced')}</span>
             <span className="inline-flex items-center gap-1 font-medium text-[var(--ink-primary)]">
@@ -72,7 +72,7 @@ export function ServiceModelSection() {
             <div className="mt-3 space-y-2 border-t border-[var(--border-hairline)] pt-3">
               {MAIN_MODEL_TASKS.map((task) => (
                 <div key={task.id} className="flex items-center justify-between gap-3">
-                  <span className="text-[12.5px] text-[var(--ink-secondary)]">
+                  <span className="text-sm text-[var(--ink-secondary)]">
                     {t(task.labelKey)}
                   </span>
                   <select
@@ -82,7 +82,7 @@ export function ServiceModelSection() {
                         mainOverrides: { ...sm.mainOverrides, [task.id]: e.target.value },
                       })
                     }
-                    className="h-8 min-w-[175px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-[12px] text-[var(--ink-primary)]"
+                    className="h-8 min-w-[175px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-sm text-[var(--ink-primary)]"
                   >
                     <option value="">{t('settingsModule.serviceModel.followDefault')}</option>
                     {SERVICE_MODEL_OPTIONS.main.map((opt) => (
@@ -109,7 +109,7 @@ export function ServiceModelSection() {
               value={sm.flashModel}
               onChange={(e) => patch({ flashModel: e.target.value })}
               aria-label={t('settingsModule.serviceModel.flashTitle')}
-              className="h-9 min-w-[200px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] font-medium text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
+              className="h-9 min-w-[200px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-md font-medium text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
             >
               {SERVICE_MODEL_OPTIONS.flash.map((opt) => (
                 <option key={opt} value={opt}>
@@ -117,7 +117,7 @@ export function ServiceModelSection() {
                 </option>
               ))}
             </select>
-            <span className="text-[11.5px] text-[var(--ink-muted)]">
+            <span className="text-xs text-[var(--ink-muted)]">
               {t('settingsModule.serviceModel.systemRecommended')}
             </span>
           </div>
@@ -126,7 +126,7 @@ export function ServiceModelSection() {
           <button
             type="button"
             onClick={() => setFlashExpanded((v) => !v)}
-            className="flex w-full items-center justify-between text-[12.5px] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+            className="flex w-full items-center justify-between text-sm text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
           >
             <span>{t('settingsModule.serviceModel.flashAdvanced')}</span>
             <span className="inline-flex items-center gap-1 font-medium text-[var(--ink-primary)]">
@@ -144,7 +144,7 @@ export function ServiceModelSection() {
             <div className="mt-3 space-y-2 border-t border-[var(--border-hairline)] pt-3">
               {FLASH_MODEL_TASKS.map((task) => (
                 <div key={task.id} className="flex items-center justify-between gap-3">
-                  <span className="text-[12.5px] text-[var(--ink-secondary)]">
+                  <span className="text-sm text-[var(--ink-secondary)]">
                     {t(task.labelKey)}
                   </span>
                   <select
@@ -154,7 +154,7 @@ export function ServiceModelSection() {
                         flashOverrides: { ...sm.flashOverrides, [task.id]: e.target.value },
                       })
                     }
-                    className="h-8 min-w-[175px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-[12px] text-[var(--ink-primary)]"
+                    className="h-8 min-w-[175px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-sm text-[var(--ink-primary)]"
                   >
                     <option value="">{t('settingsModule.serviceModel.followDefault')}</option>
                     {SERVICE_MODEL_OPTIONS.flash.map((opt) => (
@@ -180,7 +180,7 @@ export function ServiceModelSection() {
             <select
               value={sm.acceptanceModel}
               onChange={(e) => patch({ acceptanceModel: e.target.value })}
-              className="h-9 min-w-[200px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] font-medium text-[var(--ink-primary)]"
+              className="h-9 min-w-[200px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-md font-medium text-[var(--ink-primary)]"
             >
               {SERVICE_MODEL_OPTIONS.acceptance.map((opt) => (
                 <option key={opt} value={opt}>
@@ -188,7 +188,7 @@ export function ServiceModelSection() {
                 </option>
               ))}
             </select>
-            <span className="text-[11.5px] text-[var(--ink-muted)]">
+            <span className="text-xs text-[var(--ink-muted)]">
               {t('settingsModule.serviceModel.systemRecommended')}
             </span>
           </div>
@@ -205,7 +205,7 @@ export function ServiceModelSection() {
             <select
               value={sm.memoryEmbeddingModel}
               onChange={(e) => patch({ memoryEmbeddingModel: e.target.value })}
-              className="h-9 min-w-[200px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] font-medium text-[var(--ink-primary)]"
+              className="h-9 min-w-[200px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-md font-medium text-[var(--ink-primary)]"
             >
               {SERVICE_MODEL_OPTIONS.embedding.map((opt) => (
                 <option key={opt} value={opt}>
@@ -213,7 +213,7 @@ export function ServiceModelSection() {
                 </option>
               ))}
             </select>
-            <span className="text-[11.5px] text-[var(--ink-muted)]">
+            <span className="text-xs text-[var(--ink-muted)]">
               {t('settingsModule.serviceModel.systemRecommended')}
             </span>
           </div>
@@ -233,7 +233,7 @@ export function ServiceModelSection() {
             <select
               value={sm.fileEmbeddingModel}
               onChange={(e) => patch({ fileEmbeddingModel: e.target.value })}
-              className="h-9 min-w-[200px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] font-medium text-[var(--ink-primary)]"
+              className="h-9 min-w-[200px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-md font-medium text-[var(--ink-primary)]"
             >
               {SERVICE_MODEL_OPTIONS.embedding.map((opt) => (
                 <option key={opt} value={opt}>
@@ -241,7 +241,7 @@ export function ServiceModelSection() {
                 </option>
               ))}
             </select>
-            <span className="text-[11.5px] text-[var(--ink-muted)]">
+            <span className="text-xs text-[var(--ink-muted)]">
               {t('settingsModule.serviceModel.systemRecommended')}
             </span>
           </div>
@@ -257,7 +257,7 @@ export function ServiceModelSection() {
           <select
             value={sm.voiceModel}
             onChange={(e) => patch({ voiceModel: e.target.value })}
-            className="h-9 min-w-[210px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] font-medium text-[var(--ink-primary)]"
+            className="h-9 min-w-[210px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-md font-medium text-[var(--ink-primary)]"
           >
             {SERVICE_MODEL_OPTIONS.voice.map((opt) => (
               <option key={opt} value={opt}>
@@ -291,7 +291,7 @@ export function ServiceModelSection() {
               onChange={(e) =>
                 patch({ defaultImageCount: Math.max(1, Math.min(8, Number(e.target.value) || 1)) })
               }
-              className="h-8 w-14 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] text-center text-[13px] font-medium text-[var(--ink-primary)] tabular-nums"
+              className="h-8 w-14 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] text-center text-md font-medium text-[var(--ink-primary)] tabular-nums"
             />
           </div>
         </SettingsRow>

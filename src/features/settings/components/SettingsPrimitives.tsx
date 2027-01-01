@@ -66,11 +66,11 @@ export function SettingsCard({
     >
       <div className="mb-3 flex flex-wrap items-start justify-between gap-2 px-1">
         <div className="min-w-0">
-          <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-[var(--ink-primary)]">
+          <h2 className="text-lg font-semibold tracking-[-0.01em] text-[var(--ink-primary)]">
             {title}
           </h2>
           {description && (
-            <p className="mt-0.5 text-[12.5px] leading-[1.45] text-[var(--ink-muted)]">
+            <p className="mt-0.5 text-sm leading-normal text-[var(--ink-muted)]">
               {description}
             </p>
           )}
@@ -78,7 +78,7 @@ export function SettingsCard({
         {headerAction ? (
           headerAction
         ) : syncedLabel ? (
-          <span className="inline-flex items-center gap-1.5 text-[11.5px] text-[var(--ink-muted)]">
+          <span className="inline-flex items-center gap-1.5 text-xs text-[var(--ink-muted)]">
             <Cloud className="h-3.5 w-3.5" strokeWidth={1.65} />
             <span>{syncedLabel}</span>
           </span>
@@ -113,9 +113,9 @@ export function SettingsRow({
       )}
     >
       <div className="min-w-0 flex-1">
-        <div className="text-[13.5px] font-medium text-[var(--ink-primary)]">{label}</div>
+        <div className="text-md font-medium text-[var(--ink-primary)]">{label}</div>
         {description && (
-          <div className="mt-0.5 text-[12px] leading-[1.45] text-[var(--ink-muted)]">
+          <div className="mt-0.5 text-sm leading-normal text-[var(--ink-muted)]">
             {description}
           </div>
         )}
@@ -159,7 +159,7 @@ export function SettingsDialog({
         )}
       >
         <div className="mb-4 flex items-center justify-between gap-2">
-          <h3 className="text-[15.5px] font-semibold text-[var(--ink-primary)]">{title}</h3>
+          <h3 className="text-xl font-semibold text-[var(--ink-primary)]">{title}</h3>
           <button
             type="button"
             onClick={onClose}

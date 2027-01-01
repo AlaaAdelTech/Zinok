@@ -52,7 +52,7 @@ export function StorageSection() {
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex h-8 items-center rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 text-[12.5px] font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
+              className="inline-flex h-8 items-center rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 text-sm font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
             >
               {t('settingsModule.storage.importBtn')}
             </button>
@@ -66,7 +66,7 @@ export function StorageSection() {
           <button
             type="button"
             onClick={() => setConfirmReset(true)}
-            className="inline-flex h-8 items-center rounded-lg bg-red-600 px-3.5 text-[12.5px] font-medium text-white transition hover:bg-red-700"
+            className="inline-flex h-8 items-center rounded-lg bg-red-600 px-3.5 text-sm font-medium text-white transition hover:bg-red-700"
           >
             {t('settingsModule.storage.resetBtn')}
           </button>
@@ -79,14 +79,14 @@ export function StorageSection() {
         onClose={() => setConfirmReset(false)}
         isRtl={isRtl}
       >
-        <p className="text-[13px] leading-relaxed text-[var(--ink-secondary)]">
+        <p className="text-md leading-relaxed text-[var(--ink-secondary)]">
           {t('settingsModule.storage.resetConfirmDesc')}
         </p>
         <div className="mt-5 flex justify-end gap-2">
           <button
             type="button"
             onClick={() => setConfirmReset(false)}
-            className="inline-flex h-8 items-center rounded-lg border border-[var(--border-hairline)] px-3.5 text-[12.5px] font-medium text-[var(--ink-primary)]"
+            className="inline-flex h-8 items-center rounded-lg border border-[var(--border-hairline)] px-3.5 text-sm font-medium text-[var(--ink-primary)]"
           >
             {t('settingsModule.cancel')}
           </button>
@@ -97,7 +97,7 @@ export function StorageSection() {
               setConfirmReset(false);
               showToast(t('settingsModule.storage.resetDone'));
             }}
-            className="inline-flex h-8 items-center rounded-lg bg-red-600 px-3.5 text-[12.5px] font-medium text-white hover:bg-red-700"
+            className="inline-flex h-8 items-center rounded-lg bg-red-600 px-3.5 text-sm font-medium text-white hover:bg-red-700"
           >
             {t('settingsModule.storage.resetBtn')}
           </button>

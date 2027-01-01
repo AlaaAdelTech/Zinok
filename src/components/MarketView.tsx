@@ -276,7 +276,7 @@ export function MarketView() {
           onClick={() => setAddMenuOpen((v) => !v)}
           aria-haspopup="menu"
           aria-expanded={addMenuOpen}
-          className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--ink-primary)] px-3.5 text-[13px] font-medium text-[var(--surface-card)] transition hover:opacity-90 whitespace-nowrap"
+          className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--ink-primary)] px-3.5 text-md font-medium text-[var(--surface-card)] transition hover:opacity-90 whitespace-nowrap"
         >
           <span>{t('marketModule.common.add')}</span>
           <ChevronDown className="h-3.5 w-3.5 opacity-80" strokeWidth={2} />
@@ -294,7 +294,7 @@ export function MarketView() {
                 setAddMenuOpen(false);
                 setAddMcpOpen(true);
               }}
-              className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-start text-[13px] text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
+              className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-start text-md text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
             >
               <Plug className="h-4 w-4 text-[var(--ink-secondary)]" strokeWidth={1.75} />
               <span>{t('marketModule.common.addMcpServer')}</span>
@@ -306,7 +306,7 @@ export function MarketView() {
                 setAddMenuOpen(false);
                 setImportSkillOpen(true);
               }}
-              className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-start text-[13px] text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
+              className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-start text-md text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
             >
               <Box className="h-4 w-4 text-[var(--ink-secondary)]" strokeWidth={1.75} />
               <span>{t('marketModule.skills.importSkill')}</span>
@@ -327,7 +327,7 @@ export function MarketView() {
               type="button"
               onClick={() => setActiveView('home')}
               aria-label={t('marketModule.backHome')}
-              className="inline-flex min-w-0 items-center gap-1.5 rounded-lg px-1.5 py-1 text-[13px] font-medium text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+              className="inline-flex min-w-0 items-center gap-1.5 rounded-lg px-1.5 py-1 text-md font-medium text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
             >
               <Home className="h-4 w-4 shrink-0" strokeWidth={1.7} />
               <ChevronRight
@@ -352,7 +352,7 @@ export function MarketView() {
                   type="button"
                   onClick={() => handleSelectTab(item.id)}
                   className={cn(
-                    'flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-[13.5px] font-medium transition',
+                    'flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-md font-medium transition',
                     isActive
                       ? 'bg-[var(--surface-active)] text-[var(--ink-primary)]'
                       : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -363,7 +363,7 @@ export function MarketView() {
                     <span className="truncate">{item.label}</span>
                   </span>
                   {item.count !== undefined && (
-                    <span className="text-[11.5px] font-normal tabular-nums text-[var(--ink-muted)]">
+                    <span className="text-xs font-normal tabular-nums text-[var(--ink-muted)]">
                       {item.count}
                     </span>
                   )}
@@ -434,7 +434,7 @@ export function MarketView() {
             type="button"
             onClick={() => setMobileNavOpen(true)}
             aria-label={t('marketModule.breadcrumb')}
-            className="inline-flex items-center gap-2 text-[13.5px] font-medium text-[var(--ink-primary)]"
+            className="inline-flex items-center gap-2 text-md font-medium text-[var(--ink-primary)]"
           >
             <Menu className="h-4 w-4" />
             <span>{t('marketModule.breadcrumb')}</span>
@@ -464,10 +464,10 @@ export function MarketView() {
               {marketTab === 'apps' && (
                 <>
                   <header>
-                    <h1 className="font-display text-[22px] font-semibold tracking-tight text-[var(--ink-primary)]">
+                    <h1 className="font-display text-3xl font-semibold tracking-tight text-[var(--ink-primary)]">
                       {t('marketModule.apps.title')}
                     </h1>
-                    <p dir="auto" className="mt-1 text-[13.5px] text-[var(--ink-secondary)]">
+                    <p dir="auto" className="mt-1 text-md text-[var(--ink-secondary)]">
                       {t('marketModule.apps.subtitle')}
                     </p>
                   </header>
@@ -481,7 +481,7 @@ export function MarketView() {
                         onChange={(e) => setQuery(e.target.value)}
                         placeholder={t('marketModule.apps.searchPlaceholder')}
                         aria-label={t('marketModule.apps.searchPlaceholder')}
-                        className="h-9 w-full rounded-lg bg-[var(--surface-sidebar)] ps-9 pe-3 text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--border-strong)]"
+                        className="h-9 w-full rounded-lg bg-[var(--surface-sidebar)] ps-9 pe-3 text-md text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--border-strong)]"
                       />
                     </div>
                     {renderAddDropdown()}
@@ -490,10 +490,10 @@ export function MarketView() {
                   {appGroups.length === 0 ? (
                     <div className="flex min-h-[260px] flex-col items-center justify-center text-center">
                       <LayoutGrid className="h-8 w-8 text-[var(--ink-muted)]/60" strokeWidth={1.5} />
-                      <h2 className="mt-3 text-[14.5px] font-semibold text-[var(--ink-primary)]">
+                      <h2 className="mt-3 text-lg font-semibold text-[var(--ink-primary)]">
                         {t('marketModule.common.searchNoResults')}
                       </h2>
-                      <p className="mt-1 text-[13px] text-[var(--ink-muted)]">
+                      <p className="mt-1 text-md text-[var(--ink-muted)]">
                         {t('marketModule.common.searchNoResultsDesc')}
                       </p>
                     </div>
@@ -502,9 +502,9 @@ export function MarketView() {
                       {appGroups.map(({ category, items }) => (
                         <section key={category.id}>
                           <div className="mb-3 flex items-center justify-between border-b border-[var(--border-hairline)] pb-2">
-                            <h2 className="flex items-center gap-2 text-[15px] font-semibold text-[var(--ink-primary)]">
+                            <h2 className="flex items-center gap-2 text-lg font-semibold text-[var(--ink-primary)]">
                               <span>{isRtl ? category.labelAr : category.labelEn}</span>
-                              <span className="text-[14px] font-normal tabular-nums text-[var(--ink-muted)]">
+                              <span className="text-lg font-normal tabular-nums text-[var(--ink-muted)]">
                                 {category.totalCount}
                               </span>
                             </h2>
@@ -529,7 +529,7 @@ export function MarketView() {
                                     className="flex min-w-0 flex-1 items-center gap-3 text-start"
                                   >
                                     <span
-                                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[12px] font-bold shadow-xs"
+                                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-sm font-bold shadow-xs"
                                       style={{ backgroundColor: app.iconBg, color: app.iconFg }}
                                     >
                                       {app.iconGlyph}
@@ -537,13 +537,13 @@ export function MarketView() {
                                     <span className="min-w-0 flex-1">
                                       <span
                                         dir="auto"
-                                        className="block truncate text-[13.5px] font-semibold text-[var(--ink-primary)]"
+                                        className="block truncate text-md font-semibold text-[var(--ink-primary)]"
                                       >
                                         {app.name}
                                       </span>
                                       <span
                                         dir="auto"
-                                        className="block truncate text-[12.5px] text-[var(--ink-secondary)]"
+                                        className="block truncate text-sm text-[var(--ink-secondary)]"
                                       >
                                         {isRtl ? app.descriptionAr : app.descriptionEn}
                                       </span>
@@ -588,17 +588,17 @@ export function MarketView() {
                       <section className="pt-2">
                         <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-2">
                           <div>
-                            <h2 className="text-[15px] font-semibold text-[var(--ink-primary)]">
+                            <h2 className="text-lg font-semibold text-[var(--ink-primary)]">
                               {t('marketModule.apps.storageSectionTitle')}
                             </h2>
-                            <p className="mt-0.5 text-[12.5px] text-[var(--ink-secondary)]">
+                            <p className="mt-0.5 text-sm text-[var(--ink-secondary)]">
                               {t('marketModule.apps.storageSectionDesc')}
                             </p>
                           </div>
                           <button
                             type="button"
                             onClick={() => handleSelectTab('integrations')}
-                            className="text-[12.5px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                            className="text-sm font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
                           >
                             {t('marketModule.nav.storage')} →
                           </button>
@@ -620,10 +620,10 @@ export function MarketView() {
                                     <HardDrive className="h-4 w-4" strokeWidth={1.9} />
                                   </span>
                                   <div className="min-w-0">
-                                    <div className="truncate text-[13.5px] font-semibold text-[var(--ink-primary)]">
+                                    <div className="truncate text-md font-semibold text-[var(--ink-primary)]">
                                       {isRtl ? provider.nameAr : provider.name}
                                     </div>
-                                    <div className="truncate text-[12px] text-[var(--ink-muted)]">
+                                    <div className="truncate text-sm text-[var(--ink-muted)]">
                                       <span dir="ltr">{formatStorageSize(provider.quotaBytes)}</span>
                                     </div>
                                   </div>
@@ -660,17 +660,17 @@ export function MarketView() {
                 <>
                   <header className="flex flex-wrap items-end justify-between gap-4">
                     <div>
-                      <h1 className="font-display text-[22px] font-semibold tracking-tight text-[var(--ink-primary)]">
+                      <h1 className="font-display text-3xl font-semibold tracking-tight text-[var(--ink-primary)]">
                         {t('marketModule.apps.storageSectionTitle')}
                       </h1>
-                      <p className="mt-1 text-[13.5px] text-[var(--ink-secondary)]">
+                      <p className="mt-1 text-md text-[var(--ink-secondary)]">
                         {t('marketModule.apps.storageSectionDesc')}
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={() => openLibraryDrive('drive-channels')}
-                      className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 text-[12.5px] font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
+                      className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 text-sm font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
                     >
                       <ArrowRight className={cn('h-3.5 w-3.5', !isRtl && 'rotate-180')} />
                       <span>{t('marketModule.common.backToDrive')}</span>
@@ -704,10 +704,10 @@ export function MarketView() {
                                   <HardDrive className="h-5 w-5" strokeWidth={1.9} />
                                 </span>
                                 <div>
-                                  <h3 className="font-display text-[15px] font-semibold text-[var(--ink-primary)]">
+                                  <h3 className="font-display text-lg font-semibold text-[var(--ink-primary)]">
                                     {isRtl ? provider.nameAr : provider.name}
                                   </h3>
-                                  <div className="text-[12px] text-[var(--ink-muted)]">
+                                  <div className="text-sm text-[var(--ink-muted)]">
                                     <span dir="ltr">{provider.name}</span> ·{' '}
                                     <span dir="ltr" className="tabular-nums">
                                       {formatStorageSize(provider.quotaBytes)}
@@ -718,7 +718,7 @@ export function MarketView() {
                               {installed && (
                                 <span
                                   className={cn(
-                                    'rounded-md px-2 py-0.5 text-[11px] font-medium',
+                                    'rounded-md px-2 py-0.5 text-xs font-medium',
                                     approved
                                       ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
                                       : 'bg-amber-500/10 text-amber-700 dark:text-amber-400'
@@ -730,7 +730,7 @@ export function MarketView() {
                                 </span>
                               )}
                             </div>
-                            <p className="mt-3.5 text-[13px] leading-relaxed text-[var(--ink-secondary)]">
+                            <p className="mt-3.5 text-md leading-relaxed text-[var(--ink-secondary)]">
                               {provider.descriptionAr}
                             </p>
                           </div>
@@ -742,12 +742,12 @@ export function MarketView() {
                                 onClick={() =>
                                   openLibraryDrive(approved ? 'drive-all' : 'drive-channels')
                                 }
-                                className="text-[12px] font-medium text-[var(--theme-accent)] hover:underline"
+                                className="text-sm font-medium text-[var(--theme-accent)] hover:underline"
                               >
                                 {t('marketModule.connected.openInDrive')}
                               </button>
                             ) : (
-                              <span className="text-[12px] text-[var(--ink-muted)] tabular-nums" dir="ltr">
+                              <span className="text-sm text-[var(--ink-muted)] tabular-nums" dir="ltr">
                                 {formatStorageSize(provider.quotaBytes)}
                               </span>
                             )}
@@ -755,7 +755,7 @@ export function MarketView() {
                               type="button"
                               onClick={() => toggleInstallStorageIntegration(id)}
                               className={cn(
-                                'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-3.5 text-[12.5px] font-medium transition whitespace-nowrap',
+                                'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-3.5 text-sm font-medium transition whitespace-nowrap',
                                 installed
                                   ? 'bg-[var(--surface-active)] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]'
                                   : 'bg-[var(--ink-primary)] text-[var(--surface-card)] hover:opacity-90'
@@ -786,10 +786,10 @@ export function MarketView() {
                 <>
                   <header className="flex flex-wrap items-start justify-between gap-4">
                     <div>
-                      <h1 className="font-display text-[22px] font-semibold tracking-tight text-[var(--ink-primary)]">
+                      <h1 className="font-display text-3xl font-semibold tracking-tight text-[var(--ink-primary)]">
                         {t('marketModule.skills.title')}
                       </h1>
-                      <p dir="auto" className="mt-1 text-[13.5px] text-[var(--ink-secondary)]">
+                      <p dir="auto" className="mt-1 text-md text-[var(--ink-secondary)]">
                         {t('marketModule.skills.subtitle')}
                       </p>
                     </div>
@@ -798,7 +798,7 @@ export function MarketView() {
                         type="button"
                         onClick={() => setSkillsSubView('explore')}
                         className={cn(
-                          'rounded-md px-3 py-1.5 text-[12.5px] font-medium transition whitespace-nowrap',
+                          'rounded-md px-3 py-1.5 text-sm font-medium transition whitespace-nowrap',
                           skillsSubView === 'explore'
                             ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-xs'
                             : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -810,7 +810,7 @@ export function MarketView() {
                         type="button"
                         onClick={() => setSkillsSubView('installed')}
                         className={cn(
-                          'rounded-md px-3 py-1.5 text-[12.5px] font-medium transition whitespace-nowrap',
+                          'rounded-md px-3 py-1.5 text-sm font-medium transition whitespace-nowrap',
                           skillsSubView === 'installed'
                             ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-xs'
                             : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -830,7 +830,7 @@ export function MarketView() {
                         onChange={(e) => setQuery(e.target.value)}
                         placeholder={t('marketModule.skills.searchPlaceholder')}
                         aria-label={t('marketModule.skills.searchPlaceholder')}
-                        className="h-9 w-full rounded-lg bg-[var(--surface-sidebar)] ps-9 pe-3 text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--border-strong)]"
+                        className="h-9 w-full rounded-lg bg-[var(--surface-sidebar)] ps-9 pe-3 text-md text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--border-strong)]"
                       />
                     </div>
 
@@ -840,7 +840,7 @@ export function MarketView() {
                         onClick={() => setImportMenuOpen((v) => !v)}
                         aria-haspopup="menu"
                         aria-expanded={importMenuOpen}
-                        className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--ink-primary)] px-3.5 text-[13px] font-medium text-[var(--surface-card)] transition hover:opacity-90 whitespace-nowrap"
+                        className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--ink-primary)] px-3.5 text-md font-medium text-[var(--surface-card)] transition hover:opacity-90 whitespace-nowrap"
                       >
                         <Download className="h-3.5 w-3.5" strokeWidth={1.85} />
                         <span>{t('marketModule.skills.importSkill')}</span>
@@ -866,7 +866,7 @@ export function MarketView() {
                                   setImportMenuOpen(false);
                                   setImportSkillOpen(true);
                                 }}
-                                className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-start text-[13px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                                className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-start text-md text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                               >
                                 <OptIcon className="h-4 w-4 text-[var(--ink-secondary)]" />
                                 <span>{opt.label}</span>
@@ -882,7 +882,7 @@ export function MarketView() {
                     skillGroups.length === 0 ? (
                       <div className="flex min-h-[260px] flex-col items-center justify-center text-center">
                         <Box className="h-8 w-8 text-[var(--ink-muted)]/60" strokeWidth={1.5} />
-                        <h2 className="mt-3 text-[14.5px] font-semibold text-[var(--ink-primary)]">
+                        <h2 className="mt-3 text-lg font-semibold text-[var(--ink-primary)]">
                           {t('marketModule.common.searchNoResults')}
                         </h2>
                       </div>
@@ -891,9 +891,9 @@ export function MarketView() {
                         {skillGroups.map(({ category, items }) => (
                           <section key={category.id}>
                             <div className="mb-3 flex items-center justify-between border-b border-[var(--border-hairline)] pb-2">
-                              <h2 className="flex items-center gap-2 text-[15px] font-semibold text-[var(--ink-primary)]">
+                              <h2 className="flex items-center gap-2 text-lg font-semibold text-[var(--ink-primary)]">
                                 <span>{isRtl ? category.labelAr : category.labelEn}</span>
-                                <span className="text-[14px] font-normal tabular-nums text-[var(--ink-muted)]">
+                                <span className="text-lg font-normal tabular-nums text-[var(--ink-muted)]">
                                   {category.totalCount}
                                 </span>
                               </h2>
@@ -910,7 +910,7 @@ export function MarketView() {
                                   >
                                     <div className="flex min-w-0 items-center gap-3">
                                       <span
-                                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[11px] font-bold"
+                                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-xs font-bold"
                                         style={{
                                           backgroundColor: item.iconBg,
                                           color: item.iconFg,
@@ -922,7 +922,7 @@ export function MarketView() {
                                         <div
                                           dir="ltr"
                                           className={cn(
-                                            'truncate font-mono text-[13px] font-semibold text-[var(--ink-primary)]',
+                                            'truncate font-mono text-md font-semibold text-[var(--ink-primary)]',
                                             isRtl ? 'text-right' : 'text-left'
                                           )}
                                         >
@@ -930,7 +930,7 @@ export function MarketView() {
                                         </div>
                                         <div
                                           dir="auto"
-                                          className="truncate text-[12.5px] text-[var(--ink-secondary)]"
+                                          className="truncate text-sm text-[var(--ink-secondary)]"
                                         >
                                           {isRtl ? item.descriptionAr : item.descriptionEn}
                                         </div>
@@ -964,10 +964,10 @@ export function MarketView() {
                   ) : filteredInstalledSkills.length === 0 ? (
                     <div className="flex min-h-[300px] flex-col items-center justify-center text-center">
                       <Package className="h-9 w-9 text-[var(--ink-muted)]/60" strokeWidth={1.4} />
-                      <h2 className="mt-3 text-[15px] font-semibold text-[var(--ink-primary)]">
+                      <h2 className="mt-3 text-lg font-semibold text-[var(--ink-primary)]">
                         {t('marketModule.skills.emptyInstalledTitle')}
                       </h2>
-                      <p className="mt-1.5 max-w-sm text-[13px] text-[var(--ink-muted)]">
+                      <p className="mt-1.5 max-w-sm text-md text-[var(--ink-muted)]">
                         {t('marketModule.skills.emptyInstalledDesc')}
                       </p>
                     </div>
@@ -982,16 +982,16 @@ export function MarketView() {
                             <div className="flex flex-wrap items-center gap-2">
                               <h3
                                 dir="auto"
-                                className="text-[14px] font-semibold text-[var(--ink-primary)]"
+                                className="text-lg font-semibold text-[var(--ink-primary)]"
                               >
                                 {skill.name}
                               </h3>
-                              <span className="text-[12px] text-[var(--ink-muted)]">
+                              <span className="text-sm text-[var(--ink-muted)]">
                                 {skill.category}
                                 {skill.source && skill.source !== 'builtin' && ` · ${skill.source}`}
                               </span>
                             </div>
-                            <p dir="auto" className="mt-1 text-[13px] text-[var(--ink-secondary)]">
+                            <p dir="auto" className="mt-1 text-md text-[var(--ink-secondary)]">
                               {skill.description}
                             </p>
                           </div>
@@ -999,7 +999,7 @@ export function MarketView() {
                             <button
                               type="button"
                               onClick={() => useSkillInComposer(skill)}
-                              className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[12.5px] font-medium text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--theme-accent)]"
+                              className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-sm font-medium text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--theme-accent)]"
                             >
                               <span>{t('skillsModule.trySkill')}</span>
                               <ArrowUpLeft className="h-3.5 w-3.5 rtl:rotate-0 ltr:rotate-90" />
@@ -1039,10 +1039,10 @@ export function MarketView() {
               {marketTab === 'agents' && (
                 <>
                   <header>
-                    <h1 className="font-display text-[22px] font-semibold tracking-tight text-[var(--ink-primary)]">
+                    <h1 className="font-display text-3xl font-semibold tracking-tight text-[var(--ink-primary)]">
                       {t('marketModule.agents.title')}
                     </h1>
-                    <p dir="auto" className="mt-1 text-[13.5px] text-[var(--ink-secondary)]">
+                    <p dir="auto" className="mt-1 text-md text-[var(--ink-secondary)]">
                       {t('marketModule.agents.subtitle')}
                     </p>
                   </header>
@@ -1061,7 +1061,7 @@ export function MarketView() {
                           type="button"
                           onClick={() => setAgentFilter(tab.id)}
                           className={cn(
-                            'rounded-md px-3.5 py-1.5 text-[12.5px] font-medium transition whitespace-nowrap',
+                            'rounded-md px-3.5 py-1.5 text-sm font-medium transition whitespace-nowrap',
                             agentFilter === tab.id
                               ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-xs'
                               : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -1080,7 +1080,7 @@ export function MarketView() {
                         onChange={(e) => setQuery(e.target.value)}
                         placeholder={t('marketModule.agents.searchPlaceholder')}
                         aria-label={t('marketModule.agents.searchPlaceholder')}
-                        className="h-9 w-full rounded-lg bg-[var(--surface-sidebar)] ps-9 pe-3 text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--border-strong)]"
+                        className="h-9 w-full rounded-lg bg-[var(--surface-sidebar)] ps-9 pe-3 text-md text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--border-strong)]"
                       />
                     </div>
                   </div>
@@ -1090,14 +1090,14 @@ export function MarketView() {
                       <div className="flex items-start gap-4">
                         <ZinokLogo color={featuredAgent.color} size="md" animated className="h-14 w-14" />
                         <div>
-                          <div className="text-[12px] text-[var(--ink-muted)]">
+                          <div className="text-sm text-[var(--ink-muted)]">
                             {t('marketModule.agents.featured')} · {featuredAgent.category} ·{' '}
                             {t('marketModule.agents.installs', { count: featuredAgent.installs })}
                           </div>
-                          <h2 className="mt-1 font-display text-[17px] font-semibold text-[var(--ink-primary)]">
+                          <h2 className="mt-1 font-display text-xl font-semibold text-[var(--ink-primary)]">
                             {featuredAgent.name}
                           </h2>
-                          <p className="mt-1 max-w-xl text-[13px] leading-relaxed text-[var(--ink-secondary)]">
+                          <p className="mt-1 max-w-xl text-md leading-relaxed text-[var(--ink-secondary)]">
                             {featuredAgent.description}
                           </p>
                         </div>
@@ -1106,7 +1106,7 @@ export function MarketView() {
                         type="button"
                         onClick={() => toggleInstallMarketAgent(featuredAgent.id)}
                         className={cn(
-                          'inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg px-4 text-[13px] font-medium transition whitespace-nowrap',
+                          'inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg px-4 text-md font-medium transition whitespace-nowrap',
                           installedMarketIds.includes(featuredAgent.id)
                             ? 'border border-[var(--border-strong)] bg-[var(--surface-card)] text-[var(--ink-primary)]'
                             : 'bg-[var(--ink-primary)] text-[var(--surface-card)] hover:opacity-90'
@@ -1130,10 +1130,10 @@ export function MarketView() {
                   {filteredAgents.length === 0 ? (
                     <div className="flex min-h-[240px] flex-col items-center justify-center text-center">
                       <Bot className="h-8 w-8 text-[var(--ink-muted)]/60" strokeWidth={1.5} />
-                      <h2 className="mt-3 text-[15px] font-semibold text-[var(--ink-primary)]">
+                      <h2 className="mt-3 text-lg font-semibold text-[var(--ink-primary)]">
                         {t('marketModule.agents.emptyTitle')}
                       </h2>
-                      <p className="mt-1 text-[13px] text-[var(--ink-muted)]">
+                      <p className="mt-1 text-md text-[var(--ink-muted)]">
                         {t('marketModule.agents.emptyDesc')}
                       </p>
                     </div>
@@ -1150,20 +1150,20 @@ export function MarketView() {
                               <div className="flex items-center gap-3">
                                 <ZinokLogo color={agent.color} size="md" animated />
                                 <div>
-                                  <h3 className="font-display text-[15px] font-semibold text-[var(--ink-primary)]">
+                                  <h3 className="font-display text-lg font-semibold text-[var(--ink-primary)]">
                                     {agent.name}
                                   </h3>
-                                  <div className="text-[12px] text-[var(--ink-muted)]">
+                                  <div className="text-sm text-[var(--ink-muted)]">
                                     {agent.author} · {agent.category}
                                   </div>
                                 </div>
                               </div>
-                              <p className="mt-3 text-[13px] leading-relaxed text-[var(--ink-secondary)]">
+                              <p className="mt-3 text-md leading-relaxed text-[var(--ink-secondary)]">
                                 {agent.description}
                               </p>
                             </div>
                             <div className="mt-5 flex items-center justify-between border-t border-[var(--border-hairline)] pt-3.5">
-                              <span className="text-[12px] text-[var(--ink-muted)] tabular-nums">
+                              <span className="text-sm text-[var(--ink-muted)] tabular-nums">
                                 {t('marketModule.agents.installs', { count: agent.installs })} ·{' '}
                                 <span dir="ltr" className="font-mono">
                                   {agent.defaultModelId}
@@ -1173,7 +1173,7 @@ export function MarketView() {
                                 type="button"
                                 onClick={() => toggleInstallMarketAgent(agent.id)}
                                 className={cn(
-                                  'inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-[12.5px] font-medium transition whitespace-nowrap',
+                                  'inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-sm font-medium transition whitespace-nowrap',
                                   installed
                                     ? 'bg-[var(--surface-active)] text-[var(--ink-primary)]'
                                     : 'bg-[var(--ink-primary)] text-[var(--surface-card)] hover:opacity-90'
@@ -1207,10 +1207,10 @@ export function MarketView() {
                 <>
                   <header className="flex flex-wrap items-start justify-between gap-4">
                     <div>
-                      <h1 className="font-display text-[22px] font-semibold tracking-tight text-[var(--ink-primary)]">
+                      <h1 className="font-display text-3xl font-semibold tracking-tight text-[var(--ink-primary)]">
                         {t('marketModule.mcp.title')}
                       </h1>
-                      <p dir="auto" className="mt-1 text-[13.5px] text-[var(--ink-secondary)]">
+                      <p dir="auto" className="mt-1 text-md text-[var(--ink-secondary)]">
                         {t('marketModule.mcp.subtitle')}
                       </p>
                     </div>
@@ -1226,7 +1226,7 @@ export function MarketView() {
                               onChange={(e) => setQuery(e.target.value)}
                               placeholder={t('marketModule.mcp.searchInstalledPlaceholder')}
                               aria-label={t('marketModule.mcp.searchInstalledPlaceholder')}
-                              className="h-9 w-full rounded-full border border-[var(--border-hairline)] bg-[var(--surface-card)] ps-8 pe-3 text-[12.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--border-strong)] focus:outline-none"
+                              className="h-9 w-full rounded-full border border-[var(--border-hairline)] bg-[var(--surface-card)] ps-8 pe-3 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--border-strong)] focus:outline-none"
                             />
                           </div>
                           <button
@@ -1240,7 +1240,7 @@ export function MarketView() {
                           <button
                             type="button"
                             onClick={() => setAddMcpOpen(true)}
-                            className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-[var(--ink-primary)] px-4 text-[12.5px] font-medium text-[var(--surface-card)] transition hover:opacity-90 whitespace-nowrap"
+                            className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-[var(--ink-primary)] px-4 text-sm font-medium text-[var(--surface-card)] transition hover:opacity-90 whitespace-nowrap"
                           >
                             <Plus className="h-3.5 w-3.5" strokeWidth={2} />
                             <span>{t('marketModule.mcp.customButton')}</span>
@@ -1248,7 +1248,7 @@ export function MarketView() {
                           <button
                             type="button"
                             onClick={() => setMcpSubView('catalog')}
-                            className="inline-flex h-9 shrink-0 items-center rounded-lg border border-[var(--border-hairline)] px-3 text-[12.5px] font-medium text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                            className="inline-flex h-9 shrink-0 items-center rounded-lg border border-[var(--border-hairline)] px-3 text-sm font-medium text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                           >
                             {t('marketModule.common.catalog')}
                           </button>
@@ -1260,7 +1260,7 @@ export function MarketView() {
                             setQuery('');
                             setMcpSubView('installed');
                           }}
-                          className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 text-[12.5px] font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)] whitespace-nowrap"
+                          className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 text-sm font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)] whitespace-nowrap"
                         >
                           <Package className="h-3.5 w-3.5 text-[var(--ink-secondary)]" />
                           <span>
@@ -1282,7 +1282,7 @@ export function MarketView() {
                             onChange={(e) => setQuery(e.target.value)}
                             placeholder={t('marketModule.mcp.searchPlaceholder')}
                             aria-label={t('marketModule.mcp.searchPlaceholder')}
-                            className="h-9 w-full rounded-lg bg-[var(--surface-sidebar)] ps-9 pe-3 text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--border-strong)]"
+                            className="h-9 w-full rounded-lg bg-[var(--surface-sidebar)] ps-9 pe-3 text-md text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--border-strong)]"
                           />
                         </div>
                         {renderAddDropdown()}
@@ -1291,7 +1291,7 @@ export function MarketView() {
                       {mcpGroups.length === 0 ? (
                         <div className="flex min-h-[260px] flex-col items-center justify-center text-center">
                           <Plug className="h-8 w-8 text-[var(--ink-muted)]/60" strokeWidth={1.5} />
-                          <h2 className="mt-3 text-[14.5px] font-semibold text-[var(--ink-primary)]">
+                          <h2 className="mt-3 text-lg font-semibold text-[var(--ink-primary)]">
                             {t('marketModule.common.searchNoResults')}
                           </h2>
                         </div>
@@ -1300,9 +1300,9 @@ export function MarketView() {
                           {mcpGroups.map(({ category, items }) => (
                             <section key={category.id}>
                               <div className="mb-3 flex items-center justify-between border-b border-[var(--border-hairline)] pb-2">
-                                <h2 className="flex items-center gap-2 text-[15px] font-semibold text-[var(--ink-primary)]">
+                                <h2 className="flex items-center gap-2 text-lg font-semibold text-[var(--ink-primary)]">
                                   <span>{isRtl ? category.labelAr : category.labelEn}</span>
-                                  <span className="text-[14px] font-normal tabular-nums text-[var(--ink-muted)]">
+                                  <span className="text-lg font-normal tabular-nums text-[var(--ink-muted)]">
                                     {category.totalCountLabel}
                                   </span>
                                 </h2>
@@ -1326,7 +1326,7 @@ export function MarketView() {
                                     >
                                       <div className="flex min-w-0 items-center gap-3">
                                         <span
-                                          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[11px] font-bold"
+                                          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-xs font-bold"
                                           style={{
                                             backgroundColor: srv.iconBg,
                                             color: srv.iconFg,
@@ -1337,13 +1337,13 @@ export function MarketView() {
                                         <div className="min-w-0">
                                           <div
                                             dir="auto"
-                                            className="truncate text-[13.5px] font-semibold text-[var(--ink-primary)]"
+                                            className="truncate text-md font-semibold text-[var(--ink-primary)]"
                                           >
                                             {srv.name}
                                           </div>
                                           <div
                                             dir="auto"
-                                            className="truncate text-[12.5px] text-[var(--ink-secondary)]"
+                                            className="truncate text-sm text-[var(--ink-secondary)]"
                                           >
                                             {isRtl ? srv.descriptionAr : srv.descriptionEn}
                                           </div>
@@ -1398,10 +1398,10 @@ export function MarketView() {
                   ) : filteredInstalledMcp.length === 0 ? (
                     <div className="flex min-h-[420px] flex-col items-center justify-center text-center">
                       <Package className="h-10 w-10 text-[var(--ink-muted)]/60" strokeWidth={1.4} />
-                      <h2 className="mt-4 text-[15px] font-semibold text-[var(--ink-primary)]">
+                      <h2 className="mt-4 text-lg font-semibold text-[var(--ink-primary)]">
                         {t('marketModule.mcp.emptyInstalledTitle')}
                       </h2>
-                      <p className="mt-1.5 max-w-xs text-[13px] leading-relaxed text-[var(--ink-muted)]">
+                      <p className="mt-1.5 max-w-xs text-md leading-relaxed text-[var(--ink-muted)]">
                         {t('marketModule.mcp.emptyInstalledDesc')}
                       </p>
                     </div>
@@ -1414,7 +1414,7 @@ export function MarketView() {
                         >
                           <div className="flex min-w-0 flex-1 items-start gap-3">
                             <span
-                              className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[11px] font-bold text-white"
+                              className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-xs font-bold text-white"
                               style={{ backgroundColor: srv.iconBg || '#18181B' }}
                             >
                               {srv.iconGlyph || 'MC'}
@@ -1423,17 +1423,17 @@ export function MarketView() {
                               <div className="flex flex-wrap items-center gap-2">
                                 <h3
                                   dir="auto"
-                                  className="text-[14px] font-semibold text-[var(--ink-primary)]"
+                                  className="text-lg font-semibold text-[var(--ink-primary)]"
                                 >
                                   {srv.name}
                                 </h3>
                                 <code
                                   dir="ltr"
-                                  className="rounded bg-[var(--surface-sidebar)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--ink-secondary)]"
+                                  className="rounded bg-[var(--surface-sidebar)] px-1.5 py-0.5 font-mono text-xs text-[var(--ink-secondary)]"
                                 >
                                   {srv.identifier}
                                 </code>
-                                <span className="text-[11.5px] text-[var(--ink-muted)]">
+                                <span className="text-xs text-[var(--ink-muted)]">
                                   {srv.source === 'custom'
                                     ? t('marketModule.mcp.sourceCustom')
                                     : t('marketModule.mcp.sourceCatalog')}
@@ -1441,12 +1441,12 @@ export function MarketView() {
                               </div>
                               <p
                                 dir="ltr"
-                                className="mt-0.5 truncate font-mono text-[12px] text-[var(--ink-muted)]"
+                                className="mt-0.5 truncate font-mono text-sm text-[var(--ink-muted)]"
                               >
                                 {srv.url}
                               </p>
                               {srv.description && (
-                                <p dir="auto" className="mt-1 text-[12.5px] text-[var(--ink-secondary)]">
+                                <p dir="auto" className="mt-1 text-sm text-[var(--ink-secondary)]">
                                   {srv.description}
                                 </p>
                               )}
@@ -1492,10 +1492,10 @@ export function MarketView() {
               {marketTab === 'connected' && (
                 <>
                   <header>
-                    <h1 className="font-display text-[22px] font-semibold tracking-tight text-[var(--ink-primary)]">
+                    <h1 className="font-display text-3xl font-semibold tracking-tight text-[var(--ink-primary)]">
                       {t('marketModule.connected.title')}
                     </h1>
-                    <p dir="auto" className="mt-1 text-[13.5px] text-[var(--ink-secondary)]">
+                    <p dir="auto" className="mt-1 text-md text-[var(--ink-secondary)]">
                       {t('marketModule.connected.subtitle')}
                     </p>
                   </header>
@@ -1509,7 +1509,7 @@ export function MarketView() {
                         onChange={(e) => setQuery(e.target.value)}
                         placeholder={t('marketModule.apps.searchPlaceholder')}
                         aria-label={t('marketModule.apps.searchPlaceholder')}
-                        className="h-9 w-full rounded-lg bg-[var(--surface-sidebar)] ps-9 pe-3 text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--border-strong)]"
+                        className="h-9 w-full rounded-lg bg-[var(--surface-sidebar)] ps-9 pe-3 text-md text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--border-strong)]"
                       />
                     </div>
                     {renderAddDropdown()}
@@ -1518,16 +1518,16 @@ export function MarketView() {
                   {connectedAppsList.length === 0 && connectedStorageList.length === 0 ? (
                     <div className="flex min-h-[260px] flex-col items-center justify-center text-center">
                       <Cloud className="h-9 w-9 text-[var(--ink-muted)]/60" strokeWidth={1.4} />
-                      <h2 className="mt-3 text-[15px] font-semibold text-[var(--ink-primary)]">
+                      <h2 className="mt-3 text-lg font-semibold text-[var(--ink-primary)]">
                         {t('marketModule.connected.emptyTitle')}
                       </h2>
-                      <p className="mt-1.5 max-w-sm text-[13px] text-[var(--ink-muted)]">
+                      <p className="mt-1.5 max-w-sm text-md text-[var(--ink-muted)]">
                         {t('marketModule.connected.emptyDesc')}
                       </p>
                       <button
                         type="button"
                         onClick={() => handleSelectTab('apps')}
-                        className="mt-4 inline-flex h-9 items-center rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-4 text-[13px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                        className="mt-4 inline-flex h-9 items-center rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-4 text-md font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                       >
                         {t('marketModule.connected.browseApps')}
                       </button>
@@ -1541,16 +1541,16 @@ export function MarketView() {
                         >
                           <div className="flex items-center gap-3">
                             <span
-                              className="flex h-10 w-10 items-center justify-center rounded-lg text-[13px] font-bold"
+                              className="flex h-10 w-10 items-center justify-center rounded-lg text-md font-bold"
                               style={{ backgroundColor: app.iconBg, color: app.iconFg }}
                             >
                               {app.iconGlyph}
                             </span>
                             <div>
-                              <div className="text-[14px] font-semibold text-[var(--ink-primary)]">
+                              <div className="text-lg font-semibold text-[var(--ink-primary)]">
                                 {app.name}
                               </div>
-                              <div className="text-[12px] text-[var(--ink-muted)]">
+                              <div className="text-sm text-[var(--ink-muted)]">
                                 {t('marketModule.connected.statusSaved')}
                               </div>
                             </div>
@@ -1559,14 +1559,14 @@ export function MarketView() {
                             <button
                               type="button"
                               onClick={() => setSelectedAppId(app.id)}
-                              className="inline-flex h-8 items-center rounded-lg border border-[var(--border-hairline)] px-3 text-[12.5px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                              className="inline-flex h-8 items-center rounded-lg border border-[var(--border-hairline)] px-3 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                             >
                               {t('marketModule.connected.viewDetails')}
                             </button>
                             <button
                               type="button"
                               onClick={() => toggleInstallMarketApp(app.id)}
-                              className="inline-flex h-8 items-center rounded-lg px-3 text-[12.5px] font-medium text-rose-600 hover:bg-rose-500/10"
+                              className="inline-flex h-8 items-center rounded-lg px-3 text-sm font-medium text-rose-600 hover:bg-rose-500/10"
                             >
                               {t('marketModule.common.remove')}
                             </button>
@@ -1590,10 +1590,10 @@ export function MarketView() {
                                 <HardDrive className="h-5 w-5" />
                               </span>
                               <div>
-                                <div className="text-[14px] font-semibold text-[var(--ink-primary)]">
+                                <div className="text-lg font-semibold text-[var(--ink-primary)]">
                                   {isRtl ? provider.nameAr : provider.name}
                                 </div>
-                                <div className="text-[12px] text-[var(--ink-muted)]">
+                                <div className="text-sm text-[var(--ink-muted)]">
                                   {approved
                                     ? t('marketModule.connected.statusApproved')
                                     : t('marketModule.connected.statusPending')}
@@ -1606,14 +1606,14 @@ export function MarketView() {
                                 onClick={() =>
                                   openLibraryDrive(approved ? 'drive-all' : 'drive-channels')
                                 }
-                                className="inline-flex h-8 items-center rounded-lg border border-[var(--border-hairline)] px-3 text-[12.5px] font-medium text-[var(--theme-accent)] hover:bg-[var(--surface-hover)]"
+                                className="inline-flex h-8 items-center rounded-lg border border-[var(--border-hairline)] px-3 text-sm font-medium text-[var(--theme-accent)] hover:bg-[var(--surface-hover)]"
                               >
                                 {t('marketModule.connected.openInDrive')}
                               </button>
                               <button
                                 type="button"
                                 onClick={() => toggleInstallStorageIntegration(id)}
-                                className="inline-flex h-8 items-center rounded-lg px-3 text-[12.5px] font-medium text-rose-600 hover:bg-rose-500/10"
+                                className="inline-flex h-8 items-center rounded-lg px-3 text-sm font-medium text-rose-600 hover:bg-rose-500/10"
                               >
                                 {t('marketModule.common.remove')}
                               </button>

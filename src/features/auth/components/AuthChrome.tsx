@@ -83,7 +83,7 @@ export function AuthChrome({
             onClose && 'hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40'
           )}
         >
-          <ZinokWordmark className="text-[22px]" />
+          <ZinokWordmark className="text-3xl" />
         </button>
 
         {onClose && (
@@ -104,7 +104,7 @@ export function AuthChrome({
       </main>
 
       {/* Minimalist bottom utility bar matching reference screens */}
-      <footer className="flex h-14 shrink-0 flex-wrap items-center justify-between gap-3 px-5 text-[12px] sm:px-7">
+      <footer className="flex h-14 shrink-0 flex-wrap items-center justify-between gap-3 px-5 text-sm sm:px-7">
         <div className="flex items-center gap-2">
           <div className="relative" ref={menuRef}>
             <button
@@ -113,7 +113,7 @@ export function AuthChrome({
               aria-label={headerCopy.header.languageAria}
               aria-haspopup="menu"
               aria-expanded={langMenuOpen}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-[12.5px] font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
             >
               <span>{currentLangLabel}</span>
               <Globe className="h-3.5 w-3.5 shrink-0 text-[var(--ink-secondary)]" strokeWidth={1.8} />
@@ -143,7 +143,7 @@ export function AuthChrome({
                           setLangMenuOpen(false);
                         }}
                         className={cn(
-                          'flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-start text-[12.5px] transition-colors',
+                          'flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-start text-sm transition-colors',
                           selected
                             ? 'bg-[var(--surface-active)] font-medium text-[var(--ink-primary)]'
                             : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -233,7 +233,7 @@ export function TermsCheckbox({
         <span
           aria-hidden="true"
           className={cn(
-            'pointer-events-none flex h-[18px] w-[18px] items-center justify-center rounded-[5px] border transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-[var(--theme-accent)]/40 peer-hover:border-[var(--ink-secondary)]',
+            'pointer-events-none flex h-[18px] w-[18px] items-center justify-center rounded-sm border transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-[var(--theme-accent)]/40 peer-hover:border-[var(--ink-secondary)]',
             checked
               ? 'border-[var(--ink-primary)] bg-[var(--ink-primary)] text-[var(--surface-canvas)]'
               : 'border-[var(--border-strong)] bg-[var(--surface-card)]'
@@ -243,7 +243,7 @@ export function TermsCheckbox({
         </span>
       </div>
 
-      <span className="text-[12px] leading-snug text-[var(--ink-muted)]">
+      <span className="text-sm leading-snug text-[var(--ink-muted)]">
         <label htmlFor={id} className="cursor-pointer">
           {prefix}
         </label>

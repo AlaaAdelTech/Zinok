@@ -94,7 +94,7 @@ export function CreateKnowledgeBaseModal({
             <div className="flex items-center justify-between gap-2">
               <h2
                 id="create-kb-dialog-title"
-                className="font-display text-[15.5px] font-semibold text-[var(--ink-primary)]"
+                className="font-display text-xl font-semibold text-[var(--ink-primary)]"
               >
                 {t('libraryModule.kbModal.title')}
               </h2>
@@ -122,10 +122,10 @@ export function CreateKnowledgeBaseModal({
                   if (error) setError('');
                 }}
                 placeholder={t('libraryModule.kbModal.namePlaceholder')}
-                className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--theme-accent)] focus:outline-none"
+                className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-md text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--theme-accent)] focus:outline-none"
               />
               {error && (
-                <p role="alert" className="text-[12px] text-rose-600">
+                <p role="alert" className="text-sm text-rose-600">
                   {error}
                 </p>
               )}
@@ -134,7 +134,7 @@ export function CreateKnowledgeBaseModal({
             <div className="space-y-1.5">
               <label
                 htmlFor="create-kb-desc"
-                className="block text-[12.5px] font-medium text-[var(--ink-primary)]"
+                className="block text-sm font-medium text-[var(--ink-primary)]"
               >
                 {t('libraryModule.kbModal.descriptionLabel')}
               </label>
@@ -145,12 +145,12 @@ export function CreateKnowledgeBaseModal({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder={t('libraryModule.kbModal.descriptionPlaceholder')}
-                className="w-full resize-none rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 py-2 text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--theme-accent)] focus:outline-none"
+                className="w-full resize-none rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 py-2 text-md text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--theme-accent)] focus:outline-none"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-[12.5px] font-medium text-[var(--ink-primary)]">
+              <label className="block text-sm font-medium text-[var(--ink-primary)]">
                 {t('libraryModule.kbModal.coverLabel')}
               </label>
               <CoverPicker
@@ -168,7 +168,7 @@ export function CreateKnowledgeBaseModal({
 
             <button
               type="submit"
-              className="h-9 w-full rounded-lg bg-[var(--theme-accent)] text-[13px] font-medium text-white transition hover:bg-[var(--theme-accent-hover)]"
+              className="h-9 w-full rounded-lg bg-[var(--theme-accent)] text-md font-medium text-white transition hover:bg-[var(--theme-accent-hover)]"
             >
               {t('libraryModule.kbModal.submit')}
             </button>

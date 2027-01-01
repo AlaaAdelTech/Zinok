@@ -350,7 +350,7 @@ export function AgentSearchModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: -6 }}
             transition={{ duration: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="popover-surface relative z-10 flex w-full max-w-[660px] flex-col rounded-[16px]"
+            className="popover-surface relative z-10 flex w-full max-w-[660px] flex-col rounded-2xl"
           >
             {/* 1. Input Header with Removable Agent Scope Chip + ESC */}
             <div className="flex items-center gap-2 border-b border-[var(--border-hairline)] px-4 py-2.5">
@@ -360,7 +360,7 @@ export function AgentSearchModal({
               />
 
               {scopedToAgent && (
-                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-[7px] border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2 py-[3px] text-[12.5px] font-medium text-[var(--ink-primary)]">
+                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2 py-[3px] text-sm font-medium text-[var(--ink-primary)]">
                   <ZinokLogo color={agent.color} size="xs" className="h-[15px] w-[15px]" />
                   <span className="max-w-[160px] truncate">{agent.name}</span>
                   <button
@@ -400,14 +400,14 @@ export function AgentSearchModal({
                       ? 'ابحث في مساحة العمل'
                       : 'Search workspace'
                 }
-                className="min-w-0 flex-1 bg-transparent text-[14px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+                className="min-w-0 flex-1 bg-transparent text-lg text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
               />
 
               <button
                 type="button"
                 onClick={onClose}
                 aria-label={isAr ? 'إغلاق البحث' : 'Close search'}
-                className="shrink-0 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2 py-0.5 font-mono text-[10.5px] font-medium text-[var(--ink-muted)] transition-colors hover:text-[var(--ink-primary)]"
+                className="shrink-0 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2 py-0.5 font-mono text-2xs font-medium text-[var(--ink-muted)] transition-colors hover:text-[var(--ink-primary)]"
               >
                 ESC
               </button>
@@ -436,9 +436,9 @@ export function AgentSearchModal({
                         setOpenDropdown(null);
                       }}
                       className={cn(
-                        'rounded-[7px] px-2.5 py-[3px] text-[12.5px] transition-colors',
+                        'rounded-md px-2.5 py-[3px] text-sm transition-colors',
                         selected
-                          ? 'border border-[var(--border-hairline)] bg-[var(--surface-card)] font-medium text-[var(--ink-primary)] shadow-[0_1px_2px_rgba(0,0,0,0.04)]'
+                          ? 'border border-[var(--border-hairline)] bg-[var(--surface-card)] font-medium text-[var(--ink-primary)] shadow-elevation-1'
                           : 'border border-transparent text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
                       )}
                     >
@@ -448,21 +448,21 @@ export function AgentSearchModal({
                 })}
               </div>
 
-              <div className="flex items-center gap-1 text-[12px]">
+              <div className="flex items-center gap-1 text-sm">
                 {/* Time range selector */}
                 <div className="relative">
                   <button
                     type="button"
                     onClick={() => setOpenDropdown((d) => (d === 'time' ? null : 'time'))}
                     aria-expanded={openDropdown === 'time'}
-                    className="inline-flex items-center gap-1 rounded-[7px] px-2 py-[3px] text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                    className="inline-flex items-center gap-1 rounded-md px-2 py-[3px] text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                   >
                     <Clock className="h-3.5 w-3.5 opacity-75" strokeWidth={1.8} />
                     <span>{isAr ? TIME_LABELS[timeRange].ar : TIME_LABELS[timeRange].en}</span>
                   </button>
 
                   {openDropdown === 'time' && (
-                    <div className="popover-surface absolute top-8 end-0 z-30 w-[138px] rounded-[12px] p-1">
+                    <div className="popover-surface absolute top-8 end-0 z-30 w-[138px] rounded-xl p-1">
                       {(Object.keys(TIME_LABELS) as AgentSearchTimeRange[]).map((range) => (
                         <button
                           key={range}
@@ -471,7 +471,7 @@ export function AgentSearchModal({
                             setTimeRange(range);
                             setOpenDropdown(null);
                           }}
-                          className="flex w-full items-center justify-between rounded-[8px] px-2.5 py-1.5 text-[12px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                          className="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                         >
                           <span>{isAr ? TIME_LABELS[range].ar : TIME_LABELS[range].en}</span>
                           {timeRange === range && <Check className="h-3 w-3 text-[var(--theme-accent)]" />}
@@ -491,9 +491,9 @@ export function AgentSearchModal({
                   }}
                   aria-pressed={scopedToAgent}
                   className={cn(
-                    'inline-flex items-center gap-1 rounded-[7px] px-2 py-[3px] transition-colors',
+                    'inline-flex items-center gap-1 rounded-md px-2 py-[3px] transition-colors',
                     scopedToAgent
-                      ? 'border border-[var(--border-hairline)] bg-[var(--surface-card)] font-semibold text-[var(--ink-primary)] shadow-[0_1px_2px_rgba(0,0,0,0.04)]'
+                      ? 'border border-[var(--border-hairline)] bg-[var(--surface-card)] font-semibold text-[var(--ink-primary)] shadow-elevation-1'
                       : 'border border-transparent text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
                   )}
                 >
@@ -507,14 +507,14 @@ export function AgentSearchModal({
                     type="button"
                     onClick={() => setOpenDropdown((d) => (d === 'sort' ? null : 'sort'))}
                     aria-expanded={openDropdown === 'sort'}
-                    className="inline-flex items-center gap-1 rounded-[7px] px-2 py-[3px] text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                    className="inline-flex items-center gap-1 rounded-md px-2 py-[3px] text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                   >
                     <ArrowUpDown className="h-3.5 w-3.5 opacity-75" strokeWidth={1.8} />
                     <span>{isAr ? SORT_LABELS[sortOrder].ar : SORT_LABELS[sortOrder].en}</span>
                   </button>
 
                   {openDropdown === 'sort' && (
-                    <div className="popover-surface absolute top-8 end-0 z-30 w-[124px] rounded-[12px] p-1">
+                    <div className="popover-surface absolute top-8 end-0 z-30 w-[124px] rounded-xl p-1">
                       {(Object.keys(SORT_LABELS) as AgentSearchSortOrder[]).map((order) => (
                         <button
                           key={order}
@@ -523,7 +523,7 @@ export function AgentSearchModal({
                             setSortOrder(order);
                             setOpenDropdown(null);
                           }}
-                          className="flex w-full items-center justify-between rounded-[8px] px-2.5 py-1.5 text-[12px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                          className="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                         >
                           <span>{isAr ? SORT_LABELS[order].ar : SORT_LABELS[order].en}</span>
                           {sortOrder === order && <Check className="h-3 w-3 text-[var(--theme-accent)]" />}
@@ -538,14 +538,14 @@ export function AgentSearchModal({
             {/* 3. Body: Empty prompt / Quick commands / Search results */}
             <div ref={listRef} className="max-h-[360px] min-h-[124px] overflow-y-auto px-2 py-2">
               {!trimmedQuery ? (
-                <div className="flex h-[108px] items-center justify-center px-4 text-center text-[13px] text-[var(--ink-muted)]">
+                <div className="flex h-[108px] items-center justify-center px-4 text-center text-md text-[var(--ink-muted)]">
                   {isAr
                     ? 'ابحث في الرسائل والمواضيع والمستندات والمهام والمزيد. اكتب > للأوامر.'
                     : 'Search messages, topics, docs, tasks, and more. Type > for commands.'}
                 </div>
               ) : isCommandMode ? (
                 commands.length === 0 ? (
-                  <div className="flex h-[108px] items-center justify-center px-4 text-center text-[13px] text-[var(--ink-muted)]">
+                  <div className="flex h-[108px] items-center justify-center px-4 text-center text-md text-[var(--ink-muted)]">
                     {isAr ? 'لا توجد أوامر مطابقة' : 'No matching commands'}
                   </div>
                 ) : (
@@ -558,7 +558,7 @@ export function AgentSearchModal({
                         onMouseEnter={() => setActiveIndex(idx)}
                         onClick={() => executeCommand(cmd)}
                         className={cn(
-                          'flex w-full items-center gap-2.5 rounded-[10px] px-3 py-2 text-start text-[13px] transition-colors',
+                          'flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-start text-md transition-colors',
                           idx === activeIndex
                             ? 'bg-[var(--surface-active)] font-medium text-[var(--ink-primary)]'
                             : 'text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]'
@@ -571,7 +571,7 @@ export function AgentSearchModal({
                   </div>
                 )
               ) : results.length === 0 ? (
-                <div className="flex h-[108px] items-center justify-center px-4 text-center text-[13px] text-[var(--ink-muted)]">
+                <div className="flex h-[108px] items-center justify-center px-4 text-center text-md text-[var(--ink-muted)]">
                   {isAr
                     ? `لا توجد نتائج مطابقة لـ «${trimmedQuery}»`
                     : `No matching results for "${trimmedQuery}"`}
@@ -586,7 +586,7 @@ export function AgentSearchModal({
                       onMouseEnter={() => setActiveIndex(idx)}
                       onClick={() => executeResult(res)}
                       className={cn(
-                        'flex w-full items-start gap-2.5 rounded-[10px] px-3 py-2 text-start transition-colors',
+                        'flex w-full items-start gap-2.5 rounded-lg px-3 py-2 text-start transition-colors',
                         idx === activeIndex
                           ? 'bg-[var(--surface-active)] text-[var(--ink-primary)]'
                           : 'text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]'
@@ -594,16 +594,16 @@ export function AgentSearchModal({
                     >
                       <span className="mt-0.5">{renderResultIcon(res.kind)}</span>
                       <div className="min-w-0 flex-1">
-                        <div className="truncate text-[13px] font-medium text-[var(--ink-primary)]">
+                        <div className="truncate text-md font-medium text-[var(--ink-primary)]">
                           {res.title}
                         </div>
                         {res.snippet && (
-                          <div className="mt-0.5 truncate text-[12px] text-[var(--ink-muted)]">
+                          <div className="mt-0.5 truncate text-sm text-[var(--ink-muted)]">
                             {res.snippet}
                           </div>
                         )}
                       </div>
-                      <span className="shrink-0 text-[11px] text-[var(--ink-muted)]">
+                      <span className="shrink-0 text-xs text-[var(--ink-muted)]">
                         {isAr ? SCOPE_LABELS[res.kind].ar : SCOPE_LABELS[res.kind].en}
                       </span>
                     </button>
@@ -613,7 +613,7 @@ export function AgentSearchModal({
             </div>
 
             {/* 4. Keyboard Hint Footer */}
-            <div className="flex items-center justify-center gap-4 rounded-b-[16px] border-t border-[var(--border-hairline)] bg-[var(--surface-subtle)]/40 px-4 py-2 text-[11.5px] text-[var(--ink-muted)]">
+            <div className="flex items-center justify-center gap-4 rounded-b-2xl border-t border-[var(--border-hairline)] bg-[var(--surface-subtle)]/40 px-4 py-2 text-xs text-[var(--ink-muted)]">
               <span className="inline-flex items-center gap-1">
                 <CornerDownLeft className="h-3 w-3" />
                 <span>{isAr ? 'فتح' : 'Open'}</span>
@@ -623,7 +623,7 @@ export function AgentSearchModal({
                 <span>{isAr ? 'تحديد' : 'Select'}</span>
               </span>
               <span className="inline-flex items-center gap-1">
-                <span className="font-mono text-[11px]">Tab</span>
+                <span className="font-mono text-xs">Tab</span>
                 <span>{isAr ? 'تصفية' : 'Filter'}</span>
               </span>
             </div>

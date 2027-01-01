@@ -46,7 +46,7 @@ export function ConversationSection() {
               patch({ responseLanguage: e.target.value as 'auto' | 'ar' | 'en' })
             }
             aria-label={t('settingsModule.conversation.responseLanguage')}
-            className="h-9 min-w-[150px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
+            className="h-9 min-w-[150px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-md text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
           >
             <option value="auto">{t('settingsModule.conversation.auto')}</option>
             <option value="ar">العربية</option>
@@ -125,7 +125,7 @@ export function ConversationSection() {
               updateSettings({ enterToSend: e.target.value === 'enter' })
             }
             aria-label={t('settingsModule.conversation.sendMessage')}
-            className="h-9 min-w-[200px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
+            className="h-9 min-w-[200px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-md text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
           >
             <option value="enter">{t('settingsModule.conversation.sendEnter')}</option>
             <option value="mod-enter">{t('settingsModule.conversation.sendModEnter')}</option>
@@ -164,7 +164,7 @@ export function ConversationSection() {
               patch({ followUpBehavior: e.target.value as FollowUpBehaviorMode })
             }
             aria-label={t('settingsModule.conversation.followUpBehavior')}
-            className="h-9 min-w-[140px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
+            className="h-9 min-w-[140px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-md text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
           >
             <option value="steer">{t('settingsModule.conversation.behaviorSteer')}</option>
             <option value="queue">{t('settingsModule.conversation.behaviorQueue')}</option>
@@ -187,7 +187,7 @@ export function ConversationSection() {
       <SettingsCard title={t('settingsModule.conversation.displayCard')}>
         <SettingsRow label={t('settingsModule.conversation.fontSize')}>
           <div className="flex items-center gap-3">
-            <span className="text-[11.5px] text-[var(--ink-muted)]">A</span>
+            <span className="text-xs text-[var(--ink-muted)]">A</span>
             <input
               type="range"
               min={12}
@@ -202,8 +202,8 @@ export function ConversationSection() {
               aria-label={t('settingsModule.conversation.fontSize')}
               className="w-32 accent-[var(--ink-primary)]"
             />
-            <span className="text-[15.5px] font-medium text-[var(--ink-muted)]">A</span>
-            <span className="min-w-[60px] text-end text-[12px] text-[var(--ink-muted)] tabular-nums">
+            <span className="text-xl font-medium text-[var(--ink-muted)]">A</span>
+            <span className="min-w-[60px] text-end text-sm text-[var(--ink-muted)] tabular-nums">
               {conv.messageFontSize === 14
                 ? t('settingsModule.conversation.fontStandard')
                 : `${conv.messageFontSize}px`}
@@ -234,7 +234,7 @@ export function ConversationSection() {
               patch({ transitionAnimation: e.target.value as TransitionAnimationMode })
             }
             aria-label={t('settingsModule.conversation.transitionAnimation')}
-            className="h-9 min-w-[140px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
+            className="h-9 min-w-[140px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-md text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
           >
             <option value="none">{t('settingsModule.conversation.transitionNone')}</option>
             <option value="fade">{t('settingsModule.conversation.transitionFade')}</option>
@@ -267,7 +267,7 @@ export function ConversationSection() {
               patch({ codeHighlightTheme: e.target.value as CodeHighlightThemeId })
             }
             aria-label={t('settingsModule.conversation.codeHighlightTheme')}
-            className="h-8 min-w-[150px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-[12.5px] text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
+            className="h-8 min-w-[150px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-sm text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
           >
             {CODE_THEME_OPTIONS.map((opt) => (
               <option key={opt.id} value={opt.id}>
@@ -279,7 +279,7 @@ export function ConversationSection() {
       >
         <div
           dir="ltr"
-          className="overflow-x-auto p-4 font-mono text-[12.5px] leading-[1.75] text-left"
+          className="overflow-x-auto p-4 font-mono text-sm leading-relaxed text-left"
           style={{ backgroundColor: activeCodeTheme.bg, color: activeCodeTheme.text }}
         >
           <div>
@@ -331,7 +331,7 @@ export function ConversationSection() {
               patch({ mermaidTheme: e.target.value as MermaidThemeId })
             }
             aria-label={t('settingsModule.conversation.mermaidTheme')}
-            className="h-8 min-w-[150px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-[12.5px] text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
+            className="h-8 min-w-[150px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-sm text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
           >
             {MERMAID_THEME_OPTIONS.map((opt) => (
               <option key={opt.id} value={opt.id}>
@@ -349,7 +349,7 @@ export function ConversationSection() {
           <div className="w-full max-w-[260px]">
             <div className="flex justify-between">
               <div
-                className="rounded-lg border px-4 py-1.5 text-[12.5px] font-medium"
+                className="rounded-lg border px-4 py-1.5 text-sm font-medium"
                 style={{
                   backgroundColor: activeMermaidTheme.nodeBg,
                   borderColor: activeMermaidTheme.nodeBorder,
@@ -359,7 +359,7 @@ export function ConversationSection() {
                 Alice
               </div>
               <div
-                className="rounded-lg border px-4 py-1.5 text-[12.5px] font-medium"
+                className="rounded-lg border px-4 py-1.5 text-sm font-medium"
                 style={{
                   backgroundColor: activeMermaidTheme.nodeBg,
                   borderColor: activeMermaidTheme.nodeBorder,
@@ -371,7 +371,7 @@ export function ConversationSection() {
             </div>
             <div className="relative mx-7 my-2 h-24 border-x border-[var(--border-strong)]/40">
               <div className="pt-2 text-center">
-                <div className="text-[11px]" style={{ color: activeMermaidTheme.nodeText }}>
+                <div className="text-xs" style={{ color: activeMermaidTheme.nodeText }}>
                   Hello John, how are you?
                 </div>
                 <div
@@ -380,7 +380,7 @@ export function ConversationSection() {
                 />
               </div>
               <div className="pt-2.5 text-center">
-                <div className="text-[11px]" style={{ color: activeMermaidTheme.nodeText }}>
+                <div className="text-xs" style={{ color: activeMermaidTheme.nodeText }}>
                   Great!
                 </div>
                 <div
@@ -389,7 +389,7 @@ export function ConversationSection() {
                 />
               </div>
               <div className="pt-2.5 text-center">
-                <div className="text-[11px]" style={{ color: activeMermaidTheme.nodeText }}>
+                <div className="text-xs" style={{ color: activeMermaidTheme.nodeText }}>
                   See you later!
                 </div>
                 <div
@@ -400,7 +400,7 @@ export function ConversationSection() {
             </div>
             <div className="flex justify-between">
               <div
-                className="rounded-lg border px-4 py-1.5 text-[12.5px] font-medium"
+                className="rounded-lg border px-4 py-1.5 text-sm font-medium"
                 style={{
                   backgroundColor: activeMermaidTheme.nodeBg,
                   borderColor: activeMermaidTheme.nodeBorder,
@@ -410,7 +410,7 @@ export function ConversationSection() {
                 Alice
               </div>
               <div
-                className="rounded-lg border px-4 py-1.5 text-[12.5px] font-medium"
+                className="rounded-lg border px-4 py-1.5 text-sm font-medium"
                 style={{
                   backgroundColor: activeMermaidTheme.nodeBg,
                   borderColor: activeMermaidTheme.nodeBorder,

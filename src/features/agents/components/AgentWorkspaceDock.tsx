@@ -114,7 +114,7 @@ export function AgentWorkspaceDock({
             type="button"
             onClick={() => onSelectTab('skills')}
             className={cn(
-              'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[9px] px-2.5 text-[12.5px] font-medium transition-colors',
+              'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium transition-colors',
               activeTab === 'skills'
                 ? 'bg-[var(--surface-active)] text-[var(--ink-primary)]'
                 : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -126,7 +126,7 @@ export function AgentWorkspaceDock({
 
           <div
             className={cn(
-              'inline-flex h-8 min-w-0 items-center gap-1.5 rounded-[9px] ps-2.5 pe-1.5 text-[12.5px] font-medium transition-colors',
+              'inline-flex h-8 min-w-0 items-center gap-1.5 rounded-lg ps-2.5 pe-1.5 text-sm font-medium transition-colors',
               activeTab === 'knowledge'
                 ? 'bg-[var(--surface-active)] text-[var(--ink-primary)]'
                 : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -176,7 +176,7 @@ export function AgentWorkspaceDock({
         <div className="flex min-h-0 flex-1 flex-col">
           {/* Knowledge Base Sub-header */}
           <div className="flex shrink-0 items-center justify-between gap-2 px-4 py-3">
-            <h2 className="text-[13px] font-medium text-[var(--ink-secondary)]">
+            <h2 className="text-md font-medium text-[var(--ink-secondary)]">
               {isAr ? 'قاعدة المعرفة' : 'Knowledge base'}
             </h2>
             <div className="flex items-center gap-0.5">
@@ -214,7 +214,7 @@ export function AgentWorkspaceDock({
           {creating && (
             <form
               onSubmit={handleCommitCreate}
-              className="mx-3 mb-2 space-y-2 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--surface-subtle)] p-2.5"
+              className="mx-3 mb-2 space-y-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)] p-2.5"
             >
               <input
                 ref={titleInputRef}
@@ -229,20 +229,20 @@ export function AgentWorkspaceDock({
                 }}
                 placeholder={isAr ? 'عنوان المستند الجديد...' : 'New document title...'}
                 aria-label={isAr ? 'عنوان المستند' : 'Document title'}
-                className="h-8 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-[12.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--border-strong)] focus:outline-none"
+                className="h-8 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--border-strong)] focus:outline-none"
               />
               <div className="flex items-center justify-end gap-1.5">
                 <button
                   type="button"
                   onClick={handleCancelCreate}
-                  className="inline-flex h-7 items-center rounded-lg px-2.5 text-[12px] font-medium text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]"
+                  className="inline-flex h-7 items-center rounded-lg px-2.5 text-sm font-medium text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]"
                 >
                   {isAr ? 'إلغاء' : 'Cancel'}
                 </button>
                 <button
                   type="submit"
                   disabled={!draftTitle.trim()}
-                  className="inline-flex h-7 items-center rounded-lg bg-[var(--ink-primary)] px-2.5 text-[12px] font-medium text-[var(--surface-card)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex h-7 items-center rounded-lg bg-[var(--ink-primary)] px-2.5 text-sm font-medium text-[var(--surface-card)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   {isAr ? 'إنشاء' : 'Create'}
                 </button>
@@ -258,7 +258,7 @@ export function AgentWorkspaceDock({
                   className="mb-3 h-7 w-7 text-[var(--ink-muted)]/60"
                   strokeWidth={1.5}
                 />
-                <p className="text-[12.5px] leading-relaxed text-[var(--ink-muted)]">
+                <p className="text-sm leading-relaxed text-[var(--ink-muted)]">
                   {isAr
                     ? 'لا توجد مستندات بعد. أنشئ واحدًا باستخدام + أعلاه.'
                     : 'No documents yet. Create one with the + above.'}
@@ -269,7 +269,7 @@ export function AgentWorkspaceDock({
                 {sortedItems.map((item) => (
                   <div
                     key={`${item.kind}-${item.id}`}
-                    className="group flex items-center justify-between gap-2 rounded-[10px] px-2.5 py-2 transition-colors hover:bg-[var(--surface-hover)]"
+                    className="group flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 transition-colors hover:bg-[var(--surface-hover)]"
                   >
                     <button
                       type="button"
@@ -281,10 +281,10 @@ export function AgentWorkspaceDock({
                         strokeWidth={1.65}
                       />
                       <div className="min-w-0">
-                        <div className="truncate text-[13px] font-medium text-[var(--ink-primary)]">
+                        <div className="truncate text-md font-medium text-[var(--ink-primary)]">
                           {item.title}
                         </div>
-                        <div className="truncate text-[11.5px] text-[var(--ink-muted)]">
+                        <div className="truncate text-xs text-[var(--ink-muted)]">
                           {item.kind === 'file'
                             ? item.sizeLabel ?? (isAr ? 'ملف مرفق' : 'Attached file')
                             : isAr
@@ -313,13 +313,13 @@ export function AgentWorkspaceDock({
         <div className="flex min-h-0 flex-1 flex-col">
           {/* Skills Sub-header */}
           <div className="flex shrink-0 items-center justify-between gap-2 px-4 py-3">
-            <h2 className="text-[13px] font-medium text-[var(--ink-secondary)]">
+            <h2 className="text-md font-medium text-[var(--ink-secondary)]">
               {isAr ? 'المهارات' : 'Skills'}
             </h2>
             <button
               type="button"
               onClick={onOpenAllSkills}
-              className="rounded-lg px-2 py-1 text-[12px] font-medium text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+              className="rounded-lg px-2 py-1 text-sm font-medium text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
             >
               {isAr ? 'كل المهارات' : 'All skills'}
             </button>
@@ -328,13 +328,13 @@ export function AgentWorkspaceDock({
             {skills.map((skill) => (
               <div
                 key={skill.id}
-                className="flex items-center justify-between gap-3 rounded-[10px] border border-[var(--border-hairline)] px-3 py-2.5"
+                className="flex items-center justify-between gap-3 rounded-lg border border-[var(--border-hairline)] px-3 py-2.5"
               >
                 <div className="min-w-0">
-                  <div className="truncate text-[12.5px] font-medium text-[var(--ink-primary)]">
+                  <div className="truncate text-sm font-medium text-[var(--ink-primary)]">
                     {skill.name}
                   </div>
-                  <div className="truncate text-[11.5px] text-[var(--ink-muted)]">
+                  <div className="truncate text-xs text-[var(--ink-muted)]">
                     {skill.description}
                   </div>
                 </div>
@@ -343,7 +343,7 @@ export function AgentWorkspaceDock({
                   onClick={() => onToggleSkill(skill.id)}
                   aria-pressed={skill.enabled}
                   className={cn(
-                    'inline-flex h-6 shrink-0 items-center rounded-md px-2 text-[11.5px] font-medium transition-colors',
+                    'inline-flex h-6 shrink-0 items-center rounded-md px-2 text-xs font-medium transition-colors',
                     skill.enabled
                       ? 'bg-[var(--theme-accent)]/12 text-[var(--theme-accent)]'
                       : 'bg-[var(--surface-active)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'

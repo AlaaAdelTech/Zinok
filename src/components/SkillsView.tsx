@@ -156,7 +156,7 @@ export function SkillsView() {
       <button
         type="button"
         onClick={() => setActiveView('home')}
-        className="mb-3 flex h-8 items-center gap-1.5 rounded-lg px-2 text-[13.5px] font-semibold text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
+        className="mb-3 flex h-8 items-center gap-1.5 rounded-lg px-2 text-md font-semibold text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
       >
         {isRtl ? (
           <ChevronRight className="h-4 w-4 text-[var(--ink-muted)]" />
@@ -176,7 +176,7 @@ export function SkillsView() {
             setMobileSidebarOpen(false);
           }}
           className={cn(
-            'flex h-8.5 w-full items-center justify-between rounded-lg px-2.5 text-[13px] transition',
+            'flex h-8.5 w-full items-center justify-between rounded-lg px-2.5 text-md transition',
             pane === 'library' && selectedAgentId === null
               ? 'bg-[var(--surface-active)] font-medium text-[var(--ink-primary)]'
               : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -186,7 +186,7 @@ export function SkillsView() {
             <Box className="h-4 w-4 shrink-0" strokeWidth={1.8} />
             <span>{t('skillsModule.library')}</span>
           </span>
-          <span className="text-[12px] text-[var(--ink-muted)] tabular-nums">{skills.length}</span>
+          <span className="text-sm text-[var(--ink-muted)] tabular-nums">{skills.length}</span>
         </button>
 
         <button
@@ -197,7 +197,7 @@ export function SkillsView() {
             setMobileSidebarOpen(false);
           }}
           className={cn(
-            'flex h-8.5 w-full items-center gap-2.5 rounded-lg px-2.5 text-[13px] transition',
+            'flex h-8.5 w-full items-center gap-2.5 rounded-lg px-2.5 text-md transition',
             pane === 'install'
               ? 'bg-[var(--surface-active)] font-medium text-[var(--ink-primary)]'
               : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -210,7 +210,7 @@ export function SkillsView() {
 
       {/* Assistants Section with collapsible N more */}
       <div className="mt-5 flex-1 overflow-y-auto">
-        <div className="mb-1.5 px-2.5 text-[11.5px] font-medium text-[var(--ink-muted)]">
+        <div className="mb-1.5 px-2.5 text-xs font-medium text-[var(--ink-muted)]">
           {t('skillsModule.assistants')}
         </div>
 
@@ -219,7 +219,7 @@ export function SkillsView() {
             type="button"
             onClick={() => setAgentsExpanded(true)}
             aria-expanded={false}
-            className="flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-[12.5px] text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+            className="flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-sm text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
           >
             <ChevronDown className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
             <span>{t('skillsModule.moreAgents', { count: agents.length })}</span>
@@ -239,7 +239,7 @@ export function SkillsView() {
                     setMobileSidebarOpen(false);
                   }}
                   className={cn(
-                    'flex h-8.5 w-full items-center justify-between gap-2 rounded-lg px-2.5 text-[12.5px] transition',
+                    'flex h-8.5 w-full items-center justify-between gap-2 rounded-lg px-2.5 text-sm transition',
                     active
                       ? 'bg-[var(--surface-active)] font-medium text-[var(--ink-primary)]'
                       : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -251,14 +251,14 @@ export function SkillsView() {
                       {agent.name}
                     </span>
                   </span>
-                  <span className="text-[12px] text-[var(--ink-muted)] tabular-nums">{count}</span>
+                  <span className="text-sm text-[var(--ink-muted)] tabular-nums">{count}</span>
                 </button>
               );
             })}
             <button
               type="button"
               onClick={() => setAgentsExpanded(false)}
-              className="mt-1 flex h-7 w-full items-center gap-2 rounded-lg px-2.5 text-[11.5px] text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+              className="mt-1 flex h-7 w-full items-center gap-2 rounded-lg px-2.5 text-xs text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
             >
               <span>{t('skillsModule.lessAgents')}</span>
             </button>
@@ -333,11 +333,11 @@ export function SkillsView() {
               <PanelLeftOpen className="h-4 w-4" />
             </button>
 
-            <h1 dir="auto" className="truncate text-[14.5px] font-semibold text-[var(--ink-primary)]">
+            <h1 dir="auto" className="truncate text-lg font-semibold text-[var(--ink-primary)]">
               {headerTitle}
             </h1>
             {headerCount !== null && (
-              <span className="text-[13px] font-medium text-[var(--ink-muted)] tabular-nums">
+              <span className="text-md font-medium text-[var(--ink-muted)] tabular-nums">
                 {headerCount}
               </span>
             )}
@@ -348,7 +348,7 @@ export function SkillsView() {
               <button
                 type="button"
                 onClick={() => setShowForm((v) => !v)}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--theme-accent)] px-3 text-[12.5px] font-medium text-white transition hover:bg-[var(--theme-accent-hover)] whitespace-nowrap"
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--theme-accent)] px-3 text-sm font-medium text-white transition hover:bg-[var(--theme-accent-hover)] whitespace-nowrap"
               >
                 {showForm ? <X className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
                 <span>{showForm ? t('skillsModule.cancel') : t('skillsModule.newSkill')}</span>
@@ -372,7 +372,7 @@ export function SkillsView() {
                     onChange={(e) => setInstallQuery(e.target.value)}
                     placeholder={t('skillsModule.searchSkills')}
                     aria-label={t('skillsModule.searchSkills')}
-                    className="h-9 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)] ps-9 pe-3 text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--border-strong)] focus:bg-[var(--surface-card)] focus:outline-none"
+                    className="h-9 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)] ps-9 pe-3 text-md text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--border-strong)] focus:bg-[var(--surface-card)] focus:outline-none"
                   />
                 </div>
 
@@ -382,7 +382,7 @@ export function SkillsView() {
                     type="button"
                     onClick={() => setImportMenuOpen((prev) => !prev)}
                     aria-expanded={importMenuOpen}
-                    className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 text-[13px] font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)] whitespace-nowrap"
+                    className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 text-md font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)] whitespace-nowrap"
                   >
                     <span>{t('skillsModule.importSkill')}</span>
                     <ChevronDown className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
@@ -393,7 +393,7 @@ export function SkillsView() {
                       <button
                         type="button"
                         onClick={() => openImportModal('github')}
-                        className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                        className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                       >
                         <GitBranch className="h-3.5 w-3.5 text-[var(--ink-secondary)]" />
                         <span>{t('skillsModule.import.tabGithub')}</span>
@@ -401,7 +401,7 @@ export function SkillsView() {
                       <button
                         type="button"
                         onClick={() => openImportModal('link')}
-                        className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                        className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                       >
                         <Link2 className="h-3.5 w-3.5 text-[var(--ink-secondary)]" />
                         <span>{t('skillsModule.import.tabLink')}</span>
@@ -409,7 +409,7 @@ export function SkillsView() {
                       <button
                         type="button"
                         onClick={() => openImportModal('file')}
-                        className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                        className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                       >
                         <FileUp className="h-3.5 w-3.5 text-[var(--ink-secondary)]" />
                         <span>{t('skillsModule.import.tabFile')}</span>
@@ -432,7 +432,7 @@ export function SkillsView() {
                         aria-expanded={isOpen}
                         className="flex w-full items-center justify-between gap-3 py-4 text-start transition hover:bg-[var(--surface-subtle)]/70 px-1 rounded-lg"
                       >
-                        <span className="text-[14px] font-semibold text-[var(--ink-primary)]">
+                        <span className="text-lg font-semibold text-[var(--ink-primary)]">
                           {label}
                         </span>
                         {isRtl ? (
@@ -454,14 +454,14 @@ export function SkillsView() {
 
                       {isOpen && (
                         <div className="mb-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/60 p-4">
-                          <p className="text-[12.5px] leading-relaxed text-[var(--ink-secondary)]">
+                          <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
                             {t('skillsModule.categoryEmptyHint')}
                           </p>
                           <div className="mt-3 flex flex-wrap gap-2">
                             <button
                               type="button"
                               onClick={() => openImportModal('github')}
-                              className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--ink-primary)] px-3 text-[12px] font-medium text-[var(--surface-card)] hover:opacity-90"
+                              className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--ink-primary)] px-3 text-sm font-medium text-[var(--surface-card)] hover:opacity-90"
                             >
                               <GitBranch className="h-3.5 w-3.5" />
                               <span>{t('skillsModule.import.tabGithub')}</span>
@@ -469,7 +469,7 @@ export function SkillsView() {
                             <button
                               type="button"
                               onClick={() => openImportModal('link')}
-                              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                             >
                               <Link2 className="h-3.5 w-3.5" />
                               <span>{t('skillsModule.import.tabLink')}</span>
@@ -477,7 +477,7 @@ export function SkillsView() {
                             <button
                               type="button"
                               onClick={() => openImportModal('file')}
-                              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                             >
                               <FileUp className="h-3.5 w-3.5" />
                               <span>{t('skillsModule.import.tabFile')}</span>
@@ -503,14 +503,14 @@ export function SkillsView() {
                     onSubmit={handleCreate}
                     className="mb-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)] p-5 space-y-4"
                   >
-                    <h2 className="text-[14px] font-semibold text-[var(--ink-primary)]">
+                    <h2 className="text-lg font-semibold text-[var(--ink-primary)]">
                       {t('skillsModule.createModalTitle')}
                     </h2>
                     <div className="grid gap-4 sm:grid-cols-2">
                       <div>
                         <label
                           htmlFor="skill-create-name"
-                          className="mb-1.5 block text-[12.5px] font-medium text-[var(--ink-secondary)]"
+                          className="mb-1.5 block text-sm font-medium text-[var(--ink-secondary)]"
                         >
                           {t('skillsModule.nameLabel')}
                         </label>
@@ -524,13 +524,13 @@ export function SkillsView() {
                             if (error) setError('');
                           }}
                           placeholder={t('skillsModule.namePlaceholder')}
-                          className="h-10 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 text-[13.5px] text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
+                          className="h-10 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 text-md text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
                         />
                       </div>
                       <div>
                         <label
                           htmlFor="skill-create-category"
-                          className="mb-1.5 block text-[12.5px] font-medium text-[var(--ink-secondary)]"
+                          className="mb-1.5 block text-sm font-medium text-[var(--ink-secondary)]"
                         >
                           {t('skillsModule.categoryLabel')}
                         </label>
@@ -538,7 +538,7 @@ export function SkillsView() {
                           id="skill-create-category"
                           value={category}
                           onChange={(e) => setCategory(e.target.value)}
-                          className="h-10 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
+                          className="h-10 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-md text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
                         >
                           {SKILL_INSTALL_CATEGORIES.map((cat) => (
                             <option key={cat.id} value={locale === 'ar' ? cat.labelAr : cat.labelEn}>
@@ -550,7 +550,7 @@ export function SkillsView() {
                       <div className="sm:col-span-2">
                         <label
                           htmlFor="skill-create-desc"
-                          className="mb-1.5 block text-[12.5px] font-medium text-[var(--ink-secondary)]"
+                          className="mb-1.5 block text-sm font-medium text-[var(--ink-secondary)]"
                         >
                           {t('skillsModule.descriptionLabel')}
                         </label>
@@ -561,13 +561,13 @@ export function SkillsView() {
                           value={description}
                           onChange={(e) => setDescription(e.target.value)}
                           placeholder={t('skillsModule.descriptionPlaceholder')}
-                          className="h-10 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 text-[13.5px] text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
+                          className="h-10 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 text-md text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
                         />
                       </div>
                       <div className="sm:col-span-2">
                         <label
                           htmlFor="skill-create-prompt"
-                          className="mb-1.5 block text-[12.5px] font-medium text-[var(--ink-secondary)]"
+                          className="mb-1.5 block text-sm font-medium text-[var(--ink-secondary)]"
                         >
                           {t('skillsModule.promptLabel')}
                         </label>
@@ -581,10 +581,10 @@ export function SkillsView() {
                           }}
                           rows={2}
                           placeholder={t('skillsModule.promptPlaceholder')}
-                          className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3 text-[13.5px] text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
+                          className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3 text-md text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
                         />
                         {error && (
-                          <p role="alert" className="mt-1 text-[12px] text-rose-600">
+                          <p role="alert" className="mt-1 text-sm text-rose-600">
                             {error}
                           </p>
                         )}
@@ -594,13 +594,13 @@ export function SkillsView() {
                       <button
                         type="button"
                         onClick={() => setShowForm(false)}
-                        className="h-9 rounded-xl px-4 text-[13px] text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]"
+                        className="h-9 rounded-xl px-4 text-md text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]"
                       >
                         {t('skillsModule.cancel')}
                       </button>
                       <button
                         type="submit"
-                        className="h-9 rounded-xl bg-[var(--theme-accent)] px-5 text-[13px] font-medium text-white hover:bg-[var(--theme-accent-hover)]"
+                        className="h-9 rounded-xl bg-[var(--theme-accent)] px-5 text-md font-medium text-white hover:bg-[var(--theme-accent-hover)]"
                       >
                         {t('skillsModule.addSkill')}
                       </button>
@@ -619,7 +619,7 @@ export function SkillsView() {
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder={t('skillsModule.searchSkills')}
                     aria-label={t('skillsModule.searchSkills')}
-                    className="h-9 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] ps-9 pe-3 text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--border-strong)] focus:outline-none"
+                    className="h-9 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] ps-9 pe-3 text-md text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--border-strong)] focus:outline-none"
                   />
                 </div>
 
@@ -659,7 +659,7 @@ export function SkillsView() {
               {filteredSkills.length === 0 ? (
                 <div className="flex min-h-[360px] flex-col items-center justify-center px-4 text-center">
                   <Box className="h-9 w-9 text-[var(--ink-muted)]/60" strokeWidth={1.5} />
-                  <p className="mt-3 max-w-xs text-[13.5px] leading-relaxed text-[var(--ink-muted)]">
+                  <p className="mt-3 max-w-xs text-md leading-relaxed text-[var(--ink-muted)]">
                     {query.trim()
                       ? t('skillsModule.emptySearchDesc')
                       : selectedAgent
@@ -670,7 +670,7 @@ export function SkillsView() {
                     <button
                       type="button"
                       onClick={() => setPane('install')}
-                      className="mt-5 inline-flex h-9 items-center justify-center rounded-xl bg-[var(--ink-primary)] px-4 text-[13px] font-medium text-[var(--surface-card)] transition hover:opacity-90"
+                      className="mt-5 inline-flex h-9 items-center justify-center rounded-xl bg-[var(--ink-primary)] px-4 text-md font-medium text-[var(--surface-card)] transition hover:opacity-90"
                     >
                       {t('skillsModule.installSkills')}
                     </button>
@@ -686,10 +686,10 @@ export function SkillsView() {
                       <div>
                         <div className="flex items-start justify-between gap-2">
                           <div className="min-w-0">
-                            <h2 dir="auto" className="truncate text-[14.5px] font-semibold text-[var(--ink-primary)]">
+                            <h2 dir="auto" className="truncate text-lg font-semibold text-[var(--ink-primary)]">
                               {skill.name}
                             </h2>
-                            <div className="mt-0.5 text-[11.5px] text-[var(--ink-muted)]">
+                            <div className="mt-0.5 text-xs text-[var(--ink-muted)]">
                               {skill.category} · {t('skillsModule.usageCount', { count: skill.usageCount })}
                             </div>
                           </div>
@@ -709,7 +709,7 @@ export function SkillsView() {
                           </button>
                         </div>
 
-                        <p dir="auto" className="mt-2.5 line-clamp-2 text-[12.5px] leading-relaxed text-[var(--ink-secondary)]">
+                        <p dir="auto" className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
                           {skill.description}
                         </p>
 
@@ -725,7 +725,7 @@ export function SkillsView() {
                                 aria-pressed={assigned}
                                 aria-label={t('skillsModule.assignAgentAria', { name: agent.name })}
                                 className={cn(
-                                  'inline-flex h-6 items-center gap-1 rounded-md border px-1.5 text-[11px] transition',
+                                  'inline-flex h-6 items-center gap-1 rounded-md border px-1.5 text-xs transition',
                                   assigned
                                     ? 'border-[var(--theme-accent)]/40 bg-[var(--theme-accent)]/10 font-medium text-[var(--theme-accent)]'
                                     : 'border-[var(--border-hairline)] text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -745,7 +745,7 @@ export function SkillsView() {
                         <button
                           type="button"
                           onClick={() => useSkillInComposer(skill)}
-                          className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[12px] font-medium text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--theme-accent)]"
+                          className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-sm font-medium text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--theme-accent)]"
                         >
                           <span>{t('skillsModule.trySkill')}</span>
                           <ArrowUpLeft className="h-3.5 w-3.5 rtl:rotate-0 ltr:rotate-90" />
@@ -772,14 +772,14 @@ export function SkillsView() {
                     >
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <h2 dir="auto" className="text-[14.5px] font-semibold text-[var(--ink-primary)]">
+                          <h2 dir="auto" className="text-lg font-semibold text-[var(--ink-primary)]">
                             {skill.name}
                           </h2>
-                          <span className="text-[12px] text-[var(--ink-muted)]">
+                          <span className="text-sm text-[var(--ink-muted)]">
                             {skill.category} · {t('skillsModule.usageCount', { count: skill.usageCount })}
                           </span>
                         </div>
-                        <p dir="auto" className="mt-1 text-[13px] text-[var(--ink-secondary)]">
+                        <p dir="auto" className="mt-1 text-md text-[var(--ink-secondary)]">
                           {skill.description}
                         </p>
                       </div>
@@ -788,7 +788,7 @@ export function SkillsView() {
                         <button
                           type="button"
                           onClick={() => useSkillInComposer(skill)}
-                          className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[12.5px] font-medium text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--theme-accent)]"
+                          className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-sm font-medium text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--theme-accent)]"
                         >
                           <span>{t('skillsModule.trySkill')}</span>
                           <ArrowUpLeft className="h-3.5 w-3.5 rtl:rotate-0 ltr:rotate-90" />

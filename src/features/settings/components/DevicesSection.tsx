@@ -46,7 +46,7 @@ export function DevicesSection() {
             setMode('desktop');
             setConnectOpen(true);
           }}
-          className="inline-flex h-9 items-center gap-2 rounded-lg bg-[var(--ink-primary)] px-3.5 text-[13px] font-medium text-[var(--surface-card)] transition hover:opacity-90"
+          className="inline-flex h-9 items-center gap-2 rounded-lg bg-[var(--ink-primary)] px-3.5 text-md font-medium text-[var(--surface-card)] transition hover:opacity-90"
         >
           <LaptopMinimal className="h-4 w-4" strokeWidth={1.75} />
           <span>{t('settingsModule.devices.connectBtn')}</span>
@@ -67,10 +67,10 @@ export function DevicesSection() {
           <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--surface-hover)] text-[var(--ink-primary)]">
             <LaptopMinimal className="h-6 w-6" strokeWidth={1.65} />
           </div>
-          <h2 className="mt-4 text-[18px] font-semibold tracking-[-0.01em] text-[var(--ink-primary)]">
+          <h2 className="mt-4 text-2xl font-semibold tracking-[-0.01em] text-[var(--ink-primary)]">
             {t('settingsModule.devices.heroTitle')}
           </h2>
-          <p className="mt-2 max-w-[460px] text-[13.5px] leading-[1.6] text-[var(--ink-secondary)]">
+          <p className="mt-2 max-w-[460px] text-md leading-relaxed text-[var(--ink-secondary)]">
             {t('settingsModule.devices.heroDesc')}
           </p>
         </div>
@@ -90,14 +90,14 @@ export function DevicesSection() {
               </span>
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-[13.5px] font-semibold text-[var(--ink-primary)]">
+                  <span className="text-md font-semibold text-[var(--ink-primary)]">
                     {t('settingsModule.devices.desktopTitle')}
                   </span>
-                  <span className="rounded-md bg-[var(--surface-active)] px-1.5 py-0.5 text-[10.5px] font-medium text-[var(--ink-secondary)]">
+                  <span className="rounded-md bg-[var(--surface-active)] px-1.5 py-0.5 text-2xs font-medium text-[var(--ink-secondary)]">
                     {t('settingsModule.devices.desktopBadge')}
                   </span>
                 </div>
-                <p className="mt-1 text-[12.5px] leading-[1.45] text-[var(--ink-muted)]">
+                <p className="mt-1 text-sm leading-normal text-[var(--ink-muted)]">
                   {t('settingsModule.devices.desktopDesc')}
                 </p>
               </div>
@@ -118,10 +118,10 @@ export function DevicesSection() {
                 <Terminal className="h-4 w-4" strokeWidth={1.75} />
               </span>
               <div>
-                <div className="text-[13.5px] font-semibold text-[var(--ink-primary)]">
+                <div className="text-md font-semibold text-[var(--ink-primary)]">
                   {t('settingsModule.devices.cliTitle')}
                 </div>
-                <p className="mt-1 text-[12.5px] leading-[1.45] text-[var(--ink-muted)]">
+                <p className="mt-1 text-sm leading-normal text-[var(--ink-muted)]">
                   {t('settingsModule.devices.cliDesc')}
                 </p>
               </div>
@@ -133,7 +133,7 @@ export function DevicesSection() {
 
       {/* Capabilities */}
       <div className="space-y-3">
-        <h3 className="text-[13px] font-medium text-[var(--ink-muted)]">
+        <h3 className="text-md font-medium text-[var(--ink-muted)]">
           {t('settingsModule.devices.capabilitiesTitle')}
         </h3>
         <div className="grid gap-3 md:grid-cols-3">
@@ -163,10 +163,10 @@ export function DevicesSection() {
                 <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--surface-hover)] text-[var(--ink-secondary)]">
                   <Icon className="h-4 w-4" strokeWidth={1.75} />
                 </span>
-                <div className="mt-3 text-[13.5px] font-semibold text-[var(--ink-primary)]">
+                <div className="mt-3 text-md font-semibold text-[var(--ink-primary)]">
                   {cap.title}
                 </div>
-                <p className="mt-1 text-[12.5px] leading-[1.5] text-[var(--ink-muted)]">
+                <p className="mt-1 text-sm leading-normal text-[var(--ink-muted)]">
                   {cap.desc}
                 </p>
               </div>
@@ -181,7 +181,7 @@ export function DevicesSection() {
         onClose={() => setConnectOpen(false)}
         isRtl={isRtl}
       >
-        <p className="text-[13px] text-[var(--ink-secondary)]">
+        <p className="text-md text-[var(--ink-secondary)]">
           {t('settingsModule.devices.modalDesc')}
         </p>
 
@@ -189,7 +189,7 @@ export function DevicesSection() {
           <button
             type="button"
             onClick={() => setMode('desktop')}
-            className={`flex-1 rounded-md py-1.5 text-[12.5px] font-medium transition ${
+            className={`flex-1 rounded-md py-1.5 text-sm font-medium transition ${
               mode === 'desktop'
                 ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-xs'
                 : 'text-[var(--ink-muted)]'
@@ -200,7 +200,7 @@ export function DevicesSection() {
           <button
             type="button"
             onClick={() => setMode('cli')}
-            className={`flex-1 rounded-md py-1.5 text-[12.5px] font-medium transition ${
+            className={`flex-1 rounded-md py-1.5 text-sm font-medium transition ${
               mode === 'cli'
                 ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-xs'
                 : 'text-[var(--ink-muted)]'
@@ -211,7 +211,7 @@ export function DevicesSection() {
         </div>
 
         {mode === 'desktop' ? (
-          <div className="mt-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)] p-4 text-[13px] leading-relaxed text-[var(--ink-secondary)]">
+          <div className="mt-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)] p-4 text-md leading-relaxed text-[var(--ink-secondary)]">
             <Gauge className="mb-2 h-5 w-5 text-[var(--ink-primary)]" strokeWidth={1.6} />
             {t('settingsModule.devices.desktopNote')}
           </div>
@@ -220,13 +220,13 @@ export function DevicesSection() {
             dir="ltr"
             className="mt-4 flex items-center justify-between gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-3.5 py-3"
           >
-            <code className="font-mono text-[12.5px] text-[var(--ink-primary)]">
+            <code className="font-mono text-sm text-[var(--ink-primary)]">
               {cliSnippet}
             </code>
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex h-7 items-center gap-1 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2 text-[11.5px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+              className="inline-flex h-7 items-center gap-1 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2 text-xs font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
             >
               {copied ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
               <span>{copied ? t('settingsModule.devices.copied') : t('settingsModule.devices.copyCmd')}</span>

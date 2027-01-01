@@ -51,10 +51,10 @@ export function AgentTemplatesStep({
 
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-balance font-display text-[26px] font-bold leading-[1.3] tracking-[-0.02em] text-[var(--ink-primary)] sm:text-[30px]">
+          <h1 className="text-balance font-display text-3xl font-bold leading-snug tracking-[-0.02em] text-[var(--ink-primary)] sm:text-4xl">
             {copy.templates.title}
           </h1>
-          <p className="mt-2 text-[14px] text-[var(--ink-secondary)]">
+          <p className="mt-2 text-lg text-[var(--ink-secondary)]">
             {copy.templates.subtitle}
           </p>
         </div>
@@ -62,7 +62,7 @@ export function AgentTemplatesStep({
         {hasRecommendations && (
           <div
             role="tablist"
-            className="inline-flex rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-sidebar)] p-0.5 text-[12.5px]"
+            className="inline-flex rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-sidebar)] p-0.5 text-sm"
           >
             <button
               type="button"
@@ -70,7 +70,7 @@ export function AgentTemplatesStep({
               aria-selected={filterMode === 'recommended'}
               onClick={() => setFilterMode('recommended')}
               className={cn(
-                'rounded-[8px] px-3 py-1.5 font-medium transition-colors',
+                'rounded-lg px-3 py-1.5 font-medium transition-colors',
                 filterMode === 'recommended'
                   ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-xs'
                   : 'text-[var(--ink-muted)] hover:text-[var(--ink-secondary)]'
@@ -84,7 +84,7 @@ export function AgentTemplatesStep({
               aria-selected={filterMode === 'all'}
               onClick={() => setFilterMode('all')}
               className={cn(
-                'rounded-[8px] px-3 py-1.5 font-medium transition-colors',
+                'rounded-lg px-3 py-1.5 font-medium transition-colors',
                 filterMode === 'all'
                   ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-xs'
                   : 'text-[var(--ink-muted)] hover:text-[var(--ink-secondary)]'
@@ -99,13 +99,13 @@ export function AgentTemplatesStep({
       {/* Agent Template Grid */}
       {visibleEntries.length === 0 ? (
         <div className="mt-8 rounded-2xl border border-dashed border-[var(--border-strong)] bg-[var(--surface-subtle)] px-6 py-12 text-center">
-          <p className="text-[14px] text-[var(--ink-secondary)]">
+          <p className="text-lg text-[var(--ink-secondary)]">
             {copy.templates.emptyRecommended}
           </p>
           <button
             type="button"
             onClick={() => setFilterMode('all')}
-            className="mt-4 inline-flex h-9 items-center justify-center rounded-lg bg-[var(--ink-primary)] px-4 text-[13px] font-medium text-[var(--surface-canvas)] transition hover:opacity-90"
+            className="mt-4 inline-flex h-9 items-center justify-center rounded-lg bg-[var(--ink-primary)] px-4 text-md font-medium text-[var(--surface-canvas)] transition hover:opacity-90"
           >
             {copy.templates.showAllButton}
           </button>
@@ -123,9 +123,9 @@ export function AgentTemplatesStep({
                 aria-label={copy.templates.selectedAria(name, selected)}
                 onClick={() => onToggleTemplate(template.id)}
                 className={cn(
-                  'group relative flex items-start gap-3.5 rounded-[14px] border p-4 text-start transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40 active:scale-[0.99]',
+                  'group relative flex items-start gap-3.5 rounded-2xl border p-4 text-start transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40 active:scale-[0.99]',
                   selected
-                    ? 'border-[var(--ink-primary)] bg-[var(--surface-active)] shadow-[0_1px_2px_rgba(20,18,14,0.04)]'
+                    ? 'border-[var(--ink-primary)] bg-[var(--surface-active)] shadow-elevation-1'
                     : 'border-[var(--border-hairline)] bg-[var(--surface-card)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-subtle)]'
                 )}
               >
@@ -133,20 +133,20 @@ export function AgentTemplatesStep({
 
                 <div className="min-w-0 flex-1 pe-6">
                   <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                    <span className="font-display text-[14.5px] font-semibold text-[var(--ink-primary)]">
+                    <span className="font-display text-lg font-semibold text-[var(--ink-primary)]">
                       {name}
                     </span>
-                    <span className="text-[11.5px] text-[var(--ink-muted)]">
+                    <span className="text-xs text-[var(--ink-muted)]">
                       {template.role[locale]}
                     </span>
                   </div>
 
-                  <p className="mt-1 line-clamp-2 text-[12.5px] leading-relaxed text-[var(--ink-secondary)]">
+                  <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
                     {template.description[locale]}
                   </p>
 
                   {recommended && filterMode === 'all' && (
-                    <span className="mt-2 inline-block text-[11px] font-medium text-[var(--theme-accent)]">
+                    <span className="mt-2 inline-block text-xs font-medium text-[var(--theme-accent)]">
                       {copy.templates.recommendedTag}
                     </span>
                   )}
@@ -175,7 +175,7 @@ export function AgentTemplatesStep({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-[13px] font-medium text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+          className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-md font-medium text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
         >
           <Undo2
             className={cn('h-3.5 w-3.5', locale === 'ar' && 'scale-x-[-1]')}
@@ -188,7 +188,7 @@ export function AgentTemplatesStep({
           <button
             type="button"
             onClick={onSkip}
-            className="inline-flex h-10 items-center justify-center rounded-[10px] px-3.5 text-[13.5px] font-semibold text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)]"
+            className="inline-flex h-10 items-center justify-center rounded-lg px-3.5 text-md font-semibold text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)]"
           >
             {copy.common.skipForNow}
           </button>
@@ -198,7 +198,7 @@ export function AgentTemplatesStep({
             disabled={selectedCount === 0}
             onClick={onContinue}
             className={cn(
-              'inline-flex h-10 min-w-[126px] items-center justify-center rounded-[10px] px-5 text-[13.5px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/50',
+              'inline-flex h-10 min-w-[126px] items-center justify-center rounded-lg px-5 text-md font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/50',
               selectedCount > 0
                 ? 'bg-[var(--ink-primary)] text-[var(--surface-canvas)] hover:opacity-90 active:scale-[0.98]'
                 : 'cursor-not-allowed bg-[var(--ink-muted)]/60 text-[var(--surface-canvas)] opacity-75'

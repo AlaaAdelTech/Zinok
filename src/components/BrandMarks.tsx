@@ -148,7 +148,7 @@ export function PixelMosaicLogo({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 24 24"
-      className={cn('h-6 w-6 rounded-[6px] shrink-0 shadow-[0_1px_2px_rgba(0,0,0,0.08)]', className)}
+      className={cn('h-6 w-6 rounded-md shrink-0 shadow-elevation-1', className)}
       aria-hidden="true"
     >
       <rect width="24" height="24" rx="5" fill="#18181B" />
@@ -301,7 +301,7 @@ export function ZinokWordmark({
       dir="ltr"
       aria-label="Zinok"
       className={cn(
-        'inline-flex items-baseline font-display text-[20px] font-bold leading-none tracking-[-0.03em] text-[var(--ink-primary)] select-none',
+        'inline-flex items-baseline font-display text-2xl font-bold leading-none tracking-[-0.03em] text-[var(--ink-primary)] select-none',
         className
       )}
     >
@@ -525,7 +525,7 @@ export function ProviderRailGlyph({
 
   switch (provider) {
     case 'all':
-      return <PixelMosaicLogo className={cn('h-[20px] w-[20px] rounded-[5px]', className)} />;
+      return <PixelMosaicLogo className={cn('h-[20px] w-[20px] rounded-sm', className)} />;
     case 'Anthropic':
       return (
         <svg viewBox="0 0 20 20" className={base} aria-hidden="true">

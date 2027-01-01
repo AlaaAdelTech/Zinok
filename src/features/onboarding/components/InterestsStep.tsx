@@ -67,10 +67,10 @@ export function InterestsStep({
     <div className="mx-auto w-full max-w-[600px] py-8">
       <ZinokLogo size="md" animated className="mb-6 h-14 w-14" />
 
-      <h1 className="text-balance font-display text-[26px] font-bold leading-[1.3] tracking-[-0.02em] text-[var(--ink-primary)] sm:text-[30px]">
+      <h1 className="text-balance font-display text-3xl font-bold leading-snug tracking-[-0.02em] text-[var(--ink-primary)] sm:text-4xl">
         {copy.interests.title}
       </h1>
-      <p className="mt-2 text-[14px] text-[var(--ink-secondary)]">
+      <p className="mt-2 text-lg text-[var(--ink-secondary)]">
         {copy.interests.subtitle}
       </p>
 
@@ -86,7 +86,7 @@ export function InterestsStep({
               aria-pressed={selected}
               onClick={() => onToggleInterest(option.id)}
               className={cn(
-                'inline-flex h-11 items-center gap-2.5 rounded-[10px] border px-4 text-[13.5px] font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40 active:scale-[0.98]',
+                'inline-flex h-11 items-center gap-2.5 rounded-lg border px-4 text-md font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40 active:scale-[0.98]',
                 selected
                   ? 'border-[var(--border-strong)] bg-[var(--surface-active)] text-[var(--ink-primary)] shadow-[inset_0_0_0_0.5px_var(--border-strong)]'
                   : 'border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-subtle)]'
@@ -110,7 +110,7 @@ export function InterestsStep({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-[13px] font-medium text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+          className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-md font-medium text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
         >
           <Undo2
             className={cn('h-3.5 w-3.5', locale === 'ar' && 'scale-x-[-1]')}
@@ -122,7 +122,7 @@ export function InterestsStep({
         <button
           type="button"
           onClick={onNext}
-          className="inline-flex h-10 items-center justify-center rounded-[10px] bg-[var(--ink-primary)] px-6 text-[13.5px] font-semibold text-[var(--surface-canvas)] transition hover:opacity-90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/50"
+          className="inline-flex h-10 items-center justify-center rounded-lg bg-[var(--ink-primary)] px-6 text-md font-semibold text-[var(--surface-canvas)] transition hover:opacity-90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/50"
         >
           {copy.common.next}
         </button>

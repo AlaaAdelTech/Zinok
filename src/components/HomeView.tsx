@@ -116,13 +116,13 @@ export function HomeView() {
         <header className="flex items-center justify-between gap-4 border-b border-[var(--border-hairline)] pr-14 pl-4 py-3 sm:pr-14 sm:pl-6 lg:pr-8 lg:pl-14">
           <div className="flex min-w-0 items-center gap-2.5">
             <ZinokLogo color={activeAgent.color} size="xs" animated />
-            <h1 className="truncate font-display text-[14.5px] font-semibold text-[var(--ink-primary)]">
+            <h1 className="truncate font-display text-lg font-semibold text-[var(--ink-primary)]">
               {activeConversation.title}
             </h1>
-            <span className="hidden text-[12px] text-[var(--ink-muted)] sm:inline" aria-hidden="true">
+            <span className="hidden text-sm text-[var(--ink-muted)] sm:inline" aria-hidden="true">
               ·
             </span>
-            <span dir="ltr" className="hidden font-mono text-[11.5px] text-[var(--ink-muted)] sm:inline">
+            <span dir="ltr" className="hidden font-mono text-xs text-[var(--ink-muted)] sm:inline">
               {modelLabel}
             </span>
           </div>
@@ -130,7 +130,7 @@ export function HomeView() {
           <button
             type="button"
             onClick={startNewChat}
-            className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-[var(--surface-active)] px-3 text-[12.5px] font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)] whitespace-nowrap"
+            className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-[var(--surface-active)] px-3 text-sm font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)] whitespace-nowrap"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>{isAr ? 'محادثة جديدة' : 'New chat'}</span>
@@ -160,7 +160,7 @@ export function HomeView() {
                     <div
                       className={
                         isUser
-                          ? 'max-w-[85%] rounded-2xl bg-[var(--surface-active)] px-4 py-3 text-[14.5px] leading-relaxed text-[var(--ink-primary)]'
+                          ? 'max-w-[85%] rounded-2xl bg-[var(--surface-active)] px-4 py-3 text-lg leading-relaxed text-[var(--ink-primary)]'
                           : 'min-w-0 flex-1'
                       }
                     >
@@ -168,7 +168,7 @@ export function HomeView() {
                         <div>
                           <p className="whitespace-pre-wrap">{msg.content}</p>
                           {msg.attachments && msg.attachments.length > 0 && (
-                            <div className="mt-2 flex flex-wrap gap-1.5 text-[11.5px] text-[var(--ink-muted)]">
+                            <div className="mt-2 flex flex-wrap gap-1.5 text-xs text-[var(--ink-muted)]">
                               {msg.attachments.map((att) => (
                                 <span key={att.id}>
                                   {isAr ? `مرفق: ${att.name}` : `Attachment: ${att.name}`}
@@ -179,12 +179,12 @@ export function HomeView() {
                         </div>
                       ) : (
                         <div>
-                          <div className="mb-1 flex items-center gap-2 text-[12px] text-[var(--ink-muted)]">
+                          <div className="mb-1 flex items-center gap-2 text-sm text-[var(--ink-muted)]">
                             <span className="font-semibold text-[var(--ink-primary)]">
                               {activeAgent.name}
                             </span>
                             <span aria-hidden="true">·</span>
-                            <span dir="ltr" className="font-mono text-[11px]">
+                            <span dir="ltr" className="font-mono text-xs">
                               {msg.modelId}
                             </span>
                           </div>
@@ -193,7 +193,7 @@ export function HomeView() {
                             <button
                               type="button"
                               onClick={() => handleCopyMessage(msg.id, msg.content)}
-                              className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11.5px] text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                              className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                             >
                               {copiedId === msg.id ? (
                                 <Check className="h-3.5 w-3.5 text-emerald-600" />
@@ -214,7 +214,7 @@ export function HomeView() {
                               <button
                                 type="button"
                                 onClick={regenerateLastReply}
-                                className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11.5px] text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                                className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                               >
                                 <RefreshCw className="h-3 w-3" />
                                 <span>{isAr ? 'إعادة التوليد' : 'Regenerate'}</span>
@@ -230,7 +230,7 @@ export function HomeView() {
             </AnimatePresence>
 
             {isGenerating && (
-              <div className="flex items-center gap-3 text-[13px] text-[var(--ink-muted)]">
+              <div className="flex items-center gap-3 text-md text-[var(--ink-muted)]">
                 <ZinokLogo color={activeAgent.color} size="sm" animated />
                 <span>{isAr ? 'جارٍ إعداد الإجابة...' : 'Preparing response...'}</span>
               </div>
@@ -284,14 +284,14 @@ export function HomeView() {
                 aria-haspopup="dialog"
                 aria-label={isAr ? 'تبديل الوكيل الحالي' : 'Switch active agent'}
                 className={cn(
-                  'inline-flex items-center gap-2 rounded-[10px] px-1.5 py-1 -ms-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
+                  'inline-flex items-center gap-2 rounded-lg px-1.5 py-1 -ms-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
                   agentMenuOpen
                     ? 'bg-[var(--surface-hover)]'
                     : 'hover:bg-[var(--surface-hover)]'
                 )}
               >
                 <ZinokLogo color={activeAgent.color} size="xs" animated />
-                <span className="font-display text-[13.5px] font-semibold text-[var(--ink-primary)]">
+                <span className="font-display text-md font-semibold text-[var(--ink-primary)]">
                   {activeAgent.name}
                 </span>
                 <ChevronsUpDown
@@ -309,7 +309,7 @@ export function HomeView() {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 4, scale: 0.98 }}
                     transition={{ duration: 0.14 }}
-                    className="popover-surface absolute top-10 start-0 z-50 w-[276px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-[14px]"
+                    className="popover-surface absolute top-10 start-0 z-50 w-[276px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl"
                   >
                     {/* Search agent input */}
                     <div className="flex items-center gap-2 border-b border-[var(--border-hairline)] px-3 py-2.5">
@@ -324,7 +324,7 @@ export function HomeView() {
                         onChange={(e) => setAgentSearch(e.target.value)}
                         placeholder={isAr ? 'ابحث عن وكيل...' : 'Search agent...'}
                         aria-label={isAr ? 'بحث في الوكلاء' : 'Search agent'}
-                        className="w-full bg-transparent text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+                        className="w-full bg-transparent text-md text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
                       />
                       {agentSearch && (
                         <button
@@ -341,7 +341,7 @@ export function HomeView() {
                     {/* Filtered agent rows */}
                     <div className="max-h-[240px] overflow-y-auto p-1.5 space-y-0.5">
                       {filteredAgents.length === 0 ? (
-                        <div className="px-2.5 py-5 text-center text-[12.5px] text-[var(--ink-muted)]">
+                        <div className="px-2.5 py-5 text-center text-sm text-[var(--ink-muted)]">
                           {isAr ? 'لا يوجد وكلاء مطابقون' : 'No matching agents'}
                         </div>
                       ) : (
@@ -357,7 +357,7 @@ export function HomeView() {
                               }}
                               aria-pressed={isSelected}
                               className={cn(
-                                'flex w-full items-center justify-between gap-2 rounded-[9px] px-2.5 py-2 text-start text-[13px] transition-colors',
+                                'flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-start text-md transition-colors',
                                 isSelected
                                   ? 'bg-[var(--surface-active)] font-semibold text-[var(--ink-primary)]'
                                   : 'font-normal text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]'
@@ -380,7 +380,7 @@ export function HomeView() {
                           setAgentMenuOpen(false);
                           setModal('addAgent', true);
                         }}
-                        className="flex w-full items-center gap-2 rounded-[9px] px-2.5 py-1.5 text-start text-[12.5px] font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                        className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-start text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                       >
                         <Plus className="h-3.5 w-3.5" />
                         <span>{isAr ? 'إضافة وكيل' : 'Add agent'}</span>
@@ -391,7 +391,7 @@ export function HomeView() {
               </AnimatePresence>
             </div>
 
-            <h1 className="font-display text-[24px] sm:text-[26px] font-semibold leading-tight tracking-[-0.015em] text-[var(--ink-primary)]">
+            <h1 className="font-display text-3xl sm:text-3xl font-semibold leading-tight tracking-[-0.015em] text-[var(--ink-primary)]">
               {greeting}
             </h1>
           </div>
@@ -404,7 +404,7 @@ export function HomeView() {
                   initial={{ opacity: 0, x: isAr ? -8 : 8, scale: 0.96 }}
                   animate={{ opacity: 1, x: 0, scale: 1 }}
                   transition={{ duration: 0.35, delay: 0.1 }}
-                  className="mb-9 hidden rounded-[14px] border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 py-2 text-[12.5px] text-[var(--ink-secondary)] shadow-[0_4px_14px_rgba(20,18,14,0.04)] sm:block whitespace-nowrap"
+                  className="mb-9 hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 py-2 text-sm text-[var(--ink-secondary)] shadow-elevation-2 sm:block whitespace-nowrap"
                 >
                   {greetingHintText}
                 </motion.div>

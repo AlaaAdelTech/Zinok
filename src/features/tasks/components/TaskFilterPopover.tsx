@@ -140,7 +140,7 @@ export function TaskFilterPopover({
             onClick={() =>
               onChange({ ...filters, statuses: toggleFilterValue(filters.statuses, status) })
             }
-            className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
+            className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
           >
             <span className="flex items-center gap-2">
               <TaskStatusIcon status={status} />
@@ -162,7 +162,7 @@ export function TaskFilterPopover({
             onClick={() =>
               onChange({ ...filters, priorities: toggleFilterValue(filters.priorities, opt.id) })
             }
-            className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
+            className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
           >
             <span className="flex items-center gap-2">
               <TaskPriorityIcon priority={opt.id} />
@@ -188,12 +188,12 @@ export function TaskFilterPopover({
             onClick={() =>
               onChange({ ...filters, agentIds: toggleFilterValue(filters.agentIds, item.id) })
             }
-            className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
+            className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
           >
             <span className="flex items-center gap-2 truncate">
               {item.color ? (
                 <span
-                  className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[9px] font-semibold text-white"
+                  className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-2xs font-semibold text-white"
                   style={{ backgroundColor: item.color }}
                 >
                   {item.name.slice(0, 1).toUpperCase()}
@@ -226,7 +226,7 @@ export function TaskFilterPopover({
                 assigneeIds: toggleFilterValue(filters.assigneeIds, item.id),
               })
             }
-            className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
+            className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
           >
             <span className="truncate">{item.label}</span>
             {selected && <Check className="h-3.5 w-3.5 text-[var(--theme-accent)] shrink-0" />}
@@ -252,12 +252,12 @@ export function TaskFilterPopover({
                 creatorIds: toggleFilterValue(filters.creatorIds, item.id),
               })
             }
-            className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
+            className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
           >
             <span className="flex items-center gap-2 truncate">
               {item.color ? (
                 <span
-                  className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[9px] font-semibold text-white"
+                  className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-2xs font-semibold text-white"
                   style={{ backgroundColor: item.color }}
                 >
                   {item.name.slice(0, 1).toUpperCase()}
@@ -290,7 +290,7 @@ export function TaskFilterPopover({
                 projectIds: toggleFilterValue(filters.projectIds, item.id),
               })
             }
-            className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
+            className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
           >
             <span className="truncate">{item.name}</span>
             {selected && <Check className="h-3.5 w-3.5 text-[var(--theme-accent)] shrink-0" />}
@@ -302,7 +302,7 @@ export function TaskFilterPopover({
     if (cat === 'label') {
       if (labels.length === 0) {
         return (
-          <div className="px-2.5 py-3 text-center text-[12px] text-[var(--ink-muted)]">
+          <div className="px-2.5 py-3 text-center text-sm text-[var(--ink-muted)]">
             {t('tasksModule.pickers.noLabels')}
           </div>
         );
@@ -316,7 +316,7 @@ export function TaskFilterPopover({
             onClick={() =>
               onChange({ ...filters, labels: toggleFilterValue(filters.labels, lbl) })
             }
-            className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
+            className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
           >
             <span className="flex items-center gap-2 truncate">
               <Tag className="h-3.5 w-3.5 text-[var(--ink-muted)] shrink-0" />
@@ -341,7 +341,7 @@ export function TaskFilterPopover({
           key={preset.id}
           type="button"
           onClick={() => onChange({ ...filters, datePreset: preset.id })}
-          className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
+          className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
         >
           <span>{t(preset.labelKey)}</span>
           {selected && <Check className="h-3.5 w-3.5 text-[var(--theme-accent)]" />}
@@ -366,7 +366,7 @@ export function TaskFilterPopover({
       >
         <ListFilter className="h-4 w-4" strokeWidth={1.85} />
         {activeCount > 0 && (
-          <span className="absolute -top-0.5 -end-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[var(--theme-accent)] px-1 text-[10px] font-semibold text-white tabular-nums">
+          <span className="absolute -top-0.5 -end-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[var(--theme-accent)] px-1 text-2xs font-semibold text-white tabular-nums">
             {activeCount}
           </span>
         )}
@@ -388,9 +388,9 @@ export function TaskFilterPopover({
                 value={categoryQuery}
                 onChange={(e) => setCategoryQuery(e.target.value)}
                 placeholder={t('tasksModule.filters.placeholder')}
-                className="w-full bg-transparent text-[12.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+                className="w-full bg-transparent text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
               />
-              <kbd className="rounded border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-1.5 py-0.5 font-mono text-[10.5px] text-[var(--ink-muted)]">
+              <kbd className="rounded border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-1.5 py-0.5 font-mono text-2xs text-[var(--ink-muted)]">
                 F
               </kbd>
             </div>
@@ -411,7 +411,7 @@ export function TaskFilterPopover({
                         setActiveCategory((curr) => (curr === cat.id ? null : cat.id))
                       }
                       className={cn(
-                        'flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-[12.5px] transition-colors',
+                        'flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-sm transition-colors',
                         isActive
                           ? 'bg-[var(--surface-hover)] text-[var(--ink-primary)] font-medium'
                           : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -442,7 +442,7 @@ export function TaskFilterPopover({
                     onReset();
                     setActiveCategory(null);
                   }}
-                  className="w-full rounded-lg px-2.5 py-1.5 text-center text-[12px] font-medium text-[var(--theme-accent)] transition hover:bg-[var(--theme-accent)]/10"
+                  className="w-full rounded-lg px-2.5 py-1.5 text-center text-sm font-medium text-[var(--theme-accent)] transition hover:bg-[var(--theme-accent)]/10"
                 >
                   {t('tasksModule.toolbar.clearFilters')}
                 </button>
@@ -506,7 +506,7 @@ export function TaskDisplayPopover({
       role="switch"
       aria-checked={checked}
       onClick={() => onToggle(!checked)}
-      className="flex w-full items-center justify-between gap-3 py-1 text-start text-[12.5px] text-[var(--ink-primary)] transition hover:opacity-90"
+      className="flex w-full items-center justify-between gap-3 py-1 text-start text-sm text-[var(--ink-primary)] transition hover:opacity-90"
     >
       <span className="leading-snug">{label}</span>
       <span
@@ -555,7 +555,7 @@ export function TaskDisplayPopover({
                 aria-pressed={viewMode === 'list'}
                 onClick={() => onChange({ ...options, viewMode: 'list' })}
                 className={cn(
-                  'inline-flex h-8 items-center justify-center gap-1.5 rounded-lg text-[12.5px] font-medium transition',
+                  'inline-flex h-8 items-center justify-center gap-1.5 rounded-lg text-sm font-medium transition',
                   viewMode === 'list'
                     ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-sm'
                     : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -569,7 +569,7 @@ export function TaskDisplayPopover({
                 aria-pressed={viewMode === 'board'}
                 onClick={() => onChange({ ...options, viewMode: 'board' })}
                 className={cn(
-                  'inline-flex h-8 items-center justify-center gap-1.5 rounded-lg text-[12.5px] font-medium transition',
+                  'inline-flex h-8 items-center justify-center gap-1.5 rounded-lg text-sm font-medium transition',
                   viewMode === 'board'
                     ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-sm'
                     : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -583,7 +583,7 @@ export function TaskDisplayPopover({
             {/* Grouping / Sub-grouping / Ordering inline rows */}
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <label className="text-[12.5px] text-[var(--ink-secondary)]">
+                <label className="text-sm text-[var(--ink-secondary)]">
                   {t('tasksModule.display.groupBy')}
                 </label>
                 <select
@@ -595,7 +595,7 @@ export function TaskDisplayPopover({
                       groupBy: e.target.value as TaskDisplayOptions['groupBy'],
                     })
                   }
-                  className="h-7 w-[142px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2 text-[12.5px] text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
+                  className="h-7 w-[142px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2 text-sm text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
                 >
                   <option value="status">{t('tasksModule.display.groupStatus')}</option>
                   <option value="priority">{t('tasksModule.display.groupPriority')}</option>
@@ -605,7 +605,7 @@ export function TaskDisplayPopover({
               </div>
 
               <div className="flex items-center justify-between gap-2">
-                <label className="text-[12.5px] text-[var(--ink-secondary)]">
+                <label className="text-sm text-[var(--ink-secondary)]">
                   {t('tasksModule.display.subGroupBy')}
                 </label>
                 <select
@@ -617,7 +617,7 @@ export function TaskDisplayPopover({
                       subGroupBy: e.target.value as TaskDisplayOptions['groupBy'],
                     })
                   }
-                  className="h-7 w-[142px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2 text-[12.5px] text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
+                  className="h-7 w-[142px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2 text-sm text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
                 >
                   <option value="none">{t('tasksModule.display.groupNone')}</option>
                   <option value="status">{t('tasksModule.display.groupStatus')}</option>
@@ -627,7 +627,7 @@ export function TaskDisplayPopover({
               </div>
 
               <div className="flex items-center justify-between gap-2">
-                <label className="text-[12.5px] text-[var(--ink-secondary)]">
+                <label className="text-sm text-[var(--ink-secondary)]">
                   {t('tasksModule.display.sortBy')}
                 </label>
                 <div className="flex items-center gap-1">
@@ -653,7 +653,7 @@ export function TaskDisplayPopover({
                         sortBy: e.target.value as TaskDisplayOptions['sortBy'],
                       })
                     }
-                    className="h-7 w-[112px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2 text-[12.5px] text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
+                    className="h-7 w-[112px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2 text-sm text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
                   >
                     <option value="updated_at">{t('tasksModule.display.sortUpdatedAt')}</option>
                     <option value="created_at">{t('tasksModule.display.sortCreatedAt')}</option>
@@ -673,7 +673,7 @@ export function TaskDisplayPopover({
 
             {/* Completed & canceled range */}
             <div className="flex items-center justify-between gap-2">
-              <label className="text-[12.5px] text-[var(--ink-secondary)]">
+              <label className="text-sm text-[var(--ink-secondary)]">
                 {t('tasksModule.display.completedCanceled')}
               </label>
               <select
@@ -689,7 +689,7 @@ export function TaskDisplayPopover({
                     showCompleted: nextRange !== 'none',
                   });
                 }}
-                className="h-7 w-[108px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2 text-[12.5px] text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
+                className="h-7 w-[108px] rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2 text-sm text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
               >
                 <option value="none">{t('tasksModule.display.rangeNone')}</option>
                 <option value="day">{t('tasksModule.display.rangeDay')}</option>

@@ -311,7 +311,7 @@ export function TasksView() {
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
                   className={cn(
-                    'relative py-3 text-[13.5px] font-medium transition-colors whitespace-nowrap',
+                    'relative py-3 text-md font-medium transition-colors whitespace-nowrap',
                     active
                       ? 'text-[var(--ink-primary)] font-semibold'
                       : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -335,7 +335,7 @@ export function TasksView() {
               <button
                 type="button"
                 onClick={() => setGoalCreateTrigger((c) => c + 1)}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] font-medium text-[var(--ink-primary)] shadow-xs transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)]"
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-sm font-medium text-[var(--ink-primary)] shadow-xs transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)]"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>{isRtl ? 'إنشاء هدف' : 'Create goal'}</span>
@@ -348,7 +348,7 @@ export function TasksView() {
                   type="button"
                   onClick={() => setScheduledLayout('list')}
                   className={cn(
-                    'inline-flex h-6 items-center gap-1 rounded-md px-2 text-[12px] font-medium transition whitespace-nowrap',
+                    'inline-flex h-6 items-center gap-1 rounded-md px-2 text-sm font-medium transition whitespace-nowrap',
                     scheduledLayout === 'list'
                       ? 'bg-[var(--surface-card)] text-[var(--theme-accent)] shadow-sm'
                       : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -361,7 +361,7 @@ export function TasksView() {
                   type="button"
                   onClick={() => setScheduledLayout('calendar')}
                   className={cn(
-                    'inline-flex h-6 items-center gap-1 rounded-md px-2 text-[12px] font-medium transition whitespace-nowrap',
+                    'inline-flex h-6 items-center gap-1 rounded-md px-2 text-sm font-medium transition whitespace-nowrap',
                     scheduledLayout === 'calendar'
                       ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-sm'
                       : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -384,7 +384,7 @@ export function TasksView() {
                   onChange={(e) => setFilters((prev) => ({ ...prev, searchQuery: e.target.value }))}
                   placeholder={t('tasksModule.toolbar.search')}
                   aria-label={t('tasksModule.toolbar.searchAria')}
-                  className="w-28 bg-transparent text-[12.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none sm:w-40"
+                  className="w-28 bg-transparent text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none sm:w-40"
                 />
                 <button
                   type="button"
@@ -493,7 +493,7 @@ export function TasksView() {
 
               {/* Active filter clear bar */}
               {activeFilterCount > 0 && (
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[var(--surface-subtle)] px-3 py-1.5 text-[12px] text-[var(--ink-secondary)]">
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[var(--surface-subtle)] px-3 py-1.5 text-sm text-[var(--ink-secondary)]">
                   <span>
                     {t('tasksModule.toolbar.filter')}:{' '}
                     <strong className="tabular-nums text-[var(--ink-primary)]">
@@ -513,12 +513,12 @@ export function TasksView() {
               {/* Grouped task sections */}
               {groupedTasks.length === 0 ? (
                 <div className="flex flex-1 flex-col items-center justify-center rounded-xl border border-dashed border-[var(--border-hairline)] px-6 py-16 text-center">
-                  <p className="text-[14px] font-medium text-[var(--ink-primary)]">
+                  <p className="text-lg font-medium text-[var(--ink-primary)]">
                     {activeFilterCount > 0 || filters.searchQuery.trim()
                       ? t('tasksModule.empty.filteredTitle')
                       : t('tasksModule.empty.title')}
                   </p>
-                  <p className="mt-1 max-w-[360px] text-[13px] text-[var(--ink-muted)]">
+                  <p className="mt-1 max-w-[360px] text-md text-[var(--ink-muted)]">
                     {activeFilterCount > 0 || filters.searchQuery.trim()
                       ? t('tasksModule.empty.filteredDescription')
                       : t('tasksModule.empty.description')}
@@ -534,7 +534,7 @@ export function TasksView() {
                         className="flex w-[276px] shrink-0 flex-col gap-2 rounded-xl bg-[var(--surface-subtle)] p-2.5"
                       >
                         <div className="flex items-center justify-between gap-2 px-1">
-                          <div className="flex min-w-0 items-center gap-2 text-[13px] font-medium text-[var(--ink-primary)]">
+                          <div className="flex min-w-0 items-center gap-2 text-md font-medium text-[var(--ink-primary)]">
                             {isStatusGrouping && (
                               <TaskStatusIcon
                                 status={group.groupKey as WorkTaskStatus}
@@ -547,7 +547,7 @@ export function TasksView() {
                               />
                             )}
                             <span className="truncate">{getGroupLabel(group.groupKey)}</span>
-                            <span className="text-[12px] font-normal text-[var(--ink-muted)] tabular-nums">
+                            <span className="text-sm font-normal text-[var(--ink-muted)] tabular-nums">
                               {group.items.length}
                             </span>
                           </div>
@@ -571,10 +571,10 @@ export function TasksView() {
                             return (
                               <article
                                 key={task.id}
-                                className="space-y-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3 shadow-[0_1px_2px_rgba(20,18,14,0.03)]"
+                                className="space-y-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3 shadow-elevation-1"
                               >
                                 <div className="flex items-center justify-between gap-2">
-                                  <span className="flex items-center gap-1.5 font-mono text-[11.5px] text-[var(--ink-muted)] tabular-nums">
+                                  <span className="flex items-center gap-1.5 font-mono text-xs text-[var(--ink-muted)] tabular-nums">
                                     <TaskStatusIcon status={task.status} className="h-3.5 w-3.5" />
                                     {task.key}
                                   </span>
@@ -585,7 +585,7 @@ export function TasksView() {
                                 <button
                                   type="button"
                                   onClick={() => setSelectedTaskId(task.id)}
-                                  className="text-start text-[13px] font-medium leading-snug text-[var(--ink-primary)] hover:underline"
+                                  className="text-start text-md font-medium leading-snug text-[var(--ink-primary)] hover:underline"
                                 >
                                   {task.title}
                                 </button>
@@ -594,7 +594,7 @@ export function TasksView() {
                                     {task.labels.slice(0, 2).map((lbl) => (
                                       <span
                                         key={lbl}
-                                        className="rounded-md bg-[var(--surface-active)] px-1.5 py-0.5 text-[10.5px] text-[var(--ink-secondary)]"
+                                        className="rounded-md bg-[var(--surface-active)] px-1.5 py-0.5 text-2xs text-[var(--ink-secondary)]"
                                       >
                                         {lbl}
                                       </span>
@@ -604,13 +604,13 @@ export function TasksView() {
                                     {agent && (
                                       <span
                                         title={agent.name}
-                                        className="inline-flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-semibold text-white"
+                                        className="inline-flex h-5 w-5 items-center justify-center rounded-full text-2xs font-semibold text-white"
                                         style={{ backgroundColor: agent.color }}
                                       >
                                         {agent.name.slice(0, 1).toUpperCase()}
                                       </span>
                                     )}
-                                    <span className="text-[11px] text-[var(--ink-muted)] tabular-nums">
+                                    <span className="text-xs text-[var(--ink-muted)] tabular-nums">
                                       {shortDate}
                                     </span>
                                   </div>
@@ -636,7 +636,7 @@ export function TasksView() {
                             type="button"
                             onClick={() => toggleGroup(group.groupKey)}
                             aria-expanded={!isCollapsed}
-                            className="flex min-w-0 items-center gap-2 text-[13px] font-medium text-[var(--ink-primary)]"
+                            className="flex min-w-0 items-center gap-2 text-md font-medium text-[var(--ink-primary)]"
                           >
                             {isCollapsed ? (
                               <CollapseClosedChevron className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
@@ -655,7 +655,7 @@ export function TasksView() {
                               />
                             )}
                             <span className="truncate">{getGroupLabel(group.groupKey)}</span>
-                            <span className="text-[12px] font-normal text-[var(--ink-muted)] tabular-nums">
+                            <span className="text-sm font-normal text-[var(--ink-muted)] tabular-nums">
                               {group.items.length}
                             </span>
                           </button>
@@ -724,7 +724,7 @@ export function TasksView() {
                                               window.setTimeout(() => setCopiedKeyId(null), 1500);
                                               setOpenRowMenuId(null);
                                             }}
-                                            className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-[12.5px] text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
+                                            className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
                                           >
                                             {copiedKeyId === task.id ? (
                                               <Check className="h-3.5 w-3.5 text-emerald-600" />
@@ -753,7 +753,7 @@ export function TasksView() {
                                               });
                                               setOpenRowMenuId(null);
                                             }}
-                                            className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-[12.5px] text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
+                                            className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
                                           >
                                             <Plus className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
                                             <span>{t('tasksModule.row.duplicate')}</span>
@@ -765,7 +765,7 @@ export function TasksView() {
                                               deleteWorkTask(task.id);
                                               setOpenRowMenuId(null);
                                             }}
-                                            className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-[12.5px] text-rose-600 transition hover:bg-rose-500/10"
+                                            className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-rose-600 transition hover:bg-rose-500/10"
                                           >
                                             <Trash2 className="h-3.5 w-3.5" />
                                             <span>{t('tasksModule.row.delete')}</span>
@@ -807,7 +807,7 @@ export function TasksView() {
                                                 setOpenStatusRowId(null);
                                               }}
                                               className={cn(
-                                                'flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-[12.5px] transition hover:bg-[var(--surface-hover)]',
+                                                'flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-sm transition hover:bg-[var(--surface-hover)]',
                                                 task.status === status
                                                   ? 'font-medium text-[var(--ink-primary)] bg-[var(--surface-subtle)]'
                                                   : 'text-[var(--ink-secondary)]'
@@ -821,7 +821,7 @@ export function TasksView() {
                                       )}
                                     </div>
 
-                                    <span className="shrink-0 font-mono text-[12px] text-[var(--ink-muted)] tabular-nums">
+                                    <span className="shrink-0 font-mono text-sm text-[var(--ink-muted)] tabular-nums">
                                       {task.key}
                                     </span>
 
@@ -829,7 +829,7 @@ export function TasksView() {
                                       type="button"
                                       onClick={() => setSelectedTaskId(task.id)}
                                       className={cn(
-                                        'truncate text-start text-[13.5px] font-medium hover:underline',
+                                        'truncate text-start text-md font-medium hover:underline',
                                         task.status === 'completed' || task.status === 'canceled'
                                           ? 'text-[var(--ink-muted)] line-through'
                                           : 'text-[var(--ink-primary)]'
@@ -841,7 +841,7 @@ export function TasksView() {
                                     {task.labels.slice(0, 2).map((lbl) => (
                                       <span
                                         key={lbl}
-                                        className="hidden shrink-0 rounded-md bg-[var(--surface-active)] px-1.5 py-0.5 text-[11px] text-[var(--ink-secondary)] sm:inline-flex"
+                                        className="hidden shrink-0 rounded-md bg-[var(--surface-active)] px-1.5 py-0.5 text-xs text-[var(--ink-secondary)] sm:inline-flex"
                                       >
                                         {lbl}
                                       </span>
@@ -852,13 +852,13 @@ export function TasksView() {
                                     {agent && (
                                       <span
                                         title={agent.name}
-                                        className="inline-flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-semibold text-white"
+                                        className="inline-flex h-5 w-5 items-center justify-center rounded-full text-2xs font-semibold text-white"
                                         style={{ backgroundColor: agent.color }}
                                       >
                                         {agent.name.slice(0, 1).toUpperCase()}
                                       </span>
                                     )}
-                                    <span className="hidden text-[12px] text-[var(--ink-muted)] tabular-nums sm:inline">
+                                    <span className="hidden text-sm text-[var(--ink-muted)] tabular-nums sm:inline">
                                       {shortDate}
                                     </span>
                                     <button

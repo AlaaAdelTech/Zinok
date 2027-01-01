@@ -1,6 +1,25 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* =====================================================================
+ * Zinok design tokens
+ *
+ * Type      — 11 steps (2xs…6xl). Replaces 29 hand-picked px sizes.
+ * Radius    — Tailwind's default 7-step scale (xs 2 / sm 4 / md 6 / lg 8 /
+ *             xl 12 / 2xl 16 / 3xl 24). Intentionally NOT overridden:
+ *             the app already used `rounded-lg` (8px) 940 times as its
+ *             de-facto default, so overriding the scale would have shifted
+ *             every surface. The 17 arbitrary radii were mapped onto it
+ *             instead (see docs/ARCHITECTURE.md §9).
+ * Elevation — 4 steps (elevation-1…4), theme-aware, replacing 38
+ *             hand-written box-shadows.
+ * Motion    — 4 easing curves, consumed by src/lib/motion.ts.
+ *
+ * Colour/surface roles (--surface-*, --border-*, --ink-*) are plain CSS
+ * variables in :root / .dark so they can be swapped at runtime by the
+ * accent-colour picker.
+ * ===================================================================== */
+
 @theme {
   --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
   --font-display: "Readex Pro", "IBM Plex Sans Arabic", system-ui, sans-serif;
@@ -8,6 +27,56 @@
   --color-accent: var(--theme-accent);
   --color-accent-hover: var(--theme-accent-hover);
   --color-accent-soft: var(--theme-accent-soft);
+
+  /* ---------------------------------------------------------------------
+   * Type scale — 11 steps replacing 29 hand-picked px values.
+   *
+   * `--text-*--line-height: inherit` is deliberate. Tailwind emits a
+   * line-height alongside a font-size whenever the companion token exists,
+   * and the default theme ships companions for xs/sm/lg/xl/2xl… Overriding
+   * only the size would silently inject a line-height and shift the vertical
+   * rhythm of every component. `inherit` reproduces the previous behaviour
+   * of `text-[13px]` exactly (font-size only), while making the token explicit.
+   * ------------------------------------------------------------------- */
+  --text-2xs: 10px;
+  --text-2xs--line-height: inherit;
+  --text-xs: 11px;
+  --text-xs--line-height: inherit;
+  --text-sm: 12px;
+  --text-sm--line-height: inherit;
+  --text-md: 13px;
+  --text-md--line-height: inherit;
+  --text-lg: 14px;
+  --text-lg--line-height: inherit;
+  --text-xl: 16px;
+  --text-xl--line-height: inherit;
+  --text-2xl: 20px;
+  --text-2xl--line-height: inherit;
+  --text-3xl: 24px;
+  --text-3xl--line-height: inherit;
+  --text-4xl: 30px;
+  --text-4xl--line-height: inherit;
+  --text-5xl: 36px;
+  --text-5xl--line-height: inherit;
+  --text-6xl: 42px;
+  --text-6xl--line-height: inherit;
+
+  /* ---------------------------------------------------------------------
+   * Elevation — 4 steps replacing 38 hand-written box-shadow values.
+   * Overridden in `.dark` below, so `shadow-elevation-*` is theme-aware.
+   * ------------------------------------------------------------------- */
+  --shadow-elevation-1: 0 1px 2px rgba(24, 20, 14, 0.06);
+  --shadow-elevation-2: 0 2px 6px rgba(24, 20, 14, 0.07), 0 1px 2px rgba(24, 20, 14, 0.05);
+  --shadow-elevation-3: 0 12px 36px -8px rgba(20, 18, 14, 0.12), 0 2px 6px rgba(20, 18, 14, 0.05);
+  --shadow-elevation-4: 0 24px 60px rgba(0, 0, 0, 0.18);
+
+  /* ---------------------------------------------------------------------
+   * Motion — consumed by src/lib/motion.ts (Phase 3).
+   * ------------------------------------------------------------------- */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-decelerate: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-accelerate: cubic-bezier(0.4, 0, 1, 1);
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
 }
 
 :root {
@@ -27,7 +96,6 @@
   --ink-secondary: #5c5953;
   --ink-muted: #8c8880;
   --shadow-composer: 0 10px 34px -10px rgba(24, 20, 14, 0.07), 0 1px 3px rgba(24, 20, 14, 0.04);
-  --shadow-popover: 0 12px 36px -8px rgba(20, 18, 14, 0.12), 0 2px 6px rgba(20, 18, 14, 0.05);
 }
 
 .dark {
@@ -43,7 +111,12 @@
   --ink-secondary: #b7b3aa;
   --ink-muted: #848078;
   --shadow-composer: 0 14px 38px -10px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-popover: 0 16px 40px -8px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.35);
+
+  /* Elevation needs more depth on a dark canvas to read as separation. */
+  --shadow-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-elevation-2: 0 2px 6px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-elevation-3: 0 16px 40px -8px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.35);
+  --shadow-elevation-4: 0 28px 70px rgba(0, 0, 0, 0.65);
 }
 
 @layer base {
@@ -105,13 +178,15 @@
 .composer-surface {
   background-color: var(--surface-card);
   border: 1px solid var(--border-hairline);
+  /* The composer is a bespoke surface; it keeps its own tuned shadow. */
   box-shadow: var(--shadow-composer);
 }
 
 .popover-surface {
   background-color: var(--surface-card);
   border: 1px solid var(--border-hairline);
-  box-shadow: var(--shadow-popover);
+  /* Elevation 3 is the popover layer of the elevation scale. */
+  box-shadow: var(--shadow-elevation-3);
 }
 
 .workspace-divider {

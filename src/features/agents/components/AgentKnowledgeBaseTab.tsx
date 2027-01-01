@@ -157,10 +157,10 @@ export function AgentKnowledgeBaseTab({
 
       {/* Page Heading */}
       <div>
-        <h1 className="font-display text-[22px] font-bold tracking-[-0.02em] text-[var(--ink-primary)] sm:text-[24px]">
+        <h1 className="font-display text-3xl font-bold tracking-[-0.02em] text-[var(--ink-primary)] sm:text-3xl">
           {isAr ? 'قاعدة المعرفة' : 'Knowledge base'}
         </h1>
-        <p className="mt-1.5 text-[13.5px] text-[var(--ink-secondary)]">
+        <p className="mt-1.5 text-md text-[var(--ink-secondary)]">
           {isAr
             ? 'قواعد المعرفة والملفات التي يمكن للوكيل البحث فيها عند الإجابة.'
             : 'The knowledge bases and files it can search when it answers.'}
@@ -168,37 +168,37 @@ export function AgentKnowledgeBaseTab({
       </div>
 
       {/* Section 1: Knowledge bases */}
-      <section className="rounded-[16px] bg-[var(--surface-subtle)]/80 p-1">
+      <section className="rounded-2xl bg-[var(--surface-subtle)]/80 p-1">
         <div className="px-3.5 pt-3 pb-2.5">
           <div className="flex items-center gap-2">
-            <h2 className="font-display text-[15px] font-semibold text-[var(--ink-primary)]">
+            <h2 className="font-display text-lg font-semibold text-[var(--ink-primary)]">
               {isAr ? 'قواعد المعرفة' : 'Knowledge bases'}
             </h2>
-            <span className="text-[12.5px] font-medium text-[var(--ink-muted)] tabular-nums">
+            <span className="text-sm font-medium text-[var(--ink-muted)] tabular-nums">
               {totalKbsCount}
             </span>
           </div>
-          <p className="mt-0.5 text-[12.5px] text-[var(--ink-secondary)]">
+          <p className="mt-0.5 text-sm text-[var(--ink-secondary)]">
             {isAr
               ? 'قواعد المعرفة التي تديرها في المكتبة. أوقف تشغيل أي قاعدة للاحتفاظ بها دون البحث فيها.'
               : 'Knowledge bases you manage in Library. Switch one off to keep it without searching it.'}
           </p>
         </div>
 
-        <div className="overflow-hidden rounded-[13px] border border-[var(--border-hairline)] bg-[var(--surface-card)]">
+        <div className="overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)]">
           {/* Built-in Agent Knowledge Base */}
           <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5">
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/60">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/60">
                 <ZinokLogo color={agent.color} size="xs" className="h-6 w-6" />
               </div>
               <div className="min-w-0">
-                <div className="truncate text-[13.5px] font-medium text-[var(--ink-primary)]">
+                <div className="truncate text-md font-medium text-[var(--ink-primary)]">
                   {isAr
                     ? `قاعدة معرفة ${agent.name}`
                     : `${agent.name}'s knowledge base`}
                 </div>
-                <p className="truncate text-[12.5px] text-[var(--ink-muted)]">
+                <p className="truncate text-sm text-[var(--ink-muted)]">
                   {isAr
                     ? 'ما يكتبه الوكيل وما تضعه هنا. يمكنه دائماً القراءة والتعديل عليها.'
                     : 'What it writes and what you put in here. It can always read and change this one.'}
@@ -207,13 +207,13 @@ export function AgentKnowledgeBaseTab({
             </div>
 
             <div className="flex shrink-0 items-center gap-2.5">
-              <span className="text-[12px] text-[var(--ink-muted)] tabular-nums">
+              <span className="text-sm text-[var(--ink-muted)] tabular-nums">
                 {isAr ? '0 عناصر' : '0 items'}
               </span>
               <button
                 type="button"
                 onClick={openRulesModal}
-                className="inline-flex h-[28px] items-center rounded-[7px] border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-[12px] font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)]"
+                className="inline-flex h-[28px] items-center rounded-md border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-sm font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)]"
               >
                 {isAr ? 'قواعد المستندات' : 'Document rules'}
               </button>
@@ -238,21 +238,21 @@ export function AgentKnowledgeBaseTab({
                 className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-hairline)] px-4 py-3"
               >
                 <div className="flex min-w-0 items-center gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/60 text-[var(--ink-secondary)]">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/60 text-[var(--ink-secondary)]">
                     <Library className="h-4 w-4" strokeWidth={1.75} />
                   </div>
                   <div className="min-w-0">
-                    <div className="truncate text-[13.5px] font-medium text-[var(--ink-primary)]">
+                    <div className="truncate text-md font-medium text-[var(--ink-primary)]">
                       {kb.name}
                     </div>
-                    <p className="truncate text-[12px] text-[var(--ink-muted)]">
+                    <p className="truncate text-sm text-[var(--ink-muted)]">
                       {kb.description || (isAr ? 'قاعدة معرفة من المكتبة' : 'Managed in Library')}
                     </p>
                   </div>
                 </div>
 
                 <div className="flex shrink-0 items-center gap-3">
-                  <span className="text-[12px] text-[var(--ink-muted)] tabular-nums">
+                  <span className="text-sm text-[var(--ink-muted)] tabular-nums">
                     {isAr
                       ? `${itemsCount} عنصر`
                       : `${itemsCount} item${itemsCount === 1 ? '' : 's'}`}
@@ -304,7 +304,7 @@ export function AgentKnowledgeBaseTab({
           <button
             type="button"
             onClick={() => setAddKbOpen(true)}
-            className="flex w-full items-center gap-2 border-t border-[var(--border-hairline)] px-4 py-3 text-start text-[12.5px] font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)]"
+            className="flex w-full items-center gap-2 border-t border-[var(--border-hairline)] px-4 py-3 text-start text-sm font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)]"
           >
             <Plus className="h-3.5 w-3.5 text-[var(--ink-secondary)]" strokeWidth={2} />
             <span>{isAr ? 'إضافة قاعدة معرفة' : 'Add knowledge base'}</span>
@@ -313,26 +313,26 @@ export function AgentKnowledgeBaseTab({
       </section>
 
       {/* Section 2: Files */}
-      <section className="rounded-[16px] bg-[var(--surface-subtle)]/80 p-1">
+      <section className="rounded-2xl bg-[var(--surface-subtle)]/80 p-1">
         <div className="px-3.5 pt-3 pb-2.5">
           <div className="flex items-center gap-2">
-            <h2 className="font-display text-[15px] font-semibold text-[var(--ink-primary)]">
+            <h2 className="font-display text-lg font-semibold text-[var(--ink-primary)]">
               {isAr ? 'الملفات' : 'Files'}
             </h2>
-            <span className="text-[12.5px] font-medium text-[var(--ink-muted)] tabular-nums">
+            <span className="text-sm font-medium text-[var(--ink-muted)] tabular-nums">
               {config.files.length}
             </span>
           </div>
-          <p className="mt-0.5 text-[12.5px] text-[var(--ink-secondary)]">
+          <p className="mt-0.5 text-sm text-[var(--ink-secondary)]">
             {isAr
               ? 'ملفات فردية يمكن للوكيل قراءتها دون الحاجة لقاعدة معرفة.'
               : 'Single files it can read without a knowledge base.'}
           </p>
         </div>
 
-        <div className="overflow-hidden rounded-[13px] border border-[var(--border-hairline)] bg-[var(--surface-card)]">
+        <div className="overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)]">
           {config.files.length === 0 ? (
-            <div className="px-4 py-4 text-[13px] text-[var(--ink-muted)]">
+            <div className="px-4 py-4 text-md text-[var(--ink-muted)]">
               {isAr ? 'لا يوجد ملف مرفق بعد' : 'No file attached yet'}
             </div>
           ) : (
@@ -346,12 +346,12 @@ export function AgentKnowledgeBaseTab({
               >
                 <div className="flex min-w-0 items-center gap-2.5">
                   <FileText className="h-4 w-4 shrink-0 text-[var(--ink-muted)]" />
-                  <span className="truncate text-[13px] font-medium text-[var(--ink-primary)]">
+                  <span className="truncate text-md font-medium text-[var(--ink-primary)]">
                     {file.name}
                   </span>
                 </div>
                 <div className="flex shrink-0 items-center gap-2.5">
-                  <span className="text-[12px] text-[var(--ink-muted)] tabular-nums">
+                  <span className="text-sm text-[var(--ink-muted)] tabular-nums">
                     {file.sizeLabel}
                   </span>
                   <button
@@ -371,7 +371,7 @@ export function AgentKnowledgeBaseTab({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="flex w-full items-center gap-2 border-t border-[var(--border-hairline)] px-4 py-3 text-start text-[12.5px] font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)]"
+            className="flex w-full items-center gap-2 border-t border-[var(--border-hairline)] px-4 py-3 text-start text-sm font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)]"
           >
             <Plus className="h-3.5 w-3.5 text-[var(--ink-secondary)]" strokeWidth={2} />
             <span>{isAr ? 'إضافة ملف' : 'Add file'}</span>
@@ -390,10 +390,10 @@ export function AgentKnowledgeBaseTab({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 6, scale: 0.98 }}
               transition={{ duration: 0.14 }}
-              className="popover-surface w-full max-w-[440px] overflow-hidden rounded-[16px]"
+              className="popover-surface w-full max-w-[440px] overflow-hidden rounded-2xl"
             >
               <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-4 py-3">
-                <h3 className="font-display text-[14.5px] font-semibold text-[var(--ink-primary)]">
+                <h3 className="font-display text-lg font-semibold text-[var(--ink-primary)]">
                   {isAr ? 'ربط قاعدة معرفة من المكتبة' : 'Attach knowledge base'}
                 </h3>
                 <button
@@ -409,7 +409,7 @@ export function AgentKnowledgeBaseTab({
               <div className="max-h-[300px] overflow-y-auto p-2 space-y-1">
                 {unattachedKbs.length === 0 ? (
                   <div className="px-4 py-8 text-center">
-                    <p className="text-[13px] text-[var(--ink-muted)]">
+                    <p className="text-md text-[var(--ink-muted)]">
                       {isAr
                         ? 'كل قواعد المعرفة المتاحة مربوطة بالفعل.'
                         : 'All available Library knowledge bases are already attached.'}
@@ -420,7 +420,7 @@ export function AgentKnowledgeBaseTab({
                         setAddKbOpen(false);
                         onOpenLibrary();
                       }}
-                      className="mt-3 inline-flex h-8 items-center rounded-lg bg-[var(--surface-active)] px-3 text-[12.5px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                      className="mt-3 inline-flex h-8 items-center rounded-lg bg-[var(--surface-active)] px-3 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                     >
                       {isAr ? 'إنشاء قاعدة في المكتبة' : 'Manage in Library'}
                     </button>
@@ -431,22 +431,22 @@ export function AgentKnowledgeBaseTab({
                       key={kb.id}
                       type="button"
                       onClick={() => handleAttachKb(kb)}
-                      className="flex w-full items-center justify-between gap-3 rounded-[10px] px-3 py-2.5 text-start transition-colors hover:bg-[var(--surface-hover)]"
+                      className="flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-start transition-colors hover:bg-[var(--surface-hover)]"
                     >
                       <div className="flex min-w-0 items-center gap-2.5">
                         <Library className="h-4 w-4 shrink-0 text-[var(--ink-muted)]" />
                         <div className="min-w-0">
-                          <div className="truncate text-[13px] font-medium text-[var(--ink-primary)]">
+                          <div className="truncate text-md font-medium text-[var(--ink-primary)]">
                             {kb.name}
                           </div>
                           {kb.description && (
-                            <div className="truncate text-[11.5px] text-[var(--ink-muted)]">
+                            <div className="truncate text-xs text-[var(--ink-muted)]">
                               {kb.description}
                             </div>
                           )}
                         </div>
                       </div>
-                      <span className="text-[11.5px] font-medium text-[var(--ink-secondary)]">
+                      <span className="text-xs font-medium text-[var(--ink-secondary)]">
                         {isAr ? 'ربط' : 'Attach'}
                       </span>
                     </button>
@@ -470,10 +470,10 @@ export function AgentKnowledgeBaseTab({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 6, scale: 0.98 }}
               transition={{ duration: 0.14 }}
-              className="popover-surface w-full max-w-[480px] overflow-hidden rounded-[16px]"
+              className="popover-surface w-full max-w-[480px] overflow-hidden rounded-2xl"
             >
               <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-4 py-3">
-                <h3 className="font-display text-[14.5px] font-semibold text-[var(--ink-primary)]">
+                <h3 className="font-display text-lg font-semibold text-[var(--ink-primary)]">
                   {isAr ? 'قواعد المستندات' : 'Document rules'}
                 </h3>
                 <button
@@ -487,7 +487,7 @@ export function AgentKnowledgeBaseTab({
               </div>
 
               <div className="p-4 space-y-3">
-                <p className="text-[12.5px] text-[var(--ink-secondary)]">
+                <p className="text-sm text-[var(--ink-secondary)]">
                   {isAr
                     ? 'حدّد كيف ينظّم الوكيل ويستشهد بالمستندات الموجودة في قاعدة معرفته.'
                     : 'Set rules for how this agent organizes, writes, and cites documents in its knowledge base.'}
@@ -501,19 +501,19 @@ export function AgentKnowledgeBaseTab({
                       ? 'مثال: استشهد بعنوان المستند عند استخدامه، ولا تستبدل الملاحظات المؤرخة...'
                       : 'e.g. Always cite the document title when referencing facts, and keep dated notes intact.'
                   }
-                  className="w-full resize-y rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3 text-[13px] leading-relaxed text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
+                  className="w-full resize-y rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3 text-md leading-relaxed text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
                 />
                 <div className="flex justify-end gap-2">
                   <button
                     type="button"
                     onClick={() => setRulesOpen(false)}
-                    className="h-8 rounded-lg border border-[var(--border-hairline)] px-3 text-[12.5px] font-medium text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]"
+                    className="h-8 rounded-lg border border-[var(--border-hairline)] px-3 text-sm font-medium text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]"
                   >
                     {isAr ? 'إلغاء' : 'Cancel'}
                   </button>
                   <button
                     type="submit"
-                    className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--ink-primary)] px-3.5 text-[12.5px] font-medium text-[var(--surface-canvas)] hover:opacity-90"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--ink-primary)] px-3.5 text-sm font-medium text-[var(--surface-canvas)] hover:opacity-90"
                   >
                     <Check className="h-3.5 w-3.5" />
                     <span>{isAr ? 'حفظ القواعد' : 'Save rules'}</span>

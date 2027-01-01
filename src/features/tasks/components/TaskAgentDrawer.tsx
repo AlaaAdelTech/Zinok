@@ -140,7 +140,7 @@ export function TaskAgentDrawer({
           >
             {/* Drawer header */}
             <div className="flex h-12 shrink-0 items-center justify-between gap-2 border-b border-[var(--border-hairline)] px-4">
-              <span className="truncate text-[13.5px] font-medium text-[var(--ink-primary)]">
+              <span className="truncate text-md font-medium text-[var(--ink-primary)]">
                 {activeTopic?.title ?? t('taskDrawer.topic')}
               </span>
 
@@ -168,7 +168,7 @@ export function TaskAgentDrawer({
                   {historyOpen && (
                     <div className="popover-surface absolute end-0 top-full z-50 mt-1.5 w-60 rounded-xl p-1.5">
                       {topics.length === 0 ? (
-                        <div className="px-2.5 py-3 text-center text-[12px] text-[var(--ink-muted)]">
+                        <div className="px-2.5 py-3 text-center text-sm text-[var(--ink-muted)]">
                           {t('taskDrawer.noTopics')}
                         </div>
                       ) : (
@@ -181,7 +181,7 @@ export function TaskAgentDrawer({
                               setHistoryOpen(false);
                             }}
                             className={cn(
-                              'flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-start text-[12.5px] transition',
+                              'flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-start text-sm transition',
                               topic.id === activeTopicId
                                 ? 'bg-[var(--surface-active)] text-[var(--ink-primary)] font-medium'
                                 : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]'
@@ -210,7 +210,7 @@ export function TaskAgentDrawer({
             <div className="flex-1 overflow-y-auto px-4 py-4">
               {!activeTopic || activeTopic.messages.length === 0 ? (
                 <div className="flex h-full items-center justify-center text-center">
-                  <p className="text-[13.5px] text-[var(--ink-muted)]">
+                  <p className="text-md text-[var(--ink-muted)]">
                     {t('taskDrawer.emptyTitle')}
                   </p>
                 </div>
@@ -226,7 +226,7 @@ export function TaskAgentDrawer({
                     >
                       <div
                         className={cn(
-                          'max-w-[92%] rounded-2xl px-3.5 py-2.5 text-[13px] leading-6',
+                          'max-w-[92%] rounded-2xl px-3.5 py-2.5 text-md leading-6',
                           msg.role === 'user'
                             ? 'bg-[var(--surface-active)] text-[var(--ink-primary)]'
                             : 'bg-[var(--surface-subtle)] text-[var(--ink-primary)] border border-[var(--border-hairline)]'
@@ -259,7 +259,7 @@ export function TaskAgentDrawer({
                     }
                   }}
                   placeholder={t('taskDrawer.placeholder')}
-                  className="w-full resize-none bg-transparent px-1 text-[13px] leading-5 text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+                  className="w-full resize-none bg-transparent px-1 text-md leading-5 text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
                 />
 
                 <div className="mt-2 flex items-center justify-between gap-2">
@@ -271,10 +271,10 @@ export function TaskAgentDrawer({
                         onClick={() => setAgentMenuOpen((v) => !v)}
                         aria-label={t('taskDrawer.taskAgentLabel')}
                         aria-expanded={agentMenuOpen}
-                        className="inline-flex h-7 items-center gap-1 rounded-lg px-1.5 text-[12px] text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]"
+                        className="inline-flex h-7 items-center gap-1 rounded-lg px-1.5 text-sm text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]"
                       >
                         <span
-                          className="inline-flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-semibold text-white"
+                          className="inline-flex h-5 w-5 items-center justify-center rounded-full text-2xs font-semibold text-white"
                           style={{ backgroundColor: activeAgent?.color ?? 'var(--theme-accent)' }}
                         >
                           {(activeAgent?.name ?? 'A').slice(0, 1).toUpperCase()}
@@ -284,7 +284,7 @@ export function TaskAgentDrawer({
 
                       {agentMenuOpen && (
                         <div className="popover-surface absolute start-0 bottom-full z-50 mb-2 w-56 max-h-60 overflow-y-auto rounded-xl p-1">
-                          <div className="px-2.5 py-1.5 text-[11px] font-semibold text-[var(--ink-muted)]">
+                          <div className="px-2.5 py-1.5 text-xs font-semibold text-[var(--ink-muted)]">
                             {t('taskDrawer.taskAgentLabel')}
                           </div>
                           {agents.map((agent) => (
@@ -295,11 +295,11 @@ export function TaskAgentDrawer({
                                 setSelectedAgentId(agent.id);
                                 setAgentMenuOpen(false);
                               }}
-                              className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                              className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                             >
                               <span className="flex items-center gap-2 truncate">
                                 <span
-                                  className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[9px] font-semibold text-white"
+                                  className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-2xs font-semibold text-white"
                                   style={{ backgroundColor: agent.color }}
                                 >
                                   {agent.name.slice(0, 1).toUpperCase()}
@@ -349,10 +349,10 @@ export function TaskAgentDrawer({
                           >
                             <GlobeLock className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ink-muted)]" />
                             <div>
-                              <div className="text-[12.5px] font-medium text-[var(--ink-primary)]">
+                              <div className="text-sm font-medium text-[var(--ink-primary)]">
                                 {t('taskDrawer.webSearchOff')}
                               </div>
-                              <div className="text-[11.5px] text-[var(--ink-muted)]">
+                              <div className="text-xs text-[var(--ink-muted)]">
                                 {t('taskDrawer.webSearchOffDesc')}
                               </div>
                             </div>
@@ -373,10 +373,10 @@ export function TaskAgentDrawer({
                           >
                             <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-blue-500" />
                             <div>
-                              <div className="text-[12.5px] font-medium text-[var(--ink-primary)]">
+                              <div className="text-sm font-medium text-[var(--ink-primary)]">
                                 {t('taskDrawer.webSearchAuto')}
                               </div>
-                              <div className="text-[11.5px] text-[var(--ink-muted)]">
+                              <div className="text-xs text-[var(--ink-muted)]">
                                 {t('taskDrawer.webSearchAutoDesc')}
                               </div>
                             </div>
@@ -393,9 +393,9 @@ export function TaskAgentDrawer({
                         type="button"
                         onClick={() => setModelMenuOpen((v) => !v)}
                         aria-expanded={modelMenuOpen}
-                        className="inline-flex h-7 max-w-[185px] items-center gap-1 rounded-lg px-2 text-[12px] text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                        className="inline-flex h-7 max-w-[185px] items-center gap-1 rounded-lg px-2 text-sm text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                       >
-                        <span dir="ltr" className="truncate font-mono text-[11.5px]">
+                        <span dir="ltr" className="truncate font-mono text-xs">
                           {activeModel.label}
                         </span>
                         <ChevronDown className="h-3 w-3 shrink-0 text-[var(--ink-muted)]" />
@@ -410,7 +410,7 @@ export function TaskAgentDrawer({
                               onClick={() => setActiveProvider('all')}
                               title="All"
                               className={cn(
-                                'flex h-7 w-7 items-center justify-center rounded-lg text-[10px] font-semibold transition',
+                                'flex h-7 w-7 items-center justify-center rounded-lg text-2xs font-semibold transition',
                                 activeProvider === 'all'
                                   ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-sm'
                                   : 'text-[var(--ink-muted)] hover:bg-[var(--surface-hover)]'
@@ -425,7 +425,7 @@ export function TaskAgentDrawer({
                                 onClick={() => setActiveProvider(provider)}
                                 title={provider}
                                 className={cn(
-                                  'flex h-7 w-7 items-center justify-center rounded-lg text-[10px] font-semibold transition',
+                                  'flex h-7 w-7 items-center justify-center rounded-lg text-2xs font-semibold transition',
                                   activeProvider === provider
                                     ? 'bg-[var(--surface-card)] text-[var(--theme-accent)] shadow-sm'
                                     : 'text-[var(--ink-muted)] hover:bg-[var(--surface-hover)]'
@@ -445,7 +445,7 @@ export function TaskAgentDrawer({
                                 value={modelQuery}
                                 onChange={(e) => setModelQuery(e.target.value)}
                                 placeholder={t('taskDrawer.searchModelsPlaceholder')}
-                                className="w-full bg-transparent px-1 text-[12px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+                                className="w-full bg-transparent px-1 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
                               />
                             </div>
                             <div className="max-h-56 overflow-y-auto p-1">
@@ -457,7 +457,7 @@ export function TaskAgentDrawer({
                                     setSelectedModelId(model.id);
                                     setModelMenuOpen(false);
                                   }}
-                                  className="flex w-full items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-start text-[12px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                                  className="flex w-full items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-start text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                                 >
                                   <span className="truncate">{model.label}</span>
                                   {model.id === activeModel.id && (

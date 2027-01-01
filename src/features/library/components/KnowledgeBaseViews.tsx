@@ -83,7 +83,7 @@ export function KnowledgeBasesOverview({
             type="button"
             onClick={() => setTab('mine')}
             className={cn(
-              'rounded-lg px-3 py-1.5 text-[12.5px] font-medium transition whitespace-nowrap',
+              'rounded-lg px-3 py-1.5 text-sm font-medium transition whitespace-nowrap',
               tab === 'mine'
                 ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-sm'
                 : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -95,7 +95,7 @@ export function KnowledgeBasesOverview({
             type="button"
             onClick={() => setTab('agent')}
             className={cn(
-              'rounded-lg px-3 py-1.5 text-[12.5px] font-medium transition whitespace-nowrap',
+              'rounded-lg px-3 py-1.5 text-sm font-medium transition whitespace-nowrap',
               tab === 'agent'
                 ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-sm'
                 : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -113,14 +113,14 @@ export function KnowledgeBasesOverview({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t('libraryModule.kb.searchPlaceholder')}
-              className="w-full min-w-0 bg-transparent text-[12.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+              className="w-full min-w-0 bg-transparent text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
             />
           </div>
 
           <button
             type="button"
             onClick={onCreateKbModal}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--theme-accent)] px-3.5 text-[12.5px] font-medium text-white shadow-sm transition hover:bg-[var(--theme-accent-hover)] whitespace-nowrap"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--theme-accent)] px-3.5 text-sm font-medium text-white shadow-sm transition hover:bg-[var(--theme-accent-hover)] whitespace-nowrap"
           >
             <Plus className="h-3.5 w-3.5" strokeWidth={2.2} />
             <span>{t('libraryModule.kb.newKb')}</span>
@@ -135,10 +135,10 @@ export function KnowledgeBasesOverview({
             <div className="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--surface-sidebar)] text-[var(--ink-muted)]">
               <Bot className="h-6 w-6" strokeWidth={1.6} />
             </div>
-            <h2 className="text-[14.5px] font-semibold text-[var(--ink-primary)]">
+            <h2 className="text-lg font-semibold text-[var(--ink-primary)]">
               {t('libraryModule.kb.noAgentKbsTitle')}
             </h2>
-            <p className="mt-1 max-w-xs text-[12.5px] text-[var(--ink-muted)]">
+            <p className="mt-1 max-w-xs text-sm text-[var(--ink-muted)]">
               {t('libraryModule.kb.noAgentKbsDesc')}
             </p>
           </div>
@@ -171,14 +171,14 @@ export function KnowledgeBasesOverview({
                 <div className="p-3.5">
                   <div className="flex items-center gap-2">
                     <KnowledgeBaseIcon className="h-4 w-4" />
-                    <span className="truncate text-[14px] font-semibold text-[var(--ink-primary)]">
+                    <span className="truncate text-lg font-semibold text-[var(--ink-primary)]">
                       {kb.name}
                     </span>
                   </div>
-                  <p className="mt-1 line-clamp-1 text-[12px] text-[var(--ink-muted)]">
+                  <p className="mt-1 line-clamp-1 text-sm text-[var(--ink-muted)]">
                     {kb.description || t('libraryModule.kb.noDescription')}
                   </p>
-                  <div className="mt-2.5 text-[11px] text-[var(--ink-muted)] tabular-nums">
+                  <div className="mt-2.5 text-xs text-[var(--ink-muted)] tabular-nums">
                     {t('libraryModule.kb.updated', {
                       time: formatRelativeAge(kb.updatedAt, locale),
                     })}
@@ -195,7 +195,7 @@ export function KnowledgeBasesOverview({
                 className="flex min-h-[208px] flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-[var(--border-strong)] bg-[var(--surface-subtle)]/50 p-5 text-[var(--ink-secondary)] transition hover:border-[var(--theme-accent)] hover:bg-[var(--surface-hover)] hover:text-[var(--theme-accent)]"
               >
                 <Plus className="h-5 w-5" />
-                <span className="text-[13px] font-medium">{t('libraryModule.kb.newKb')}</span>
+                <span className="text-md font-medium">{t('libraryModule.kb.newKb')}</span>
               </button>
             )}
           </div>
@@ -294,10 +294,10 @@ export function KnowledgeBaseDetailView({
     >
       {/* Top Toolbar */}
       <div className="flex h-12 shrink-0 items-center justify-between gap-3 border-b border-[var(--border-hairline)] px-5">
-        <div className="flex min-w-0 items-center gap-2 text-[13.5px] font-semibold text-[var(--ink-primary)]">
+        <div className="flex min-w-0 items-center gap-2 text-md font-semibold text-[var(--ink-primary)]">
           <span className="truncate">{kb.name}</span>
           {kb.connectedSources.includes('notion') && (
-            <span className="rounded bg-[var(--surface-active)] px-1.5 py-0.5 text-[10.5px] font-medium text-[var(--ink-secondary)]">
+            <span className="rounded bg-[var(--surface-active)] px-1.5 py-0.5 text-2xs font-medium text-[var(--ink-secondary)]">
               Notion
             </span>
           )}
@@ -316,7 +316,7 @@ export function KnowledgeBaseDetailView({
                   if (!query.trim()) setSearchExpanded(false);
                 }}
                 placeholder={t('libraryModule.common.searchFiles')}
-                className="w-full min-w-0 bg-transparent text-[12.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+                className="w-full min-w-0 bg-transparent text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
               />
             </div>
           ) : (
@@ -384,11 +384,11 @@ export function KnowledgeBaseDetailView({
             <KnowledgeBaseIcon className="h-5 w-5" />
           </span>
           <div className="min-w-0">
-            <h1 className="font-display text-[24px] font-bold text-[var(--ink-primary)]">
+            <h1 className="font-display text-3xl font-bold text-[var(--ink-primary)]">
               {kb.name}
             </h1>
             {kb.description && (
-              <p className="mt-0.5 text-[13px] text-[var(--ink-muted)]">{kb.description}</p>
+              <p className="mt-0.5 text-md text-[var(--ink-muted)]">{kb.description}</p>
             )}
           </div>
         </div>
@@ -403,18 +403,18 @@ export function KnowledgeBaseDetailView({
               value={folderDraft}
               onChange={(e) => setFolderDraft(e.target.value)}
               placeholder={t('libraryModule.kb.folderPromptPlaceholder')}
-              className="h-8 flex-1 rounded-lg border border-[var(--theme-accent)] bg-[var(--surface-card)] px-2.5 text-[13px] text-[var(--ink-primary)] focus:outline-none"
+              className="h-8 flex-1 rounded-lg border border-[var(--theme-accent)] bg-[var(--surface-card)] px-2.5 text-md text-[var(--ink-primary)] focus:outline-none"
             />
             <button
               type="submit"
-              className="h-8 rounded-lg bg-[var(--theme-accent)] px-3 text-[12px] font-medium text-white hover:bg-[var(--theme-accent-hover)]"
+              className="h-8 rounded-lg bg-[var(--theme-accent)] px-3 text-sm font-medium text-white hover:bg-[var(--theme-accent-hover)]"
             >
               {t('libraryModule.kb.createFolder')}
             </button>
             <button
               type="button"
               onClick={() => setNewFolderOpen(false)}
-              className="h-8 rounded-lg px-2 text-[12px] text-[var(--ink-muted)] hover:bg-[var(--surface-hover)]"
+              className="h-8 rounded-lg px-2 text-sm text-[var(--ink-muted)] hover:bg-[var(--surface-hover)]"
             >
               {t('libraryModule.common.close')}
             </button>
@@ -430,10 +430,10 @@ export function KnowledgeBaseDetailView({
                 : 'border-[var(--border-hairline)] bg-[var(--surface-subtle)]/35'
             )}
           >
-            <h2 className="text-[14px] font-semibold text-[var(--ink-primary)]">
+            <h2 className="text-lg font-semibold text-[var(--ink-primary)]">
               {t('libraryModule.kb.dragFilesTitle')}
             </h2>
-            <p className="mt-1 text-[12px] text-[var(--ink-muted)]">
+            <p className="mt-1 text-sm text-[var(--ink-muted)]">
               {t('libraryModule.kb.or')}
             </p>
             <div className="mt-6 grid w-full max-w-md grid-cols-1 gap-4 sm:grid-cols-2">
@@ -452,7 +452,7 @@ export function KnowledgeBaseDetailView({
         ) : visibleFolders.length === 0 && visibleDocs.length === 0 && visibleFiles.length === 0 ? (
           <div className="flex min-h-[36vh] flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--border-hairline)] px-6 py-10 text-center">
             <Search className="mb-2.5 h-6 w-6 text-[var(--ink-muted)]" strokeWidth={1.6} />
-            <p className="text-[13.5px] font-medium text-[var(--ink-secondary)]">
+            <p className="text-md font-medium text-[var(--ink-secondary)]">
               {t('libraryModule.kb.noResults')}
             </p>
           </div>
@@ -464,7 +464,7 @@ export function KnowledgeBaseDetailView({
                 className="flex items-center gap-3 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-4"
               >
                 <Folder className="h-5 w-5 shrink-0 text-[#1d78f2]" strokeWidth={1.75} />
-                <span dir="auto" className="truncate text-[13.5px] font-medium text-[var(--ink-primary)]">
+                <span dir="auto" className="truncate text-md font-medium text-[var(--ink-primary)]">
                   {folder.name}
                 </span>
               </div>
@@ -477,10 +477,10 @@ export function KnowledgeBaseDetailView({
                 className="flex flex-col items-start gap-2 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-4 text-start transition hover:border-[var(--border-strong)]"
               >
                 <FileText className="h-5 w-5 text-[var(--ink-secondary)]" strokeWidth={1.75} />
-                <span dir="auto" className="w-full truncate text-[13.5px] font-medium text-[var(--ink-primary)]">
+                <span dir="auto" className="w-full truncate text-md font-medium text-[var(--ink-primary)]">
                   {doc.title.trim() || t('libraryModule.common.untitled')}
                 </span>
-                <span className="text-[11.5px] text-[var(--ink-muted)] tabular-nums">
+                <span className="text-xs text-[var(--ink-muted)] tabular-nums">
                   {formatShortClockOrDate(doc.updatedAt, locale)}
                 </span>
               </button>
@@ -505,15 +505,15 @@ export function KnowledgeBaseDetailView({
                       </button>
                     )}
                   </div>
-                  <span dir="auto" className="truncate text-[13.5px] font-medium text-[var(--ink-primary)]">
+                  <span dir="auto" className="truncate text-md font-medium text-[var(--ink-primary)]">
                     {file.name}
                   </span>
                   <div className="flex items-center justify-between gap-2">
-                    <span dir="ltr" className="text-[11.5px] text-[var(--ink-muted)] tabular-nums">
+                    <span dir="ltr" className="text-xs text-[var(--ink-muted)] tabular-nums">
                       {formatBytes(file.sizeBytes)}
                     </span>
                     {status === 'chunking' && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-sky-500/12 px-2 py-0.5 text-[10.5px] font-medium text-sky-700 dark:text-sky-300">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-sky-500/12 px-2 py-0.5 text-2xs font-medium text-sky-700 dark:text-sky-300">
                         <span className="h-1.5 w-1.5 rounded-full bg-sky-500 animate-pulse" aria-hidden="true" />
                         <span>{t('libraryModule.drive.chunking')}</span>
                       </span>
@@ -526,12 +526,12 @@ export function KnowledgeBaseDetailView({
         ) : (
           <div className="divide-y divide-[var(--border-hairline)]/70 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)]">
             {visibleFolders.map((folder) => (
-              <div key={folder.id} className="flex items-center justify-between px-4 py-3 text-[13px]">
+              <div key={folder.id} className="flex items-center justify-between px-4 py-3 text-md">
                 <div className="flex min-w-0 items-center gap-2.5">
                   <Folder className="h-4 w-4 shrink-0 text-[#1d78f2]" strokeWidth={1.75} />
                   <span dir="auto" className="truncate font-medium text-[var(--ink-primary)]">{folder.name}</span>
                 </div>
-                <span className="text-[12px] text-[var(--ink-muted)] tabular-nums">
+                <span className="text-sm text-[var(--ink-muted)] tabular-nums">
                   {formatShortClockOrDate(folder.createdAt, locale)}
                 </span>
               </div>
@@ -541,7 +541,7 @@ export function KnowledgeBaseDetailView({
                 key={doc.id}
                 type="button"
                 onClick={() => onOpenDoc(doc.id)}
-                className="flex w-full items-center justify-between px-4 py-3 text-start text-[13px] transition hover:bg-[var(--surface-subtle)]"
+                className="flex w-full items-center justify-between px-4 py-3 text-start text-md transition hover:bg-[var(--surface-subtle)]"
               >
                 <div className="flex min-w-0 items-center gap-2.5">
                   <FileText className="h-4 w-4 shrink-0 text-[var(--ink-secondary)]" strokeWidth={1.75} />
@@ -549,7 +549,7 @@ export function KnowledgeBaseDetailView({
                     {doc.title.trim() || t('libraryModule.common.untitled')}
                   </span>
                 </div>
-                <span className="text-[12px] text-[var(--ink-muted)] tabular-nums">
+                <span className="text-sm text-[var(--ink-muted)] tabular-nums">
                   {formatShortClockOrDate(doc.updatedAt, locale)}
                 </span>
               </button>
@@ -557,19 +557,19 @@ export function KnowledgeBaseDetailView({
             {visibleFiles.map((file) => {
               const status = resolveDriveFileProcessingStatus(file);
               return (
-                <div key={file.id} className="group flex items-center justify-between gap-3 px-4 py-3 text-[13px]">
+                <div key={file.id} className="group flex items-center justify-between gap-3 px-4 py-3 text-md">
                   <div className="flex min-w-0 items-center gap-2.5">
                     <FileTypeBadge fileName={file.name} mimeType={file.mimeType} />
                     <span dir="auto" className="truncate font-medium text-[var(--ink-primary)]">{file.name}</span>
                     {status === 'chunking' && (
-                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-sky-500/12 px-2 py-0.5 text-[10.5px] font-medium text-sky-700 dark:text-sky-300">
+                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-sky-500/12 px-2 py-0.5 text-2xs font-medium text-sky-700 dark:text-sky-300">
                         <span className="h-1.5 w-1.5 rounded-full bg-sky-500 animate-pulse" aria-hidden="true" />
                         <span>{t('libraryModule.drive.chunking')}</span>
                       </span>
                     )}
                   </div>
                   <div className="flex shrink-0 items-center gap-2">
-                    <span dir="ltr" className="text-[12px] text-[var(--ink-muted)] tabular-nums">
+                    <span dir="ltr" className="text-sm text-[var(--ink-muted)] tabular-nums">
                       {formatBytes(file.sizeBytes)}
                     </span>
                     {onDeleteFile && (
@@ -645,7 +645,7 @@ export function KnowledgeBaseSettingsView({
   return (
     <div className="flex h-full flex-col overflow-hidden bg-[var(--surface-canvas)]">
       {/* Breadcrumb Header */}
-      <div className="flex h-12 shrink-0 items-center gap-2 border-b border-[var(--border-hairline)] px-5 text-[13px]">
+      <div className="flex h-12 shrink-0 items-center gap-2 border-b border-[var(--border-hairline)] px-5 text-md">
         <button
           type="button"
           onClick={() => onBackToKb(kb.id)}
@@ -666,24 +666,24 @@ export function KnowledgeBaseSettingsView({
             onSubmit={handleSave}
             className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-6 space-y-5"
           >
-            <h2 className="font-display text-[15.5px] font-semibold text-[var(--ink-primary)]">
+            <h2 className="font-display text-xl font-semibold text-[var(--ink-primary)]">
               {t('libraryModule.kb.basicInfo')}
             </h2>
 
             <div className="space-y-1.5">
-              <label className="block text-[12.5px] font-medium text-[var(--ink-primary)]">
+              <label className="block text-sm font-medium text-[var(--ink-primary)]">
                 {t('libraryModule.kb.nameLabel')}
               </label>
               <input
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-canvas)] px-3 text-[13px] text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
+                className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-canvas)] px-3 text-md text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-[12.5px] font-medium text-[var(--ink-primary)]">
+              <label className="block text-sm font-medium text-[var(--ink-primary)]">
                 {t('libraryModule.kb.descLabel')}
               </label>
               <textarea
@@ -691,12 +691,12 @@ export function KnowledgeBaseSettingsView({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder={t('libraryModule.kbModal.descriptionPlaceholder')}
-                className="w-full resize-none rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-canvas)] px-3 py-2 text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--theme-accent)] focus:outline-none"
+                className="w-full resize-none rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-canvas)] px-3 py-2 text-md text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--theme-accent)] focus:outline-none"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-[12.5px] font-medium text-[var(--ink-primary)]">
+              <label className="block text-sm font-medium text-[var(--ink-primary)]">
                 {t('libraryModule.kb.coverLabel')}
               </label>
               <CoverPicker
@@ -720,7 +720,7 @@ export function KnowledgeBaseSettingsView({
               <button
                 type="submit"
                 disabled={!isDirty || !name.trim()}
-                className="inline-flex h-9 items-center rounded-lg bg-[var(--theme-accent)] px-4 text-[13px] font-medium text-white transition hover:bg-[var(--theme-accent-hover)] disabled:cursor-not-allowed disabled:opacity-45"
+                className="inline-flex h-9 items-center rounded-lg bg-[var(--theme-accent)] px-4 text-md font-medium text-white transition hover:bg-[var(--theme-accent-hover)] disabled:cursor-not-allowed disabled:opacity-45"
               >
                 {t('libraryModule.kb.saveChanges')}
               </button>
@@ -729,16 +729,16 @@ export function KnowledgeBaseSettingsView({
 
           {/* Manage / Danger Zone */}
           <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-6">
-            <h2 className="font-display text-[15.5px] font-semibold text-[var(--ink-primary)]">
+            <h2 className="font-display text-xl font-semibold text-[var(--ink-primary)]">
               {t('libraryModule.kb.manage')}
             </h2>
 
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <div className="text-[13.5px] font-medium text-[var(--ink-primary)]">
+                <div className="text-md font-medium text-[var(--ink-primary)]">
                   {t('libraryModule.kb.deleteKb')}
                 </div>
-                <p className="mt-0.5 text-[12px] text-[var(--ink-muted)]">
+                <p className="mt-0.5 text-sm text-[var(--ink-muted)]">
                   {t('libraryModule.kb.deleteWarning')}
                 </p>
               </div>
@@ -746,7 +746,7 @@ export function KnowledgeBaseSettingsView({
               <button
                 type="button"
                 onClick={() => onDeleteKb(kb.id)}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-rose-500/35 bg-rose-500/5 px-3.5 text-[12.5px] font-medium text-rose-600 transition hover:bg-rose-500/12"
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-rose-500/35 bg-rose-500/5 px-3.5 text-sm font-medium text-rose-600 transition hover:bg-rose-500/12"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 <span>{t('libraryModule.common.delete')}</span>

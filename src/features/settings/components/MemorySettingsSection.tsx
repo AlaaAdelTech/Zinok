@@ -54,7 +54,7 @@ export function MemorySettingsSection() {
             aria-label={t('settingsModule.memory.aggressiveness')}
             className="w-full accent-[var(--ink-primary)] disabled:opacity-40"
           />
-          <div className="flex justify-between text-[11.5px] font-medium">
+          <div className="flex justify-between text-xs font-medium">
             {STEPS.map((step) => (
               <button
                 key={step}

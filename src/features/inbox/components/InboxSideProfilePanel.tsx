@@ -182,7 +182,7 @@ export function InboxSideProfilePanel({
             type="button"
             onClick={() => setSectionTab(id)}
             className={cn(
-              'shrink-0 rounded-md px-2 py-1 text-[11px] font-medium transition whitespace-nowrap',
+              'shrink-0 rounded-md px-2 py-1 text-xs font-medium transition whitespace-nowrap',
               sectionTab === id
                 ? 'bg-[var(--theme-accent)]/12 text-[var(--theme-accent)]'
                 : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -208,16 +208,16 @@ export function InboxSideProfilePanel({
                 showChannelBadge
               />
               <div className="min-w-0">
-                <div className="truncate text-[13.5px] font-bold text-[var(--ink-primary)]">
+                <div className="truncate text-md font-bold text-[var(--ink-primary)]">
                   {customer.name}
                 </div>
                 {customer.phone && (
-                  <div dir="ltr" className="truncate text-[11px] text-[var(--ink-muted)] font-mono">
+                  <div dir="ltr" className="truncate text-xs text-[var(--ink-muted)] font-mono">
                     {customer.phone}
                   </div>
                 )}
                 {avatarSourceMeta && (
-                  <div className="mt-0.5 text-[10px] text-[var(--ink-muted)]">
+                  <div className="mt-0.5 text-2xs text-[var(--ink-muted)]">
                     صورة من {avatarSourceMeta.labelAr} (تلقائي)
                   </div>
                 )}
@@ -228,7 +228,7 @@ export function InboxSideProfilePanel({
               type="button"
               onClick={onOpenFullProfile}
               title="فتح الملف في الشاشة الكاملة"
-              className="inline-flex h-7 shrink-0 items-center gap-1 rounded-lg border border-[var(--border-hairline)] px-2 text-[10.5px] font-medium text-[var(--ink-secondary)] hover:border-[var(--theme-accent)] hover:text-[var(--theme-accent)]"
+              className="inline-flex h-7 shrink-0 items-center gap-1 rounded-lg border border-[var(--border-hairline)] px-2 text-2xs font-medium text-[var(--ink-secondary)] hover:border-[var(--theme-accent)] hover:text-[var(--theme-accent)]"
             >
               <ExternalLink className="h-3 w-3" />
               <span>ملء الشاشة</span>
@@ -238,22 +238,22 @@ export function InboxSideProfilePanel({
           {/* 4-cell KPI row */}
           <div className="grid grid-cols-4 gap-1 text-center">
             <div className="rounded-lg bg-[var(--surface-sidebar)]/70 py-1.5 px-1">
-              <div className="text-[9.5px] text-[var(--ink-muted)]">الطلبات</div>
-              <div className="text-[12.5px] font-bold tabular-nums">{customerOrders.length}</div>
+              <div className="text-2xs text-[var(--ink-muted)]">الطلبات</div>
+              <div className="text-sm font-bold tabular-nums">{customerOrders.length}</div>
             </div>
             <div className="rounded-lg bg-[var(--surface-sidebar)]/70 py-1.5 px-1">
-              <div className="text-[9.5px] text-[var(--ink-muted)]">مفتوحة</div>
-              <div className="text-[12.5px] font-bold tabular-nums">{openOrdersCount}</div>
+              <div className="text-2xs text-[var(--ink-muted)]">مفتوحة</div>
+              <div className="text-sm font-bold tabular-nums">{openOrdersCount}</div>
             </div>
             <div className="rounded-lg bg-[var(--surface-sidebar)]/70 py-1.5 px-1">
-              <div className="text-[9.5px] text-[var(--ink-muted)]">القيمة</div>
-              <div className="truncate text-[10.5px] font-bold tabular-nums">
+              <div className="text-2xs text-[var(--ink-muted)]">القيمة</div>
+              <div className="truncate text-2xs font-bold tabular-nums">
                 {formatCurrency(totalValue)}
               </div>
             </div>
             <div className="rounded-lg bg-[var(--surface-sidebar)]/70 py-1.5 px-1">
-              <div className="text-[9.5px] text-[var(--ink-muted)]">الاكتمال</div>
-              <div className="text-[12.5px] font-bold text-[var(--theme-accent)] tabular-nums">
+              <div className="text-2xs text-[var(--ink-muted)]">الاكتمال</div>
+              <div className="text-sm font-bold text-[var(--theme-accent)] tabular-nums">
                 <span dir="ltr">{completion}%</span>
               </div>
             </div>
@@ -271,7 +271,7 @@ export function InboxSideProfilePanel({
               {customer.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-md bg-[var(--surface-sidebar)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--ink-secondary)]"
+                  className="rounded-md bg-[var(--surface-sidebar)] px-1.5 py-0.5 text-2xs font-medium text-[var(--ink-secondary)]"
                 >
                   {tag}
                 </span>
@@ -284,14 +284,14 @@ export function InboxSideProfilePanel({
         {showSection('orders') && (
           <section className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3 space-y-2.5">
             <div className="flex items-center justify-between gap-2">
-              <h3 className="inline-flex items-center gap-1.5 text-[12px] font-bold text-[var(--ink-primary)]">
+              <h3 className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--ink-primary)]">
                 <Package className="h-3.5 w-3.5 text-[var(--theme-accent)]" />
                 <span>سجل الطلبات ({customerOrders.length})</span>
               </h3>
               <button
                 type="button"
                 onClick={onOpenPlaceOrder}
-                className="inline-flex h-7 items-center gap-1 rounded-lg bg-[var(--theme-accent)] px-2.5 text-[11px] font-semibold text-white hover:bg-[var(--theme-accent-hover)]"
+                className="inline-flex h-7 items-center gap-1 rounded-lg bg-[var(--theme-accent)] px-2.5 text-xs font-semibold text-white hover:bg-[var(--theme-accent-hover)]"
               >
                 <Plus className="h-3 w-3" />
                 <span>إضافة طلب</span>
@@ -299,7 +299,7 @@ export function InboxSideProfilePanel({
             </div>
 
             {customerOrders.length === 0 ? (
-              <div className="rounded-lg border border-dashed border-[var(--border-hairline)] py-4 px-2 text-center text-[11px] text-[var(--ink-muted)]">
+              <div className="rounded-lg border border-dashed border-[var(--border-hairline)] py-4 px-2 text-center text-xs text-[var(--ink-muted)]">
                 لا توجد طلبات مسجلة بعد. اضغط «إضافة طلب» لاختيار المتجر والملء التلقائي من بيانات العميل.
               </div>
             ) : (
@@ -309,14 +309,14 @@ export function InboxSideProfilePanel({
                   return (
                     <div
                       key={ord.id}
-                      className="rounded-lg border border-[var(--border-hairline)] p-2.5 text-[11.5px] space-y-1.5"
+                      className="rounded-lg border border-[var(--border-hairline)] p-2.5 text-xs space-y-1.5"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span dir="ltr" className="font-mono font-semibold text-[var(--ink-primary)]">
                           {ord.orderNumber}
                         </span>
                         <div className="flex items-center gap-1">
-                          <span className={cn('rounded px-1.5 py-0.5 text-[10px] font-medium', meta.badgeClass)}>
+                          <span className={cn('rounded px-1.5 py-0.5 text-2xs font-medium', meta.badgeClass)}>
                             {meta.labelAr}
                           </span>
                           <button
@@ -337,7 +337,7 @@ export function InboxSideProfilePanel({
                           ×{ord.quantity}
                         </span>
                       </div>
-                      <div className="flex items-center justify-between text-[10.5px] text-[var(--ink-muted)]">
+                      <div className="flex items-center justify-between text-2xs text-[var(--ink-muted)]">
                         <span className="truncate">
                           {ord.storeName}
                           {ord.shippingCity ? ` · ${ord.shippingCity}` : ''}
@@ -347,12 +347,12 @@ export function InboxSideProfilePanel({
                         </span>
                       </div>
                       <div className="flex items-center justify-between gap-2 border-t border-[var(--border-hairline)]/45 pt-1.5">
-                        <span className="text-[10px] text-[var(--ink-muted)]">تحديث الحالة:</span>
+                        <span className="text-2xs text-[var(--ink-muted)]">تحديث الحالة:</span>
                         <select
                           value={ord.status}
                           onChange={(e) => onUpdateOrderStatus(ord.id, e.target.value as OrderStatus)}
                           aria-label="تحديث حالة الطلب"
-                          className="h-6 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-1.5 text-[10.5px] font-medium text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
+                          className="h-6 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-1.5 text-2xs font-medium text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
                         >
                           {(Object.keys(ORDER_STATUS_META) as OrderStatus[]).map((st) => (
                             <option key={st} value={st}>
@@ -374,12 +374,12 @@ export function InboxSideProfilePanel({
           <>
             <section className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3 space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="text-[12px] font-bold text-[var(--ink-primary)]">بيانات الهوية</h3>
+                <h3 className="text-sm font-bold text-[var(--ink-primary)]">بيانات الهوية</h3>
                 {!editingIdentity ? (
                   <button
                     type="button"
                     onClick={startEditIdentity}
-                    className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10.5px] font-medium text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--theme-accent)]"
+                    className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-2xs font-medium text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--theme-accent)]"
                   >
                     <Pencil className="h-3 w-3" />
                     <span>تعديل</span>
@@ -389,14 +389,14 @@ export function InboxSideProfilePanel({
                     <button
                       type="button"
                       onClick={() => setEditingIdentity(false)}
-                      className="rounded-md px-1.5 py-0.5 text-[10.5px] text-[var(--ink-muted)] hover:bg-[var(--surface-hover)]"
+                      className="rounded-md px-1.5 py-0.5 text-2xs text-[var(--ink-muted)] hover:bg-[var(--surface-hover)]"
                     >
                       إلغاء
                     </button>
                     <button
                       type="button"
                       onClick={saveIdentity}
-                      className="rounded-md bg-[var(--theme-accent)] px-2 py-0.5 text-[10.5px] font-semibold text-white"
+                      className="rounded-md bg-[var(--theme-accent)] px-2 py-0.5 text-2xs font-semibold text-white"
                     >
                       حفظ
                     </button>
@@ -405,7 +405,7 @@ export function InboxSideProfilePanel({
               </div>
 
               {editingIdentity ? (
-                <div className="space-y-1.5 text-[11.5px]">
+                <div className="space-y-1.5 text-xs">
                   <input
                     type="text"
                     value={name}
@@ -447,7 +447,7 @@ export function InboxSideProfilePanel({
                   </div>
                 </div>
               ) : (
-                <dl className="divide-y divide-[var(--border-hairline)]/50 text-[11.5px]">
+                <dl className="divide-y divide-[var(--border-hairline)]/50 text-xs">
                   {(
                     [
                       ['الهاتف', customer.phone || '—', true],
@@ -475,29 +475,29 @@ export function InboxSideProfilePanel({
             {/* Linked Channels */}
             <section className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3 space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="inline-flex items-center gap-1.5 text-[12px] font-bold text-[var(--ink-primary)]">
+                <h3 className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--ink-primary)]">
                   <Link2 className="h-3.5 w-3.5 text-[var(--theme-accent)]" />
                   <span>القنوات المرتبطة</span>
                 </h3>
                 <button
                   type="button"
                   onClick={() => setLinkingChannel((v) => !v)}
-                  className="text-[10.5px] font-medium text-[var(--theme-accent)] hover:underline"
+                  className="text-2xs font-medium text-[var(--theme-accent)] hover:underline"
                 >
                   {linkingChannel ? 'إغلاق' : '+ ربط قناة'}
                 </button>
               </div>
               {customer.linkedChannels.length === 0 ? (
-                <p className="text-[11px] text-[var(--ink-muted)]">لا توجد قنوات مرتبطة.</p>
+                <p className="text-xs text-[var(--ink-muted)]">لا توجد قنوات مرتبطة.</p>
               ) : (
                 <div className="space-y-1">
                   {customer.linkedChannels.map((ch) => (
                     <div
                       key={ch.id}
-                      className="flex items-center justify-between rounded-lg border border-[var(--border-hairline)] px-2 py-1.5 text-[11px]"
+                      className="flex items-center justify-between rounded-lg border border-[var(--border-hairline)] px-2 py-1.5 text-xs"
                     >
                       <ChannelBadge channel={ch.channel} subtle />
-                      <span dir="ltr" className="truncate font-mono text-[10.5px] text-[var(--ink-secondary)]">
+                      <span dir="ltr" className="truncate font-mono text-2xs text-[var(--ink-secondary)]">
                         {ch.handle}
                       </span>
                     </div>
@@ -510,7 +510,7 @@ export function InboxSideProfilePanel({
                     <select
                       value={chType}
                       onChange={(e) => setChType(e.target.value as InboxChannelId)}
-                      className="h-7.5 rounded-lg border border-[var(--border-hairline)] px-2 text-[11px]"
+                      className="h-7.5 rounded-lg border border-[var(--border-hairline)] px-2 text-xs"
                     >
                       {INBOX_CHANNELS.map((c) => (
                         <option key={c.id} value={c.id}>
@@ -524,7 +524,7 @@ export function InboxSideProfilePanel({
                       value={chHandle}
                       onChange={(e) => setChHandle(e.target.value)}
                       placeholder="@handle / +20..."
-                      className="h-7.5 min-w-0 flex-1 rounded-lg border border-[var(--border-hairline)] px-2 text-[11px]"
+                      className="h-7.5 min-w-0 flex-1 rounded-lg border border-[var(--border-hairline)] px-2 text-xs"
                     />
                   </div>
                   <button
@@ -535,7 +535,7 @@ export function InboxSideProfilePanel({
                       setChHandle('');
                       setLinkingChannel(false);
                     }}
-                    className="h-7 w-full rounded-lg bg-[var(--theme-accent)] text-[11px] font-semibold text-white disabled:opacity-40"
+                    className="h-7 w-full rounded-lg bg-[var(--theme-accent)] text-xs font-semibold text-white disabled:opacity-40"
                   >
                     حفظ الربط
                   </button>
@@ -545,7 +545,7 @@ export function InboxSideProfilePanel({
 
             {/* Communication Preferences */}
             <section className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3 space-y-2">
-              <h3 className="inline-flex items-center gap-1.5 text-[12px] font-bold text-[var(--ink-primary)]">
+              <h3 className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--ink-primary)]">
                 <SlidersHorizontal className="h-3.5 w-3.5 text-[var(--theme-accent)]" />
                 <span>تفضيلات التواصل</span>
               </h3>
@@ -558,7 +558,7 @@ export function InboxSideProfilePanel({
               ).map(([key, label]) => (
                 <label
                   key={key}
-                  className="flex cursor-pointer items-center justify-between text-[11.5px] text-[var(--ink-secondary)]"
+                  className="flex cursor-pointer items-center justify-between text-xs text-[var(--ink-secondary)]"
                 >
                   <span>{label}</span>
                   <input
@@ -574,23 +574,23 @@ export function InboxSideProfilePanel({
             {/* Custom Fields */}
             <section className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3 space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="text-[12px] font-bold text-[var(--ink-primary)]">الحقول المخصصة</h3>
+                <h3 className="text-sm font-bold text-[var(--ink-primary)]">الحقول المخصصة</h3>
                 <button
                   type="button"
                   onClick={() => setAddingField((v) => !v)}
-                  className="text-[10.5px] font-medium text-[var(--theme-accent)] hover:underline"
+                  className="text-2xs font-medium text-[var(--theme-accent)] hover:underline"
                 >
                   {addingField ? 'إغلاق' : '+ إضافة حقل'}
                 </button>
               </div>
               {customer.customFields.length === 0 ? (
-                <p className="text-[11px] text-[var(--ink-muted)]">لا توجد حقول مخصصة بعد.</p>
+                <p className="text-xs text-[var(--ink-muted)]">لا توجد حقول مخصصة بعد.</p>
               ) : (
                 <div className="space-y-1">
                   {customer.customFields.map((f) => (
                     <div
                       key={f.id}
-                      className="flex items-center justify-between gap-2 rounded-lg bg-[var(--surface-subtle)] px-2 py-1.5 text-[11px]"
+                      className="flex items-center justify-between gap-2 rounded-lg bg-[var(--surface-subtle)] px-2 py-1.5 text-xs"
                     >
                       <span className="truncate text-[var(--ink-muted)]">{f.label}</span>
                       <div className="flex shrink-0 items-center gap-1.5">
@@ -615,13 +615,13 @@ export function InboxSideProfilePanel({
                     value={cfLabel}
                     onChange={(e) => setCfLabel(e.target.value)}
                     placeholder="اسم الحقل"
-                    className="h-7.5 w-full rounded-lg border border-[var(--border-hairline)] px-2 text-[11px]"
+                    className="h-7.5 w-full rounded-lg border border-[var(--border-hairline)] px-2 text-xs"
                   />
                   <div className="flex gap-1.5">
                     <select
                       value={cfType}
                       onChange={(e) => setCfType(e.target.value as 'text' | 'number' | 'date')}
-                      className="h-7.5 rounded-lg border border-[var(--border-hairline)] px-1.5 text-[11px]"
+                      className="h-7.5 rounded-lg border border-[var(--border-hairline)] px-1.5 text-xs"
                     >
                       <option value="text">نص</option>
                       <option value="number">رقم</option>
@@ -632,7 +632,7 @@ export function InboxSideProfilePanel({
                       value={cfValue}
                       onChange={(e) => setCfValue(e.target.value)}
                       placeholder="القيمة"
-                      className="h-7.5 min-w-0 flex-1 rounded-lg border border-[var(--border-hairline)] px-2 text-[11px]"
+                      className="h-7.5 min-w-0 flex-1 rounded-lg border border-[var(--border-hairline)] px-2 text-xs"
                     />
                   </div>
                   <button
@@ -644,7 +644,7 @@ export function InboxSideProfilePanel({
                       setCfValue('');
                       setAddingField(false);
                     }}
-                    className="h-7 w-full rounded-lg bg-[var(--theme-accent)] text-[11px] font-semibold text-white disabled:opacity-40"
+                    className="h-7 w-full rounded-lg bg-[var(--theme-accent)] text-xs font-semibold text-white disabled:opacity-40"
                   >
                     حفظ الحقل
                   </button>
@@ -658,33 +658,33 @@ export function InboxSideProfilePanel({
         {showSection('addresses') && (
           <section className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3 space-y-2">
             <div className="flex items-center justify-between gap-2">
-              <h3 className="inline-flex items-center gap-1.5 text-[12px] font-bold text-[var(--ink-primary)]">
+              <h3 className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--ink-primary)]">
                 <MapPin className="h-3.5 w-3.5 text-[var(--theme-accent)]" />
                 <span>العناوين المحفوظة ({customer.addresses.length})</span>
               </h3>
               <button
                 type="button"
                 onClick={() => setAddingAddress((v) => !v)}
-                className="text-[10.5px] font-medium text-[var(--theme-accent)] hover:underline"
+                className="text-2xs font-medium text-[var(--theme-accent)] hover:underline"
               >
                 {addingAddress ? 'إغلاق' : '+ إضافة عنوان'}
               </button>
             </div>
 
             {customer.addresses.length === 0 ? (
-              <p className="text-[11px] text-[var(--ink-muted)]">لا توجد عناوين محفوظة.</p>
+              <p className="text-xs text-[var(--ink-muted)]">لا توجد عناوين محفوظة.</p>
             ) : (
               <div className="space-y-1.5">
                 {customer.addresses.map((addr) => (
                   <div
                     key={addr.id}
-                    className="flex items-start justify-between gap-2 rounded-lg bg-[var(--surface-sidebar)]/60 p-2 text-[11px]"
+                    className="flex items-start justify-between gap-2 rounded-lg bg-[var(--surface-sidebar)]/60 p-2 text-xs"
                   >
                     <div className="min-w-0">
                       <div className="font-semibold text-[var(--ink-primary)]">
                         {addr.label}{' '}
                         {addr.isDefault && (
-                          <span className="ms-1 rounded bg-[var(--theme-accent)]/10 px-1.5 py-0.5 text-[9.5px] text-[var(--theme-accent)]">
+                          <span className="ms-1 rounded bg-[var(--theme-accent)]/10 px-1.5 py-0.5 text-2xs text-[var(--theme-accent)]">
                             افتراضي
                           </span>
                         )}
@@ -713,21 +713,21 @@ export function InboxSideProfilePanel({
                   value={addrLabel}
                   onChange={(e) => setAddrLabel(e.target.value)}
                   placeholder="التسمية (المنزل / العمل)"
-                  className="h-7.5 w-full rounded-lg border border-[var(--border-hairline)] px-2 text-[11px]"
+                  className="h-7.5 w-full rounded-lg border border-[var(--border-hairline)] px-2 text-xs"
                 />
                 <input
                   type="text"
                   value={addrStreet}
                   onChange={(e) => setAddrStreet(e.target.value)}
                   placeholder="العنوان التفصيلي"
-                  className="h-7.5 w-full rounded-lg border border-[var(--border-hairline)] px-2 text-[11px]"
+                  className="h-7.5 w-full rounded-lg border border-[var(--border-hairline)] px-2 text-xs"
                 />
                 <input
                   type="text"
                   value={addrCity}
                   onChange={(e) => setAddrCity(e.target.value)}
                   placeholder="المدينة"
-                  className="h-7.5 w-full rounded-lg border border-[var(--border-hairline)] px-2 text-[11px]"
+                  className="h-7.5 w-full rounded-lg border border-[var(--border-hairline)] px-2 text-xs"
                 />
                 <button
                   type="button"
@@ -744,7 +744,7 @@ export function InboxSideProfilePanel({
                     setAddrCity('');
                     setAddingAddress(false);
                   }}
-                  className="h-7 w-full rounded-lg bg-[var(--theme-accent)] text-[11px] font-semibold text-white disabled:opacity-40"
+                  className="h-7 w-full rounded-lg bg-[var(--theme-accent)] text-xs font-semibold text-white disabled:opacity-40"
                 >
                   حفظ العنوان
                 </button>
@@ -756,7 +756,7 @@ export function InboxSideProfilePanel({
         {/* Editable Internal Notes */}
         {showSection('notes') && (
           <section className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3 space-y-2">
-            <h3 className="inline-flex items-center gap-1.5 text-[12px] font-bold text-[var(--ink-primary)]">
+            <h3 className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--ink-primary)]">
               <StickyNote className="h-3.5 w-3.5 text-[var(--theme-accent)]" />
               <span>الملاحظات الداخلية</span>
             </h3>
@@ -773,7 +773,7 @@ export function InboxSideProfilePanel({
                   }
                 }}
                 placeholder="أضف ملاحظة..."
-                className="h-8 min-w-0 flex-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2.5 text-[11.5px] focus:border-[var(--theme-accent)] focus:bg-[var(--surface-card)] focus:outline-none"
+                className="h-8 min-w-0 flex-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2.5 text-xs focus:border-[var(--theme-accent)] focus:bg-[var(--surface-card)] focus:outline-none"
               />
               <button
                 type="button"
@@ -790,7 +790,7 @@ export function InboxSideProfilePanel({
             </div>
 
             {customer.notes.length === 0 ? (
-              <p className="text-[11px] text-[var(--ink-muted)]">لا توجد ملاحظات بعد.</p>
+              <p className="text-xs text-[var(--ink-muted)]">لا توجد ملاحظات بعد.</p>
             ) : (
               <div className="space-y-1.5">
                 {customer.notes.map((n) => {
@@ -798,7 +798,7 @@ export function InboxSideProfilePanel({
                   return (
                     <div
                       key={n.id}
-                      className="rounded-lg border border-amber-400/35 bg-amber-50/45 p-2.5 text-[11.5px] dark:bg-amber-500/8"
+                      className="rounded-lg border border-amber-400/35 bg-amber-50/45 p-2.5 text-xs dark:bg-amber-500/8"
                     >
                       {isEditing ? (
                         <div className="space-y-1.5">
@@ -814,13 +814,13 @@ export function InboxSideProfilePanel({
                                 saveEditNote();
                               }
                             }}
-                            className="w-full resize-none rounded-md border border-[var(--theme-accent)]/60 bg-[var(--surface-card)] p-2 text-[11.5px] focus:outline-none"
+                            className="w-full resize-none rounded-md border border-[var(--theme-accent)]/60 bg-[var(--surface-card)] p-2 text-xs focus:outline-none"
                           />
                           <div className="flex items-center justify-end gap-1">
                             <button
                               type="button"
                               onClick={() => setEditingNoteId(null)}
-                              className="inline-flex h-6 items-center gap-0.5 rounded px-2 text-[10.5px] text-[var(--ink-muted)] hover:bg-[var(--surface-hover)]"
+                              className="inline-flex h-6 items-center gap-0.5 rounded px-2 text-2xs text-[var(--ink-muted)] hover:bg-[var(--surface-hover)]"
                             >
                               <X className="h-3 w-3" />
                               <span>إلغاء</span>
@@ -829,7 +829,7 @@ export function InboxSideProfilePanel({
                               type="button"
                               disabled={!editingNoteText.trim()}
                               onClick={saveEditNote}
-                              className="inline-flex h-6 items-center gap-0.5 rounded bg-[var(--theme-accent)] px-2 text-[10.5px] font-semibold text-white disabled:opacity-40"
+                              className="inline-flex h-6 items-center gap-0.5 rounded bg-[var(--theme-accent)] px-2 text-2xs font-semibold text-white disabled:opacity-40"
                             >
                               <Check className="h-3 w-3" />
                               <span>حفظ</span>
@@ -841,7 +841,7 @@ export function InboxSideProfilePanel({
                           <p className="leading-relaxed text-[var(--ink-primary)] whitespace-pre-wrap">
                             {n.content}
                           </p>
-                          <div className="mt-1.5 flex items-center justify-between gap-2 text-[10px] text-[var(--ink-muted)]">
+                          <div className="mt-1.5 flex items-center justify-between gap-2 text-2xs text-[var(--ink-muted)]">
                             <span className="truncate">
                               {n.authorName} · {formatInboxTime(n.updatedAt ?? n.createdAt)}
                               {n.updatedAt ? ' (معدلة)' : ''}
@@ -880,7 +880,7 @@ export function InboxSideProfilePanel({
         {/* Linked Conversations & Activity Timeline (shown in 'all' view) */}
         {sectionTab === 'all' && linkedConvs.length > 0 && (
           <section className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3 space-y-1.5">
-            <h3 className="inline-flex items-center gap-1.5 text-[12px] font-bold text-[var(--ink-primary)]">
+            <h3 className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--ink-primary)]">
               <MessageSquare className="h-3.5 w-3.5 text-[var(--theme-accent)]" />
               <span>المحادثات المرتبطة ({linkedConvs.length})</span>
             </h3>
@@ -893,7 +893,7 @@ export function InboxSideProfilePanel({
                   type="button"
                   onClick={() => onOpenConversation(conv.id)}
                   className={cn(
-                    'flex w-full items-center justify-between gap-2 rounded-lg border px-2.5 py-2 text-start text-[11px] transition',
+                    'flex w-full items-center justify-between gap-2 rounded-lg border px-2.5 py-2 text-start text-xs transition',
                     isCurrent
                       ? 'border-[var(--theme-accent)]/40 bg-[var(--theme-accent)]/6'
                       : 'border-[var(--border-hairline)] hover:bg-[var(--surface-hover)]'
@@ -905,7 +905,7 @@ export function InboxSideProfilePanel({
                       {last?.content ?? 'لا توجد رسائل بعد'}
                     </div>
                   </div>
-                  <span className="shrink-0 text-[10px] text-[var(--ink-muted)] tabular-nums">
+                  <span className="shrink-0 text-2xs text-[var(--ink-muted)] tabular-nums">
                     {formatInboxTime(conv.updatedAt)}
                   </span>
                 </button>
@@ -916,7 +916,7 @@ export function InboxSideProfilePanel({
 
         {sectionTab === 'all' && customer.activities.length > 0 && (
           <section className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3 space-y-1.5">
-            <h3 className="inline-flex items-center gap-1.5 text-[12px] font-bold text-[var(--ink-primary)]">
+            <h3 className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--ink-primary)]">
               <Clock className="h-3.5 w-3.5 text-[var(--theme-accent)]" />
               <span>الخط الزمني للنشاط</span>
             </h3>
@@ -924,10 +924,10 @@ export function InboxSideProfilePanel({
               {customer.activities.slice(0, 6).map((act) => (
                 <div
                   key={act.id}
-                  className="flex items-start justify-between gap-2 border-b border-[var(--border-hairline)]/45 pb-1.5 text-[11px] last:border-b-0 last:pb-0"
+                  className="flex items-start justify-between gap-2 border-b border-[var(--border-hairline)]/45 pb-1.5 text-xs last:border-b-0 last:pb-0"
                 >
                   <span className="text-[var(--ink-secondary)] leading-snug">{act.text}</span>
-                  <span className="shrink-0 text-[10px] text-[var(--ink-muted)] tabular-nums">
+                  <span className="shrink-0 text-2xs text-[var(--ink-muted)] tabular-nums">
                     {formatInboxTime(act.createdAt)}
                   </span>
                 </div>

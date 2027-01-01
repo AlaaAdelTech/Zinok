@@ -447,7 +447,7 @@ export function AgentTasksGoalsView({
                     setOpenMenu(null);
                   }}
                   className={cn(
-                    'relative py-[13px] text-[13.5px] transition-colors whitespace-nowrap',
+                    'relative py-[13px] text-md transition-colors whitespace-nowrap',
                     active
                       ? 'font-semibold text-[var(--ink-primary)]'
                       : 'font-normal text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -481,7 +481,7 @@ export function AgentTasksGoalsView({
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={isAr ? 'بحث في المهام...' : 'Search tasks...'}
                   aria-label={isAr ? 'بحث في المهام' : 'Search tasks'}
-                  className="w-28 bg-transparent text-[12px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none sm:w-36"
+                  className="w-28 bg-transparent text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none sm:w-36"
                 />
                 <button
                   type="button"
@@ -524,7 +524,7 @@ export function AgentTasksGoalsView({
               </button>
 
               {openMenu === 'filter' && (
-                <div className="popover-surface absolute top-9 end-0 z-40 w-[164px] rounded-[12px] p-1">
+                <div className="popover-surface absolute top-9 end-0 z-40 w-[164px] rounded-xl p-1">
                   {(['all', ...WORK_TASK_STATUS_ORDER] as const).map((st) => (
                     <button
                       key={st}
@@ -533,7 +533,7 @@ export function AgentTasksGoalsView({
                         setStatusFilter(st);
                         setOpenMenu(null);
                       }}
-                      className="flex w-full items-center justify-between gap-2 rounded-[8px] px-2.5 py-1.5 text-[12px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                      className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                     >
                       <span>{isAr ? STATUS_LABELS[st].ar : STATUS_LABELS[st].en}</span>
                       {statusFilter === st && <Check className="h-3 w-3 text-[var(--theme-accent)]" />}
@@ -576,14 +576,14 @@ export function AgentTasksGoalsView({
               </button>
 
               {openMenu === 'sliders' && (
-                <div className="popover-surface absolute top-9 end-0 z-40 w-[184px] rounded-[12px] p-1">
+                <div className="popover-surface absolute top-9 end-0 z-40 w-[184px] rounded-xl p-1">
                   <button
                     type="button"
                     onClick={() => {
                       setShowCompleted((prev) => !prev);
                       setOpenMenu(null);
                     }}
-                    className="flex w-full items-center justify-between gap-2 rounded-[8px] px-2.5 py-1.5 text-[12px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                    className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                   >
                     <span>{isAr ? 'إظهار المهام المكتملة' : 'Show completed'}</span>
                     {showCompleted && <Check className="h-3.5 w-3.5 text-[var(--theme-accent)]" />}
@@ -614,7 +614,7 @@ export function AgentTasksGoalsView({
               {inlineComposerOpen && (
                 <div
                   ref={menusRef}
-                  className="rounded-[14px] border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[0_1px_2px_rgba(0,0,0,0.02)]"
+                  className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-elevation-1"
                 >
                   <div className="px-4 pt-3.5 pb-2">
                     <textarea
@@ -633,7 +633,7 @@ export function AgentTasksGoalsView({
                       }}
                       placeholder={isAr ? 'أضف تعليمات المهمة...' : 'Add task instruction...'}
                       aria-label={isAr ? 'أضف تعليمات المهمة' : 'Add task instruction'}
-                      className="min-h-[64px] w-full resize-none bg-transparent text-[13.5px] leading-relaxed text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+                      className="min-h-[64px] w-full resize-none bg-transparent text-md leading-relaxed text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
                     />
 
                     {attachments.length > 0 && (
@@ -641,7 +641,7 @@ export function AgentTasksGoalsView({
                         {attachments.map((att) => (
                           <span
                             key={att.id}
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2 py-0.5 text-[11.5px] text-[var(--ink-secondary)]"
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2 py-0.5 text-xs text-[var(--ink-secondary)]"
                           >
                             <span className="max-w-[160px] truncate">{att.name}</span>
                             <button
@@ -701,7 +701,7 @@ export function AgentTasksGoalsView({
                       <button
                         type="button"
                         onClick={() => setInlineComposerOpen(false)}
-                        className="inline-flex h-[30px] items-center rounded-full px-3 text-[12px] font-medium text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                        className="inline-flex h-[30px] items-center rounded-full px-3 text-sm font-medium text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                       >
                         {isAr ? 'إلغاء' : 'Cancel'}
                       </button>
@@ -710,7 +710,7 @@ export function AgentTasksGoalsView({
                         disabled={!canSubmit}
                         onClick={() => submitTask(composerDefaultStatus)}
                         className={cn(
-                          'inline-flex h-[30px] items-center rounded-full px-3.5 text-[12.5px] font-medium transition-colors whitespace-nowrap',
+                          'inline-flex h-[30px] items-center rounded-full px-3.5 text-sm font-medium transition-colors whitespace-nowrap',
                           canSubmit
                             ? 'bg-[var(--ink-primary)] text-[var(--surface-canvas)] hover:opacity-90'
                             : 'bg-[var(--ink-primary)]/45 text-white cursor-not-allowed'
@@ -725,7 +725,7 @@ export function AgentTasksGoalsView({
 
               {groupedAgentTasks.length === 0 ? (
                 <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[var(--border-hairline)] px-6 py-16 text-center">
-                  <p className="text-[14px] font-medium text-[var(--ink-primary)]">
+                  <p className="text-lg font-medium text-[var(--ink-primary)]">
                     {isAr ? 'لا توجد مهام مطابقة للتصفية' : 'No tasks match your filter'}
                   </p>
                   <button
@@ -735,7 +735,7 @@ export function AgentTasksGoalsView({
                       setStatusFilter('all');
                       setShowCompleted(true);
                     }}
-                    className="mt-3 text-[12.5px] font-medium text-[var(--theme-accent)] hover:underline"
+                    className="mt-3 text-sm font-medium text-[var(--theme-accent)] hover:underline"
                   >
                     {isAr ? 'إعادة ضبط التصفية' : 'Reset filters'}
                   </button>
@@ -753,7 +753,7 @@ export function AgentTasksGoalsView({
                             type="button"
                             onClick={() => toggleGroup(group.groupKey)}
                             aria-expanded={!isCollapsed}
-                            className="flex min-w-0 items-center gap-2 text-[13px] font-medium text-[var(--ink-primary)]"
+                            className="flex min-w-0 items-center gap-2 text-md font-medium text-[var(--ink-primary)]"
                           >
                             {isCollapsed ? (
                               <CollapseClosedChevron className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
@@ -764,7 +764,7 @@ export function AgentTasksGoalsView({
                             <span className="truncate">
                               {isAr ? STATUS_LABELS[groupStatus].ar : STATUS_LABELS[groupStatus].en}
                             </span>
-                            <span className="text-[12px] font-normal text-[var(--ink-muted)] tabular-nums">
+                            <span className="text-sm font-normal text-[var(--ink-muted)] tabular-nums">
                               {group.items.length}
                             </span>
                           </button>
@@ -835,7 +835,7 @@ export function AgentTasksGoalsView({
                                               window.setTimeout(() => setCopiedKeyId(null), 1500);
                                               setOpenRowMenuId(null);
                                             }}
-                                            className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-[12px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                                            className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                                           >
                                             {copiedKeyId === task.id ? (
                                               <Check className="h-3.5 w-3.5 text-emerald-600" />
@@ -859,7 +859,7 @@ export function AgentTasksGoalsView({
                                               onDeleteWorkTask(task.id);
                                               setOpenRowMenuId(null);
                                             }}
-                                            className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-[12px] text-rose-600 hover:bg-rose-500/10"
+                                            className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-rose-600 hover:bg-rose-500/10"
                                           >
                                             <Trash2 className="h-3.5 w-3.5" />
                                             <span>{isAr ? 'حذف' : 'Delete'}</span>
@@ -892,7 +892,7 @@ export function AgentTasksGoalsView({
                                       </button>
 
                                       {statusOpen && (
-                                        <div className="popover-surface absolute start-0 top-full z-40 mt-1 w-44 rounded-[12px] p-1">
+                                        <div className="popover-surface absolute start-0 top-full z-40 mt-1 w-44 rounded-xl p-1">
                                           {WORK_TASK_STATUS_ORDER.map((st) => (
                                             <button
                                               key={st}
@@ -902,7 +902,7 @@ export function AgentTasksGoalsView({
                                                 setOpenStatusRowId(null);
                                               }}
                                               className={cn(
-                                                'flex w-full items-center gap-2 rounded-[8px] px-2 py-1.5 text-[12px] hover:bg-[var(--surface-hover)]',
+                                                'flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-[var(--surface-hover)]',
                                                 task.status === st
                                                   ? 'bg-[var(--surface-subtle)] font-medium text-[var(--ink-primary)]'
                                                   : 'text-[var(--ink-secondary)]'
@@ -920,7 +920,7 @@ export function AgentTasksGoalsView({
                                       )}
                                     </div>
 
-                                    <span className="shrink-0 font-mono text-[12px] text-[var(--ink-muted)] tabular-nums">
+                                    <span className="shrink-0 font-mono text-sm text-[var(--ink-muted)] tabular-nums">
                                       {task.key}
                                     </span>
 
@@ -928,7 +928,7 @@ export function AgentTasksGoalsView({
                                       type="button"
                                       onClick={() => setSelectedTaskId(task.id)}
                                       className={cn(
-                                        'truncate text-start text-[13.5px] font-medium hover:underline',
+                                        'truncate text-start text-md font-medium hover:underline',
                                         task.status === 'completed' || task.status === 'canceled'
                                           ? 'text-[var(--ink-muted)] line-through'
                                           : 'text-[var(--ink-primary)]'
@@ -940,7 +940,7 @@ export function AgentTasksGoalsView({
                                     {task.labels.slice(0, 2).map((lbl) => (
                                       <span
                                         key={lbl}
-                                        className="hidden shrink-0 rounded-md bg-[var(--surface-active)] px-1.5 py-0.5 text-[11px] text-[var(--ink-secondary)] sm:inline-flex"
+                                        className="hidden shrink-0 rounded-md bg-[var(--surface-active)] px-1.5 py-0.5 text-xs text-[var(--ink-secondary)] sm:inline-flex"
                                       >
                                         {lbl}
                                       </span>
@@ -949,7 +949,7 @@ export function AgentTasksGoalsView({
 
                                   <div className="flex shrink-0 items-center gap-2.5">
                                     <ZinokLogo color={rowAgent.color} size="xs" />
-                                    <span className="hidden text-[12px] text-[var(--ink-muted)] tabular-nums sm:inline">
+                                    <span className="hidden text-sm text-[var(--ink-muted)] tabular-nums sm:inline">
                                       {shortDate}
                                     </span>
                                   </div>
@@ -967,14 +967,14 @@ export function AgentTasksGoalsView({
           ) : (
             <div className="mx-auto flex w-full max-w-[1000px] flex-col px-5 pt-10 pb-12 sm:px-8">
               {/* Hero Heading */}
-              <h1 className="mb-6 text-center font-display text-[24px] font-bold tracking-[-0.02em] text-[var(--ink-primary)] sm:text-[26px]">
+              <h1 className="mb-6 text-center font-display text-3xl font-bold tracking-[-0.02em] text-[var(--ink-primary)] sm:text-3xl">
                 {isAr ? 'ما الذي سننجزه اليوم؟' : 'What should we tackle today?'}
               </h1>
 
               {/* Inline Task Composer matching 0-typed.png */}
               <div
                 ref={menusRef}
-                className="rounded-[14px] border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[0_1px_2px_rgba(0,0,0,0.02)]"
+                className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-elevation-1"
               >
                 <div className="px-4 pt-3.5 pb-2">
                   <textarea
@@ -990,7 +990,7 @@ export function AgentTasksGoalsView({
                     }}
                     placeholder={isAr ? 'أضف تعليمات المهمة...' : 'Add task instruction...'}
                     aria-label={isAr ? 'أضف تعليمات المهمة' : 'Add task instruction'}
-                    className="min-h-[64px] w-full resize-none bg-transparent text-[13.5px] leading-relaxed text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+                    className="min-h-[64px] w-full resize-none bg-transparent text-md leading-relaxed text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
                   />
 
                   {attachments.length > 0 && (
@@ -998,7 +998,7 @@ export function AgentTasksGoalsView({
                       {attachments.map((att) => (
                         <span
                           key={att.id}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2 py-0.5 text-[11.5px] text-[var(--ink-secondary)]"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2 py-0.5 text-xs text-[var(--ink-secondary)]"
                         >
                           <span className="max-w-[160px] truncate">{att.name}</span>
                           <button
@@ -1044,7 +1044,7 @@ export function AgentTasksGoalsView({
                         type="button"
                         onClick={() => setOpenMenu((m) => (m === 'follow' ? null : 'follow'))}
                         aria-expanded={openMenu === 'follow'}
-                        className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-[12.5px] font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)] whitespace-nowrap"
+                        className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-sm font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)] whitespace-nowrap"
                       >
                         <GitBranch className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
                         <span>
@@ -1056,7 +1056,7 @@ export function AgentTasksGoalsView({
                       </button>
 
                       {openMenu === 'follow' && (
-                        <div className="popover-surface absolute start-0 top-full z-40 mt-1.5 w-44 rounded-[12px] p-1">
+                        <div className="popover-surface absolute start-0 top-full z-40 mt-1.5 w-44 rounded-xl p-1">
                           {(['follow', 'manual', 'auto'] as const).map((mode) => (
                             <button
                               key={mode}
@@ -1065,7 +1065,7 @@ export function AgentTasksGoalsView({
                                 setFollowMode(mode);
                                 setOpenMenu(null);
                               }}
-                              className="flex w-full items-center justify-between rounded-[8px] px-2.5 py-1.5 text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                              className="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                             >
                               <span>
                                 {isAr ? FOLLOW_MODE_LABELS[mode].ar : FOLLOW_MODE_LABELS[mode].en}
@@ -1087,7 +1087,7 @@ export function AgentTasksGoalsView({
                         aria-label={isAr ? 'جدولة المهمة' : 'Schedule task'}
                         aria-expanded={openMenu === 'schedule'}
                         className={cn(
-                          'inline-flex h-7 items-center gap-1 rounded-lg px-1.5 text-[12px] transition-colors',
+                          'inline-flex h-7 items-center gap-1 rounded-lg px-1.5 text-sm transition-colors',
                           schedulePreset !== 'none'
                             ? 'bg-[var(--surface-subtle)] font-medium text-[var(--ink-primary)]'
                             : 'text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -1104,7 +1104,7 @@ export function AgentTasksGoalsView({
                       </button>
 
                       {openMenu === 'schedule' && (
-                        <div className="popover-surface absolute start-0 top-full z-40 mt-1.5 w-44 rounded-[12px] p-1">
+                        <div className="popover-surface absolute start-0 top-full z-40 mt-1.5 w-44 rounded-xl p-1">
                           {(['none', 'daily-7', 'weekly-mon', 'weekly-sun'] as const).map(
                             (preset) => (
                               <button
@@ -1114,7 +1114,7 @@ export function AgentTasksGoalsView({
                                   setSchedulePreset(preset);
                                   setOpenMenu(null);
                                 }}
-                                className="flex w-full items-center justify-between rounded-[8px] px-2.5 py-1.5 text-[12px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                                className="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                               >
                                 <span>
                                   {isAr ? SCHEDULE_LABELS[preset].ar : SCHEDULE_LABELS[preset].en}
@@ -1154,7 +1154,7 @@ export function AgentTasksGoalsView({
                       disabled={!canSubmit}
                       onClick={() => submitTask('backlog')}
                       className={cn(
-                        'inline-flex h-[30px] items-center rounded-full px-3.5 text-[12.5px] font-medium transition-colors whitespace-nowrap',
+                        'inline-flex h-[30px] items-center rounded-full px-3.5 text-sm font-medium transition-colors whitespace-nowrap',
                         canSubmit
                           ? 'bg-[var(--ink-primary)] text-[var(--surface-canvas)] hover:opacity-90'
                           : 'bg-[var(--ink-primary)]/45 text-white cursor-not-allowed'
@@ -1179,13 +1179,13 @@ export function AgentTasksGoalsView({
                           animate={{ opacity: 1, y: 0, scale: 1 }}
                           exit={{ opacity: 0, y: 4, scale: 0.98 }}
                           transition={{ duration: 0.12 }}
-                          className="popover-surface absolute end-0 top-full z-40 mt-1.5 w-48 rounded-[12px] p-1"
+                          className="popover-surface absolute end-0 top-full z-40 mt-1.5 w-48 rounded-xl p-1"
                         >
                           <button
                             type="button"
                             disabled={!canSubmit}
                             onClick={() => submitTask('in_progress')}
-                            className="flex w-full items-center rounded-[8px] px-2.5 py-2 text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)] disabled:opacity-45"
+                            className="flex w-full items-center rounded-lg px-2.5 py-2 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)] disabled:opacity-45"
                           >
                             {isAr ? 'إنشاء والبدء فوراً' : 'Create & start'}
                           </button>
@@ -1193,7 +1193,7 @@ export function AgentTasksGoalsView({
                             type="button"
                             disabled={!canSubmit}
                             onClick={() => submitTask('pending_review')}
-                            className="flex w-full items-center rounded-[8px] px-2.5 py-2 text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)] disabled:opacity-45"
+                            className="flex w-full items-center rounded-lg px-2.5 py-2 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)] disabled:opacity-45"
                           >
                             {isAr ? 'إنشاء في المراجعة' : 'Create in review'}
                           </button>
@@ -1210,13 +1210,13 @@ export function AgentTasksGoalsView({
                 aria-label={isAr ? 'قوالب مقترحة لك' : 'Templates picked for you'}
               >
                 <div className="mb-3 flex items-center justify-between gap-3">
-                  <h2 className="text-[12.5px] font-medium text-[var(--ink-muted)]">
+                  <h2 className="text-sm font-medium text-[var(--ink-muted)]">
                     {isAr ? 'قوالب مقترحة لك' : 'Templates picked for you'}
                   </h2>
                   <button
                     type="button"
                     onClick={() => setTemplateBatch((prev) => prev + 1)}
-                    className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-[12.5px] font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)]"
+                    className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-sm font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)]"
                   >
                     <RefreshCw className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
                     <span>{isAr ? 'تحديث' : 'Refresh'}</span>
@@ -1230,18 +1230,18 @@ export function AgentTasksGoalsView({
                     return (
                       <article
                         key={tpl.id}
-                        className="flex flex-col rounded-[14px] border border-[var(--border-hairline)] bg-[var(--surface-card)] transition-colors hover:border-[var(--border-strong)]"
+                        className="flex flex-col rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] transition-colors hover:border-[var(--border-strong)]"
                       >
                         <div className="flex items-center gap-2.5 border-b border-[var(--border-hairline)]/70 px-4 py-3">
                           <span
                             className={cn(
-                              'flex h-7 w-7 shrink-0 items-center justify-center rounded-[8px]',
+                              'flex h-7 w-7 shrink-0 items-center justify-center rounded-lg',
                               tpl.accentBg
                             )}
                           >
                             {renderTemplateIcon(tpl.icon)}
                           </span>
-                          <h3 className="truncate font-display text-[14.5px] font-semibold text-[var(--ink-primary)]">
+                          <h3 className="truncate font-display text-lg font-semibold text-[var(--ink-primary)]">
                             {title}
                           </h3>
                           <Clock
@@ -1250,18 +1250,18 @@ export function AgentTasksGoalsView({
                           />
                         </div>
 
-                        <p className="flex-1 px-4 py-3.5 text-[13px] leading-[1.6] text-[var(--ink-secondary)]">
+                        <p className="flex-1 px-4 py-3.5 text-md leading-relaxed text-[var(--ink-secondary)]">
                           {description}
                         </p>
 
                         <div className="flex items-center justify-between gap-2 px-4 pb-3.5">
-                          <span className="inline-flex items-center rounded-md border border-[var(--border-hairline)] px-2 py-0.5 text-[11.5px] text-[var(--ink-muted)]">
+                          <span className="inline-flex items-center rounded-md border border-[var(--border-hairline)] px-2 py-0.5 text-xs text-[var(--ink-muted)]">
                             {isAr ? 'قالب' : 'Template'}
                           </span>
                           <button
                             type="button"
                             onClick={() => handleAddTemplateTask(tpl)}
-                            className="inline-flex h-7 items-center rounded-full border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12px] font-medium text-[var(--ink-primary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)]"
+                            className="inline-flex h-7 items-center rounded-full border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-sm font-medium text-[var(--ink-primary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)]"
                           >
                             {isAr ? 'إضافة مهمة' : 'Add task'}
                           </button>
@@ -1300,7 +1300,7 @@ export function AgentTasksGoalsView({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.98 }}
             transition={{ duration: 0.16 }}
-            className="popover-surface fixed bottom-5 end-5 z-50 w-[320px] max-w-[calc(100vw-2rem)] rounded-[14px] p-4"
+            className="popover-surface fixed bottom-5 end-5 z-50 w-[320px] max-w-[calc(100vw-2rem)] rounded-2xl p-4"
           >
             <div className="flex items-start justify-between gap-2">
               <div className="flex min-w-0 items-center gap-2">
@@ -1308,7 +1308,7 @@ export function AgentTasksGoalsView({
                   className="h-[18px] w-[18px] shrink-0 text-emerald-600"
                   strokeWidth={2}
                 />
-                <span className="text-[13.5px] font-semibold text-[var(--ink-primary)]">
+                <span className="text-md font-semibold text-[var(--ink-primary)]">
                   {isAr ? 'تم إنشاء المهمة' : 'Task created'}
                 </span>
               </div>
@@ -1323,7 +1323,7 @@ export function AgentTasksGoalsView({
               </button>
             </div>
 
-            <p className="mt-1 ps-[26px] truncate text-[13px] text-[var(--ink-secondary)]">
+            <p className="mt-1 ps-[26px] truncate text-md text-[var(--ink-secondary)]">
               {createdToast.title}
             </p>
 
@@ -1339,7 +1339,7 @@ export function AgentTasksGoalsView({
                 }
                 setCreatedToast(null);
               }}
-              className="mt-2.5 ps-[26px] text-[13px] font-semibold text-[var(--ink-primary)] hover:underline"
+              className="mt-2.5 ps-[26px] text-md font-semibold text-[var(--ink-primary)] hover:underline"
             >
               {isAr ? 'فتح' : 'Open'}
             </button>

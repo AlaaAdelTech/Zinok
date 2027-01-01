@@ -160,7 +160,7 @@ springs and variants; `LazyMotion` + `m` instead of `motion`; `grid-template-row
 | Gate | Command | Current result |
 | :--- | :--- | :--- |
 | Types | `npm run typecheck` | passes |
-| Unit tests | `npm test` | 134 tests / 0 failures |
+| Unit tests | `npm test` | 142 tests / 0 failures |
 | Both | `npm run verify` | — |
 
 Notes:
@@ -178,14 +178,78 @@ Notes:
 
 1. Move base64 images out of `localStorage` into IndexedDB (asset ids in state, object URLs at
    render).
-2. Per-conversation generation state instead of the global `isGenerating` flag; streamed replies
-   instead of a single 550 ms timer.
+2. Streamed replies instead of a single 550 ms timer (per-conversation generation state landed).
 3. Motion system: tokens, `LazyMotion`, layout-safe expands, wiring the three dead settings.
-4. Design-system pass: the codebase uses 17 distinct arbitrary radii and 20+ arbitrary font
-   sizes; consolidate onto a token scale plus shared primitives (`Avatar`, `Button`, `Dialog`, …).
+4. Finish the primitive layer: `Avatar`, `AvatarGroup`, `Button`, `IconButton`, `Field`,
+   `Popover`, `Tooltip`, `Skeleton`, `Toast`, `EmptyState`. `Modal` + `useFocusTrap` are done.
 5. Unified `<Avatar>` primitive replacing the four current implementations.
 6. i18n cleanup: move inline Arabic literals into bundles so English mode is complete.
-7. Accessibility: focus trap / `inert` for the 64 dialogs that declare `aria-modal` without
-   trapping focus.
+7. Accessibility: migrate the remaining dialogs to the shared `Modal`. 26 components still
+   declare `aria-modal="true"` on a hand-rolled shell with no focus trap.
 8. Route-level code splitting and a bundle budget.
+9. Self-host the three font families (remove the render-blocking Google Fonts request).
+
+---
+
+## 9. Design system
+
+Everything visual resolves through `src/index.css`. There is no CSS-in-JS and no second styling
+system.
+
+### Type scale — 11 steps
+
+| Token | px | Absorbed |
+| :--- | :--- | :--- |
+| `text-2xs` | 10 | 9, 9.5, 10, 10.5 |
+| `text-xs` | 11 | 11, 11.5 |
+| `text-sm` | 12 | 12, 12.5 |
+| `text-md` | 13 | 13, 13.5 |
+| `text-lg` | 14 | 14, 14.5, 15 |
+| `text-xl` | 16 | 15.5, 16, 17 |
+| `text-2xl` | 20 | 18, 19, 20 |
+| `text-3xl` | 24 | 22, 24, 25, 26 |
+| `text-4xl` | 30 | 27, 28, 30, 32 |
+| `text-5xl` | 36 | 36 |
+| `text-6xl` | 42 | 42 |
+
+Each token also sets `--text-<name>--line-height: inherit`. This is deliberate: Tailwind emits a
+line-height next to a font-size whenever the companion token exists, and the default theme ships
+companions for `xs`/`sm`/`lg`/`xl`/`2xl`… Overriding only the size would have injected a
+line-height and shifted the vertical rhythm of every component. `inherit` reproduces the previous
+behaviour of `text-[13px]` exactly. An explicit `leading-*` on the same element still wins,
+because Tailwind feeds it through `--tw-leading`.
+
+### Radius — Tailwind's default 7 steps, intentionally not overridden
+
+`xs` 2 / `sm` 4 / `md` 6 / `lg` 8 / `xl` 12 / `2xl` 16 / `3xl` 24.
+
+The app already used `rounded-lg` (8px) 940 times as its de-facto default, so redefining the
+scale would have shifted every surface at once. The 17 arbitrary radii were mapped onto the
+existing scale instead.
+
+### Elevation — 4 steps
+
+`shadow-elevation-1…4`, declared in `@theme` and re-declared in `.dark` so the utilities are
+theme-aware. `.popover-surface` is elevation 3; `.composer-surface` keeps a bespoke
+`--shadow-composer` because it is a unique surface.
+
+### Motion tokens
+
+`--ease-standard`, `--ease-decelerate`, `--ease-accelerate`, `--ease-emphasized`. Declared here,
+consumed by `src/lib/motion.ts` when the motion system lands (item 3 above).
+
+### Primitives
+
+`src/shared/ui/` is the only home for new presentational primitives. It currently exports `Modal`
+and `useFocusTrap`; both are in use (`WorkspaceModals`). Components must not re-implement a
+dialog, avatar or button variant locally.
+
+### Rules
+
+- No arbitrary `text-[Npx]`, `rounded-[Npx]`, `leading-[N]` or `shadow-[…]` for type, radius,
+  leading or elevation. Use the tokens. (Two exceptions survive on purpose: the accent glow
+  `shadow-[0_2px_8px_rgba(255,103,0,0.3)]` and the inset hairline ring.)
+- Colour still uses `text-[var(--ink-*)]` / `bg-[var(--surface-*)]`; those are runtime-swappable
+  role variables, not a scale.
+
 

@@ -117,7 +117,7 @@ export function SettingsView() {
           type="button"
           aria-expanded={!collapsed}
           onClick={() => toggleGroup(group)}
-          className="mb-1 flex w-full items-center gap-1 px-2 py-0.5 text-[11.5px] font-medium text-[var(--ink-muted)] transition hover:text-[var(--ink-primary)]"
+          className="mb-1 flex w-full items-center gap-1 px-2 py-0.5 text-xs font-medium text-[var(--ink-muted)] transition hover:text-[var(--ink-primary)]"
         >
           <span>{label}</span>
           <ChevronDown
@@ -185,7 +185,7 @@ export function SettingsView() {
         type="button"
         onClick={() => selectTab(tab)}
         className={cn(
-          'flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-[13px] font-medium transition',
+          'flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-md font-medium transition',
           active
             ? 'bg-[var(--surface-active)] text-[var(--ink-primary)]'
             : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -212,7 +212,7 @@ export function SettingsView() {
           setMobileNavOpen(false);
           onClick();
         }}
-        className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+        className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-md font-medium text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
       >
         <span className="flex min-w-0 items-center gap-2.5">
           <Icon className="h-[15px] w-[15px] shrink-0 opacity-85" strokeWidth={1.75} />
@@ -233,7 +233,7 @@ export function SettingsView() {
               type="button"
               onClick={() => setActiveView('home')}
               aria-label={t('settingsModule.backHome')}
-              className="inline-flex min-w-0 items-center gap-1.5 rounded-lg px-1.5 py-1 text-[13px] font-medium text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+              className="inline-flex min-w-0 items-center gap-1.5 rounded-lg px-1.5 py-1 text-md font-medium text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
             >
               <Home className="h-4 w-4 shrink-0" strokeWidth={1.7} />
               <ChevronRight
@@ -262,7 +262,7 @@ export function SettingsView() {
               placeholder={t('settingsModule.searchPlaceholder')}
               aria-label={t('settingsModule.searchPlaceholder')}
               className={cn(
-                'h-8 w-full rounded-lg bg-[var(--surface-hover)] text-[12.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:ring-1 focus:ring-[var(--border-strong)]',
+                'h-8 w-full rounded-lg bg-[var(--surface-hover)] text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:ring-1 focus:ring-[var(--border-strong)]',
                 isRtl ? 'pr-8 pl-7' : 'pl-8 pr-7'
               )}
             />
@@ -288,7 +288,7 @@ export function SettingsView() {
           >
             {query.trim() ? (
               searchResults.length === 0 ? (
-                <div className="px-2 py-8 text-center text-[12.5px] text-[var(--ink-muted)]">
+                <div className="px-2 py-8 text-center text-sm text-[var(--ink-muted)]">
                   {t('settingsModule.noSearchResults')}
                 </div>
               ) : (
@@ -307,10 +307,10 @@ export function SettingsView() {
                           strokeWidth={1.7}
                         />
                         <div className="min-w-0">
-                          <div className="truncate text-[13px] font-medium text-[var(--ink-primary)]">
+                          <div className="truncate text-md font-medium text-[var(--ink-primary)]">
                             {t(entry.titleKey)}
                           </div>
-                          <div className="truncate text-[11px] text-[var(--ink-muted)]">
+                          <div className="truncate text-xs text-[var(--ink-muted)]">
                             {t(entry.pathKey)}
                           </div>
                         </div>
@@ -397,7 +397,7 @@ export function SettingsView() {
                     type="button"
                     aria-expanded={systemExpanded}
                     onClick={() => setSystemExpanded((v) => !v)}
-                    className="mb-1 flex w-full items-center gap-1 px-2 py-0.5 text-[11.5px] font-medium text-[var(--ink-muted)] transition hover:text-[var(--ink-primary)]"
+                    className="mb-1 flex w-full items-center gap-1 px-2 py-0.5 text-xs font-medium text-[var(--ink-muted)] transition hover:text-[var(--ink-primary)]"
                   >
                     <span>{t('settingsModule.groups.system')}</span>
                     <ChevronRight
@@ -533,7 +533,7 @@ export function SettingsView() {
             >
               <Menu className="h-4 w-4" />
             </button>
-            <span className="truncate text-[14px] font-semibold text-[var(--ink-primary)]">
+            <span className="truncate text-lg font-semibold text-[var(--ink-primary)]">
               {pageTitleMap[activeSettingsTab]}
             </span>
             <button
@@ -551,7 +551,7 @@ export function SettingsView() {
           ) : (
             <div className="min-h-0 flex-1 overflow-y-auto px-4 py-5 sm:px-8">
               <div className="mx-auto max-w-[920px]">
-                <h1 className="mb-5 hidden text-center text-[15px] font-semibold text-[var(--ink-primary)] lg:block">
+                <h1 className="mb-5 hidden text-center text-lg font-semibold text-[var(--ink-primary)] lg:block">
                   {pageTitleMap[activeSettingsTab]}
                 </h1>
                 {renderActiveSection()}

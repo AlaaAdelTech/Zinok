@@ -57,16 +57,16 @@ export function OAuthAppsSection() {
           <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--surface-hover)] text-[var(--ink-muted)]">
             <AppWindow className="h-6 w-6" strokeWidth={1.6} />
           </div>
-          <h2 className="mt-4 text-[16px] font-semibold text-[var(--ink-primary)]">
+          <h2 className="mt-4 text-xl font-semibold text-[var(--ink-primary)]">
             {t('settingsModule.oauth.emptyTitle')}
           </h2>
-          <p className="mt-2 max-w-[400px] text-[13.5px] leading-[1.6] text-[var(--ink-secondary)]">
+          <p className="mt-2 max-w-[400px] text-md leading-relaxed text-[var(--ink-secondary)]">
             {t('settingsModule.oauth.emptyDesc')}
           </p>
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="mt-5 inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--ink-primary)] px-4 text-[13px] font-medium text-[var(--surface-card)] transition hover:opacity-90"
+            className="mt-5 inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--ink-primary)] px-4 text-md font-medium text-[var(--surface-card)] transition hover:opacity-90"
           >
             {t('settingsModule.oauth.createBtn')}
           </button>
@@ -77,7 +77,7 @@ export function OAuthAppsSection() {
             <button
               type="button"
               onClick={() => setOpen(true)}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--ink-primary)] px-3.5 text-[13px] font-medium text-[var(--surface-card)] hover:opacity-90"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--ink-primary)] px-3.5 text-md font-medium text-[var(--surface-card)] hover:opacity-90"
             >
               <Plus className="h-4 w-4" />
               <span>{t('settingsModule.oauth.createBtn')}</span>
@@ -88,20 +88,20 @@ export function OAuthAppsSection() {
             {settingsExtended.oauthApps.map((app) => (
               <div key={app.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5">
                 <div className="min-w-0">
-                  <div className="text-[14px] font-semibold text-[var(--ink-primary)]">
+                  <div className="text-lg font-semibold text-[var(--ink-primary)]">
                     {app.name}
                   </div>
-                  <div dir="ltr" className="mt-0.5 font-mono text-[12px] text-[var(--ink-muted)]">
+                  <div dir="ltr" className="mt-0.5 font-mono text-sm text-[var(--ink-muted)]">
                     {t('settingsModule.oauth.clientId')}: {app.clientId}
                   </div>
-                  <div dir="ltr" className="mt-0.5 truncate text-[12px] text-[var(--ink-secondary)]">
+                  <div dir="ltr" className="mt-0.5 truncate text-sm text-[var(--ink-secondary)]">
                     {app.redirectUri}
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => handleRevoke(app.id)}
-                  className="inline-flex h-8 items-center gap-1 rounded-lg border border-red-300/80 px-3 text-[12px] font-medium text-red-500 hover:bg-red-500/10"
+                  className="inline-flex h-8 items-center gap-1 rounded-lg border border-red-300/80 px-3 text-sm font-medium text-red-500 hover:bg-red-500/10"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                   <span>{t('settingsModule.oauth.revoke')}</span>
@@ -120,18 +120,18 @@ export function OAuthAppsSection() {
       >
         <div className="space-y-3">
           <div>
-            <label className="mb-1 block text-[12px] font-medium text-[var(--ink-secondary)]">
+            <label className="mb-1 block text-sm font-medium text-[var(--ink-secondary)]">
               {t('settingsModule.oauth.appName')}
             </label>
             <input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] text-[var(--ink-primary)]"
+              className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-md text-[var(--ink-primary)]"
             />
           </div>
           <div>
-            <label className="mb-1 block text-[12px] font-medium text-[var(--ink-secondary)]">
+            <label className="mb-1 block text-sm font-medium text-[var(--ink-secondary)]">
               {t('settingsModule.oauth.redirectUri')}
             </label>
             <input
@@ -139,32 +139,32 @@ export function OAuthAppsSection() {
               dir="ltr"
               value={redirectUri}
               onChange={(e) => setRedirectUri(e.target.value)}
-              className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] text-[var(--ink-primary)]"
+              className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-md text-[var(--ink-primary)]"
             />
           </div>
           <div>
-            <label className="mb-1 block text-[12px] font-medium text-[var(--ink-secondary)]">
+            <label className="mb-1 block text-sm font-medium text-[var(--ink-secondary)]">
               {t('settingsModule.oauth.appDesc')}
             </label>
             <input
               type="text"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] text-[var(--ink-primary)]"
+              className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-md text-[var(--ink-primary)]"
             />
           </div>
           <div className="flex justify-end gap-2 pt-2">
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="inline-flex h-8 items-center rounded-lg border border-[var(--border-hairline)] px-3.5 text-[12.5px] font-medium text-[var(--ink-primary)]"
+              className="inline-flex h-8 items-center rounded-lg border border-[var(--border-hairline)] px-3.5 text-sm font-medium text-[var(--ink-primary)]"
             >
               {t('settingsModule.cancel')}
             </button>
             <button
               type="button"
               onClick={handleCreate}
-              className="inline-flex h-8 items-center rounded-lg bg-[var(--ink-primary)] px-3.5 text-[12.5px] font-medium text-[var(--surface-card)]"
+              className="inline-flex h-8 items-center rounded-lg bg-[var(--ink-primary)] px-3.5 text-sm font-medium text-[var(--surface-card)]"
             >
               {t('settingsModule.create')}
             </button>

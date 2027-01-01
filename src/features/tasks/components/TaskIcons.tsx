@@ -67,7 +67,7 @@ export function TaskPriorityIcon({
     return (
       <span
         className={cn(
-          'inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[3px] bg-[var(--theme-accent)] text-[9px] font-bold leading-none text-white',
+          'inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-sm bg-[var(--theme-accent)] text-2xs font-bold leading-none text-white',
           className
         )}
         aria-hidden="true"
@@ -86,19 +86,19 @@ export function TaskPriorityIcon({
     >
       <span
         className={cn(
-          'w-[2.5px] rounded-[1px]',
+          'w-[2.5px] rounded-xs',
           filledBars >= 1 ? 'h-[5px] bg-[var(--ink-secondary)]' : 'h-[5px] bg-[var(--border-strong)]'
         )}
       />
       <span
         className={cn(
-          'w-[2.5px] rounded-[1px]',
+          'w-[2.5px] rounded-xs',
           filledBars >= 2 ? 'h-[8px] bg-[var(--ink-secondary)]' : 'h-[8px] bg-[var(--border-strong)]'
         )}
       />
       <span
         className={cn(
-          'w-[2.5px] rounded-[1px]',
+          'w-[2.5px] rounded-xs',
           filledBars >= 3 ? 'h-[11px] bg-[var(--ink-secondary)]' : 'h-[11px] bg-[var(--border-strong)]'
         )}
       />

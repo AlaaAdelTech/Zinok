@@ -156,11 +156,11 @@ export function CustomizeSidebarModal() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: 8 }}
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className="popover-surface relative z-10 w-full max-w-[368px] rounded-[20px] p-4"
+            className="popover-surface relative z-10 w-full max-w-[368px] rounded-3xl p-4"
           >
             {/* Header */}
             <div className="mb-3 flex items-center justify-between px-1">
-              <h2 className="font-display text-[15.5px] font-semibold text-[var(--ink-primary)]">
+              <h2 className="font-display text-xl font-semibold text-[var(--ink-primary)]">
                 {isAr ? 'تخصيص الشريط الجانبي' : 'Customize sidebar'}
               </h2>
               <button
@@ -231,7 +231,7 @@ export function CustomizeSidebarModal() {
                         />
                         <span
                           className={cn(
-                            'truncate text-[13.5px] font-medium',
+                            'truncate text-md font-medium',
                             item.visible ? 'text-[var(--ink-primary)]' : 'text-[var(--ink-muted)]'
                           )}
                         >
@@ -333,7 +333,7 @@ export function CustomizeSidebarModal() {
                         )}
                         <span
                           className={cn(
-                            'truncate text-[13.5px] font-medium',
+                            'truncate text-md font-medium',
                             section.visible
                               ? 'text-[var(--ink-primary)]'
                               : 'text-[var(--ink-muted)]'
@@ -390,7 +390,7 @@ export function CustomizeSidebarModal() {
               <button
                 type="button"
                 onClick={() => setDraft(cloneDefaultSidebarLayout())}
-                className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)] whitespace-nowrap"
+                className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-md font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)] whitespace-nowrap"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>{isAr ? 'إعادة التعيين' : 'Reset to default'}</span>
@@ -398,7 +398,7 @@ export function CustomizeSidebarModal() {
               <button
                 type="button"
                 onClick={() => setSidebarLayout(draft)}
-                className="inline-flex h-10 flex-1 items-center justify-center rounded-xl bg-[var(--theme-accent)] px-4 text-[13.5px] font-semibold text-white transition hover:bg-[var(--theme-accent-hover)] whitespace-nowrap"
+                className="inline-flex h-10 flex-1 items-center justify-center rounded-xl bg-[var(--theme-accent)] px-4 text-md font-semibold text-white transition hover:bg-[var(--theme-accent-hover)] whitespace-nowrap"
               >
                 {isAr ? 'تأكيد' : 'Confirm'}
               </button>

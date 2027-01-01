@@ -205,7 +205,7 @@ export function LibrarySidebar({
               <button
                 type="button"
                 onClick={() => setKbSwitcherOpen((prev) => !prev)}
-                className="flex max-w-full items-center gap-1.5 rounded-lg px-1.5 py-1 text-[13.5px] font-semibold text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                className="flex max-w-full items-center gap-1.5 rounded-lg px-1.5 py-1 text-md font-semibold text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
               >
                 <KnowledgeBaseIcon className="h-4 w-4" />
                 <span className="truncate">{activeKb.name}</span>
@@ -223,7 +223,7 @@ export function LibrarySidebar({
                         setKbSwitcherOpen(false);
                       }}
                       className={cn(
-                        'flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-start text-[12.5px] transition',
+                        'flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-start text-sm transition',
                         kb.id === activeKb.id
                           ? 'bg-[var(--surface-active)] font-semibold text-[var(--ink-primary)]'
                           : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]'
@@ -276,9 +276,9 @@ export function LibrarySidebar({
               value={kbSearch}
               onChange={(e) => setKbSearch(e.target.value)}
               placeholder={t('libraryModule.common.search')}
-              className="w-full min-w-0 bg-transparent text-[12.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+              className="w-full min-w-0 bg-transparent text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
             />
-            <span className="hidden shrink-0 rounded bg-[var(--surface-active)] px-1 py-0.5 font-mono text-[10px] text-[var(--ink-muted)] sm:inline">
+            <span className="hidden shrink-0 rounded bg-[var(--surface-active)] px-1 py-0.5 font-mono text-2xs text-[var(--ink-muted)] sm:inline">
               Ctrl J
             </span>
           </div>
@@ -306,10 +306,10 @@ export function LibrarySidebar({
           {isTotallyEmpty ? (
             <div className="flex flex-1 flex-col items-center justify-center px-3 text-center">
               <FolderPlus className="mb-2.5 h-8 w-8 text-[var(--ink-muted)]/70" strokeWidth={1.6} />
-              <p className="text-[13.5px] font-semibold text-[var(--ink-primary)]">
+              <p className="text-md font-semibold text-[var(--ink-primary)]">
                 {t('libraryModule.kb.nothingHereTitle')}
               </p>
-              <p className="mt-1 text-[12px] text-[var(--ink-muted)]">
+              <p className="mt-1 text-sm text-[var(--ink-muted)]">
                 {t('libraryModule.kb.nothingHereDesc')}
               </p>
               <div className="mt-4">
@@ -330,7 +330,7 @@ export function LibrarySidebar({
               </div>
             </div>
           ) : !hasItems ? (
-            <p className="px-2 py-8 text-center text-[12px] text-[var(--ink-muted)]">
+            <p className="px-2 py-8 text-center text-sm text-[var(--ink-muted)]">
               {t('libraryModule.kb.noResults')}
             </p>
           ) : (
@@ -338,7 +338,7 @@ export function LibrarySidebar({
               {filteredFolders.map((folder) => (
                 <div
                   key={folder.id}
-                  className="flex h-8 items-center gap-2 rounded-lg px-2 text-[13px] text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                  className="flex h-8 items-center gap-2 rounded-lg px-2 text-md text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                 >
                   <Folder className="h-4 w-4 shrink-0 text-[#1d78f2]" strokeWidth={1.75} />
                   <span className="truncate">{folder.name}</span>
@@ -349,7 +349,7 @@ export function LibrarySidebar({
                   key={doc.id}
                   type="button"
                   onClick={() => onOpenDoc(doc.id)}
-                  className="flex h-8 w-full items-center gap-2 rounded-lg px-2 text-start text-[13px] text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                  className="flex h-8 w-full items-center gap-2 rounded-lg px-2 text-start text-md text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                 >
                   <FileText className="h-4 w-4 shrink-0 text-[var(--ink-muted)]" strokeWidth={1.75} />
                   <span className="truncate">{doc.title}</span>
@@ -358,7 +358,7 @@ export function LibrarySidebar({
               {filteredFiles.map((file) => (
                 <div
                   key={file.id}
-                  className="flex h-8 items-center gap-2 rounded-lg px-2 text-[13px] text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]"
+                  className="flex h-8 items-center gap-2 rounded-lg px-2 text-md text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]"
                 >
                   <Paperclip className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)]" />
                   <span className="truncate">{file.name}</span>
@@ -390,7 +390,7 @@ export function LibrarySidebar({
     <div className="flex h-full w-full flex-col bg-[var(--surface-sidebar)] text-[var(--ink-primary)] select-none">
       {/* Breadcrumb header: Home > Library */}
       <div className="flex h-11 shrink-0 items-center justify-between px-3">
-        <div className="flex min-w-0 items-center gap-1.5 text-[12.5px] text-[var(--ink-muted)]">
+        <div className="flex min-w-0 items-center gap-1.5 text-sm text-[var(--ink-muted)]">
           <button
             type="button"
             onClick={onGoHomeWorkspace}
@@ -430,7 +430,7 @@ export function LibrarySidebar({
                 type="button"
                 onClick={() => onSelectSection(item.id)}
                 className={cn(
-                  'flex h-9 w-full items-center gap-2.5 rounded-[10px] px-2.5 text-start text-[13px] transition-colors',
+                  'flex h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-start text-md transition-colors',
                   active
                     ? 'bg-[var(--surface-active)] font-semibold text-[var(--ink-primary)]'
                     : 'font-medium text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -454,7 +454,7 @@ export function LibrarySidebar({
           <button
             type="button"
             onClick={() => setRecentKbsOpen((prev) => !prev)}
-            className="mb-1 flex w-full items-center gap-1.5 rounded-lg px-2 py-1 text-[11.5px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink-secondary)]"
+            className="mb-1 flex w-full items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink-secondary)]"
           >
             <span>{t('libraryModule.nav.recentKbs')}</span>
             <ChevronDown
@@ -472,7 +472,7 @@ export function LibrarySidebar({
                   key={kb.id}
                   type="button"
                   onClick={() => onOpenKb(kb.id, false)}
-                  className="flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-start text-[13px] text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                  className="flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-start text-md text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                 >
                   <KnowledgeBaseIcon className="h-4 w-4" />
                   <span className="truncate">{kb.name}</span>
@@ -481,7 +481,7 @@ export function LibrarySidebar({
               <button
                 type="button"
                 onClick={() => onSelectSection('kbs')}
-                className="flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-start text-[12.5px] text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                className="flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-start text-sm text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
               >
                 <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)] rtl:rotate-180" />
                 <span className="truncate">{t('libraryModule.nav.allKbs')}</span>
@@ -496,7 +496,7 @@ export function LibrarySidebar({
             <button
               type="button"
               onClick={() => setMyDocsOpen((prev) => !prev)}
-              className="flex min-w-0 flex-1 items-center gap-1.5 text-[11.5px] font-medium text-[var(--ink-muted)] group-hover/mydocs:text-[var(--ink-secondary)]"
+              className="flex min-w-0 flex-1 items-center gap-1.5 text-xs font-medium text-[var(--ink-muted)] group-hover/mydocs:text-[var(--ink-secondary)]"
             >
               <span className="truncate">{t('libraryModule.nav.myDocs')}</span>
               <ChevronDown
@@ -539,7 +539,7 @@ export function LibrarySidebar({
           {myDocsOpen && (
             <div className="space-y-0.5">
               {myDocs.length === 0 ? (
-                <p className="px-2.5 py-2 text-[12px] text-[var(--ink-muted)]">
+                <p className="px-2.5 py-2 text-sm text-[var(--ink-muted)]">
                   {t('libraryModule.nav.noDocs')}
                 </p>
               ) : (
@@ -569,13 +569,13 @@ export function LibrarySidebar({
                             if (e.key === 'Enter') commitRename(doc.id);
                             if (e.key === 'Escape') setRenamingDocId(null);
                           }}
-                          className="w-full rounded border border-[var(--theme-accent)] bg-[var(--surface-card)] px-1.5 py-0.5 text-[12.5px] text-[var(--ink-primary)] focus:outline-none"
+                          className="w-full rounded border border-[var(--theme-accent)] bg-[var(--surface-card)] px-1.5 py-0.5 text-sm text-[var(--ink-primary)] focus:outline-none"
                         />
                       ) : (
                         <button
                           type="button"
                           onClick={() => onOpenDoc(doc.id)}
-                          className="flex min-w-0 flex-1 items-center gap-2 text-start text-[12.5px]"
+                          className="flex min-w-0 flex-1 items-center gap-2 text-start text-sm"
                         >
                           <FileText
                             className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)]"
@@ -612,7 +612,7 @@ export function LibrarySidebar({
                                   setDocMenuId(null);
                                   onOpenDoc(doc.id, true);
                                 }}
-                                className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-start text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                                className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-start text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                               >
                                 <SquareArrowOutUpRight className="h-3.5 w-3.5 text-[var(--ink-secondary)]" />
                                 <span>{t('libraryModule.docMenu.openInNewTab')}</span>
@@ -626,7 +626,7 @@ export function LibrarySidebar({
                                   setDocMenuId(null);
                                   onToggleFavoriteDoc(doc.id);
                                 }}
-                                className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-start text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                                className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-start text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                               >
                                 <Star
                                   className={cn(
@@ -647,7 +647,7 @@ export function LibrarySidebar({
                                   setRenameDraft(doc.title);
                                   setRenamingDocId(doc.id);
                                 }}
-                                className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-start text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                                className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-start text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                               >
                                 <Pencil className="h-3.5 w-3.5 text-[var(--ink-secondary)]" />
                                 <span>{t('libraryModule.docMenu.rename')}</span>
@@ -658,7 +658,7 @@ export function LibrarySidebar({
                                   setDocMenuId(null);
                                   onDuplicateDoc(doc.id);
                                 }}
-                                className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-start text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                                className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-start text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                               >
                                 <Copy className="h-3.5 w-3.5 text-[var(--ink-secondary)]" />
                                 <span>{t('libraryModule.docMenu.duplicate')}</span>
@@ -672,7 +672,7 @@ export function LibrarySidebar({
                                   setDocMenuId(null);
                                   onDeleteDoc(doc.id);
                                 }}
-                                className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-start text-[12.5px] font-medium text-rose-600 hover:bg-rose-500/10"
+                                className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-start text-sm font-medium text-rose-600 hover:bg-rose-500/10"
                               >
                                 <Trash2 className="h-3.5 w-3.5" />
                                 <span>{t('libraryModule.docMenu.delete')}</span>
@@ -759,7 +759,7 @@ export function MyDocsFloatingPanel({
           className="absolute inset-y-0 start-0 z-30 flex max-w-[85vw] flex-col border-e border-[var(--border-hairline)] bg-[var(--surface-sidebar)] shadow-xl"
         >
           <div className="flex h-11 shrink-0 items-center justify-between border-b border-[var(--border-hairline)] px-3.5">
-            <span className="text-[13px] font-semibold text-[var(--ink-primary)]">
+            <span className="text-md font-semibold text-[var(--ink-primary)]">
               {t('libraryModule.nav.myDocs')}
             </span>
             <div className="flex items-center gap-0.5">
@@ -800,7 +800,7 @@ export function MyDocsFloatingPanel({
                   onOpenDoc(doc.id);
                   onClose();
                 }}
-                className="flex h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-start text-[13px] text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                className="flex h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-start text-md text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
               >
                 <FileText className="h-4 w-4 shrink-0 text-[var(--ink-muted)]" strokeWidth={1.75} />
                 <span className="truncate">{doc.title}</span>

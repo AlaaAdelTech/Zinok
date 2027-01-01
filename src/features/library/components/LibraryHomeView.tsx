@@ -54,7 +54,7 @@ export function LibraryHomeView({
     <div className="flex h-full flex-col overflow-hidden bg-[var(--surface-canvas)]">
       {/* Section Header */}
       <div className="flex h-12 shrink-0 items-center justify-between gap-3 border-b border-[var(--border-hairline)] px-5">
-        <h1 className="text-[14px] font-semibold text-[var(--ink-primary)]">
+        <h1 className="text-lg font-semibold text-[var(--ink-primary)]">
           {t('libraryModule.common.home')}
         </h1>
 
@@ -84,10 +84,10 @@ export function LibraryHomeView({
               <FilePlus2 className="h-5 w-5" strokeWidth={1.75} />
             </span>
             <div className="min-w-0">
-              <div className="text-[13.5px] font-semibold text-[var(--ink-primary)]">
+              <div className="text-md font-semibold text-[var(--ink-primary)]">
                 {t('libraryModule.home.newPageTitle')}
               </div>
-              <div className="mt-0.5 truncate text-[12px] text-[var(--ink-muted)]">
+              <div className="mt-0.5 truncate text-sm text-[var(--ink-muted)]">
                 {t('libraryModule.home.newPageDesc')}
               </div>
             </div>
@@ -102,10 +102,10 @@ export function LibraryHomeView({
               <Upload className="h-5 w-5" strokeWidth={1.75} />
             </span>
             <div className="min-w-0">
-              <div className="text-[13.5px] font-semibold text-[var(--ink-primary)]">
+              <div className="text-md font-semibold text-[var(--ink-primary)]">
                 {t('libraryModule.home.uploadTitle')}
               </div>
-              <div className="mt-0.5 truncate text-[12px] text-[var(--ink-muted)]">
+              <div className="mt-0.5 truncate text-sm text-[var(--ink-muted)]">
                 {t('libraryModule.home.uploadDesc')}
               </div>
             </div>
@@ -120,10 +120,10 @@ export function LibraryHomeView({
               <KnowledgeBaseIcon className="h-5 w-5 text-[var(--theme-accent)]" />
             </span>
             <div className="min-w-0">
-              <div className="text-[13.5px] font-semibold text-[var(--ink-primary)]">
+              <div className="text-md font-semibold text-[var(--ink-primary)]">
                 {t('libraryModule.home.newKbTitle')}
               </div>
-              <div className="mt-0.5 truncate text-[12px] text-[var(--ink-muted)]">
+              <div className="mt-0.5 truncate text-sm text-[var(--ink-muted)]">
                 {t('libraryModule.home.newKbDesc')}
               </div>
             </div>
@@ -136,7 +136,7 @@ export function LibraryHomeView({
             type="button"
             onClick={() => setTab('recent')}
             className={cn(
-              'relative pb-2.5 text-[13px] font-medium transition-colors whitespace-nowrap',
+              'relative pb-2.5 text-md font-medium transition-colors whitespace-nowrap',
               tab === 'recent'
                 ? 'text-[var(--theme-accent)] font-semibold'
                 : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -155,7 +155,7 @@ export function LibraryHomeView({
             type="button"
             onClick={() => setTab('mine')}
             className={cn(
-              'relative pb-2.5 text-[13px] font-medium transition-colors whitespace-nowrap',
+              'relative pb-2.5 text-md font-medium transition-colors whitespace-nowrap',
               tab === 'mine'
                 ? 'text-[var(--theme-accent)] font-semibold'
                 : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -173,9 +173,9 @@ export function LibraryHomeView({
 
         {/* Table */}
         <div className="mt-2 overflow-x-auto">
-          <table className="w-full min-w-[600px] border-collapse text-[13px]">
+          <table className="w-full min-w-[600px] border-collapse text-md">
             <thead>
-              <tr className="border-b border-[var(--border-hairline)] text-start text-[12px] font-medium text-[var(--ink-muted)]">
+              <tr className="border-b border-[var(--border-hairline)] text-start text-sm font-medium text-[var(--ink-muted)]">
                 <th className="py-2.5 pe-4 text-start font-medium">
                   {t('libraryModule.home.colTitle')}
                 </th>
@@ -203,7 +203,7 @@ export function LibraryHomeView({
             <tbody className="divide-y divide-[var(--border-hairline)]/70">
               {visibleEntries.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="py-12 text-center text-[13px] text-[var(--ink-muted)]">
+                  <td colSpan={5} className="py-12 text-center text-md text-[var(--ink-muted)]">
                     {t('libraryModule.home.empty')}
                   </td>
                 </tr>

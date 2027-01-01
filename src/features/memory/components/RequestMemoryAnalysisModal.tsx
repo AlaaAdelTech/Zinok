@@ -69,12 +69,12 @@ export function RequestMemoryAnalysisModal({
         aria-labelledby="memory-analysis-dialog-title"
         dir={isRtl ? 'rtl' : 'ltr'}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[492px] rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-5 shadow-[0_18px_50px_rgba(0,0,0,0.12)]"
+        className="w-full max-w-[492px] rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-5 shadow-elevation-4"
       >
         <div className="flex items-start justify-between gap-3">
           <h2
             id="memory-analysis-dialog-title"
-            className="text-[15.5px] font-semibold tracking-[-0.01em] text-[var(--ink-primary)]"
+            className="text-xl font-semibold tracking-[-0.01em] text-[var(--ink-primary)]"
           >
             {t('memoryModule.dialog.title')}
           </h2>
@@ -88,7 +88,7 @@ export function RequestMemoryAnalysisModal({
           </button>
         </div>
 
-        <p className="mt-2.5 text-[13.5px] leading-[1.55] text-[var(--ink-secondary)]">
+        <p className="mt-2.5 text-md leading-normal text-[var(--ink-secondary)]">
           {t('memoryModule.dialog.description')}
         </p>
 
@@ -109,7 +109,7 @@ export function RequestMemoryAnalysisModal({
               onChange={(e) => setStartDate(e.target.value)}
               aria-label={t('memoryModule.dialog.startDate')}
               placeholder={t('memoryModule.dialog.startDate')}
-              className="min-w-0 flex-1 bg-transparent text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+              className="min-w-0 flex-1 bg-transparent text-md text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
             />
             <ArrowRight
               className={cn('h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)]', isRtl && 'rotate-180')}
@@ -122,19 +122,19 @@ export function RequestMemoryAnalysisModal({
               onChange={(e) => setEndDate(e.target.value)}
               aria-label={t('memoryModule.dialog.endDate')}
               placeholder={t('memoryModule.dialog.endDate')}
-              className="min-w-0 flex-1 bg-transparent text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+              className="min-w-0 flex-1 bg-transparent text-md text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
             />
           </div>
 
           <div className="mt-2 flex items-center justify-between gap-2">
             {!validation.valid ? (
-              <p className="text-[12px] text-red-600">{t('memoryModule.dialog.invalidRange')}</p>
+              <p className="text-sm text-red-600">{t('memoryModule.dialog.invalidRange')}</p>
             ) : validation.hasRange ? (
-              <p className="text-[12px] text-[var(--ink-secondary)]">
+              <p className="text-sm text-[var(--ink-secondary)]">
                 {t('memoryModule.dialog.selectedRangeHint', { range: formattedRange })}
               </p>
             ) : (
-              <p className="text-[12px] text-[var(--ink-muted)]">
+              <p className="text-sm text-[var(--ink-muted)]">
                 {t('memoryModule.dialog.noRangeHint')}
               </p>
             )}
@@ -145,7 +145,7 @@ export function RequestMemoryAnalysisModal({
                   setStartDate('');
                   setEndDate('');
                 }}
-                className="shrink-0 text-[12px] font-medium text-[var(--ink-secondary)] transition hover:text-[var(--ink-primary)]"
+                className="shrink-0 text-sm font-medium text-[var(--ink-secondary)] transition hover:text-[var(--ink-primary)]"
               >
                 {t('memoryModule.dialog.clearRange')}
               </button>
@@ -157,7 +157,7 @@ export function RequestMemoryAnalysisModal({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex h-9 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-4 text-[13px] font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
+            className="inline-flex h-9 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-4 text-md font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
           >
             {t('memoryModule.cancel')}
           </button>
@@ -165,7 +165,7 @@ export function RequestMemoryAnalysisModal({
             type="button"
             onClick={handleConfirm}
             disabled={!validation.valid}
-            className="inline-flex h-9 items-center justify-center rounded-lg bg-[var(--ink-primary)] px-4 text-[13px] font-medium text-[var(--surface-card)] transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45"
+            className="inline-flex h-9 items-center justify-center rounded-lg bg-[var(--ink-primary)] px-4 text-md font-medium text-[var(--surface-card)] transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45"
           >
             {t('memoryModule.dialog.submit')}
           </button>

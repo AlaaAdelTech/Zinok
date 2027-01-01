@@ -32,9 +32,9 @@ function SwitchRow({
   return (
     <div className="flex items-center justify-between gap-4 py-1.5">
       <div className="min-w-0">
-        <div className="text-[13.5px] font-medium text-[var(--ink-primary)]">{label}</div>
+        <div className="text-md font-medium text-[var(--ink-primary)]">{label}</div>
         {description && (
-          <div className="mt-0.5 text-[12px] text-[var(--ink-muted)]">{description}</div>
+          <div className="mt-0.5 text-sm text-[var(--ink-muted)]">{description}</div>
         )}
       </div>
       <button
@@ -53,7 +53,7 @@ function SwitchRow({
         <span
           aria-hidden="true"
           className={cn(
-            'inline-block h-[18px] w-[18px] transform rounded-full bg-white shadow-[0_1px_2px_rgba(0,0,0,0.2)] transition-transform duration-150',
+            'inline-block h-[18px] w-[18px] transform rounded-full bg-white shadow-elevation-1 transition-transform duration-150',
             checked
               ? isAr
                 ? '-translate-x-[20px]'
@@ -126,11 +126,11 @@ export function CustomizeHomeModal() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 6, scale: 0.98 }}
             transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-            className="popover-surface relative z-10 flex w-[432px] max-w-full flex-col overflow-hidden rounded-[20px] bg-[var(--surface-card)]"
+            className="popover-surface relative z-10 flex w-[432px] max-w-full flex-col overflow-hidden rounded-3xl bg-[var(--surface-card)]"
           >
             {/* Header */}
             <div className="flex items-center justify-between px-5 pt-4 pb-3">
-              <h2 className="font-display text-[15px] font-semibold text-[var(--ink-primary)]">
+              <h2 className="font-display text-lg font-semibold text-[var(--ink-primary)]">
                 {isAr ? 'تخصيص الرئيسية' : 'Customize home'}
               </h2>
               <button
@@ -147,13 +147,13 @@ export function CustomizeHomeModal() {
             <div className="max-h-[calc(100vh-180px)] overflow-y-auto px-5 pb-4 space-y-4">
               {/* Preset Segmented Row */}
               <div className="flex items-center justify-between gap-3">
-                <span className="text-[13.5px] font-medium text-[var(--ink-primary)]">
+                <span className="text-md font-medium text-[var(--ink-primary)]">
                   {isAr ? 'النمط' : 'Preset'}
                 </span>
                 <div
                   role="group"
                   aria-label={isAr ? 'نمط الصفحة الرئيسية' : 'Home layout preset'}
-                  className="inline-flex items-center rounded-[10px] bg-[var(--surface-subtle)] p-0.5 ring-1 ring-[var(--border-hairline)]"
+                  className="inline-flex items-center rounded-lg bg-[var(--surface-subtle)] p-0.5 ring-1 ring-[var(--border-hairline)]"
                 >
                   {PRESET_OPTIONS.map((opt) => {
                     const active = homeLayout.preset === opt.id;
@@ -164,9 +164,9 @@ export function CustomizeHomeModal() {
                         aria-pressed={active}
                         onClick={() => applyHomePreset(opt.id)}
                         className={cn(
-                          'rounded-[8px] px-3 py-1 text-[12.5px] font-medium transition-all',
+                          'rounded-lg px-3 py-1 text-sm font-medium transition-all',
                           active
-                            ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-[0_1px_2px_rgba(0,0,0,0.08)]'
+                            ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-elevation-1'
                             : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                         )}
                       >
@@ -192,7 +192,7 @@ export function CustomizeHomeModal() {
 
               {/* Agent Section */}
               <div className="space-y-0.5">
-                <div className="mb-1 text-[12px] font-medium text-[var(--ink-muted)]">
+                <div className="mb-1 text-sm font-medium text-[var(--ink-muted)]">
                   {isAr ? 'الوكيل' : 'Agent'}
                 </div>
                 <SwitchRow
@@ -223,7 +223,7 @@ export function CustomizeHomeModal() {
 
               {/* Sidebar / Widgets Section */}
               <div className="space-y-0.5">
-                <div className="mb-1 text-[12px] font-medium text-[var(--ink-muted)]">
+                <div className="mb-1 text-sm font-medium text-[var(--ink-muted)]">
                   {isAr ? 'الشريط الجانبي' : 'Sidebar'}
                 </div>
                 <SwitchRow
@@ -248,11 +248,11 @@ export function CustomizeHomeModal() {
 
               {/* List size Section */}
               <div className="space-y-1">
-                <div className="mb-1 text-[12px] font-medium text-[var(--ink-muted)]">
+                <div className="mb-1 text-sm font-medium text-[var(--ink-muted)]">
                   {isAr ? 'حجم القائمة' : 'List size'}
                 </div>
                 <div className="flex items-center justify-between gap-4 py-1">
-                  <span className="text-[13.5px] font-medium text-[var(--ink-primary)]">
+                  <span className="text-md font-medium text-[var(--ink-primary)]">
                     {isAr ? 'المواضيع الأخيرة' : 'Recent threads'}
                   </span>
                   <div className="inline-flex items-center gap-2">
@@ -271,7 +271,7 @@ export function CustomizeHomeModal() {
                     </button>
                     <span
                       data-testid="recent-threads-limit"
-                      className="min-w-[20px] text-center font-mono text-[13.5px] font-medium text-[var(--ink-primary)]"
+                      className="min-w-[20px] text-center font-mono text-md font-medium text-[var(--ink-primary)]"
                     >
                       {homeLayout.recentThreadsLimit}
                     </span>
@@ -298,7 +298,7 @@ export function CustomizeHomeModal() {
               <button
                 type="button"
                 onClick={resetHomeLayout}
-                className="inline-flex items-center gap-2 rounded-lg px-1.5 py-1 text-[13px] font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)]"
+                className="inline-flex items-center gap-2 rounded-lg px-1.5 py-1 text-md font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)]"
               >
                 <RotateCcw className="h-3.5 w-3.5 text-[var(--ink-secondary)]" strokeWidth={1.85} />
                 <span>{isAr ? 'استعادة الافتراضي' : 'Reset to defaults'}</span>

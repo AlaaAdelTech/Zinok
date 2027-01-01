@@ -60,12 +60,12 @@ export function StatisticsSection() {
       <section className="overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)]">
         <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border-hairline)] bg-[var(--surface-subtle)]/70 px-5 py-4">
           <div>
-            <h2 className="text-[16px] font-semibold text-[var(--ink-primary)]">
+            <h2 className="text-xl font-semibold text-[var(--ink-primary)]">
               {t('settingsModule.statistics.greeting', {
                 name: settings.displayName || 'Zinok',
               })}
             </h2>
-            <div className="mt-1 flex flex-wrap items-center gap-4 text-[12px] text-[var(--ink-muted)]">
+            <div className="mt-1 flex flex-wrap items-center gap-4 text-sm text-[var(--ink-muted)]">
               <span className="inline-flex items-center gap-1">
                 <Clock className="h-3.5 w-3.5" />
                 {t('settingsModule.statistics.registeredAt')}: {todayDate}
@@ -89,46 +89,46 @@ export function StatisticsSection() {
         {/* 4 KPI cards */}
         <div className="grid grid-cols-2 gap-4 border-b border-[var(--border-hairline)] p-5 md:grid-cols-4">
           <div>
-            <div className="text-[12.5px] font-medium text-[var(--ink-secondary)]">
+            <div className="text-sm font-medium text-[var(--ink-secondary)]">
               {t('settingsModule.statistics.agents')}
             </div>
-            <div className="mt-1 text-[24px] font-bold tracking-tight text-[var(--ink-primary)] tabular-nums">
+            <div className="mt-1 text-3xl font-bold tracking-tight text-[var(--ink-primary)] tabular-nums">
               {stats.agentsCount}
             </div>
-            <div className="mt-1 text-[11.5px] text-[var(--ink-muted)] tabular-nums">
+            <div className="mt-1 text-xs text-[var(--ink-muted)] tabular-nums">
               0 {t('settingsModule.statistics.lastMonth')}
             </div>
           </div>
           <div>
-            <div className="text-[12.5px] font-medium text-[var(--ink-secondary)]">
+            <div className="text-sm font-medium text-[var(--ink-secondary)]">
               {t('settingsModule.statistics.topics')}
             </div>
-            <div className="mt-1 text-[24px] font-bold tracking-tight text-[var(--ink-primary)] tabular-nums">
+            <div className="mt-1 text-3xl font-bold tracking-tight text-[var(--ink-primary)] tabular-nums">
               {stats.topicsCount}
             </div>
-            <div className="mt-1 text-[11.5px] text-[var(--ink-muted)] tabular-nums">
+            <div className="mt-1 text-xs text-[var(--ink-muted)] tabular-nums">
               {stats.lastMonthTopics} {t('settingsModule.statistics.lastMonth')}
             </div>
           </div>
           <div>
-            <div className="text-[12.5px] font-medium text-[var(--ink-secondary)]">
+            <div className="text-sm font-medium text-[var(--ink-secondary)]">
               {t('settingsModule.statistics.messages')}
             </div>
-            <div className="mt-1 text-[24px] font-bold tracking-tight text-[var(--ink-primary)] tabular-nums">
+            <div className="mt-1 text-3xl font-bold tracking-tight text-[var(--ink-primary)] tabular-nums">
               {stats.messagesCount}
             </div>
-            <div className="mt-1 text-[11.5px] text-[var(--ink-muted)] tabular-nums">
+            <div className="mt-1 text-xs text-[var(--ink-muted)] tabular-nums">
               {stats.lastMonthMessages} {t('settingsModule.statistics.lastMonth')}
             </div>
           </div>
           <div>
-            <div className="text-[12.5px] font-medium text-[var(--ink-secondary)]">
+            <div className="text-sm font-medium text-[var(--ink-secondary)]">
               {t('settingsModule.statistics.totalTokens')}
             </div>
-            <div className="mt-1 text-[24px] font-bold tracking-tight text-[var(--ink-primary)] tabular-nums">
+            <div className="mt-1 text-3xl font-bold tracking-tight text-[var(--ink-primary)] tabular-nums">
               --
             </div>
-            <div className="mt-1 text-[11.5px] text-[var(--ink-muted)]">
+            <div className="mt-1 text-xs text-[var(--ink-muted)]">
               -- {t('settingsModule.statistics.lastMonth')}
             </div>
           </div>
@@ -138,7 +138,7 @@ export function StatisticsSection() {
         <div className="border-b border-[var(--border-hairline)] p-5">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-3">
-              <h3 className="text-[14.5px] font-semibold text-[var(--ink-primary)]">
+              <h3 className="text-lg font-semibold text-[var(--ink-primary)]">
                 {t('settingsModule.statistics.activityTitle')}
               </h3>
               <div className="inline-flex rounded-lg bg-[var(--surface-hover)] p-0.5">
@@ -148,7 +148,7 @@ export function StatisticsSection() {
                     type="button"
                     onClick={() => setActivityMetric(m)}
                     className={cn(
-                      'rounded-md px-2.5 py-1 text-[12px] font-medium transition',
+                      'rounded-md px-2.5 py-1 text-sm font-medium transition',
                       activityMetric === m
                         ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-xs'
                         : 'text-[var(--ink-muted)]'
@@ -161,7 +161,7 @@ export function StatisticsSection() {
                 ))}
               </div>
             </div>
-            <div className="flex items-center gap-1.5 text-[11.5px] tabular-nums">
+            <div className="flex items-center gap-1.5 text-xs tabular-nums">
               <span className="rounded-md bg-[var(--surface-hover)] px-2 py-0.5 text-[var(--ink-muted)]">
                 {stats.activeDaysCount} {t('settingsModule.statistics.daysUnit')}
               </span>
@@ -173,34 +173,34 @@ export function StatisticsSection() {
 
           <div className="grid grid-cols-2 gap-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/50 p-4 text-center md:grid-cols-4 md:gap-0">
             <div>
-              <div className="text-[20px] font-bold text-[var(--ink-primary)] tabular-nums">
+              <div className="text-2xl font-bold text-[var(--ink-primary)] tabular-nums">
                 {activityMetric === 'tokens' ? 0 : stats.peakDailyMessages}
               </div>
-              <div className="mt-0.5 text-[11.5px] text-[var(--ink-muted)]">
+              <div className="mt-0.5 text-xs text-[var(--ink-muted)]">
                 {t('settingsModule.statistics.peakDaily')}
               </div>
             </div>
             <div className="md:border-s md:border-[var(--border-hairline)]">
-              <div className="text-[20px] font-bold text-[var(--ink-primary)] tabular-nums">
+              <div className="text-2xl font-bold text-[var(--ink-primary)] tabular-nums">
                 {stats.topicsCount > 0 ? '1s' : '--'}
               </div>
-              <div className="mt-0.5 text-[11.5px] text-[var(--ink-muted)]">
+              <div className="mt-0.5 text-xs text-[var(--ink-muted)]">
                 {t('settingsModule.statistics.longestTask')}
               </div>
             </div>
             <div className="md:border-s md:border-[var(--border-hairline)]">
-              <div className="text-[20px] font-bold text-[var(--ink-primary)] tabular-nums">
+              <div className="text-2xl font-bold text-[var(--ink-primary)] tabular-nums">
                 {stats.currentStreak} {t('settingsModule.statistics.daysUnit')}
               </div>
-              <div className="mt-0.5 text-[11.5px] text-[var(--ink-muted)]">
+              <div className="mt-0.5 text-xs text-[var(--ink-muted)]">
                 {t('settingsModule.statistics.currentStreak')}
               </div>
             </div>
             <div className="md:border-s md:border-[var(--border-hairline)]">
-              <div className="text-[20px] font-bold text-[var(--ink-primary)] tabular-nums">
+              <div className="text-2xl font-bold text-[var(--ink-primary)] tabular-nums">
                 {stats.longestStreak} {t('settingsModule.statistics.daysUnit')}
               </div>
-              <div className="mt-0.5 text-[11.5px] text-[var(--ink-muted)]">
+              <div className="mt-0.5 text-xs text-[var(--ink-muted)]">
                 {t('settingsModule.statistics.longestStreak')}
               </div>
             </div>
@@ -209,7 +209,7 @@ export function StatisticsSection() {
           {/* 52-week heatmap grid */}
           <div className="mt-4 overflow-x-auto pb-1">
             <div dir="ltr" className="min-w-[680px]">
-              <div className="mb-1.5 grid grid-cols-12 text-[10.5px] text-[var(--ink-muted)]">
+              <div className="mb-1.5 grid grid-cols-12 text-2xs text-[var(--ink-muted)]">
                 {(Array.isArray(months) ? months : []).map((label) => (
                   <span key={label}>{label}</span>
                 ))}
@@ -220,16 +220,16 @@ export function StatisticsSection() {
                     key={cell.date}
                     title={`${cell.date}: ${cell.count}`}
                     className={cn(
-                      'h-[11px] w-[11px] rounded-[3px]',
+                      'h-[11px] w-[11px] rounded-sm',
                       HEATMAP_COLORS[activityMetric === 'tokens' ? 0 : cell.level]
                     )}
                   />
                 ))}
               </div>
-              <div className="mt-2 flex items-center justify-end gap-1 text-[10.5px] text-[var(--ink-muted)]">
+              <div className="mt-2 flex items-center justify-end gap-1 text-2xs text-[var(--ink-muted)]">
                 <span>{t('settingsModule.statistics.inactive')}</span>
                 {HEATMAP_COLORS.map((cls) => (
-                  <span key={cls} className={cn('h-2.5 w-2.5 rounded-[2px]', cls)} />
+                  <span key={cls} className={cn('h-2.5 w-2.5 rounded-xs', cls)} />
                 ))}
                 <span>{t('settingsModule.statistics.active')}</span>
               </div>
@@ -240,25 +240,25 @@ export function StatisticsSection() {
         {/* 3 Ranking cards */}
         <div className="grid gap-5 p-5 md:grid-cols-3">
           <div>
-            <h3 className="text-[14px] font-semibold text-[var(--ink-primary)]">
+            <h3 className="text-lg font-semibold text-[var(--ink-primary)]">
               {t('settingsModule.statistics.modelRank')}
             </h3>
-            <div className="mt-2 flex items-center justify-between text-[11.5px] text-[var(--ink-muted)]">
+            <div className="mt-2 flex items-center justify-between text-xs text-[var(--ink-muted)]">
               <span>{t('settingsModule.statistics.modelCol')}</span>
               <span>{t('settingsModule.statistics.messages')}</span>
             </div>
             <div className="mt-2 space-y-2">
               {stats.modelRanks.length === 0 ? (
-                <div className="rounded-lg bg-[var(--surface-hover)]/60 px-3 py-2 text-[12px] text-[var(--ink-muted)]">
+                <div className="rounded-lg bg-[var(--surface-hover)]/60 px-3 py-2 text-sm text-[var(--ink-muted)]">
                   {t('settingsModule.statistics.noDataYet')}
                 </div>
               ) : (
                 stats.modelRanks.slice(0, 5).map((row) => (
                   <div key={row.id} className="flex items-center justify-between gap-2">
-                    <span dir="ltr" className="truncate rounded-md bg-[var(--surface-hover)] px-2.5 py-1 text-[12px] font-medium text-[var(--ink-primary)]">
+                    <span dir="ltr" className="truncate rounded-md bg-[var(--surface-hover)] px-2.5 py-1 text-sm font-medium text-[var(--ink-primary)]">
                       {row.label}
                     </span>
-                    <span className="text-[12.5px] font-semibold text-[var(--ink-primary)] tabular-nums">
+                    <span className="text-sm font-semibold text-[var(--ink-primary)] tabular-nums">
                       {row.count}
                     </span>
                   </div>
@@ -268,29 +268,29 @@ export function StatisticsSection() {
           </div>
 
           <div>
-            <h3 className="text-[14px] font-semibold text-[var(--ink-primary)]">
+            <h3 className="text-lg font-semibold text-[var(--ink-primary)]">
               {t('settingsModule.statistics.agentRank')}
             </h3>
-            <div className="mt-2 flex items-center justify-between text-[11.5px] text-[var(--ink-muted)]">
+            <div className="mt-2 flex items-center justify-between text-xs text-[var(--ink-muted)]">
               <span>{t('settingsModule.statistics.agentCol')}</span>
               <span>{t('settingsModule.statistics.topics')}</span>
             </div>
             <div className="mt-2 space-y-2">
               {stats.agentRanks.length === 0 ? (
-                <div className="rounded-lg bg-[var(--surface-hover)]/60 px-3 py-2 text-[12px] text-[var(--ink-muted)]">
+                <div className="rounded-lg bg-[var(--surface-hover)]/60 px-3 py-2 text-sm text-[var(--ink-muted)]">
                   {t('settingsModule.statistics.noDataYet')}
                 </div>
               ) : (
                 stats.agentRanks.slice(0, 5).map((row) => (
                   <div key={row.id} className="flex items-center justify-between gap-2">
-                    <span className="flex min-w-0 items-center gap-2 rounded-md bg-[var(--surface-hover)] px-2.5 py-1 text-[12px] font-medium text-[var(--ink-primary)]">
+                    <span className="flex min-w-0 items-center gap-2 rounded-md bg-[var(--surface-hover)] px-2.5 py-1 text-sm font-medium text-[var(--ink-primary)]">
                       <span
                         className="h-2.5 w-2.5 shrink-0 rounded-full"
                         style={{ backgroundColor: row.color }}
                       />
                       <span className="truncate">{row.name}</span>
                     </span>
-                    <span className="text-[12.5px] font-semibold text-[var(--ink-primary)] tabular-nums">
+                    <span className="text-sm font-semibold text-[var(--ink-primary)] tabular-nums">
                       {row.topics}
                     </span>
                   </div>
@@ -300,26 +300,26 @@ export function StatisticsSection() {
           </div>
 
           <div>
-            <h3 className="text-[14px] font-semibold text-[var(--ink-primary)]">
+            <h3 className="text-lg font-semibold text-[var(--ink-primary)]">
               {t('settingsModule.statistics.topicRank')}
             </h3>
-            <div className="mt-2 flex items-center justify-between text-[11.5px] text-[var(--ink-muted)]">
+            <div className="mt-2 flex items-center justify-between text-xs text-[var(--ink-muted)]">
               <span>{t('settingsModule.statistics.topicCol')}</span>
               <span>{t('settingsModule.statistics.messages')}</span>
             </div>
             <div className="mt-2 space-y-2">
               {stats.topicRanks.length === 0 ? (
-                <div className="rounded-lg bg-[var(--surface-hover)]/60 px-3 py-2 text-[12px] text-[var(--ink-muted)]">
+                <div className="rounded-lg bg-[var(--surface-hover)]/60 px-3 py-2 text-sm text-[var(--ink-muted)]">
                   {t('settingsModule.statistics.noDataYet')}
                 </div>
               ) : (
                 stats.topicRanks.map((row) => (
                   <div key={row.id} className="flex items-center justify-between gap-2">
-                    <span className="flex min-w-0 items-center gap-1.5 rounded-md bg-[var(--surface-hover)] px-2.5 py-1 text-[12px] font-medium text-[var(--ink-primary)]">
+                    <span className="flex min-w-0 items-center gap-1.5 rounded-md bg-[var(--surface-hover)] px-2.5 py-1 text-sm font-medium text-[var(--ink-primary)]">
                       <MessageSquare className="h-3 w-3 shrink-0 opacity-60" />
                       <span className="truncate">{row.title}</span>
                     </span>
-                    <span className="text-[12.5px] font-semibold text-[var(--ink-primary)] tabular-nums">
+                    <span className="text-sm font-semibold text-[var(--ink-primary)] tabular-nums">
                       {row.messages}
                     </span>
                   </div>
@@ -333,7 +333,7 @@ export function StatisticsSection() {
       {/* Usage Card */}
       <section className="overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)]">
         <div className="flex flex-wrap items-center gap-3 border-b border-[var(--border-hairline)] bg-[var(--surface-subtle)]/70 px-5 py-3.5">
-          <h2 className="text-[15px] font-semibold text-[var(--ink-primary)]">
+          <h2 className="text-lg font-semibold text-[var(--ink-primary)]">
             {t('settingsModule.statistics.usageTitle')}
           </h2>
           <input
@@ -345,7 +345,7 @@ export function StatisticsSection() {
               setPage(1);
             }}
             aria-label="Select month"
-            className="h-8 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-[12.5px] text-[var(--ink-primary)]"
+            className="h-8 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-sm text-[var(--ink-primary)]"
           />
           <div className="inline-flex rounded-lg bg-[var(--surface-hover)] p-0.5">
             {(['model', 'provider'] as const).map((g) => (
@@ -354,7 +354,7 @@ export function StatisticsSection() {
                 type="button"
                 onClick={() => setUsageGroup(g)}
                 className={cn(
-                  'rounded-md px-2.5 py-1 text-[12px] font-medium transition',
+                  'rounded-md px-2.5 py-1 text-sm font-medium transition',
                   usageGroup === g
                     ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-xs'
                     : 'text-[var(--ink-muted)]'
@@ -370,32 +370,32 @@ export function StatisticsSection() {
 
         <div className="grid grid-cols-2 gap-4 border-b border-[var(--border-hairline)] p-5 md:grid-cols-3">
           <div>
-            <div className="text-[12.5px] font-medium text-[var(--ink-secondary)]">
+            <div className="text-sm font-medium text-[var(--ink-secondary)]">
               {t('settingsModule.statistics.todaySpend')}
             </div>
-            <div className="mt-1 text-[22px] font-bold text-[var(--ink-primary)] tabular-nums">
+            <div className="mt-1 text-3xl font-bold text-[var(--ink-primary)] tabular-nums">
               $0.00
             </div>
-            <div className="mt-0.5 text-[11.5px] text-[var(--ink-muted)]">
+            <div className="mt-0.5 text-xs text-[var(--ink-muted)]">
               0 {t('settingsModule.statistics.yesterday')}
             </div>
           </div>
           <div>
-            <div className="text-[12.5px] font-medium text-[var(--ink-secondary)]">
+            <div className="text-sm font-medium text-[var(--ink-secondary)]">
               {t('settingsModule.statistics.monthSpend')}
             </div>
-            <div className="mt-1 text-[22px] font-bold text-[var(--ink-primary)] tabular-nums">
+            <div className="mt-1 text-3xl font-bold text-[var(--ink-primary)] tabular-nums">
               $0.00
             </div>
-            <div className="mt-0.5 text-[11.5px] text-[var(--ink-muted)] tabular-nums">
+            <div className="mt-0.5 text-xs text-[var(--ink-muted)] tabular-nums">
               {stats.callLogs.length} {t('settingsModule.statistics.modelCalls')}
             </div>
           </div>
           <div>
-            <div className="text-[12.5px] font-medium text-[var(--ink-secondary)]">
+            <div className="text-sm font-medium text-[var(--ink-secondary)]">
               {t('settingsModule.statistics.activeModels')}
             </div>
-            <div className="mt-1 text-[22px] font-bold text-[var(--ink-primary)] tabular-nums">
+            <div className="mt-1 text-3xl font-bold text-[var(--ink-primary)] tabular-nums">
               {stats.activeModelsCount}
             </div>
           </div>
@@ -411,7 +411,7 @@ export function StatisticsSection() {
                   type="button"
                   onClick={() => setChartTab(tab)}
                   className={cn(
-                    'rounded-md px-2.5 py-1 text-[12px] font-medium transition',
+                    'rounded-md px-2.5 py-1 text-sm font-medium transition',
                     chartTab === tab
                       ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-xs'
                       : 'text-[var(--ink-muted)]'
@@ -424,14 +424,14 @@ export function StatisticsSection() {
               ))}
             </div>
           </div>
-          <div className="mt-4 flex h-[120px] items-center justify-center rounded-xl border border-dashed border-[var(--border-hairline)] bg-[var(--surface-subtle)]/40 px-4 text-center text-[12.5px] text-[var(--ink-muted)]">
+          <div className="mt-4 flex h-[120px] items-center justify-center rounded-xl border border-dashed border-[var(--border-hairline)] bg-[var(--surface-subtle)]/40 px-4 text-center text-sm text-[var(--ink-muted)]">
             {t('settingsModule.statistics.noChartData')}
           </div>
         </div>
 
         {/* Paginated real call logs table */}
         <div className="overflow-x-auto border-t border-[var(--border-hairline)]">
-          <table className="w-full min-w-[600px] text-start text-[12.5px]">
+          <table className="w-full min-w-[600px] text-start text-sm">
             <thead className="bg-[var(--surface-subtle)] text-[var(--ink-muted)]">
               <tr>
                 <th className="px-4 py-2.5 font-medium text-start">{t('settingsModule.statistics.colTime')}</th>
@@ -457,7 +457,7 @@ export function StatisticsSection() {
               ) : (
                 pagedLogs.map((log) => (
                   <tr key={log.id} className="hover:bg-[var(--surface-subtle)]/50">
-                    <td dir="ltr" className="px-4 py-2.5 font-mono text-[12px] text-[var(--ink-secondary)]">
+                    <td dir="ltr" className="px-4 py-2.5 font-mono text-sm text-[var(--ink-secondary)]">
                       {log.timestamp.replace('T', ' ').slice(5, 19)}
                     </td>
                     <td className="px-4 py-2.5 text-[var(--ink-secondary)]">
@@ -477,7 +477,7 @@ export function StatisticsSection() {
           </table>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] px-4 py-2.5 text-[12px] text-[var(--ink-muted)]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] px-4 py-2.5 text-sm text-[var(--ink-muted)]">
           <span>
             {stats.callLogs.length === 0
               ? '0'

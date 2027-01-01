@@ -92,7 +92,7 @@ export function EnvironmentsVaultSection() {
                 type="button"
                 onClick={() => setTab(id)}
                 className={cn(
-                  'rounded-lg px-3.5 py-1.5 text-[13px] font-medium transition',
+                  'rounded-lg px-3.5 py-1.5 text-md font-medium transition',
                   active
                     ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-xs'
                     : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -112,7 +112,7 @@ export function EnvironmentsVaultSection() {
             onClick={() =>
               tab === 'environments' ? setEnvModalOpen(true) : setVaultModalOpen(true)
             }
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--ink-primary)] px-3.5 text-[13px] font-medium text-[var(--surface-card)] transition hover:opacity-90"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--ink-primary)] px-3.5 text-md font-medium text-[var(--surface-card)] transition hover:opacity-90"
           >
             <Plus className="h-4 w-4" />
             <span>
@@ -139,16 +139,16 @@ export function EnvironmentsVaultSection() {
             <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--surface-hover)] text-[var(--ink-muted)]">
               <Box className="h-6 w-6" strokeWidth={1.6} />
             </div>
-            <h2 className="mt-4 text-[16px] font-semibold text-[var(--ink-primary)]">
+            <h2 className="mt-4 text-xl font-semibold text-[var(--ink-primary)]">
               {t('settingsModule.environments.emptyEnvTitle')}
             </h2>
-            <p className="mt-2 max-w-[440px] text-[13.5px] leading-[1.6] text-[var(--ink-secondary)]">
+            <p className="mt-2 max-w-[440px] text-md leading-relaxed text-[var(--ink-secondary)]">
               {t('settingsModule.environments.emptyEnvDesc')}
             </p>
             <button
               type="button"
               onClick={() => setEnvModalOpen(true)}
-              className="mt-5 inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--ink-primary)] px-4 text-[13px] font-medium text-[var(--surface-card)] hover:opacity-90"
+              className="mt-5 inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--ink-primary)] px-4 text-md font-medium text-[var(--surface-card)] hover:opacity-90"
             >
               <Plus className="h-4 w-4" />
               <span>{t('settingsModule.environments.newEnv')}</span>
@@ -159,16 +159,16 @@ export function EnvironmentsVaultSection() {
             {settingsExtended.environments.map((env) => (
               <div key={env.id} className="flex items-start justify-between gap-4 px-4 py-3.5">
                 <div className="min-w-0">
-                  <div className="text-[14px] font-semibold text-[var(--ink-primary)]">
+                  <div className="text-lg font-semibold text-[var(--ink-primary)]">
                     {env.name}
                   </div>
                   {env.repoUrl && (
-                    <div dir="ltr" className="mt-0.5 truncate font-mono text-[12px] text-[var(--ink-muted)]">
+                    <div dir="ltr" className="mt-0.5 truncate font-mono text-sm text-[var(--ink-muted)]">
                       {env.repoUrl}
                     </div>
                   )}
                   {env.setupCommand && (
-                    <div dir="ltr" className="mt-1 inline-block rounded bg-[var(--surface-hover)] px-2 py-0.5 font-mono text-[11.5px] text-[var(--ink-secondary)]">
+                    <div dir="ltr" className="mt-1 inline-block rounded bg-[var(--surface-hover)] px-2 py-0.5 font-mono text-xs text-[var(--ink-secondary)]">
                       {env.setupCommand}
                     </div>
                   )}
@@ -195,10 +195,10 @@ export function EnvironmentsVaultSection() {
           <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--surface-hover)] text-[var(--ink-muted)]">
             <KeyRound className="h-6 w-6" strokeWidth={1.6} />
           </div>
-          <h2 className="mt-4 text-[16px] font-semibold text-[var(--ink-primary)]">
+          <h2 className="mt-4 text-xl font-semibold text-[var(--ink-primary)]">
             {t('settingsModule.environments.emptyVaultTitle')}
           </h2>
-          <p className="mt-2 max-w-[440px] text-[13.5px] leading-[1.6] text-[var(--ink-secondary)]">
+          <p className="mt-2 max-w-[440px] text-md leading-relaxed text-[var(--ink-secondary)]">
             {t('settingsModule.environments.emptyVaultDesc')}
           </p>
         </div>
@@ -209,10 +209,10 @@ export function EnvironmentsVaultSection() {
             return (
               <div key={sec.id} className="flex items-center justify-between gap-4 px-4 py-3">
                 <div className="min-w-0">
-                  <div dir="ltr" className="font-mono text-[13px] font-semibold text-[var(--ink-primary)]">
+                  <div dir="ltr" className="font-mono text-md font-semibold text-[var(--ink-primary)]">
                     {sec.key}
                   </div>
-                  <div dir="ltr" className="mt-0.5 font-mono text-[12px] text-[var(--ink-muted)]">
+                  <div dir="ltr" className="mt-0.5 font-mono text-sm text-[var(--ink-muted)]">
                     {revealed ? sec.value : '••••••••••••'}
                   </div>
                 </div>
@@ -258,7 +258,7 @@ export function EnvironmentsVaultSection() {
             value={envName}
             onChange={(e) => setEnvName(e.target.value)}
             placeholder={t('settingsModule.environments.envName')}
-            className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] text-[var(--ink-primary)]"
+            className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-md text-[var(--ink-primary)]"
           />
           <input
             type="url"
@@ -266,7 +266,7 @@ export function EnvironmentsVaultSection() {
             value={repoUrl}
             onChange={(e) => setRepoUrl(e.target.value)}
             placeholder={t('settingsModule.environments.repoUrl')}
-            className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] text-[var(--ink-primary)]"
+            className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-md text-[var(--ink-primary)]"
           />
           <input
             type="text"
@@ -274,20 +274,20 @@ export function EnvironmentsVaultSection() {
             value={setupCmd}
             onChange={(e) => setSetupCmd(e.target.value)}
             placeholder={t('settingsModule.environments.setupCmd')}
-            className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 font-mono text-[12.5px] text-[var(--ink-primary)]"
+            className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 font-mono text-sm text-[var(--ink-primary)]"
           />
           <div className="flex justify-end gap-2 pt-2">
             <button
               type="button"
               onClick={() => setEnvModalOpen(false)}
-              className="inline-flex h-8 items-center rounded-lg border border-[var(--border-hairline)] px-3.5 text-[12.5px] font-medium text-[var(--ink-primary)]"
+              className="inline-flex h-8 items-center rounded-lg border border-[var(--border-hairline)] px-3.5 text-sm font-medium text-[var(--ink-primary)]"
             >
               {t('settingsModule.cancel')}
             </button>
             <button
               type="button"
               onClick={handleCreateEnv}
-              className="inline-flex h-8 items-center rounded-lg bg-[var(--ink-primary)] px-3.5 text-[12.5px] font-medium text-[var(--surface-card)]"
+              className="inline-flex h-8 items-center rounded-lg bg-[var(--ink-primary)] px-3.5 text-sm font-medium text-[var(--surface-card)]"
             >
               {t('settingsModule.create')}
             </button>
@@ -309,7 +309,7 @@ export function EnvironmentsVaultSection() {
             value={secretKey}
             onChange={(e) => setSecretKey(e.target.value)}
             placeholder={t('settingsModule.environments.secretKey')}
-            className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 font-mono text-[13px] text-[var(--ink-primary)]"
+            className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 font-mono text-md text-[var(--ink-primary)]"
           />
           <input
             type="password"
@@ -317,27 +317,27 @@ export function EnvironmentsVaultSection() {
             value={secretVal}
             onChange={(e) => setSecretVal(e.target.value)}
             placeholder={t('settingsModule.environments.secretValue')}
-            className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 font-mono text-[13px] text-[var(--ink-primary)]"
+            className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 font-mono text-md text-[var(--ink-primary)]"
           />
           <input
             type="text"
             value={secretDesc}
             onChange={(e) => setSecretDesc(e.target.value)}
             placeholder={t('settingsModule.environments.secretDesc')}
-            className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] text-[var(--ink-primary)]"
+            className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-md text-[var(--ink-primary)]"
           />
           <div className="flex justify-end gap-2 pt-2">
             <button
               type="button"
               onClick={() => setVaultModalOpen(false)}
-              className="inline-flex h-8 items-center rounded-lg border border-[var(--border-hairline)] px-3.5 text-[12.5px] font-medium text-[var(--ink-primary)]"
+              className="inline-flex h-8 items-center rounded-lg border border-[var(--border-hairline)] px-3.5 text-sm font-medium text-[var(--ink-primary)]"
             >
               {t('settingsModule.cancel')}
             </button>
             <button
               type="button"
               onClick={handleCreateSecret}
-              className="inline-flex h-8 items-center rounded-lg bg-[var(--ink-primary)] px-3.5 text-[12.5px] font-medium text-[var(--surface-card)]"
+              className="inline-flex h-8 items-center rounded-lg bg-[var(--ink-primary)] px-3.5 text-sm font-medium text-[var(--surface-card)]"
             >
               {t('settingsModule.save')}
             </button>

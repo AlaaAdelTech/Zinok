@@ -27,14 +27,14 @@ export function AboutSection() {
             <ZinokLogo color="var(--theme-accent)" size="md" />
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-[16px] font-bold tracking-tight text-[var(--ink-primary)]">
+                <span className="text-xl font-bold tracking-tight text-[var(--ink-primary)]">
                   Zinok
                 </span>
-                <span className="rounded-md bg-[var(--surface-hover)] px-1.5 py-0.5 font-mono text-[11px] font-medium text-[var(--ink-secondary)]">
+                <span className="rounded-md bg-[var(--surface-hover)] px-1.5 py-0.5 font-mono text-xs font-medium text-[var(--ink-secondary)]">
                   {APP_VERSION}
                 </span>
               </div>
-              <div className="mt-0.5 text-[12px] text-[var(--ink-muted)]">
+              <div className="mt-0.5 text-sm text-[var(--ink-muted)]">
                 Zinok Workspace
               </div>
             </div>
@@ -43,7 +43,7 @@ export function AboutSection() {
           <button
             type="button"
             onClick={() => openHelpCenter('changelog')}
-            className="inline-flex h-8 items-center rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
+            className="inline-flex h-8 items-center rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-sm font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
           >
             {t('settingsModule.about.changelog')}
           </button>
@@ -64,7 +64,7 @@ export function AboutSection() {
                 key={link.id}
                 type="button"
                 onClick={() => notifyLink(link.label)}
-                className="flex items-center justify-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/50 px-2.5 py-2 text-[12px] font-medium text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                className="flex items-center justify-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/50 px-2.5 py-2 text-sm font-medium text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
               >
                 <Icon className="h-3.5 w-3.5 shrink-0" />
                 <span className="truncate">{link.label}</span>
@@ -75,14 +75,14 @@ export function AboutSection() {
 
         {/* Contact us */}
         <div className="px-4 py-3.5">
-          <div className="mb-2 text-[12.5px] font-semibold text-[var(--ink-primary)]">
+          <div className="mb-2 text-sm font-semibold text-[var(--ink-primary)]">
             {t('settingsModule.about.contactTitle')}
           </div>
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
               onClick={() => notifyLink(t('settingsModule.about.officialWebsite'))}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] px-3 text-[12.5px] text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] px-3 text-sm text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
             >
               <Globe className="h-3.5 w-3.5" />
               <span>{t('settingsModule.about.officialWebsite')}</span>
@@ -90,7 +90,7 @@ export function AboutSection() {
             <button
               type="button"
               onClick={() => openHelpCenter('contact')}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] px-3 text-[12.5px] text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] px-3 text-sm text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
             >
               <Mail className="h-3.5 w-3.5" />
               <span>{t('settingsModule.about.emailSupport')}</span>
@@ -98,7 +98,7 @@ export function AboutSection() {
             <button
               type="button"
               onClick={() => openHelpCenter('contact')}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] px-3 text-[12.5px] text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] px-3 text-sm text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
             >
               <MessageSquare className="h-3.5 w-3.5" />
               <span>{t('settingsModule.about.business')}</span>
@@ -108,14 +108,14 @@ export function AboutSection() {
 
         {/* Legal */}
         <div className="px-4 py-3.5">
-          <div className="mb-2 text-[12.5px] font-semibold text-[var(--ink-primary)]">
+          <div className="mb-2 text-sm font-semibold text-[var(--ink-primary)]">
             {t('settingsModule.about.legalTitle')}
           </div>
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
               onClick={() => notifyLink(t('settingsModule.about.terms'))}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] px-3 text-[12.5px] text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] px-3 text-sm text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
             >
               <FileText className="h-3.5 w-3.5" />
               <span>{t('settingsModule.about.terms')}</span>
@@ -123,7 +123,7 @@ export function AboutSection() {
             <button
               type="button"
               onClick={() => notifyLink(t('settingsModule.about.privacy'))}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] px-3 text-[12.5px] text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] px-3 text-sm text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
             >
               <ShieldCheck className="h-3.5 w-3.5" />
               <span>{t('settingsModule.about.privacy')}</span>

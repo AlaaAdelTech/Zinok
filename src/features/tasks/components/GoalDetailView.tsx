@@ -155,7 +155,7 @@ export function GoalDetailView({
     <div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-[var(--surface-canvas)]">
       {/* Top breadcrumb bar matching 1-detail.png */}
       <header className="flex min-h-12 shrink-0 items-center justify-between gap-2 border-b border-[var(--border-hairline)] px-4 pt-12 sm:px-6 lg:pt-0">
-        <div className="flex min-w-0 items-center gap-1.5 text-[13px]">
+        <div className="flex min-w-0 items-center gap-1.5 text-md">
           <button
             type="button"
             onClick={onBack}
@@ -224,7 +224,7 @@ export function GoalDetailView({
                       );
                       setMoreMenuOpen(false);
                     }}
-                    className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                    className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                   >
                     <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
                     <span>
@@ -244,7 +244,7 @@ export function GoalDetailView({
                       onDeleteGoal(goal.id);
                       onBack();
                     }}
-                    className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-rose-600 hover:bg-rose-500/10"
+                    className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm text-rose-600 hover:bg-rose-500/10"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     <span>{isRtl ? 'حذف الهدف' : 'Delete goal'}</span>
@@ -261,65 +261,65 @@ export function GoalDetailView({
         <div className="mx-auto w-full max-w-[960px] space-y-6 px-4 py-7 sm:px-8">
           {/* Title & KPI Telemetry Strip */}
           <div className="space-y-5">
-            <h1 className="font-display text-[22px] font-bold tracking-tight text-[var(--ink-primary)] sm:text-[24px]">
+            <h1 className="font-display text-3xl font-bold tracking-tight text-[var(--ink-primary)] sm:text-3xl">
               {goal.title}
             </h1>
 
             <div className="flex flex-wrap items-start gap-7 sm:gap-10">
               <div>
-                <div className="flex items-center gap-1.5 text-[14.5px] font-semibold text-[var(--ink-primary)]">
+                <div className="flex items-center gap-1.5 text-lg font-semibold text-[var(--ink-primary)]">
                   {renderStatusIcon(goal.status, 'h-4 w-4')}
                   <span>{stats.statusLabel}</span>
                 </div>
-                <div className="mt-0.5 text-[11.5px] text-[var(--ink-muted)]">
+                <div className="mt-0.5 text-xs text-[var(--ink-muted)]">
                   {isRtl ? 'الحالة' : 'Status'}
                 </div>
               </div>
 
               <div>
-                <div className="text-[14.5px] font-semibold text-[var(--ink-primary)] tabular-nums">
+                <div className="text-lg font-semibold text-[var(--ink-primary)] tabular-nums">
                   {stats.tasksCount}
                 </div>
-                <div className="mt-0.5 text-[11.5px] text-[var(--ink-muted)]">
+                <div className="mt-0.5 text-xs text-[var(--ink-muted)]">
                   {isRtl ? 'المهام' : 'Tasks'}
                 </div>
               </div>
 
               <div>
-                <div className="text-[14.5px] font-semibold text-[var(--ink-primary)] tabular-nums">
+                <div className="text-lg font-semibold text-[var(--ink-primary)] tabular-nums">
                   {stats.findingsCount}
                 </div>
-                <div className="mt-0.5 text-[11.5px] text-[var(--ink-muted)]">
+                <div className="mt-0.5 text-xs text-[var(--ink-muted)]">
                   {isRtl ? 'النتائج' : 'Findings'}
                 </div>
               </div>
 
               <div>
-                <div className="flex items-baseline gap-1.5 text-[14.5px] font-semibold text-[var(--ink-primary)] tabular-nums">
+                <div className="flex items-baseline gap-1.5 text-lg font-semibold text-[var(--ink-primary)] tabular-nums">
                   <span>{stats.spendAmountLabel}</span>
-                  <span className="text-[12px] font-normal text-[var(--ink-muted)]">
+                  <span className="text-sm font-normal text-[var(--ink-muted)]">
                     {stats.spendCapLabel}
                   </span>
                 </div>
-                <div className="mt-0.5 text-[11.5px] text-[var(--ink-muted)]">
+                <div className="mt-0.5 text-xs text-[var(--ink-muted)]">
                   {isRtl ? 'الإنفاق' : 'Spend'}
                 </div>
               </div>
 
               <div>
-                <div className="text-[14.5px] font-semibold text-[var(--ink-primary)] tabular-nums">
+                <div className="text-lg font-semibold text-[var(--ink-primary)] tabular-nums">
                   {stats.runtimeLabel}
                 </div>
-                <div className="mt-0.5 text-[11.5px] text-[var(--ink-muted)]">
+                <div className="mt-0.5 text-xs text-[var(--ink-muted)]">
                   {isRtl ? 'مدة التشغيل' : 'Runtime'}
                 </div>
               </div>
 
               <div>
-                <div className="text-[14.5px] font-semibold text-[var(--ink-primary)]">
+                <div className="text-lg font-semibold text-[var(--ink-primary)]">
                   {stats.lastActivityLabel}
                 </div>
-                <div className="mt-0.5 text-[11.5px] text-[var(--ink-muted)]">
+                <div className="mt-0.5 text-xs text-[var(--ink-muted)]">
                   {isRtl ? 'آخر نشاط' : 'Last activity'}
                 </div>
               </div>
@@ -332,7 +332,7 @@ export function GoalDetailView({
                 onClick={() =>
                   onUpdateGoalStatus(goal.id, goal.status === 'paused' ? 'active' : 'paused')
                 }
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] font-medium text-[var(--ink-primary)] transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)]"
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-sm font-medium text-[var(--ink-primary)] transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)]"
               >
                 {goal.status === 'paused' ? (
                   <>
@@ -348,7 +348,7 @@ export function GoalDetailView({
               </button>
 
               <div className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] ps-2.5 pe-1">
-                <span className="text-[12px] text-[var(--ink-muted)]">
+                <span className="text-sm text-[var(--ink-muted)]">
                   {isRtl ? 'تخطيط' : 'Plan'}
                 </span>
                 <AgentPicker
@@ -362,11 +362,11 @@ export function GoalDetailView({
 
             {/* Context paragraph */}
             {goal.context && (
-              <p className="text-[13.5px] leading-6 text-[var(--ink-primary)]">{goal.context}</p>
+              <p className="text-md leading-6 text-[var(--ink-primary)]">{goal.context}</p>
             )}
 
             {/* Measurable target row */}
-            <div className="flex flex-wrap items-center gap-2 text-[12.5px]">
+            <div className="flex flex-wrap items-center gap-2 text-sm">
               <Target className="h-4 w-4 shrink-0 text-[var(--ink-muted)]" />
               {editingMetric ? (
                 <div className="flex flex-wrap items-center gap-2">
@@ -384,12 +384,12 @@ export function GoalDetailView({
                         ? 'مثال: نشر 5 مقارنات أسبوعياً'
                         : 'e.g. Deliver 5 verified digests per week'
                     }
-                    className="h-7 w-64 rounded-lg border border-[var(--border-strong)] bg-[var(--surface-card)] px-2.5 text-[12.5px] text-[var(--ink-primary)] focus:outline-none"
+                    className="h-7 w-64 rounded-lg border border-[var(--border-strong)] bg-[var(--surface-card)] px-2.5 text-sm text-[var(--ink-primary)] focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={handleSaveMetric}
-                    className="inline-flex h-7 items-center gap-1 rounded-lg bg-[var(--theme-accent)] px-2.5 text-[12px] font-medium text-white hover:bg-[var(--theme-accent-hover)]"
+                    className="inline-flex h-7 items-center gap-1 rounded-lg bg-[var(--theme-accent)] px-2.5 text-sm font-medium text-white hover:bg-[var(--theme-accent-hover)]"
                   >
                     <Check className="h-3 w-3" />
                     <span>{isRtl ? 'حفظ' : 'Save'}</span>
@@ -397,7 +397,7 @@ export function GoalDetailView({
                   <button
                     type="button"
                     onClick={() => setEditingMetric(false)}
-                    className="inline-flex h-7 items-center rounded-lg px-2 text-[12px] text-[var(--ink-muted)] hover:bg-[var(--surface-hover)]"
+                    className="inline-flex h-7 items-center rounded-lg px-2 text-sm text-[var(--ink-muted)] hover:bg-[var(--surface-hover)]"
                   >
                     {isRtl ? 'إلغاء' : 'Cancel'}
                   </button>
@@ -439,10 +439,10 @@ export function GoalDetailView({
           <section className="space-y-2.5">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
-                <h2 className="font-display text-[13.5px] font-semibold text-[var(--ink-primary)]">
+                <h2 className="font-display text-md font-semibold text-[var(--ink-primary)]">
                   {isRtl ? 'المهام الحالية' : 'Current tasks'}
                 </h2>
-                <span className="text-[12px] text-[var(--ink-muted)]">
+                <span className="text-sm text-[var(--ink-muted)]">
                   {isRtl
                     ? `${stats.canAdvanceCount} قابلة للتقدم`
                     : `${stats.canAdvanceCount} can advance`}
@@ -452,7 +452,7 @@ export function GoalDetailView({
               <button
                 type="button"
                 onClick={() => setAddingTask((v) => !v)}
-                className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[12.5px] font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
+                className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-sm font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>{isRtl ? 'إضافة مهمة' : 'Add task'}</span>
@@ -471,12 +471,12 @@ export function GoalDetailView({
                     if (e.key === 'Escape') setAddingTask(false);
                   }}
                   placeholder={isRtl ? 'عنوان المهمة المرتبطة بالهدف...' : 'Task title linked to this goal...'}
-                  className="flex-1 bg-transparent px-1.5 text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+                  className="flex-1 bg-transparent px-1.5 text-md text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={handleAddLinkedTaskSubmit}
-                  className="h-7 rounded-lg bg-[var(--theme-accent)] px-3 text-[12px] font-medium text-white hover:bg-[var(--theme-accent-hover)]"
+                  className="h-7 rounded-lg bg-[var(--theme-accent)] px-3 text-sm font-medium text-white hover:bg-[var(--theme-accent-hover)]"
                 >
                   {isRtl ? 'إضافة' : 'Add'}
                 </button>
@@ -484,7 +484,7 @@ export function GoalDetailView({
             )}
 
             {linkedTasks.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-[var(--border-hairline)] px-4 py-5 text-center text-[12.5px] text-[var(--ink-muted)]">
+              <div className="rounded-xl border border-dashed border-[var(--border-hairline)] px-4 py-5 text-center text-sm text-[var(--ink-muted)]">
                 {isRtl
                   ? 'لا توجد مهام مرتبطة بهذا الهدف بعد. اضغط «إضافة مهمة» للبدء.'
                   : 'No tasks linked to this goal yet. Click Add task to create one.'}
@@ -499,15 +499,15 @@ export function GoalDetailView({
                     className="flex w-full items-center justify-between gap-3 px-4 py-3 text-start transition hover:bg-[var(--surface-subtle)]/70"
                   >
                     <div className="flex min-w-0 items-center gap-2.5">
-                      <span className="font-mono text-[12px] text-[var(--ink-muted)] tabular-nums shrink-0">
+                      <span className="font-mono text-sm text-[var(--ink-muted)] tabular-nums shrink-0">
                         #{idx + 1}
                       </span>
                       <TaskStatusIcon status={task.status} className="h-4 w-4 shrink-0" />
-                      <span className="truncate text-[13.5px] font-medium text-[var(--ink-primary)]">
+                      <span className="truncate text-md font-medium text-[var(--ink-primary)]">
                         {task.title}
                       </span>
                     </div>
-                    <span className="shrink-0 font-mono text-[12px] text-[var(--ink-muted)] tabular-nums">
+                    <span className="shrink-0 font-mono text-sm text-[var(--ink-muted)] tabular-nums">
                       {formatCompactRelativeTime(task.createdAt, locale)}
                     </span>
                   </button>
@@ -520,7 +520,7 @@ export function GoalDetailView({
           <section className="space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <h2 className="font-display text-[13.5px] font-semibold text-[var(--ink-primary)]">
+                <h2 className="font-display text-md font-semibold text-[var(--ink-primary)]">
                   {isRtl ? 'خريطة الاستكشاف' : 'Exploration map'}
                 </h2>
                 <button
@@ -546,21 +546,21 @@ export function GoalDetailView({
               </div>
 
               {/* Map legend */}
-              <div className="flex flex-wrap items-center gap-3.5 text-[11.5px] text-[var(--ink-muted)]">
+              <div className="flex flex-wrap items-center gap-3.5 text-xs text-[var(--ink-muted)]">
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-[2px] bg-purple-600" />
+                  <span className="h-2 w-2 rounded-xs bg-purple-600" />
                   <span>{isRtl ? 'سؤال' : 'Question'}</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-[2px] bg-blue-600" />
+                  <span className="h-2 w-2 rounded-xs bg-blue-600" />
                   <span>{isRtl ? 'مهمة' : 'Task'}</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-[2px] bg-emerald-600" />
+                  <span className="h-2 w-2 rounded-xs bg-emerald-600" />
                   <span>{isRtl ? 'نتيجة' : 'Finding'}</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-[2px] bg-amber-600" />
+                  <span className="h-2 w-2 rounded-xs bg-amber-600" />
                   <span>{isRtl ? 'قرار' : 'Decision'}</span>
                 </span>
               </div>
@@ -583,10 +583,10 @@ export function GoalDetailView({
                       <HelpCircle className="h-3.5 w-3.5" />
                     </span>
                     <div className="min-w-0">
-                      <div className="line-clamp-3 text-[12.5px] font-semibold leading-snug text-[var(--ink-primary)]">
+                      <div className="line-clamp-3 text-sm font-semibold leading-snug text-[var(--ink-primary)]">
                         {mapData.questionNode.title}
                       </div>
-                      <div className="mt-1.5 text-[11px] text-[var(--ink-muted)]">
+                      <div className="mt-1.5 text-xs text-[var(--ink-muted)]">
                         {mapData.questionNode.answered
                           ? isRtl
                             ? 'تمت الإجابة'
@@ -615,7 +615,7 @@ export function GoalDetailView({
                           onClick={() => onSelectTask(node.id)}
                           className="w-[260px] rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3.5 text-start shadow-xs transition hover:border-[var(--border-strong)]"
                         >
-                          <div className="mb-2 flex items-center gap-2 text-[11px] text-[var(--ink-muted)]">
+                          <div className="mb-2 flex items-center gap-2 text-xs text-[var(--ink-muted)]">
                             <span className="inline-flex items-center gap-1 font-medium text-amber-600 dark:text-amber-400">
                               <CircleDashed className="h-3 w-3" />
                               <span>
@@ -636,16 +636,16 @@ export function GoalDetailView({
                               <ListTodo className="h-3.5 w-3.5" />
                             </span>
                             <div className="min-w-0">
-                              <div className="line-clamp-2 text-[12.5px] font-semibold leading-snug text-[var(--ink-primary)]">
+                              <div className="line-clamp-2 text-sm font-semibold leading-snug text-[var(--ink-primary)]">
                                 {node.title}
                               </div>
-                              <div className="mt-1 truncate text-[11px] text-[var(--ink-muted)]">
+                              <div className="mt-1 truncate text-xs text-[var(--ink-muted)]">
                                 {node.contextSnippet}
                               </div>
                             </div>
                           </div>
 
-                          <div className="mt-2.5 flex items-center gap-2 border-t border-[var(--border-hairline)] pt-2 text-[11px] text-[var(--ink-muted)]">
+                          <div className="mt-2.5 flex items-center gap-2 border-t border-[var(--border-hairline)] pt-2 text-xs text-[var(--ink-muted)]">
                             <ShieldCheck className="h-3 w-3" />
                             <RotateCw className="h-3 w-3" />
                             <span className="tabular-nums">{node.roundNumber}</span>
@@ -669,12 +669,12 @@ export function GoalDetailView({
                           key={finding.id}
                           className="w-[240px] rounded-xl border border-emerald-500/25 bg-[var(--surface-card)] p-3 shadow-xs"
                         >
-                          <div className="flex items-center gap-1.5 text-[11.5px] font-semibold text-emerald-600 dark:text-emerald-400">
+                          <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
                             <CheckCircle2 className="h-3.5 w-3.5" />
                             <span className="truncate">{finding.title}</span>
                           </div>
                           {finding.summary && (
-                            <p className="mt-1 line-clamp-2 text-[11.5px] text-[var(--ink-muted)]">
+                            <p className="mt-1 line-clamp-2 text-xs text-[var(--ink-muted)]">
                               {finding.summary}
                             </p>
                           )}
@@ -720,11 +720,11 @@ export function GoalDetailView({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="h-4 w-4 text-[var(--ink-secondary)]" />
-                <h2 className="font-display text-[13.5px] font-semibold text-[var(--ink-primary)]">
+                <h2 className="font-display text-md font-semibold text-[var(--ink-primary)]">
                   {isRtl ? 'معيار القبول' : 'Acceptance standard'}
                 </h2>
               </div>
-              <span className="text-[12px] text-[var(--ink-muted)]">
+              <span className="text-sm text-[var(--ink-muted)]">
                 {isRtl
                   ? 'يتحقق قبول الهدف النهائي من كل معيار أدناه'
                   : 'The final goal acceptance checks each of these'}
@@ -738,15 +738,15 @@ export function GoalDetailView({
                   className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 py-2.5"
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
-                    <span className="font-mono text-[11.5px] font-medium text-[var(--ink-muted)] shrink-0">
+                    <span className="font-mono text-xs font-medium text-[var(--ink-muted)] shrink-0">
                       C{idx + 1}
                     </span>
-                    <span className="truncate text-[13px] font-medium text-[var(--ink-primary)]">
+                    <span className="truncate text-md font-medium text-[var(--ink-primary)]">
                       {crit.title}
                     </span>
                   </div>
                   {crit.required && (
-                    <span className="shrink-0 rounded bg-blue-500/10 px-2 py-0.5 text-[11px] font-medium text-blue-600 dark:text-blue-400">
+                    <span className="shrink-0 rounded bg-blue-500/10 px-2 py-0.5 text-xs font-medium text-blue-600 dark:text-blue-400">
                       {isRtl ? 'مطلوب' : 'Required'}
                     </span>
                   )}
@@ -758,13 +758,13 @@ export function GoalDetailView({
           {/* Deliverables / Findings section */}
           <section className="space-y-2.5 border-t border-[var(--border-hairline)] pt-5">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="font-display text-[13.5px] font-semibold text-[var(--ink-primary)]">
+              <h2 className="font-display text-md font-semibold text-[var(--ink-primary)]">
                 {isRtl ? 'المخرجات' : 'Deliverables'}
               </h2>
               <button
                 type="button"
                 onClick={() => setAddingFinding((v) => !v)}
-                className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[12px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>{isRtl ? 'إضافة نتيجة' : 'Add finding'}</span>
@@ -779,27 +779,27 @@ export function GoalDetailView({
                   value={findingTitle}
                   onChange={(e) => setFindingTitle(e.target.value)}
                   placeholder={isRtl ? 'عنوان النتيجة أو المخرج' : 'Finding or deliverable title'}
-                  className="h-8 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2.5 text-[12.5px] text-[var(--ink-primary)] focus:outline-none"
+                  className="h-8 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2.5 text-sm text-[var(--ink-primary)] focus:outline-none"
                 />
                 <input
                   type="text"
                   value={findingSummary}
                   onChange={(e) => setFindingSummary(e.target.value)}
                   placeholder={isRtl ? 'ملخص مختصر (اختياري)' : 'Brief summary (optional)'}
-                  className="h-8 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2.5 text-[12.5px] text-[var(--ink-primary)] focus:outline-none"
+                  className="h-8 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2.5 text-sm text-[var(--ink-primary)] focus:outline-none"
                 />
                 <div className="flex justify-end gap-2">
                   <button
                     type="button"
                     onClick={() => setAddingFinding(false)}
-                    className="h-7 rounded-lg px-2.5 text-[12px] text-[var(--ink-muted)] hover:bg-[var(--surface-hover)]"
+                    className="h-7 rounded-lg px-2.5 text-sm text-[var(--ink-muted)] hover:bg-[var(--surface-hover)]"
                   >
                     {isRtl ? 'إلغاء' : 'Cancel'}
                   </button>
                   <button
                     type="button"
                     onClick={handleSaveFinding}
-                    className="h-7 rounded-lg bg-[var(--theme-accent)] px-3 text-[12px] font-medium text-white hover:bg-[var(--theme-accent-hover)]"
+                    className="h-7 rounded-lg bg-[var(--theme-accent)] px-3 text-sm font-medium text-white hover:bg-[var(--theme-accent-hover)]"
                   >
                     {isRtl ? 'حفظ' : 'Save'}
                   </button>
@@ -808,7 +808,7 @@ export function GoalDetailView({
             )}
 
             {(goal.findings?.length ?? 0) === 0 ? (
-              <div className="rounded-xl border border-dashed border-[var(--border-hairline)] px-4 py-5 text-center text-[12.5px] text-[var(--ink-muted)]">
+              <div className="rounded-xl border border-dashed border-[var(--border-hairline)] px-4 py-5 text-center text-sm text-[var(--ink-muted)]">
                 {isRtl ? 'لم يتم تسليم أي مخرجات بعد' : 'Nothing delivered yet'}
               </div>
             ) : (
@@ -819,15 +819,15 @@ export function GoalDetailView({
                     className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] px-4 py-3"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[13px] font-semibold text-[var(--ink-primary)]">
+                      <span className="text-md font-semibold text-[var(--ink-primary)]">
                         {f.title}
                       </span>
-                      <span className="text-[11.5px] text-[var(--ink-muted)]">
+                      <span className="text-xs text-[var(--ink-muted)]">
                         {formatCompactRelativeTime(f.createdAt, locale)}
                       </span>
                     </div>
                     {f.summary && (
-                      <p className="mt-1 text-[12.5px] text-[var(--ink-muted)]">{f.summary}</p>
+                      <p className="mt-1 text-sm text-[var(--ink-muted)]">{f.summary}</p>
                     )}
                   </div>
                 ))}
@@ -838,10 +838,10 @@ export function GoalDetailView({
           {/* Activity timeline section */}
           <section className="space-y-3 border-t border-[var(--border-hairline)] pt-5 pb-6">
             <div className="flex items-center gap-2">
-              <h2 className="font-display text-[13.5px] font-semibold text-[var(--ink-primary)]">
+              <h2 className="font-display text-md font-semibold text-[var(--ink-primary)]">
                 {isRtl ? 'النشاط' : 'Activity'}
               </h2>
-              <span className="text-[12px] text-[var(--ink-muted)]">{activities.length}</span>
+              <span className="text-sm text-[var(--ink-muted)]">{activities.length}</span>
             </div>
 
             <div className="flex items-center gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 py-2">
@@ -855,7 +855,7 @@ export function GoalDetailView({
                 placeholder={
                   isRtl ? 'أضف ملاحظة أو تحديثاً حول الهدف...' : 'Add an update or note on this goal...'
                 }
-                className="flex-1 bg-transparent text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+                className="flex-1 bg-transparent text-md text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
               />
               <button
                 type="button"
@@ -877,7 +877,7 @@ export function GoalDetailView({
               {activities.map((item) => (
                 <div
                   key={item.id}
-                  className="flex items-start justify-between gap-3 text-[12.5px] text-[var(--ink-muted)]"
+                  className="flex items-start justify-between gap-3 text-sm text-[var(--ink-muted)]"
                 >
                   <div className="flex min-w-0 items-start gap-2">
                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--border-strong)]" />
@@ -904,7 +904,7 @@ export function GoalDetailView({
                         : item.message}
                     </span>
                   </div>
-                  <span className="shrink-0 text-[11.5px]">
+                  <span className="shrink-0 text-xs">
                     {formatRelativeTaskTime(item.createdAt, locale)}
                   </span>
                 </div>

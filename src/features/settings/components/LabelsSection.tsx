@@ -88,7 +88,7 @@ export function LabelsSection() {
               type="button"
               onClick={() => setScope(tab)}
               className={cn(
-                'rounded-lg px-3.5 py-1.5 text-[13px] font-medium transition',
+                'rounded-lg px-3.5 py-1.5 text-md font-medium transition',
                 active
                   ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-xs'
                   : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -118,12 +118,12 @@ export function LabelsSection() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t('settingsModule.labels.filterPlaceholder')}
               className={cn(
-                'h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--border-strong)] focus:outline-none',
+                'h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] text-md text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--border-strong)] focus:outline-none',
                 isRtl ? 'pr-9 pl-3' : 'pl-9 pr-3'
               )}
             />
           </div>
-          <span className="inline-flex h-9 items-center rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] font-medium text-[var(--ink-secondary)]">
+          <span className="inline-flex h-9 items-center rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-sm font-medium text-[var(--ink-secondary)]">
             {t('settingsModule.labels.personal')}
           </span>
         </div>
@@ -131,7 +131,7 @@ export function LabelsSection() {
         <button
           type="button"
           onClick={openCreate}
-          className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--ink-primary)] px-3.5 text-[13px] font-medium text-[var(--surface-card)] transition hover:opacity-90"
+          className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--ink-primary)] px-3.5 text-md font-medium text-[var(--surface-card)] transition hover:opacity-90"
         >
           <Plus className="h-4 w-4" />
           <span>{t('settingsModule.labels.newLabel')}</span>
@@ -143,7 +143,7 @@ export function LabelsSection() {
         {items.length === 0 ? (
           <div className="flex flex-col items-center justify-center px-4 py-16 text-center">
             <Tag className="h-6 w-6 text-[var(--ink-muted)]/60" strokeWidth={1.6} />
-            <p className="mt-3 text-[13.5px] text-[var(--ink-secondary)]">
+            <p className="mt-3 text-md text-[var(--ink-secondary)]">
               {scope === 'agent'
                 ? t('settingsModule.labels.emptyAgent')
                 : t('settingsModule.labels.emptyTask')}
@@ -161,7 +161,7 @@ export function LabelsSection() {
                     className="h-3 w-3 rounded-full"
                     style={{ backgroundColor: item.color }}
                   />
-                  <span className="text-[13.5px] font-medium text-[var(--ink-primary)]">
+                  <span className="text-md font-medium text-[var(--ink-primary)]">
                     {item.name}
                   </span>
                 </div>
@@ -201,7 +201,7 @@ export function LabelsSection() {
       >
         <div className="space-y-4">
           <div>
-            <label className="mb-1 block text-[12.5px] font-medium text-[var(--ink-secondary)]">
+            <label className="mb-1 block text-sm font-medium text-[var(--ink-secondary)]">
               {t('settingsModule.labels.nameLabel')}
             </label>
             <input
@@ -209,12 +209,12 @@ export function LabelsSection() {
               value={draftName}
               onChange={(e) => setDraftName(e.target.value)}
               placeholder={t('settingsModule.labels.namePlaceholder')}
-              className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
+              className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-md text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none"
             />
           </div>
 
           <div>
-            <div className="mb-1.5 text-[12.5px] font-medium text-[var(--ink-secondary)]">
+            <div className="mb-1.5 text-sm font-medium text-[var(--ink-secondary)]">
               {t('settingsModule.labels.colorLabel')}
             </div>
             <div className="flex flex-wrap gap-2">
@@ -240,14 +240,14 @@ export function LabelsSection() {
             <button
               type="button"
               onClick={() => setDialogOpen(false)}
-              className="inline-flex h-8 items-center rounded-lg border border-[var(--border-hairline)] px-3.5 text-[12.5px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+              className="inline-flex h-8 items-center rounded-lg border border-[var(--border-hairline)] px-3.5 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
             >
               {t('settingsModule.cancel')}
             </button>
             <button
               type="button"
               onClick={handleSave}
-              className="inline-flex h-8 items-center rounded-lg bg-[var(--ink-primary)] px-3.5 text-[12.5px] font-medium text-[var(--surface-card)] hover:opacity-90"
+              className="inline-flex h-8 items-center rounded-lg bg-[var(--ink-primary)] px-3.5 text-sm font-medium text-[var(--surface-card)] hover:opacity-90"
             >
               {editingItem ? t('settingsModule.save') : t('settingsModule.create')}
             </button>

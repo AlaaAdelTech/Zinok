@@ -113,7 +113,7 @@ export function AgentEngineTab({
         aria-pressed={active}
         onClick={() => selectEngine(item)}
         className={cn(
-          'flex h-[44px] w-full items-center gap-2.5 rounded-[11px] border px-3 text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
+          'flex h-[44px] w-full items-center gap-2.5 rounded-xl border px-3 text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
           active
             ? 'border-[var(--border-hairline)] bg-[var(--surface-active)] font-semibold text-[var(--ink-primary)]'
             : 'border-[var(--border-hairline)]/85 bg-[var(--surface-card)] font-medium text-[var(--ink-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)]'
@@ -123,14 +123,14 @@ export function AgentEngineTab({
           <ZinokLogo color={agent.color} size="xs" className="h-[22px] w-[22px] shrink-0" />
         ) : (
           <span
-            className="inline-flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white"
+            className="inline-flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
             style={{ backgroundColor: item.badgeBg }}
             aria-hidden="true"
           >
             {item.glyph}
           </span>
         )}
-        <span className="truncate text-[13px]">{item.name}</span>
+        <span className="truncate text-md">{item.name}</span>
       </button>
     );
   };
@@ -139,17 +139,17 @@ export function AgentEngineTab({
     <div className="mx-auto max-w-[920px] space-y-6 pt-2 pb-12">
       {/* Header */}
       <div>
-        <h1 className="font-display text-[22px] font-bold tracking-[-0.02em] text-[var(--ink-primary)] sm:text-[24px]">
+        <h1 className="font-display text-3xl font-bold tracking-[-0.02em] text-[var(--ink-primary)] sm:text-3xl">
           {isAr ? 'المحرك والنموذج' : 'Engine'}
         </h1>
-        <p className="mt-1.5 text-[13.5px] text-[var(--ink-secondary)]">
+        <p className="mt-1.5 text-md text-[var(--ink-secondary)]">
           {isAr ? selectedEngine.subtitleAr : selectedEngine.subtitleEn}
         </p>
       </div>
 
       {/* Group 1: Built-in */}
       <div className="space-y-2.5">
-        <div className="text-[12px] font-medium text-[var(--ink-muted)]">
+        <div className="text-sm font-medium text-[var(--ink-muted)]">
           {isAr ? 'مدمج' : 'Built-in'}
         </div>
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
@@ -159,7 +159,7 @@ export function AgentEngineTab({
 
       {/* Group 2: Heterogeneous agent · local CLI */}
       <div className="space-y-2.5">
-        <div className="text-[12px] font-medium text-[var(--ink-muted)]">
+        <div className="text-sm font-medium text-[var(--ink-muted)]">
           {isAr
             ? 'وكيل خارجي · سطر أوامر محلي'
             : 'Heterogeneous agent · local CLI'}
@@ -171,7 +171,7 @@ export function AgentEngineTab({
 
       {/* Group 3: External agent */}
       <div className="space-y-2.5">
-        <div className="text-[12px] font-medium text-[var(--ink-muted)]">
+        <div className="text-sm font-medium text-[var(--ink-muted)]">
           {isAr ? 'وكيل خارجي' : 'External agent'}
         </div>
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
@@ -180,25 +180,25 @@ export function AgentEngineTab({
       </div>
 
       {/* Dynamic Settings Card */}
-      <section className="rounded-[16px] bg-[var(--surface-subtle)]/80 p-1">
+      <section className="rounded-2xl bg-[var(--surface-subtle)]/80 p-1">
         <div className="px-3.5 pt-3 pb-2.5">
-          <h2 className="font-display text-[15px] font-semibold text-[var(--ink-primary)]">
+          <h2 className="font-display text-lg font-semibold text-[var(--ink-primary)]">
             {isAr
               ? `إعدادات ${selectedEngine.name}`
               : `${selectedEngine.name} settings`}
           </h2>
         </div>
 
-        <div className="rounded-[13px] border border-[var(--border-hairline)] bg-[var(--surface-card)]">
+        <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)]">
           {selectedEngine.category === 'builtin' ? (
             <>
               {/* Model Row */}
               <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5">
                 <div className="min-w-0">
-                  <div className="text-[13.5px] font-medium text-[var(--ink-primary)]">
+                  <div className="text-md font-medium text-[var(--ink-primary)]">
                     {isAr ? 'النموذج' : 'Model'}
                   </div>
-                  <p className="mt-0.5 text-[12.5px] text-[var(--ink-muted)]">
+                  <p className="mt-0.5 text-sm text-[var(--ink-muted)]">
                     {isAr
                       ? 'النموذج الذي يجيب به الوكيل.'
                       : 'The model it answers with.'}
@@ -214,7 +214,7 @@ export function AgentEngineTab({
                       setEffortMenuOpen(false);
                       setModelMenuOpen((open) => !open);
                     }}
-                    className="inline-flex h-[34px] items-center gap-2 rounded-[9px] border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] font-medium text-[var(--ink-primary)] shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-colors hover:bg-[var(--surface-hover)]"
+                    className="inline-flex h-[34px] items-center gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-sm font-medium text-[var(--ink-primary)] shadow-elevation-1 transition-colors hover:bg-[var(--surface-hover)]"
                   >
                     <ModelGlyph glyph={currentModel.glyph} className="h-4 w-4 shrink-0" />
                     <span dir="ltr">{currentModel.label}</span>
@@ -230,7 +230,7 @@ export function AgentEngineTab({
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 4, scale: 0.98 }}
                         transition={{ duration: 0.12 }}
-                        className="popover-surface absolute end-0 bottom-10 z-40 max-h-[260px] w-[260px] overflow-y-auto rounded-[12px] p-1"
+                        className="popover-surface absolute end-0 bottom-10 z-40 max-h-[260px] w-[260px] overflow-y-auto rounded-xl p-1"
                       >
                         {DEFAULT_MODELS.map((model) => {
                           const isSelected = model.id === currentModel.id;
@@ -250,7 +250,7 @@ export function AgentEngineTab({
                                 );
                               }}
                               className={cn(
-                                'flex w-full items-center justify-between gap-2 rounded-[8px] px-2.5 py-2 text-start text-[12.5px] transition-colors',
+                                'flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-start text-sm transition-colors',
                                 isSelected
                                   ? 'bg-[var(--surface-active)] font-medium text-[var(--ink-primary)]'
                                   : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -277,10 +277,10 @@ export function AgentEngineTab({
               {/* Reasoning Effort Row */}
               <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-hairline)] px-4 py-3.5">
                 <div className="min-w-0">
-                  <div className="text-[13.5px] font-medium text-[var(--ink-primary)]">
+                  <div className="text-md font-medium text-[var(--ink-primary)]">
                     {isAr ? 'مستوى الاستدلال' : 'Reasoning effort'}
                   </div>
-                  <p className="mt-0.5 text-[12.5px] text-[var(--ink-muted)]">
+                  <p className="mt-0.5 text-sm text-[var(--ink-muted)]">
                     {isAr
                       ? 'التفكير الأطول يعطي دقة أعلى، لكنه أبطأ وأكثر استهلاكاً.'
                       : 'Thinking longer is more accurate, but slower and costlier.'}
@@ -296,7 +296,7 @@ export function AgentEngineTab({
                       setModelMenuOpen(false);
                       setEffortMenuOpen((open) => !open);
                     }}
-                    className="inline-flex h-[34px] items-center gap-2 rounded-[9px] border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] font-medium text-[var(--ink-primary)] shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-colors hover:bg-[var(--surface-hover)]"
+                    className="inline-flex h-[34px] items-center gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-sm font-medium text-[var(--ink-primary)] shadow-elevation-1 transition-colors hover:bg-[var(--surface-hover)]"
                   >
                     <span>{isAr ? effortMeta.ar : effortMeta.en}</span>
                     <ChevronDown className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
@@ -311,7 +311,7 @@ export function AgentEngineTab({
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 4, scale: 0.98 }}
                         transition={{ duration: 0.12 }}
-                        className="popover-surface absolute end-0 bottom-10 z-40 w-[144px] rounded-[12px] p-1"
+                        className="popover-surface absolute end-0 bottom-10 z-40 w-[144px] rounded-xl p-1"
                       >
                         {EFFORT_OPTIONS.map((opt) => {
                           const isSelected = opt.id === currentEffort;
@@ -326,7 +326,7 @@ export function AgentEngineTab({
                                 setEffortMenuOpen(false);
                               }}
                               className={cn(
-                                'flex w-full items-center justify-between rounded-[8px] px-2.5 py-1.5 text-start text-[12.5px]',
+                                'flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-start text-sm',
                                 isSelected
                                   ? 'bg-[var(--surface-active)] font-medium text-[var(--ink-primary)]'
                                   : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]'
@@ -347,10 +347,10 @@ export function AgentEngineTab({
             <div className="divide-y divide-[var(--border-hairline)]">
               <div className="flex flex-col gap-2 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <div className="text-[13.5px] font-medium text-[var(--ink-primary)]">
+                  <div className="text-md font-medium text-[var(--ink-primary)]">
                     {isAr ? 'أمر التشغيل' : 'Executable command'}
                   </div>
-                  <p className="mt-0.5 text-[12.5px] text-[var(--ink-muted)]">
+                  <p className="mt-0.5 text-sm text-[var(--ink-muted)]">
                     {isAr
                       ? 'اسم الأداة أو مسارها الكامل على جهازك.'
                       : 'CLI binary name or full path installed locally.'}
@@ -369,16 +369,16 @@ export function AgentEngineTab({
                       },
                     })
                   }
-                  className="h-[34px] w-full rounded-[9px] border border-[var(--border-hairline)] bg-[var(--surface-canvas)] px-3 font-mono text-[12.5px] text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none sm:w-[260px]"
+                  className="h-[34px] w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-canvas)] px-3 font-mono text-sm text-[var(--ink-primary)] focus:border-[var(--border-strong)] focus:outline-none sm:w-[260px]"
                 />
               </div>
 
               <div className="flex flex-col gap-2 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <div className="text-[13.5px] font-medium text-[var(--ink-primary)]">
+                  <div className="text-md font-medium text-[var(--ink-primary)]">
                     {isAr ? 'مجلد العمل' : 'Working directory'}
                   </div>
-                  <p className="mt-0.5 text-[12.5px] text-[var(--ink-muted)]">
+                  <p className="mt-0.5 text-sm text-[var(--ink-muted)]">
                     {isAr
                       ? 'اختياري: المسار الافتراضي عند تشغيل الوكيل.'
                       : 'Optional default path used when invoking this CLI.'}
@@ -398,17 +398,17 @@ export function AgentEngineTab({
                       },
                     })
                   }
-                  className="h-[34px] w-full rounded-[9px] border border-[var(--border-hairline)] bg-[var(--surface-canvas)] px-3 font-mono text-[12.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]/70 focus:border-[var(--border-strong)] focus:outline-none sm:w-[260px]"
+                  className="h-[34px] w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-canvas)] px-3 font-mono text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]/70 focus:border-[var(--border-strong)] focus:outline-none sm:w-[260px]"
                 />
               </div>
             </div>
           ) : (
             <div className="flex flex-col gap-2 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <div className="text-[13.5px] font-medium text-[var(--ink-primary)]">
+                <div className="text-md font-medium text-[var(--ink-primary)]">
                   {isAr ? 'عنوان نقطة النهاية (Endpoint)' : 'Endpoint URL'}
                 </div>
-                <p className="mt-0.5 text-[12.5px] text-[var(--ink-muted)]">
+                <p className="mt-0.5 text-sm text-[var(--ink-muted)]">
                   {isAr
                     ? 'الرابط الذي تُرسل إليه الطلبات لهذا الوكيل الخارجي.'
                     : 'HTTPS endpoint used to communicate with this external agent.'}
@@ -428,7 +428,7 @@ export function AgentEngineTab({
                     },
                   })
                 }
-                className="h-[34px] w-full rounded-[9px] border border-[var(--border-hairline)] bg-[var(--surface-canvas)] px-3 font-mono text-[12.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]/70 focus:border-[var(--border-strong)] focus:outline-none sm:w-[280px]"
+                className="h-[34px] w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-canvas)] px-3 font-mono text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]/70 focus:border-[var(--border-strong)] focus:outline-none sm:w-[280px]"
               />
             </div>
           )}

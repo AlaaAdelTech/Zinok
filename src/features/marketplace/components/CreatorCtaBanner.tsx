@@ -24,16 +24,16 @@ export function CreatorCtaBanner() {
     <>
       <section className="relative mt-14 overflow-hidden rounded-2xl border border-[var(--border-hairline)]/60 bg-[var(--surface-card)] px-6 pt-12 pb-16 text-center">
         <div className="relative z-10 mx-auto max-w-lg">
-          <h2 className="font-display text-[20px] font-semibold tracking-tight text-[var(--ink-primary)] sm:text-[22px]">
+          <h2 className="font-display text-2xl font-semibold tracking-tight text-[var(--ink-primary)] sm:text-3xl">
             {t('marketModule.creator.title')}
           </h2>
-          <p className="mt-2 text-[13.5px] leading-relaxed text-[var(--ink-secondary)]">
+          <p className="mt-2 text-md leading-relaxed text-[var(--ink-secondary)]">
             {t('marketModule.creator.subtitle')}
           </p>
           <button
             type="button"
             onClick={() => setInfoOpen(true)}
-            className="mt-6 inline-flex h-9 items-center justify-center rounded-lg bg-[var(--ink-primary)] px-5 text-[13px] font-medium text-[var(--surface-card)] transition hover:opacity-90"
+            className="mt-6 inline-flex h-9 items-center justify-center rounded-lg bg-[var(--ink-primary)] px-5 text-md font-medium text-[var(--surface-card)] transition hover:opacity-90"
           >
             {t('marketModule.creator.cta')}
           </button>
@@ -70,7 +70,7 @@ export function CreatorCtaBanner() {
                 </span>
                 <h3
                   id="creator-info-title"
-                  className="font-display text-[16px] font-semibold text-[var(--ink-primary)]"
+                  className="font-display text-xl font-semibold text-[var(--ink-primary)]"
                 >
                   {t('marketModule.creator.modalTitle')}
                 </h3>
@@ -84,14 +84,14 @@ export function CreatorCtaBanner() {
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <p className="mt-3 text-[13.5px] leading-relaxed text-[var(--ink-secondary)]">
+            <p className="mt-3 text-md leading-relaxed text-[var(--ink-secondary)]">
               {t('marketModule.creator.modalBody')}
             </p>
             <div className="mt-5 flex justify-end">
               <button
                 type="button"
                 onClick={() => setInfoOpen(false)}
-                className="inline-flex h-9 items-center rounded-lg bg-[var(--ink-primary)] px-4 text-[13px] font-medium text-[var(--surface-card)] hover:opacity-90"
+                className="inline-flex h-9 items-center rounded-lg bg-[var(--ink-primary)] px-4 text-md font-medium text-[var(--surface-card)] hover:opacity-90"
               >
                 {t('marketModule.common.close')}
               </button>

@@ -268,7 +268,7 @@ export function AgentImBotsTab({
             transition={{ duration: 0.18 }}
             role="status"
             aria-live="polite"
-            className="mb-7 flex flex-wrap items-center justify-between gap-4 rounded-[14px] border border-amber-200/80 bg-[#fffaf0] px-4 py-3.5 dark:border-amber-800/50 dark:bg-amber-950/25 sm:px-5"
+            className="mb-7 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-amber-200/80 bg-[#fffaf0] px-4 py-3.5 dark:border-amber-800/50 dark:bg-amber-950/25 sm:px-5"
           >
             <div className="flex min-w-0 flex-1 items-start gap-3 sm:items-center">
               <AlertTriangle
@@ -277,12 +277,12 @@ export function AgentImBotsTab({
                 aria-hidden="true"
               />
               <div className="min-w-0">
-                <h2 className="text-[13.5px] font-semibold text-[var(--ink-primary)]">
+                <h2 className="text-md font-semibold text-[var(--ink-primary)]">
                   {isAr
                     ? `يعمل على الجهاز الشخصي «${deviceLabel}»`
                     : `Running on personal device “${deviceLabel}”`}
                 </h2>
-                <p className="mt-0.5 text-[12.5px] leading-relaxed text-[var(--ink-secondary)]">
+                <p className="mt-0.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
                   {isAr
                     ? 'إذا دخل هذا الحاسوب في وضع السكون أو انقطع اتصاله، فلن تتمكن المهام المُشغّلة من استخدام الملفات أو الأوامر. بدّل إلى آلة سحابية لتوفّر مستمر 24/7.'
                     : 'If this computer sleeps or goes offline, triggered runs cannot use files or commands. Switch to a cloud machine for 24/7 availability.'}
@@ -293,7 +293,7 @@ export function AgentImBotsTab({
             <button
               type="button"
               onClick={handleSwitchToCloud}
-              className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[9px] border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] font-medium text-[var(--ink-primary)] shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-colors hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
+              className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-sm font-medium text-[var(--ink-primary)] shadow-elevation-1 transition-colors hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
             >
               <SwitchArrowIcon className="h-3.5 w-3.5 text-[var(--ink-secondary)]" strokeWidth={1.85} />
               <span>{isAr ? 'التبديل إلى آلة سحابية' : 'Switch to cloud machine'}</span>
@@ -303,7 +303,7 @@ export function AgentImBotsTab({
       </AnimatePresence>
 
       {/* Main Heading with Inline Agent Mascot */}
-      <h1 className="mb-6 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-display text-[22px] font-bold tracking-[-0.02em] text-[var(--ink-primary)] sm:text-[25px]">
+      <h1 className="mb-6 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-display text-3xl font-bold tracking-[-0.02em] text-[var(--ink-primary)] sm:text-3xl">
         <span>{isAr ? 'تحدّث مع' : 'Chat with'}</span>
         <span className="inline-flex items-center gap-2">
           <ZinokLogo color={agent.color} size="xs" className="h-[28px] w-[28px]" />
@@ -341,7 +341,7 @@ export function AgentImBotsTab({
                 }
                 onClick={() => openChannelModal(channel)}
                 className={cn(
-                  'group flex h-full w-full flex-col rounded-[14px] border bg-[var(--surface-card)] p-4 text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
+                  'group flex h-full w-full flex-col rounded-2xl border bg-[var(--surface-card)] p-4 text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
                   isSoon
                     ? 'cursor-not-allowed border-[var(--border-hairline)]/80 opacity-80'
                     : connected
@@ -354,24 +354,24 @@ export function AgentImBotsTab({
                     <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center">
                       <ChannelGlyph id={channel.id} />
                     </span>
-                    <span className="truncate text-[14px] font-semibold text-[var(--ink-primary)]">
+                    <span className="truncate text-lg font-semibold text-[var(--ink-primary)]">
                       {name}
                     </span>
                   </div>
 
                   {isSoon ? (
-                    <span className="shrink-0 rounded-[6px] bg-[var(--surface-active)] px-2 py-0.5 text-[11px] font-medium text-[var(--ink-muted)]">
+                    <span className="shrink-0 rounded-md bg-[var(--surface-active)] px-2 py-0.5 text-xs font-medium text-[var(--ink-muted)]">
                       {isAr ? 'قريباً' : 'Coming soon'}
                     </span>
                   ) : connected ? (
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-[6px] bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-emerald-500/10 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
                       <Check className="h-3 w-3" strokeWidth={2.2} />
                       <span>{isAr ? 'متصل' : 'Connected'}</span>
                     </span>
                   ) : null}
                 </div>
 
-                <p className="mt-2.5 line-clamp-2 text-[12.5px] leading-[1.55] text-[var(--ink-muted)]">
+                <p className="mt-2.5 line-clamp-2 text-sm leading-normal text-[var(--ink-muted)]">
                   {desc}
                 </p>
               </button>
@@ -399,18 +399,18 @@ export function AgentImBotsTab({
               exit={{ opacity: 0, scale: 0.97, y: 6 }}
               transition={{ duration: 0.16 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-md rounded-[18px] border border-[var(--border-hairline)] bg-[var(--surface-card)] p-5 shadow-[0_24px_60px_rgba(0,0,0,0.18)]"
+              className="w-full max-w-md rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-5 shadow-elevation-4"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[11px] border border-[var(--border-hairline)] bg-[var(--surface-subtle)]">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)]">
                     <ChannelGlyph id={selectedChannel.id} />
                   </span>
                   <div>
-                    <h3 className="font-display text-[16px] font-semibold text-[var(--ink-primary)]">
+                    <h3 className="font-display text-xl font-semibold text-[var(--ink-primary)]">
                       {isAr ? selectedChannel.nameAr : selectedChannel.nameEn}
                     </h3>
-                    <p className="text-[12px] text-[var(--ink-muted)]">
+                    <p className="text-sm text-[var(--ink-muted)]">
                       {isAr ? selectedChannel.scopeAr : selectedChannel.scopeEn}
                     </p>
                   </div>
@@ -425,7 +425,7 @@ export function AgentImBotsTab({
                 </button>
               </div>
 
-              <p className="mt-4 text-[13px] leading-relaxed text-[var(--ink-secondary)]">
+              <p className="mt-4 text-md leading-relaxed text-[var(--ink-secondary)]">
                 {isAr ? selectedChannel.setupHintAr : selectedChannel.setupHintEn}
               </p>
 
@@ -433,7 +433,7 @@ export function AgentImBotsTab({
                 <div className="mt-4">
                   <label
                     htmlFor="im-bot-webhook-url"
-                    className="mb-1.5 block text-[12px] font-medium text-[var(--ink-secondary)]"
+                    className="mb-1.5 block text-sm font-medium text-[var(--ink-secondary)]"
                   >
                     {isAr ? 'رابط الاستدعاء (Callback URL)' : 'Callback URL'}
                   </label>
@@ -447,15 +447,15 @@ export function AgentImBotsTab({
                       if (webhookError) setWebhookError('');
                     }}
                     placeholder="https://your-service.example/webhook"
-                    className="h-9 w-full rounded-[9px] border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-3 font-mono text-[12.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--theme-accent)] focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-3 font-mono text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--theme-accent)] focus:outline-none"
                   />
                   {webhookError && (
-                    <p className="mt-1.5 text-[12px] text-red-600">{webhookError}</p>
+                    <p className="mt-1.5 text-sm text-red-600">{webhookError}</p>
                   )}
                 </div>
               )}
 
-              <div className="mt-4 flex items-start gap-2 rounded-[11px] border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/70 px-3 py-2.5 text-[11.5px] leading-relaxed text-[var(--ink-muted)]">
+              <div className="mt-4 flex items-start gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/70 px-3 py-2.5 text-xs leading-relaxed text-[var(--ink-muted)]">
                 <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0" strokeWidth={1.8} />
                 <span>
                   {isAr
@@ -468,7 +468,7 @@ export function AgentImBotsTab({
                 <button
                   type="button"
                   onClick={() => setSelectedChannel(null)}
-                  className="h-8 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] font-medium text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]"
+                  className="h-8 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-sm font-medium text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]"
                 >
                   {isAr ? 'إلغاء' : 'Cancel'}
                 </button>
@@ -476,7 +476,7 @@ export function AgentImBotsTab({
                   type="button"
                   onClick={handleToggleConnection}
                   className={cn(
-                    'h-8 rounded-lg px-4 text-[12.5px] font-medium transition-colors',
+                    'h-8 rounded-lg px-4 text-sm font-medium transition-colors',
                     isImBotConnected(imBotsConfig, selectedChannel.id)
                       ? 'border border-red-200 bg-red-50 text-red-700 hover:bg-red-100 dark:border-red-900/60 dark:bg-red-950/30 dark:text-red-400'
                       : 'bg-[var(--ink-primary)] text-[var(--surface-canvas)] hover:opacity-90'

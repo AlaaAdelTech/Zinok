@@ -40,21 +40,21 @@ export function ToolsSection() {
       >
         <div className="flex min-w-0 items-center gap-3">
           <GripVertical className="h-4 w-4 shrink-0 text-[var(--ink-muted)]/60" />
-          <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[var(--surface-hover)] text-[11px] font-semibold text-[var(--ink-secondary)] tabular-nums">
+          <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[var(--surface-hover)] text-xs font-semibold text-[var(--ink-secondary)] tabular-nums">
             {index + 1}
           </span>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[13.5px] font-medium text-[var(--ink-primary)]">
+              <span className="text-md font-medium text-[var(--ink-primary)]">
                 {tool.name}
               </span>
               {tool.requiresKey && (
-                <span className="rounded bg-[var(--surface-hover)] px-1.5 py-0.5 text-[10.5px] text-[var(--ink-muted)]">
+                <span className="rounded bg-[var(--surface-hover)] px-1.5 py-0.5 text-2xs text-[var(--ink-muted)]">
                   {t('settingsModule.tools.requiresKey')}
                 </span>
               )}
             </div>
-            <p className="mt-0.5 truncate text-[12px] text-[var(--ink-muted)]">
+            <p className="mt-0.5 truncate text-sm text-[var(--ink-muted)]">
               {isRtl ? tool.description.ar : tool.description.en}
             </p>
           </div>

@@ -69,10 +69,10 @@ export function AttachmentsView({ items, onDelete, onToast }: AttachmentsViewPro
     <div className="flex h-full flex-col overflow-hidden bg-[var(--surface-canvas)]">
       {/* Header */}
       <div className="shrink-0 border-b border-[var(--border-hairline)] px-6 py-4">
-        <h1 className="font-display text-[17px] font-bold text-[var(--ink-primary)]">
+        <h1 className="font-display text-xl font-bold text-[var(--ink-primary)]">
           {t('libraryModule.common.attachments')}
         </h1>
-        <p className="mt-1 text-[12.5px] text-[var(--ink-muted)]">
+        <p className="mt-1 text-sm text-[var(--ink-muted)]">
           {t('libraryModule.attachments.subtitle')}
         </p>
 
@@ -84,7 +84,7 @@ export function AttachmentsView({ items, onDelete, onToast }: AttachmentsViewPro
               type="button"
               onClick={() => setFilter(tab.id)}
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[12px] font-medium transition whitespace-nowrap',
+                'inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium transition whitespace-nowrap',
                 filter === tab.id
                   ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-sm'
                   : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -92,7 +92,7 @@ export function AttachmentsView({ items, onDelete, onToast }: AttachmentsViewPro
             >
               <span>{tab.label}</span>
               {tab.count > 0 && (
-                <span className="text-[11px] text-[var(--ink-muted)] tabular-nums">
+                <span className="text-xs text-[var(--ink-muted)] tabular-nums">
                   {tab.count}
                 </span>
               )}
@@ -106,7 +106,7 @@ export function AttachmentsView({ items, onDelete, onToast }: AttachmentsViewPro
         {grouped.length === 0 ? (
           <div className="flex min-h-[50vh] flex-col items-center justify-center text-center">
             <Paperclip className="mb-3 h-9 w-9 text-[var(--ink-muted)]/70" strokeWidth={1.6} />
-            <p className="text-[13.5px] font-medium text-[var(--ink-secondary)]">
+            <p className="text-md font-medium text-[var(--ink-secondary)]">
               {t('libraryModule.attachments.empty')}
             </p>
           </div>
@@ -114,7 +114,7 @@ export function AttachmentsView({ items, onDelete, onToast }: AttachmentsViewPro
           <div className="space-y-6">
             {grouped.map((section) => (
               <section key={section.group} className="space-y-2">
-                <div className="flex items-center justify-between text-[12px]">
+                <div className="flex items-center justify-between text-sm">
                   <h2 className="font-semibold text-[var(--ink-primary)]">
                     {t(`libraryModule.attachments.${section.group}`)}
                   </h2>
@@ -151,20 +151,20 @@ export function AttachmentsView({ items, onDelete, onToast }: AttachmentsViewPro
                             )}
                           </div>
                           <div className="min-w-0">
-                            <div className="truncate text-[13px] font-medium text-[var(--ink-primary)]">
+                            <div className="truncate text-md font-medium text-[var(--ink-primary)]">
                               {item.name}
                             </div>
-                            <div className="truncate text-[11.5px] text-[var(--ink-muted)]">
+                            <div className="truncate text-xs text-[var(--ink-muted)]">
                               {item.usageLabel}
                             </div>
                           </div>
                         </div>
 
                         <div className="flex shrink-0 items-center gap-4">
-                          <span dir="ltr" className="hidden text-[12px] text-[var(--ink-muted)] tabular-nums sm:inline">
+                          <span dir="ltr" className="hidden text-sm text-[var(--ink-muted)] tabular-nums sm:inline">
                             {formatBytes(item.sizeBytes)}
                           </span>
-                          <span className="hidden text-[12px] text-[var(--ink-muted)] tabular-nums md:inline">
+                          <span className="hidden text-sm text-[var(--ink-muted)] tabular-nums md:inline">
                             {item.createdAt}
                           </span>
                           <div className="relative" ref={isOpen ? menuRef : undefined}>
@@ -185,7 +185,7 @@ export function AttachmentsView({ items, onDelete, onToast }: AttachmentsViewPro
                                     setMenuId(null);
                                     setPreviewItem(item);
                                   }}
-                                  className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-[12px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                                  className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                                 >
                                   <Eye className="h-3.5 w-3.5 text-[var(--ink-secondary)]" />
                                   <span>{t('libraryModule.attachments.preview')}</span>
@@ -196,7 +196,7 @@ export function AttachmentsView({ items, onDelete, onToast }: AttachmentsViewPro
                                     setMenuId(null);
                                     copyName(item.name);
                                   }}
-                                  className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-[12px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                                  className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                                 >
                                   <Copy className="h-3.5 w-3.5 text-[var(--ink-secondary)]" />
                                   <span>{t('libraryModule.attachments.copyName')}</span>
@@ -207,7 +207,7 @@ export function AttachmentsView({ items, onDelete, onToast }: AttachmentsViewPro
                                     setMenuId(null);
                                     onDelete(item.id);
                                   }}
-                                  className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-[12px] font-medium text-rose-600 hover:bg-rose-500/10"
+                                  className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm font-medium text-rose-600 hover:bg-rose-500/10"
                                 >
                                   <Trash2 className="h-3.5 w-3.5" />
                                   <span>{t('libraryModule.common.delete')}</span>
@@ -244,7 +244,7 @@ export function AttachmentsView({ items, onDelete, onToast }: AttachmentsViewPro
               className="popover-surface w-full max-w-lg overflow-hidden rounded-2xl p-4 space-y-3"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="truncate text-[13.5px] font-semibold text-[var(--ink-primary)]">
+                <span className="truncate text-md font-semibold text-[var(--ink-primary)]">
                   {previewItem.name}
                 </span>
                 <button
@@ -263,7 +263,7 @@ export function AttachmentsView({ items, onDelete, onToast }: AttachmentsViewPro
                   className="max-h-[60vh] w-full rounded-xl object-contain bg-[var(--surface-sidebar)]"
                 />
               )}
-              <div className="flex items-center justify-between text-[12px] text-[var(--ink-muted)] tabular-nums">
+              <div className="flex items-center justify-between text-sm text-[var(--ink-muted)] tabular-nums">
                 <span>{previewItem.usageLabel}</span>
                 <span>{formatBytes(previewItem.sizeBytes)}</span>
               </div>

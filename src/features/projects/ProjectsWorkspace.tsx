@@ -54,7 +54,7 @@ function ProjectLogo({ project, size = 'normal' }: { project: WorkspaceProject; 
   return (
     <span
       className={cn(
-        'inline-flex shrink-0 items-center justify-center rounded-[7px] border border-black/5',
+        'inline-flex shrink-0 items-center justify-center rounded-md border border-black/5',
         size === 'large' ? 'h-9 w-9' : 'h-5 w-5'
       )}
       style={{ backgroundColor: project.logoColor }}
@@ -90,7 +90,7 @@ function ModalFrame({
         className={cn('w-full overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-2xl', width)}
       >
         <header className="flex items-center justify-between border-b border-[var(--border-hairline)] px-5 py-4">
-          <h2 className="text-[15px] font-semibold text-[var(--ink-primary)]">{title}</h2>
+          <h2 className="text-lg font-semibold text-[var(--ink-primary)]">{title}</h2>
           <button type="button" onClick={onClose} aria-label={t('projectsModule.common.close')} className="rounded-md p-1.5 text-[var(--ink-muted)] hover:bg-[var(--surface-hover)]">
             <X className="h-4 w-4" />
           </button>
@@ -135,15 +135,15 @@ function ProjectCreateDialog({
   return (
     <ModalFrame title={t('projectsModule.create.title')} onClose={onClose}>
       <form onSubmit={submit} className="max-h-[min(78vh,720px)] space-y-4 overflow-y-auto p-5">
-        <label className="block space-y-1.5 text-[12px] font-medium text-[var(--ink-secondary)]">
+        <label className="block space-y-1.5 text-sm font-medium text-[var(--ink-secondary)]">
           {t('projectsModule.create.projectName')}
           <span className="flex items-center gap-2">
             <span className="h-8 w-8 shrink-0 rounded-lg border border-black/5" style={{ backgroundColor: logoColor }} />
-            <input autoFocus value={name} onChange={(event) => setName(event.target.value)} placeholder={t('projectsModule.create.namePlaceholder')} className="h-9 min-w-0 flex-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] text-[var(--ink-primary)] outline-none focus:border-[var(--border-strong)]" />
+            <input autoFocus value={name} onChange={(event) => setName(event.target.value)} placeholder={t('projectsModule.create.namePlaceholder')} className="h-9 min-w-0 flex-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-md text-[var(--ink-primary)] outline-none focus:border-[var(--border-strong)]" />
           </span>
         </label>
         <div>
-          <div className="mb-2 text-[12px] font-medium text-[var(--ink-secondary)]">{t('projectsModule.create.chooseLogo')}</div>
+          <div className="mb-2 text-sm font-medium text-[var(--ink-secondary)]">{t('projectsModule.create.chooseLogo')}</div>
           <div className="flex gap-2" role="radiogroup" aria-label={t('projectsModule.create.chooseLogo')}>
             {logoColors.map((color) => (
               <button key={color} type="button" role="radio" aria-checked={logoColor === color} onClick={() => setLogoColor(color)} className={cn('h-6 w-6 rounded-md border border-black/10', logoColor === color && 'ring-2 ring-[var(--ink-primary)] ring-offset-2 ring-offset-[var(--surface-card)]')} style={{ backgroundColor: color }} />
@@ -151,36 +151,36 @@ function ProjectCreateDialog({
           </div>
         </div>
         <div>
-          <div className="mb-2 text-[12px] font-medium text-[var(--ink-secondary)]">{t('projectsModule.create.mainAgent')}</div>
+          <div className="mb-2 text-sm font-medium text-[var(--ink-secondary)]">{t('projectsModule.create.mainAgent')}</div>
           <div className="grid grid-cols-2 rounded-lg bg-[var(--surface-subtle)] p-1">
-            <button type="button" onClick={() => setMode('existing')} className={cn('rounded-md px-2 py-2 text-[11px] font-medium', mode === 'existing' ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-sm' : 'text-[var(--ink-muted)]')}>{t('projectsModule.create.existingAgent')}</button>
-            <button type="button" onClick={() => setMode('dedicated')} className={cn('rounded-md px-2 py-2 text-[11px] font-medium', mode === 'dedicated' ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-sm' : 'text-[var(--ink-muted)]')}>{t('projectsModule.create.dedicatedAgent')}</button>
+            <button type="button" onClick={() => setMode('existing')} className={cn('rounded-md px-2 py-2 text-xs font-medium', mode === 'existing' ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-sm' : 'text-[var(--ink-muted)]')}>{t('projectsModule.create.existingAgent')}</button>
+            <button type="button" onClick={() => setMode('dedicated')} className={cn('rounded-md px-2 py-2 text-xs font-medium', mode === 'dedicated' ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-sm' : 'text-[var(--ink-muted)]')}>{t('projectsModule.create.dedicatedAgent')}</button>
           </div>
           {mode === 'existing' ? (
-            <select value={agentId} onChange={(event) => setAgentId(event.target.value)} className="mt-2 h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[13px] text-[var(--ink-primary)] outline-none">
+            <select value={agentId} onChange={(event) => setAgentId(event.target.value)} className="mt-2 h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-md text-[var(--ink-primary)] outline-none">
               {agents.map((agent) => <option key={agent.id} value={agent.id}>{agent.name}</option>)}
             </select>
-          ) : <p className="mt-2 text-[11px] leading-5 text-[var(--ink-muted)]">{t('projectsModule.create.dedicatedDescription')}</p>}
+          ) : <p className="mt-2 text-xs leading-5 text-[var(--ink-muted)]">{t('projectsModule.create.dedicatedDescription')}</p>}
         </div>
-        <button type="button" onClick={() => setAdvanced((value) => !value)} aria-expanded={advanced} className="flex items-center gap-1 text-[12px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]">
+        <button type="button" onClick={() => setAdvanced((value) => !value)} aria-expanded={advanced} className="flex items-center gap-1 text-sm font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]">
           <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', advanced && 'rotate-180')} />
           {t('projectsModule.create.moreSettings')}
         </button>
         {advanced && (
           <div className="space-y-3 rounded-lg bg-[var(--surface-subtle)] p-3">
-            <label className="block space-y-1 text-[11px] text-[var(--ink-secondary)]">{t('projectsModule.create.identifier')}
-              <input value={identifier} onChange={(event) => setIdentifier(event.target.value)} placeholder={createProjectIdentifier(name) || 'PRJ'} className="h-8 w-full rounded-md border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-[12px] text-[var(--ink-primary)] outline-none" />
-              <span className="block text-[10px] text-[var(--ink-muted)]">{t('projectsModule.create.identifierHint')}</span>
+            <label className="block space-y-1 text-xs text-[var(--ink-secondary)]">{t('projectsModule.create.identifier')}
+              <input value={identifier} onChange={(event) => setIdentifier(event.target.value)} placeholder={createProjectIdentifier(name) || 'PRJ'} className="h-8 w-full rounded-md border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-sm text-[var(--ink-primary)] outline-none" />
+              <span className="block text-2xs text-[var(--ink-muted)]">{t('projectsModule.create.identifierHint')}</span>
             </label>
-            <label className="block space-y-1 text-[11px] text-[var(--ink-secondary)]">{t('projectsModule.create.slug')}
-              <input value={slug} onChange={(event) => setSlug(event.target.value)} placeholder="my-project" className="h-8 w-full rounded-md border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-[12px] text-[var(--ink-primary)] outline-none" />
-              <span className="block text-[10px] text-[var(--ink-muted)]">{t('projectsModule.create.slugHint')}</span>
+            <label className="block space-y-1 text-xs text-[var(--ink-secondary)]">{t('projectsModule.create.slug')}
+              <input value={slug} onChange={(event) => setSlug(event.target.value)} placeholder="my-project" className="h-8 w-full rounded-md border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-sm text-[var(--ink-primary)] outline-none" />
+              <span className="block text-2xs text-[var(--ink-muted)]">{t('projectsModule.create.slugHint')}</span>
             </label>
           </div>
         )}
         <footer className="flex justify-end gap-2 border-t border-[var(--border-hairline)] pt-4">
-          <button type="button" onClick={onClose} className="rounded-lg border border-[var(--border-hairline)] px-3.5 py-2 text-[12px] font-medium text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]">{t('projectsModule.common.cancel')}</button>
-          <button type="submit" disabled={!name.trim()} className="rounded-lg bg-[var(--ink-primary)] px-3.5 py-2 text-[12px] font-medium text-[var(--surface-card)] disabled:cursor-not-allowed disabled:opacity-40">{t('projectsModule.create.create')}</button>
+          <button type="button" onClick={onClose} className="rounded-lg border border-[var(--border-hairline)] px-3.5 py-2 text-sm font-medium text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]">{t('projectsModule.common.cancel')}</button>
+          <button type="submit" disabled={!name.trim()} className="rounded-lg bg-[var(--ink-primary)] px-3.5 py-2 text-sm font-medium text-[var(--surface-card)] disabled:cursor-not-allowed disabled:opacity-40">{t('projectsModule.create.create')}</button>
         </footer>
       </form>
     </ModalFrame>
@@ -379,8 +379,8 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
       <div dir={isRtl ? 'rtl' : 'ltr'} className="flex h-full min-w-0 flex-col overflow-hidden bg-[var(--surface-canvas)] text-[var(--ink-primary)]">
         <header className="flex flex-wrap items-center justify-between gap-4 px-8 pb-5 pt-8">
           <div>
-            <h1 className="text-[24px] font-semibold tracking-normal">{t('projectsModule.list.title')}</h1>
-            <p className="mt-1 text-[12px] text-[var(--ink-muted)]">{projects.length} {t('projectsModule.list.title').toLowerCase()}</p>
+            <h1 className="text-3xl font-semibold tracking-normal">{t('projectsModule.list.title')}</h1>
+            <p className="mt-1 text-sm text-[var(--ink-muted)]">{projects.length} {t('projectsModule.list.title').toLowerCase()}</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <div className="flex rounded-lg border border-[var(--border-hairline)] p-0.5">
@@ -389,14 +389,14 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
             </div>
             <label className="flex h-9 w-52 items-center gap-2 rounded-lg border border-[var(--border-hairline)] px-2.5 text-[var(--ink-muted)] focus-within:border-[var(--border-strong)]">
               <Search className="h-3.5 w-3.5 shrink-0" />
-              <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t('projectsModule.list.searchPlaceholder')} className="min-w-0 flex-1 bg-transparent text-[12px] text-[var(--ink-primary)] outline-none placeholder:text-[var(--ink-muted)]" />
+              <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t('projectsModule.list.searchPlaceholder')} className="min-w-0 flex-1 bg-transparent text-sm text-[var(--ink-primary)] outline-none placeholder:text-[var(--ink-muted)]" />
             </label>
-            <button type="button" onClick={() => setSortBy((current) => current === 'custom' ? 'name' : current === 'name' ? 'recent' : 'custom')} className="inline-flex h-9 items-center gap-1.5 rounded-lg px-2 text-[11px] text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]"><ArrowUpDown className="h-3.5 w-3.5" />{t(`projectsModule.list.${sortBy === 'custom' ? 'customOrder' : sortBy}`)}</button>
+            <button type="button" onClick={() => setSortBy((current) => current === 'custom' ? 'name' : current === 'name' ? 'recent' : 'custom')} className="inline-flex h-9 items-center gap-1.5 rounded-lg px-2 text-xs text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]"><ArrowUpDown className="h-3.5 w-3.5" />{t(`projectsModule.list.${sortBy === 'custom' ? 'customOrder' : sortBy}`)}</button>
             <div className="relative">
-              <button type="button" onClick={() => setCreateMenuOpen((value) => !value)} className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--ink-primary)] px-3.5 text-[12px] font-medium text-[var(--surface-card)] hover:opacity-90"><Plus className="h-3.5 w-3.5" />{t('projectsModule.list.createProject')}</button>
+              <button type="button" onClick={() => setCreateMenuOpen((value) => !value)} className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--ink-primary)] px-3.5 text-sm font-medium text-[var(--surface-card)] hover:opacity-90"><Plus className="h-3.5 w-3.5" />{t('projectsModule.list.createProject')}</button>
               {createMenuOpen && <div role="menu" className="popover-surface absolute end-0 top-full z-30 mt-1 w-56 rounded-lg p-1">
-                <button role="menuitem" type="button" onClick={() => { setCreateDialogOpen(true); setCreateMenuOpen(false); }} className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-start text-[12px] hover:bg-[var(--surface-hover)]"><Plus className="h-3.5 w-3.5" />{t('projectsModule.create.title')}</button>
-                <button role="menuitem" type="button" onClick={() => { setGithubDialogOpen(true); setCreateMenuOpen(false); }} className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-start text-[12px] hover:bg-[var(--surface-hover)]"><Code2 className="h-3.5 w-3.5" />{t('projectsModule.github.title')}</button>
+                <button role="menuitem" type="button" onClick={() => { setCreateDialogOpen(true); setCreateMenuOpen(false); }} className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-start text-sm hover:bg-[var(--surface-hover)]"><Plus className="h-3.5 w-3.5" />{t('projectsModule.create.title')}</button>
+                <button role="menuitem" type="button" onClick={() => { setGithubDialogOpen(true); setCreateMenuOpen(false); }} className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-start text-sm hover:bg-[var(--surface-hover)]"><Code2 className="h-3.5 w-3.5" />{t('projectsModule.github.title')}</button>
               </div>}
             </div>
           </div>
@@ -405,48 +405,48 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
           {visibleProjects.length === 0 ? (
             <div className="flex min-h-[360px] flex-col items-center justify-center text-center">
               <Folder className="mb-4 h-9 w-9 text-[var(--ink-muted)]" strokeWidth={1.4} />
-              <h2 className="text-[16px] font-semibold">{projects.length === 0 ? t('projectsModule.list.emptyTitle') : t('projectsModule.common.noResults')}</h2>
-              <p className="mt-2 max-w-sm text-[12px] leading-5 text-[var(--ink-muted)]">{projects.length === 0 ? t('projectsModule.list.emptyDescription') : t('projectsModule.list.searchPlaceholder')}</p>
-              {projects.length === 0 && <button type="button" onClick={() => setCreateDialogOpen(true)} className="mt-5 rounded-lg bg-[var(--ink-primary)] px-3.5 py-2 text-[12px] font-medium text-[var(--surface-card)]"><Plus className="me-1 inline h-3.5 w-3.5" />{t('projectsModule.list.createProject')}</button>}
+              <h2 className="text-xl font-semibold">{projects.length === 0 ? t('projectsModule.list.emptyTitle') : t('projectsModule.common.noResults')}</h2>
+              <p className="mt-2 max-w-sm text-sm leading-5 text-[var(--ink-muted)]">{projects.length === 0 ? t('projectsModule.list.emptyDescription') : t('projectsModule.list.searchPlaceholder')}</p>
+              {projects.length === 0 && <button type="button" onClick={() => setCreateDialogOpen(true)} className="mt-5 rounded-lg bg-[var(--ink-primary)] px-3.5 py-2 text-sm font-medium text-[var(--surface-card)]"><Plus className="me-1 inline h-3.5 w-3.5" />{t('projectsModule.list.createProject')}</button>}
             </div>
           ) : layout === 'list' ? (
             <div className="min-w-[620px]">
-              <div className="grid grid-cols-[minmax(240px,1fr)_minmax(140px,220px)_140px_40px] items-center border-b border-[var(--border-hairline)] px-3 py-2 text-[10px] font-medium uppercase text-[var(--ink-muted)]"><span>{t('projectsModule.list.name')}</span><span>{t('projectsModule.common.owner')}</span><span>{t('projectsModule.common.updated')}</span><span /></div>
+              <div className="grid grid-cols-[minmax(240px,1fr)_minmax(140px,220px)_140px_40px] items-center border-b border-[var(--border-hairline)] px-3 py-2 text-2xs font-medium uppercase text-[var(--ink-muted)]"><span>{t('projectsModule.list.name')}</span><span>{t('projectsModule.common.owner')}</span><span>{t('projectsModule.common.updated')}</span><span /></div>
               {visibleProjects.map((item) => <div key={item.id} className="group relative grid grid-cols-[minmax(240px,1fr)_minmax(140px,220px)_140px_40px] items-center border-b border-[var(--border-hairline)] px-3 py-3 hover:bg-[var(--surface-subtle)]">
-                {renameProjectId === item.id ? <form className="flex items-center gap-2" onSubmit={(event) => { event.preventDefault(); if (renameValue.trim()) updateProject(item.id, { name: renameValue.trim() }); setRenameProjectId(null); }}><input autoFocus value={renameValue} onChange={(event) => setRenameValue(event.target.value)} className="h-8 rounded-md border border-[var(--border-strong)] bg-[var(--surface-card)] px-2 text-[12px] outline-none" /><button className="text-[var(--ink-muted)]" aria-label={t('projectsModule.common.save')}><Check className="h-4 w-4" /></button></form> : <button type="button" onClick={() => openProject(item.id)} className="flex min-w-0 items-center gap-2.5 text-start"><ProjectLogo project={item} size="large" /><span className="truncate text-[13px] font-semibold">{item.name}</span>{item.favorite && <Star className="h-3.5 w-3.5 fill-current text-amber-500" />}</button>}
-                <span className="truncate text-[12px] text-[var(--ink-secondary)]">{agents.find((agent) => agent.id === item.mainAgentId)?.name ?? 'Zinok'}</span>
-                <span className="text-[11px] text-[var(--ink-muted)]">{new Date(item.updatedAt).toLocaleDateString(locale, { month: 'short', day: 'numeric' })}</span>
+                {renameProjectId === item.id ? <form className="flex items-center gap-2" onSubmit={(event) => { event.preventDefault(); if (renameValue.trim()) updateProject(item.id, { name: renameValue.trim() }); setRenameProjectId(null); }}><input autoFocus value={renameValue} onChange={(event) => setRenameValue(event.target.value)} className="h-8 rounded-md border border-[var(--border-strong)] bg-[var(--surface-card)] px-2 text-sm outline-none" /><button className="text-[var(--ink-muted)]" aria-label={t('projectsModule.common.save')}><Check className="h-4 w-4" /></button></form> : <button type="button" onClick={() => openProject(item.id)} className="flex min-w-0 items-center gap-2.5 text-start"><ProjectLogo project={item} size="large" /><span className="truncate text-md font-semibold">{item.name}</span>{item.favorite && <Star className="h-3.5 w-3.5 fill-current text-amber-500" />}</button>}
+                <span className="truncate text-sm text-[var(--ink-secondary)]">{agents.find((agent) => agent.id === item.mainAgentId)?.name ?? 'Zinok'}</span>
+                <span className="text-xs text-[var(--ink-muted)]">{new Date(item.updatedAt).toLocaleDateString(locale, { month: 'short', day: 'numeric' })}</span>
                 <div className="relative justify-self-end">
                   <button type="button" aria-label={t('projectsModule.list.more')} aria-expanded={projectMenuId === item.id} onClick={() => setProjectMenuId((current) => current === item.id ? null : item.id)} className="rounded-md p-1 text-[var(--ink-muted)] opacity-60 hover:bg-[var(--surface-active)] hover:opacity-100"><Ellipsis className="h-4 w-4" /></button>
                   {projectMenuId === item.id && <div className="popover-surface absolute end-0 top-full z-20 mt-1 w-48 rounded-lg p-1">
-                    <button type="button" onClick={() => { toggleProjectFavorite(item.id); setProjectMenuId(null); }} className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-start text-[11px] hover:bg-[var(--surface-hover)]"><Star className="h-3.5 w-3.5" />{t(item.favorite ? 'projectsModule.list.removeFavorite' : 'projectsModule.list.addFavorite')}</button>
-                    <button type="button" onClick={() => { setRenameProjectId(item.id); setRenameValue(item.name); setProjectMenuId(null); }} className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-start text-[11px] hover:bg-[var(--surface-hover)]"><FileText className="h-3.5 w-3.5" />{t('projectsModule.common.rename')}</button>
-                    <button type="button" onClick={() => { setDeleteProjectId(item.id); setProjectMenuId(null); }} className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-start text-[11px] text-red-600 hover:bg-red-50"><Trash2 className="h-3.5 w-3.5" />{t('projectsModule.common.delete')}</button>
+                    <button type="button" onClick={() => { toggleProjectFavorite(item.id); setProjectMenuId(null); }} className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-start text-xs hover:bg-[var(--surface-hover)]"><Star className="h-3.5 w-3.5" />{t(item.favorite ? 'projectsModule.list.removeFavorite' : 'projectsModule.list.addFavorite')}</button>
+                    <button type="button" onClick={() => { setRenameProjectId(item.id); setRenameValue(item.name); setProjectMenuId(null); }} className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-start text-xs hover:bg-[var(--surface-hover)]"><FileText className="h-3.5 w-3.5" />{t('projectsModule.common.rename')}</button>
+                    <button type="button" onClick={() => { setDeleteProjectId(item.id); setProjectMenuId(null); }} className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-start text-xs text-red-600 hover:bg-red-50"><Trash2 className="h-3.5 w-3.5" />{t('projectsModule.common.delete')}</button>
                   </div>}
                 </div>
               </div>)}
             </div>
           ) : (
             <div className="grid grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-3">
-              {visibleProjects.map((item) => <button key={item.id} type="button" onClick={() => openProject(item.id)} className="group flex min-h-32 flex-col items-start rounded-lg border border-[var(--border-hairline)] p-4 text-start transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-subtle)]"><ProjectLogo project={item} size="large" /><span className="mt-4 text-[13px] font-semibold">{item.name}</span><span className="mt-1 line-clamp-2 text-[11px] text-[var(--ink-muted)]">{item.description || agents.find((agent) => agent.id === item.mainAgentId)?.name || ' '}</span></button>)}
+              {visibleProjects.map((item) => <button key={item.id} type="button" onClick={() => openProject(item.id)} className="group flex min-h-32 flex-col items-start rounded-lg border border-[var(--border-hairline)] p-4 text-start transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-subtle)]"><ProjectLogo project={item} size="large" /><span className="mt-4 text-md font-semibold">{item.name}</span><span className="mt-1 line-clamp-2 text-xs text-[var(--ink-muted)]">{item.description || agents.find((agent) => agent.id === item.mainAgentId)?.name || ' '}</span></button>)}
             </div>
           )}
         </div>
         {createDialogOpen && <ProjectCreateDialog agents={agents} onClose={() => setCreateDialogOpen(false)} onCreate={createBlankProject} />}
         {githubDialogOpen && <ModalFrame title={t('projectsModule.github.title')} onClose={() => setGithubDialogOpen(false)}>
           <form onSubmit={createGithubProject} className="space-y-4 p-5">
-            <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] p-3 text-[11px] leading-5 text-[var(--ink-secondary)]">{t('projectsModule.github.notConfigured')} <button type="button" className="ms-1 inline-flex items-center gap-1 font-medium text-[var(--ink-primary)]">{t('projectsModule.github.openSettings')} <ExternalLink className="h-3 w-3" /></button></div>
-            <label className="block space-y-1.5 text-[11px] font-medium">{t('projectsModule.github.pasteLabel')}<input autoFocus value={githubUrl} onChange={(event) => setGithubUrl(event.target.value)} placeholder={t('projectsModule.github.urlPlaceholder')} className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12px] outline-none" /></label>
-            <footer className="flex justify-end gap-2 border-t border-[var(--border-hairline)] pt-4"><button type="button" onClick={() => setGithubDialogOpen(false)} className="rounded-lg border border-[var(--border-hairline)] px-3 py-2 text-[11px]">{t('projectsModule.common.cancel')}</button><button type="submit" className="rounded-lg bg-[var(--ink-primary)] px-3 py-2 text-[11px] text-[var(--surface-card)]">{t('projectsModule.github.createProject')}</button></footer>
+            <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] p-3 text-xs leading-5 text-[var(--ink-secondary)]">{t('projectsModule.github.notConfigured')} <button type="button" className="ms-1 inline-flex items-center gap-1 font-medium text-[var(--ink-primary)]">{t('projectsModule.github.openSettings')} <ExternalLink className="h-3 w-3" /></button></div>
+            <label className="block space-y-1.5 text-xs font-medium">{t('projectsModule.github.pasteLabel')}<input autoFocus value={githubUrl} onChange={(event) => setGithubUrl(event.target.value)} placeholder={t('projectsModule.github.urlPlaceholder')} className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-sm outline-none" /></label>
+            <footer className="flex justify-end gap-2 border-t border-[var(--border-hairline)] pt-4"><button type="button" onClick={() => setGithubDialogOpen(false)} className="rounded-lg border border-[var(--border-hairline)] px-3 py-2 text-xs">{t('projectsModule.common.cancel')}</button><button type="submit" className="rounded-lg bg-[var(--ink-primary)] px-3 py-2 text-xs text-[var(--surface-card)]">{t('projectsModule.github.createProject')}</button></footer>
           </form>
         </ModalFrame>}
-        {deleteProjectId && <ModalFrame title={t('projectsModule.common.delete')} onClose={() => setDeleteProjectId(null)} width="max-w-[400px]"><div className="p-5"><p className="text-[12px] leading-5 text-[var(--ink-secondary)]">{t('projectsModule.common.confirmDelete')}</p><footer className="mt-5 flex justify-end gap-2"><button type="button" onClick={() => setDeleteProjectId(null)} className="rounded-lg border border-[var(--border-hairline)] px-3 py-2 text-[11px]">{t('projectsModule.common.cancel')}</button><button type="button" onClick={() => { deleteProject(deleteProjectId); setDeleteProjectId(null); }} className="rounded-lg bg-red-600 px-3 py-2 text-[11px] font-medium text-white">{t('projectsModule.common.delete')}</button></footer></div></ModalFrame>}
+        {deleteProjectId && <ModalFrame title={t('projectsModule.common.delete')} onClose={() => setDeleteProjectId(null)} width="max-w-[400px]"><div className="p-5"><p className="text-sm leading-5 text-[var(--ink-secondary)]">{t('projectsModule.common.confirmDelete')}</p><footer className="mt-5 flex justify-end gap-2"><button type="button" onClick={() => setDeleteProjectId(null)} className="rounded-lg border border-[var(--border-hairline)] px-3 py-2 text-xs">{t('projectsModule.common.cancel')}</button><button type="button" onClick={() => { deleteProject(deleteProjectId); setDeleteProjectId(null); }} className="rounded-lg bg-red-600 px-3 py-2 text-xs font-medium text-white">{t('projectsModule.common.delete')}</button></footer></div></ModalFrame>}
       </div>
     );
   }
 
   if (!project) {
-    return <div dir={isRtl ? 'rtl' : 'ltr'} className="flex h-full items-center justify-center"><button type="button" onClick={openProjectsIndex} className="text-[13px] text-[var(--ink-secondary)]">{t('projectsModule.common.back')}</button></div>;
+    return <div dir={isRtl ? 'rtl' : 'ltr'} className="flex h-full items-center justify-center"><button type="button" onClick={openProjectsIndex} className="text-md text-[var(--ink-secondary)]">{t('projectsModule.common.back')}</button></div>;
   }
 
   const resetComposer = () => {
@@ -611,10 +611,10 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
       <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-6 pt-6 sm:px-6">
         <div className="mx-auto flex w-full max-w-[760px] flex-col">
           <div className="text-center">
-            <h1 className="text-[24px] font-semibold leading-[1.35] tracking-[-0.01em] text-[var(--ink-primary)] sm:text-[26px]">
+            <h1 className="text-3xl font-semibold leading-snug tracking-[-0.01em] text-[var(--ink-primary)] sm:text-3xl">
               {t('projectsModule.home.title')}
             </h1>
-            <p className="mt-1.5 text-[13.5px] leading-6 text-[var(--ink-secondary)]">
+            <p className="mt-1.5 text-md leading-6 text-[var(--ink-secondary)]">
               {t('projectsModule.home.subtitle')}
             </p>
           </div>
@@ -630,7 +630,7 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
                   aria-haspopup="dialog"
                   aria-label={t('projectsModule.home.chooseAgent')}
                   title={composerAgent?.name ?? 'Zinok'}
-                  className="inline-flex items-center gap-1.5 rounded-lg px-1.5 py-1 text-[13px] font-semibold text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)]"
+                  className="inline-flex items-center gap-1.5 rounded-lg px-1.5 py-1 text-md font-semibold text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)]"
                 >
                   <ZinokLogo color={composerAgent?.color} size="xs" animated />
                   <span className="max-w-[140px] truncate">{composerAgent?.name ?? 'Zinok'}</span>
@@ -640,7 +640,7 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
                   <div
                     role="dialog"
                     aria-label={t('projectsModule.home.chooseAgent')}
-                    className="popover-surface absolute start-0 top-full z-50 mt-1 w-[260px] rounded-[14px] p-1.5"
+                    className="popover-surface absolute start-0 top-full z-50 mt-1 w-[260px] rounded-2xl p-1.5"
                   >
                     <label className="mb-1 flex h-8 items-center gap-2 rounded-lg border border-[var(--border-hairline)] px-2 text-[var(--ink-muted)]">
                       <Search className="h-3.5 w-3.5 shrink-0" />
@@ -649,7 +649,7 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
                         value={agentMenuQuery}
                         onChange={(event) => setAgentMenuQuery(event.target.value)}
                         placeholder={t('projectsModule.switcher.search')}
-                        className="min-w-0 flex-1 bg-transparent text-[12px] text-[var(--ink-primary)] outline-none placeholder:text-[var(--ink-muted)]"
+                        className="min-w-0 flex-1 bg-transparent text-sm text-[var(--ink-primary)] outline-none placeholder:text-[var(--ink-muted)]"
                       />
                     </label>
                     <div className="max-h-56 overflow-y-auto">
@@ -664,12 +664,12 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
                               setAgentMenuOpen(false);
                               setAgentMenuQuery('');
                             }}
-                            className="flex w-full items-center gap-2 rounded-lg px-2 py-2 text-start text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                            className="flex w-full items-center gap-2 rounded-lg px-2 py-2 text-start text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                           >
                             <ZinokLogo color={agent.color} size="xs" />
                             <span className="min-w-0 flex-1 truncate font-medium">{agent.name}</span>
                             {agent.id === project.mainAgentId && (
-                              <span className="shrink-0 rounded-md bg-[var(--surface-active)] px-1.5 py-0.5 text-[10px] text-[var(--ink-secondary)]">
+                              <span className="shrink-0 rounded-md bg-[var(--surface-active)] px-1.5 py-0.5 text-2xs text-[var(--ink-secondary)]">
                                 {t('projectsModule.home.coordinator')}
                               </span>
                             )}
@@ -683,13 +683,13 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
               </div>
             </div>
 
-            <form onSubmit={handleSendProjectMessage} className="composer-surface mt-2 rounded-[18px]">
+            <form onSubmit={handleSendProjectMessage} className="composer-surface mt-2 rounded-2xl">
               {composerAttachments.length > 0 && (
                 <div className="flex flex-wrap gap-1.5 border-b border-[var(--border-hairline)] px-3.5 pb-2 pt-3">
                   {composerAttachments.map((attachment) => (
                     <span
                       key={attachment.id}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--surface-active)] px-2 py-1 text-[11.5px] text-[var(--ink-primary)]"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--surface-active)] px-2 py-1 text-xs text-[var(--ink-primary)]"
                     >
                       <FileText className="h-3 w-3 text-[var(--ink-muted)]" />
                       <span className="max-w-[140px] truncate">{attachment.name}</span>
@@ -721,7 +721,7 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
                 }}
                 placeholder={t('projectsModule.home.composer')}
                 rows={composerExpanded ? 6 : 3}
-                className="block w-full resize-none bg-transparent px-4 pb-2 pt-3.5 text-[14px] leading-relaxed text-[var(--ink-primary)] outline-none placeholder:text-[var(--ink-muted)]"
+                className="block w-full resize-none bg-transparent px-4 pb-2 pt-3.5 text-lg leading-relaxed text-[var(--ink-primary)] outline-none placeholder:text-[var(--ink-muted)]"
               />
               <div className="flex items-center justify-between gap-2 px-3 pb-2.5 pt-1">
                 <div className="flex items-center gap-1.5">
@@ -733,7 +733,7 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
                       aria-haspopup="menu"
                       aria-label={t('projectsModule.home.attach')}
                       title={t('projectsModule.home.attach')}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-[10px] text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                     >
                       <Plus className="h-[17px] w-[17px]" strokeWidth={1.85} />
                     </button>
@@ -743,7 +743,7 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
                           type="button"
                           role="menuitem"
                           onClick={() => uploadInputRef.current?.click()}
-                          className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-[12.5px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                          className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                         >
                           <FileImage className="h-4 w-4 text-[var(--ink-secondary)]" strokeWidth={1.75} />
                           <span>{t('projectsModule.home.uploadImage')}</span>
@@ -752,7 +752,7 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
                           type="button"
                           role="menuitem"
                           onClick={() => uploadInputRef.current?.click()}
-                          className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-[12.5px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                          className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                         >
                           <Upload className="h-4 w-4 text-[var(--ink-secondary)]" strokeWidth={1.75} />
                           <span>{t('projectsModule.home.uploadFile')}</span>
@@ -761,7 +761,7 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
                           type="button"
                           role="menuitem"
                           onClick={() => folderInputRef.current?.click()}
-                          className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-[12.5px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                          className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                         >
                           <FolderUp className="h-4 w-4 text-[var(--ink-secondary)]" strokeWidth={1.75} />
                           <span>{t('projectsModule.home.uploadFolder')}</span>
@@ -782,7 +782,7 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
                     type="button"
                     onClick={() => setComposerExpanded((value) => !value)}
                     aria-label={t('projectsModule.common.edit')}
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-[10px] text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                   >
                     <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.75} />
                   </button>
@@ -795,10 +795,10 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
                         DEFAULT_MODELS[(DEFAULT_MODELS.findIndex((model) => model.id === selectedModelId) + 1) % DEFAULT_MODELS.length].id
                       );
                     }}
-                    className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-[12.5px] text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)]"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-sm text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)]"
                   >
                     <span className="max-w-[150px] truncate font-medium">{getModelDisplayName(selectedModel)}</span>
-                    <span className="text-[12px] text-[var(--ink-muted)]">
+                    <span className="text-sm text-[var(--ink-muted)]">
                       {effortLabel === 'high'
                         ? locale === 'ar' ? 'عالي' : 'High'
                         : effortLabel === 'medium'
@@ -827,11 +827,11 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
 
           {/* Get started card */}
           {!startCardHidden && (
-            <section className="mt-4 rounded-[14px] border border-[var(--border-hairline)] bg-[var(--surface-card)] p-4">
+            <section className="mt-4 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-4">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-baseline gap-2">
-                  <h2 className="text-[13.5px] font-semibold text-[var(--ink-primary)]">{t('projectsModule.home.getStarted')}</h2>
-                  <span className="text-[12px] text-[var(--ink-muted)]">
+                  <h2 className="text-md font-semibold text-[var(--ink-primary)]">{t('projectsModule.home.getStarted')}</h2>
+                  <span className="text-sm text-[var(--ink-muted)]">
                     {t('projectsModule.home.progress', { done: completedStartSteps, total: 2 })}
                   </span>
                 </div>
@@ -851,21 +851,21 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
                 />
               </div>
               <div className="mt-4 space-y-2">
-                <div className="flex items-center justify-between gap-3 rounded-[10px] border border-[var(--border-hairline)] px-3 py-2.5">
-                  <span className="flex min-w-0 items-center gap-2 text-[13px] text-[var(--ink-primary)]">
+                <div className="flex items-center justify-between gap-3 rounded-lg border border-[var(--border-hairline)] px-3 py-2.5">
+                  <span className="flex min-w-0 items-center gap-2 text-md text-[var(--ink-primary)]">
                     <span className="h-2 w-2 shrink-0 rounded-full border border-[var(--border-strong)]" />
                     <span className="truncate">{t('projectsModule.home.bringTasks')}</span>
                   </span>
                   <button
                     type="button"
                     onClick={() => changeTab('tasks')}
-                    className="shrink-0 rounded-lg border border-[var(--border-hairline)] px-2.5 py-1 text-[11.5px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                    className="shrink-0 rounded-lg border border-[var(--border-hairline)] px-2.5 py-1 text-xs font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                   >
                     {t('projectsModule.home.newTask')}
                   </button>
                 </div>
-                <div className="flex items-center justify-between gap-3 rounded-[10px] border border-[var(--border-hairline)] px-3 py-2.5">
-                  <span className="flex min-w-0 items-center gap-2 text-[13px] text-[var(--ink-primary)]">
+                <div className="flex items-center justify-between gap-3 rounded-lg border border-[var(--border-hairline)] px-3 py-2.5">
+                  <span className="flex min-w-0 items-center gap-2 text-md text-[var(--ink-primary)]">
                     <span className="h-2 w-2 shrink-0 rounded-full border border-[var(--border-strong)]" />
                     <span className="truncate">{t('projectsModule.home.firstChat')}</span>
                   </span>
@@ -876,7 +876,7 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
                       projectComposerRef.current?.focus();
                       document.getElementById('project-composer')?.focus();
                     }}
-                    className="shrink-0 rounded-lg border border-[var(--border-hairline)] px-2.5 py-1 text-[11.5px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                    className="shrink-0 rounded-lg border border-[var(--border-hairline)] px-2.5 py-1 text-xs font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                   >
                     {t('projectsModule.home.startChatting')}
                   </button>
@@ -885,8 +885,8 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
 
               <div className="mt-4 border-t border-[var(--border-hairline)] pt-3">
                 <div className="mb-2 flex flex-wrap items-baseline gap-2">
-                  <span className="text-[12px] font-semibold text-[var(--ink-primary)]">{t('projectsModule.home.connect')}</span>
-                  <span className="text-[11.5px] text-[var(--ink-muted)]">{t('projectsModule.home.connectHint')}</span>
+                  <span className="text-sm font-semibold text-[var(--ink-primary)]">{t('projectsModule.home.connect')}</span>
+                  <span className="text-xs text-[var(--ink-muted)]">{t('projectsModule.home.connectHint')}</span>
                 </div>
                 <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
                   <ConnectCard icon={<FolderGit2 className="h-4 w-4" />} title={t('projectsModule.home.codeFolders')} description={t('projectsModule.home.codeFoldersDesc')} onClick={() => setDialog('code')} />
@@ -917,7 +917,7 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
           >
             <ChevronLeft className={cn('h-4 w-4', isRtl && 'rotate-180')} />
           </button>
-          <span className="truncate text-[13px] font-semibold text-[var(--ink-primary)]">
+          <span className="truncate text-md font-semibold text-[var(--ink-primary)]">
             {activeConversation?.title ?? t('projectsModule.home.newTopic')}
           </span>
         </div>
@@ -927,8 +927,8 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
           <div className="flex items-start gap-3">
             <ZinokLogo color={composerAgent?.color} size="md" animated className="h-10 w-10" />
             <div className="min-w-0">
-              <div className="text-[14px] font-semibold text-[var(--ink-primary)]">{composerAgent?.name ?? 'Zinok'}</div>
-              <p className="mt-1 text-[13px] leading-6 text-[var(--ink-secondary)]">
+              <div className="text-lg font-semibold text-[var(--ink-primary)]">{composerAgent?.name ?? 'Zinok'}</div>
+              <p className="mt-1 text-md leading-6 text-[var(--ink-secondary)]">
                 {t('projectsModule.home.topicWelcome')}
               </p>
             </div>
@@ -940,7 +940,7 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
                 <div
                   key={message.id}
                   className={cn(
-                    'max-w-[85%] whitespace-pre-wrap rounded-xl px-3.5 py-2.5 text-[13px] leading-6',
+                    'max-w-[85%] whitespace-pre-wrap rounded-xl px-3.5 py-2.5 text-md leading-6',
                     message.role === 'user'
                       ? 'ms-auto bg-[var(--surface-active)] text-[var(--ink-primary)]'
                       : 'me-auto bg-[var(--surface-subtle)] text-[var(--ink-primary)]'
@@ -954,7 +954,7 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
         </div>
       </div>
       <div className="shrink-0 px-4 pb-4 sm:px-6">
-        <form onSubmit={handleSendTopicMessage} className="composer-surface mx-auto w-full max-w-[900px] rounded-[16px]">
+        <form onSubmit={handleSendTopicMessage} className="composer-surface mx-auto w-full max-w-[900px] rounded-2xl">
           <textarea
             value={topicDraft}
             onChange={(event) => setTopicDraft(event.target.value)}
@@ -966,10 +966,10 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
             }}
             placeholder={t('projectsModule.home.topicPlaceholder')}
             rows={2}
-            className="block w-full resize-none bg-transparent px-3.5 pb-2 pt-3 text-[13.5px] leading-relaxed text-[var(--ink-primary)] outline-none placeholder:text-[var(--ink-muted)]"
+            className="block w-full resize-none bg-transparent px-3.5 pb-2 pt-3 text-md leading-relaxed text-[var(--ink-primary)] outline-none placeholder:text-[var(--ink-muted)]"
           />
           <div className="flex items-center justify-between gap-2 px-3 pb-2.5">
-            <span className="text-[11.5px] text-[var(--ink-muted)]">{getModelDisplayName(selectedModel)}</span>
+            <span className="text-xs text-[var(--ink-muted)]">{getModelDisplayName(selectedModel)}</span>
             <button
               type="submit"
               disabled={!topicDraft.trim() || isGenerating}
@@ -986,17 +986,17 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
 
   const renderTasks = () => (
     <div className="mx-auto h-full w-full max-w-[1040px] overflow-y-auto px-6 py-7">
-      <div className="mb-5 flex items-center justify-between"><div><h1 className="text-[20px] font-semibold">{t('projectsModule.tasks.title')}</h1><p className="mt-1 text-[11px] text-[var(--ink-muted)]">{projectTasks.length}</p></div><button type="button" onClick={() => document.getElementById('project-task-input')?.focus()} className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--ink-primary)] px-3 py-2 text-[11px] text-[var(--surface-card)]"><Plus className="h-3.5 w-3.5" />{t('projectsModule.home.newTask')}</button></div>
-      <form onSubmit={createTask} className="mb-5 flex gap-2"><input id="project-task-input" value={taskDraft} onChange={(event) => setTaskDraft(event.target.value)} placeholder={t('projectsModule.tasks.placeholder')} className="h-10 min-w-0 flex-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12px] outline-none focus:border-[var(--border-strong)]" /><button type="submit" disabled={!taskDraft.trim()} className="rounded-lg border border-[var(--border-hairline)] px-3 text-[11px] disabled:opacity-40">{t('projectsModule.tasks.create')}</button></form>
+      <div className="mb-5 flex items-center justify-between"><div><h1 className="text-2xl font-semibold">{t('projectsModule.tasks.title')}</h1><p className="mt-1 text-xs text-[var(--ink-muted)]">{projectTasks.length}</p></div><button type="button" onClick={() => document.getElementById('project-task-input')?.focus()} className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--ink-primary)] px-3 py-2 text-xs text-[var(--surface-card)]"><Plus className="h-3.5 w-3.5" />{t('projectsModule.home.newTask')}</button></div>
+      <form onSubmit={createTask} className="mb-5 flex gap-2"><input id="project-task-input" value={taskDraft} onChange={(event) => setTaskDraft(event.target.value)} placeholder={t('projectsModule.tasks.placeholder')} className="h-10 min-w-0 flex-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-sm outline-none focus:border-[var(--border-strong)]" /><button type="submit" disabled={!taskDraft.trim()} className="rounded-lg border border-[var(--border-hairline)] px-3 text-xs disabled:opacity-40">{t('projectsModule.tasks.create')}</button></form>
       {projectTasks.length === 0 ? <EmptyState icon={<Check className="h-5 w-5" />} title={t('projectsModule.tasks.empty')} /> : <div className="divide-y divide-[var(--border-hairline)] rounded-lg border border-[var(--border-hairline)]">{projectTasks.map((task) => <ProjectTaskRow key={task.id} task={task} onToggle={() => updateWorkTaskStatus(task.id, task.status === 'completed' ? 'backlog' : 'completed')} t={t} />)}</div>}
     </div>
   );
 
   const renderGoals = () => (
     <div className="mx-auto flex h-full w-full max-w-[1050px] flex-col overflow-y-auto px-6 py-7">
-      <div className="mb-4 flex justify-end"><button type="button" onClick={() => { setShowGoalComposer(true); window.setTimeout(() => document.getElementById('project-goal-input')?.focus(), 0); }} className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--ink-primary)] px-3 py-2 text-[11px] text-[var(--surface-card)]"><Plus className="h-3.5 w-3.5" />{t('projectsModule.goals.create')}</button></div>
-      {projectGoals.length > 0 && showGoalComposer && <form onSubmit={createGoal} className="mb-5 flex gap-2"><input id="project-goal-input" value={goalDraft} onChange={(event) => setGoalDraft(event.target.value)} placeholder={t('projectsModule.goals.goalPlaceholder')} className="h-10 min-w-0 flex-1 rounded-lg border border-[var(--border-hairline)] px-3 text-[12px] outline-none" /><button type="submit" disabled={!goalDraft.trim()} className="rounded-lg border border-[var(--border-hairline)] px-3 text-[11px] disabled:opacity-40">{t('projectsModule.goals.create')}</button></form>}
-      {projectGoals.length === 0 ? <div className="flex flex-1 flex-col items-center justify-center py-10 text-center"><div className="mb-4 text-4xl font-light text-[var(--ink-muted)]">∞</div><h1 className="text-[20px] font-semibold">{t('projectsModule.goals.emptyTitle')}</h1><p className="mt-2 max-w-[480px] text-[12px] leading-5 text-[var(--ink-muted)]">{t('projectsModule.goals.emptyDescription')}</p><form onSubmit={createGoal} className="mt-5 flex w-full max-w-[520px] gap-2"><input id="project-goal-input" value={goalDraft} onChange={(event) => setGoalDraft(event.target.value)} placeholder={t('projectsModule.goals.goalPlaceholder')} className="h-10 min-w-0 flex-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12px] outline-none" /><button type="submit" disabled={!goalDraft.trim()} className="rounded-lg bg-[var(--ink-primary)] px-3 text-[11px] text-[var(--surface-card)] disabled:opacity-40">{t('projectsModule.goals.create')}</button></form><div className="mt-9 w-full max-w-[860px] text-start"><div className="mb-2 text-[11px] font-semibold">{t('projectsModule.goals.examples')}</div><div className="grid gap-2 md:grid-cols-3">{['One-off cleanup', 'Recurring delivery', 'Reach a target count'].map((example) => <div key={example} className="rounded-lg border border-[var(--border-hairline)] p-3 text-[11px] text-[var(--ink-secondary)]">{example}</div>)}</div></div></div> : <div className="divide-y divide-[var(--border-hairline)] rounded-lg border border-[var(--border-hairline)]">{projectGoals.map((goal) => <ProjectGoalRow key={goal.id} goal={goal} />)}</div>}
+      <div className="mb-4 flex justify-end"><button type="button" onClick={() => { setShowGoalComposer(true); window.setTimeout(() => document.getElementById('project-goal-input')?.focus(), 0); }} className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--ink-primary)] px-3 py-2 text-xs text-[var(--surface-card)]"><Plus className="h-3.5 w-3.5" />{t('projectsModule.goals.create')}</button></div>
+      {projectGoals.length > 0 && showGoalComposer && <form onSubmit={createGoal} className="mb-5 flex gap-2"><input id="project-goal-input" value={goalDraft} onChange={(event) => setGoalDraft(event.target.value)} placeholder={t('projectsModule.goals.goalPlaceholder')} className="h-10 min-w-0 flex-1 rounded-lg border border-[var(--border-hairline)] px-3 text-sm outline-none" /><button type="submit" disabled={!goalDraft.trim()} className="rounded-lg border border-[var(--border-hairline)] px-3 text-xs disabled:opacity-40">{t('projectsModule.goals.create')}</button></form>}
+      {projectGoals.length === 0 ? <div className="flex flex-1 flex-col items-center justify-center py-10 text-center"><div className="mb-4 text-4xl font-light text-[var(--ink-muted)]">∞</div><h1 className="text-2xl font-semibold">{t('projectsModule.goals.emptyTitle')}</h1><p className="mt-2 max-w-[480px] text-sm leading-5 text-[var(--ink-muted)]">{t('projectsModule.goals.emptyDescription')}</p><form onSubmit={createGoal} className="mt-5 flex w-full max-w-[520px] gap-2"><input id="project-goal-input" value={goalDraft} onChange={(event) => setGoalDraft(event.target.value)} placeholder={t('projectsModule.goals.goalPlaceholder')} className="h-10 min-w-0 flex-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-sm outline-none" /><button type="submit" disabled={!goalDraft.trim()} className="rounded-lg bg-[var(--ink-primary)] px-3 text-xs text-[var(--surface-card)] disabled:opacity-40">{t('projectsModule.goals.create')}</button></form><div className="mt-9 w-full max-w-[860px] text-start"><div className="mb-2 text-xs font-semibold">{t('projectsModule.goals.examples')}</div><div className="grid gap-2 md:grid-cols-3">{['One-off cleanup', 'Recurring delivery', 'Reach a target count'].map((example) => <div key={example} className="rounded-lg border border-[var(--border-hairline)] p-3 text-xs text-[var(--ink-secondary)]">{example}</div>)}</div></div></div> : <div className="divide-y divide-[var(--border-hairline)] rounded-lg border border-[var(--border-hairline)]">{projectGoals.map((goal) => <ProjectGoalRow key={goal.id} goal={goal} />)}</div>}
     </div>
   );
 
@@ -1010,29 +1010,29 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
     const filteredTabs = settingsTabs.filter((key) => !filterText || settingsTabLabel[key].toLowerCase().includes(filterText));
     return (
       <div className="mx-auto flex h-full w-full max-w-[850px] flex-col overflow-hidden px-6 pt-6">
-        <h1 className="mb-5 text-[20px] font-semibold">{t('projectsModule.settings.title')}</h1>
-        <label className="mb-3 flex h-9 items-center gap-2 rounded-lg border border-[var(--border-hairline)] px-2.5 text-[var(--ink-muted)]"><Search className="h-3.5 w-3.5" /><input value={settingsQuery} onChange={(event) => setSettingsQuery(event.target.value)} placeholder={t('projectsModule.common.search')} className="min-w-0 flex-1 bg-transparent text-[12px] outline-none" /></label>
-        <nav className="flex gap-5 overflow-x-auto border-b border-[var(--border-hairline)]" aria-label={t('projectsModule.settings.title')}>{filteredTabs.map((key) => <button key={key} type="button" onClick={() => setSettingsTab(key)} className={cn('shrink-0 border-b-2 px-1 pb-2.5 text-[11px] font-medium', settingsTab === key ? 'border-[var(--ink-primary)] text-[var(--ink-primary)]' : 'border-transparent text-[var(--ink-muted)]')}>{settingsTabLabel[key]}</button>)}</nav>
+        <h1 className="mb-5 text-2xl font-semibold">{t('projectsModule.settings.title')}</h1>
+        <label className="mb-3 flex h-9 items-center gap-2 rounded-lg border border-[var(--border-hairline)] px-2.5 text-[var(--ink-muted)]"><Search className="h-3.5 w-3.5" /><input value={settingsQuery} onChange={(event) => setSettingsQuery(event.target.value)} placeholder={t('projectsModule.common.search')} className="min-w-0 flex-1 bg-transparent text-sm outline-none" /></label>
+        <nav className="flex gap-5 overflow-x-auto border-b border-[var(--border-hairline)]" aria-label={t('projectsModule.settings.title')}>{filteredTabs.map((key) => <button key={key} type="button" onClick={() => setSettingsTab(key)} className={cn('shrink-0 border-b-2 px-1 pb-2.5 text-xs font-medium', settingsTab === key ? 'border-[var(--ink-primary)] text-[var(--ink-primary)]' : 'border-transparent text-[var(--ink-muted)]')}>{settingsTabLabel[key]}</button>)}</nav>
         <div className="min-h-0 flex-1 overflow-y-auto py-5">
           {settingsTab === 'general' && <div className="space-y-3">
-            <section className="rounded-lg border border-[var(--border-hairline)]"><div className="flex items-center justify-between gap-4 p-4"><div><h2 className="text-[12px] font-semibold">{t('projectsModule.settings.logo')}</h2><p className="mt-1 text-[10px] text-[var(--ink-muted)]">{t('projectsModule.settings.logoHint')}</p></div><div className="flex gap-1.5">{logoColors.map((color) => <button key={color} type="button" aria-label={t('projectsModule.create.chooseLogo')} aria-pressed={project.logoColor === color} onClick={() => updateProject(project.id, { logoColor: color })} className={cn('h-7 w-7 rounded-md border border-black/10', project.logoColor === color && 'ring-2 ring-[var(--ink-primary)] ring-offset-2')} style={{ backgroundColor: color }} />)}</div></div></section>
+            <section className="rounded-lg border border-[var(--border-hairline)]"><div className="flex items-center justify-between gap-4 p-4"><div><h2 className="text-sm font-semibold">{t('projectsModule.settings.logo')}</h2><p className="mt-1 text-2xs text-[var(--ink-muted)]">{t('projectsModule.settings.logoHint')}</p></div><div className="flex gap-1.5">{logoColors.map((color) => <button key={color} type="button" aria-label={t('projectsModule.create.chooseLogo')} aria-pressed={project.logoColor === color} onClick={() => updateProject(project.id, { logoColor: color })} className={cn('h-7 w-7 rounded-md border border-black/10', project.logoColor === color && 'ring-2 ring-[var(--ink-primary)] ring-offset-2')} style={{ backgroundColor: color }} />)}</div></div></section>
             <ProjectField label={t('projectsModule.settings.projectName')} value={project.name} onChange={(value) => updateProject(project.id, { name: value })} />
             <ProjectField label={t('projectsModule.settings.projectIdentifier')} value={project.identifier} onChange={(value) => updateProject(project.id, { identifier: value.toUpperCase() })} />
             <ProjectField label={t('projectsModule.settings.slug')} value={project.slug} onChange={(value) => updateProject(project.id, { slug: value })} />
             <ProjectField label={t('projectsModule.settings.description')} value={project.description} multiline onChange={(value) => updateProject(project.id, { description: value })} />
           </div>}
-          {settingsTab === 'members' && <section><div className="mb-4 flex items-center justify-between"><div><h2 className="text-[13px] font-semibold">{t('projectsModule.settings.members')}</h2><p className="mt-1 text-[11px] text-[var(--ink-muted)]">{t('projectsModule.home.agents')}</p></div><button type="button" onClick={() => setDialog('invite')} className="rounded-lg bg-[var(--ink-primary)] px-3 py-2 text-[10px] text-[var(--surface-card)]">{t('projectsModule.settings.inviteAgents')}</button></div><div className="divide-y divide-[var(--border-hairline)] rounded-lg border border-[var(--border-hairline)]">{project.memberAgentIds.map((id) => { const agent = agents.find((item) => item.id === id); if (!agent) return null; return <div key={id} className="flex items-center justify-between px-3.5 py-3"><div className="flex items-center gap-2.5"><span className="h-7 w-7 rounded-full" style={{ backgroundColor: agent.color }} /><span className="text-[12px]">{agent.name}</span>{id === project.mainAgentId && <span className="rounded bg-[var(--surface-subtle)] px-1.5 py-0.5 text-[9px] text-[var(--ink-muted)]">{t('projectsModule.home.lead')}</span>}</div>{id !== project.mainAgentId && <div className="flex items-center gap-2"><button type="button" onClick={() => updateProject(project.id, { mainAgentId: id })} className="text-[10px] text-[var(--ink-muted)] hover:text-[var(--ink-primary)]">{t('projectsModule.settings.makeLead')}</button><button type="button" onClick={() => updateProject(project.id, { memberAgentIds: project.memberAgentIds.filter((item) => item !== id) })} className="text-[var(--ink-muted)] hover:text-red-600" aria-label={t('projectsModule.common.remove')}><X className="h-3.5 w-3.5" /></button></div>}</div>})}{project.memberAgentIds.length === 0 && <p className="p-4 text-[11px] text-[var(--ink-muted)]">{t('projectsModule.settings.noMembers')}</p>}</div></section>}
-          {settingsTab === 'knowledgeBases' && <section><div className="mb-4 flex items-center justify-between"><div><h2 className="text-[13px] font-semibold">{t('projectsModule.settings.knowledgeBases')}</h2><p className="mt-1 text-[11px] text-[var(--ink-muted)]">{t('projectsModule.home.knowledgeBasesDesc')}</p></div><button type="button" onClick={() => setDialog('knowledge')} className="rounded-lg bg-[var(--ink-primary)] px-3 py-2 text-[10px] text-[var(--surface-card)]">{t('projectsModule.settings.linkKnowledgeBase')}</button></div>{project.knowledgeBaseIds.length === 0 ? <EmptyState title={t('projectsModule.settings.noKnowledgeBases')} /> : <div className="divide-y divide-[var(--border-hairline)] rounded-lg border border-[var(--border-hairline)]">{project.knowledgeBaseIds.map((id) => { const kb = knowledgeBases.find((item) => item.id === id); return <div key={id} className="flex items-center justify-between px-3.5 py-3 text-[12px]"><span>{kb?.name ?? id}</span><button type="button" onClick={() => toggleKnowledgeBase(id)} aria-label={t('projectsModule.common.remove')} className="text-[var(--ink-muted)] hover:text-red-600"><X className="h-3.5 w-3.5" /></button></div>})}</div>}</section>}
-          {settingsTab === 'runners' && <section><p className="mb-4 text-[11px] leading-5 text-[var(--ink-muted)]">{t('projectsModule.settings.runnersHint')}</p><div className="mb-3 flex justify-end"><button type="button" onClick={() => setDialog('code')} className="rounded-lg bg-[var(--ink-primary)] px-3 py-2 text-[10px] text-[var(--surface-card)]"><Plus className="me-1 inline h-3 w-3" />{t('projectsModule.settings.addRunner')}</button></div>{project.runners.length === 0 ? <EmptyState title={t('projectsModule.dialogs.noDevice')} /> : <div className="divide-y divide-[var(--border-hairline)] rounded-lg border border-[var(--border-hairline)]">{project.runners.map((runner) => <div key={runner.id} className="flex justify-between px-3 py-3 text-[11px]"><span>{runner.directoryPath}</span><button type="button" onClick={() => updateProject(project.id, { runners: project.runners.filter((item) => item.id !== runner.id) })} aria-label={t('projectsModule.common.remove')}><X className="h-3.5 w-3.5" /></button></div>)}</div>}</section>}
+          {settingsTab === 'members' && <section><div className="mb-4 flex items-center justify-between"><div><h2 className="text-md font-semibold">{t('projectsModule.settings.members')}</h2><p className="mt-1 text-xs text-[var(--ink-muted)]">{t('projectsModule.home.agents')}</p></div><button type="button" onClick={() => setDialog('invite')} className="rounded-lg bg-[var(--ink-primary)] px-3 py-2 text-2xs text-[var(--surface-card)]">{t('projectsModule.settings.inviteAgents')}</button></div><div className="divide-y divide-[var(--border-hairline)] rounded-lg border border-[var(--border-hairline)]">{project.memberAgentIds.map((id) => { const agent = agents.find((item) => item.id === id); if (!agent) return null; return <div key={id} className="flex items-center justify-between px-3.5 py-3"><div className="flex items-center gap-2.5"><span className="h-7 w-7 rounded-full" style={{ backgroundColor: agent.color }} /><span className="text-sm">{agent.name}</span>{id === project.mainAgentId && <span className="rounded bg-[var(--surface-subtle)] px-1.5 py-0.5 text-2xs text-[var(--ink-muted)]">{t('projectsModule.home.lead')}</span>}</div>{id !== project.mainAgentId && <div className="flex items-center gap-2"><button type="button" onClick={() => updateProject(project.id, { mainAgentId: id })} className="text-2xs text-[var(--ink-muted)] hover:text-[var(--ink-primary)]">{t('projectsModule.settings.makeLead')}</button><button type="button" onClick={() => updateProject(project.id, { memberAgentIds: project.memberAgentIds.filter((item) => item !== id) })} className="text-[var(--ink-muted)] hover:text-red-600" aria-label={t('projectsModule.common.remove')}><X className="h-3.5 w-3.5" /></button></div>}</div>})}{project.memberAgentIds.length === 0 && <p className="p-4 text-xs text-[var(--ink-muted)]">{t('projectsModule.settings.noMembers')}</p>}</div></section>}
+          {settingsTab === 'knowledgeBases' && <section><div className="mb-4 flex items-center justify-between"><div><h2 className="text-md font-semibold">{t('projectsModule.settings.knowledgeBases')}</h2><p className="mt-1 text-xs text-[var(--ink-muted)]">{t('projectsModule.home.knowledgeBasesDesc')}</p></div><button type="button" onClick={() => setDialog('knowledge')} className="rounded-lg bg-[var(--ink-primary)] px-3 py-2 text-2xs text-[var(--surface-card)]">{t('projectsModule.settings.linkKnowledgeBase')}</button></div>{project.knowledgeBaseIds.length === 0 ? <EmptyState title={t('projectsModule.settings.noKnowledgeBases')} /> : <div className="divide-y divide-[var(--border-hairline)] rounded-lg border border-[var(--border-hairline)]">{project.knowledgeBaseIds.map((id) => { const kb = knowledgeBases.find((item) => item.id === id); return <div key={id} className="flex items-center justify-between px-3.5 py-3 text-sm"><span>{kb?.name ?? id}</span><button type="button" onClick={() => toggleKnowledgeBase(id)} aria-label={t('projectsModule.common.remove')} className="text-[var(--ink-muted)] hover:text-red-600"><X className="h-3.5 w-3.5" /></button></div>})}</div>}</section>}
+          {settingsTab === 'runners' && <section><p className="mb-4 text-xs leading-5 text-[var(--ink-muted)]">{t('projectsModule.settings.runnersHint')}</p><div className="mb-3 flex justify-end"><button type="button" onClick={() => setDialog('code')} className="rounded-lg bg-[var(--ink-primary)] px-3 py-2 text-2xs text-[var(--surface-card)]"><Plus className="me-1 inline h-3 w-3" />{t('projectsModule.settings.addRunner')}</button></div>{project.runners.length === 0 ? <EmptyState title={t('projectsModule.dialogs.noDevice')} /> : <div className="divide-y divide-[var(--border-hairline)] rounded-lg border border-[var(--border-hairline)]">{project.runners.map((runner) => <div key={runner.id} className="flex justify-between px-3 py-3 text-xs"><span>{runner.directoryPath}</span><button type="button" onClick={() => updateProject(project.id, { runners: project.runners.filter((item) => item.id !== runner.id) })} aria-label={t('projectsModule.common.remove')}><X className="h-3.5 w-3.5" /></button></div>)}</div>}</section>}
           {settingsTab === 'environment' && <div className="space-y-6">
-            <section><h2 className="text-[13px] font-semibold">{t('projectsModule.settings.repositories')}</h2><p className="my-2 text-[10px] text-[var(--ink-muted)]">{project.repositories.length ? project.repositories.join(', ') : t('projectsModule.settings.noRepositories')}</p><form onSubmit={addRepository} className="flex gap-2"><input value={repositoryDraft} onChange={(event) => setRepositoryDraft(event.target.value)} placeholder="https://github.com/owner/repo" className="h-8 min-w-0 flex-1 rounded-md border border-[var(--border-hairline)] px-2.5 text-[11px] outline-none" /><button type="submit" className="rounded-md border border-[var(--border-hairline)] px-2.5 text-[10px]">{t('projectsModule.settings.addRepository')}</button></form></section>
-            <section><h2 className="text-[13px] font-semibold">{t('projectsModule.settings.setup')}</h2><p className="my-2 text-[10px] text-[var(--ink-muted)]">{t('projectsModule.settings.setupHint')}</p><input value={project.setupCommand} onChange={(event) => updateProject(project.id, { setupCommand: event.target.value })} placeholder="npm install" className="h-9 w-full rounded-md border border-[var(--border-hairline)] px-2.5 text-[11px] outline-none" /></section>
-            <section><div className="mb-2 flex items-center justify-between"><h2 className="text-[13px] font-semibold">{t('projectsModule.settings.variables')}</h2><span className="text-[10px] text-[var(--ink-muted)]">{t('projectsModule.settings.variablesHint')}</span></div><form onSubmit={addEnvironmentVariable} className="grid grid-cols-[1fr_1fr_auto] gap-2"><input value={variableKey} onChange={(event) => setVariableKey(event.target.value)} placeholder="KEY" className="h-8 min-w-0 rounded-md border border-[var(--border-hairline)] px-2 text-[11px] outline-none" /><input value={variableValue} onChange={(event) => setVariableValue(event.target.value)} placeholder="Value" className="h-8 min-w-0 rounded-md border border-[var(--border-hairline)] px-2 text-[11px] outline-none" /><button type="submit" className="rounded-md border border-[var(--border-hairline)] px-2 text-[10px]">{t('projectsModule.settings.newVariable')}</button></form><div className="mt-2 divide-y divide-[var(--border-hairline)]">{project.environmentVariables.map((item) => <div key={item.id} className="flex justify-between py-2 text-[11px]"><span>{item.key}</span><span className="text-[var(--ink-muted)]">{item.value}</span></div>)}</div></section>
+            <section><h2 className="text-md font-semibold">{t('projectsModule.settings.repositories')}</h2><p className="my-2 text-2xs text-[var(--ink-muted)]">{project.repositories.length ? project.repositories.join(', ') : t('projectsModule.settings.noRepositories')}</p><form onSubmit={addRepository} className="flex gap-2"><input value={repositoryDraft} onChange={(event) => setRepositoryDraft(event.target.value)} placeholder="https://github.com/owner/repo" className="h-8 min-w-0 flex-1 rounded-md border border-[var(--border-hairline)] px-2.5 text-xs outline-none" /><button type="submit" className="rounded-md border border-[var(--border-hairline)] px-2.5 text-2xs">{t('projectsModule.settings.addRepository')}</button></form></section>
+            <section><h2 className="text-md font-semibold">{t('projectsModule.settings.setup')}</h2><p className="my-2 text-2xs text-[var(--ink-muted)]">{t('projectsModule.settings.setupHint')}</p><input value={project.setupCommand} onChange={(event) => updateProject(project.id, { setupCommand: event.target.value })} placeholder="npm install" className="h-9 w-full rounded-md border border-[var(--border-hairline)] px-2.5 text-xs outline-none" /></section>
+            <section><div className="mb-2 flex items-center justify-between"><h2 className="text-md font-semibold">{t('projectsModule.settings.variables')}</h2><span className="text-2xs text-[var(--ink-muted)]">{t('projectsModule.settings.variablesHint')}</span></div><form onSubmit={addEnvironmentVariable} className="grid grid-cols-[1fr_1fr_auto] gap-2"><input value={variableKey} onChange={(event) => setVariableKey(event.target.value)} placeholder="KEY" className="h-8 min-w-0 rounded-md border border-[var(--border-hairline)] px-2 text-xs outline-none" /><input value={variableValue} onChange={(event) => setVariableValue(event.target.value)} placeholder="Value" className="h-8 min-w-0 rounded-md border border-[var(--border-hairline)] px-2 text-xs outline-none" /><button type="submit" className="rounded-md border border-[var(--border-hairline)] px-2 text-2xs">{t('projectsModule.settings.newVariable')}</button></form><div className="mt-2 divide-y divide-[var(--border-hairline)]">{project.environmentVariables.map((item) => <div key={item.id} className="flex justify-between py-2 text-xs"><span>{item.key}</span><span className="text-[var(--ink-muted)]">{item.value}</span></div>)}</div></section>
             <ProjectField label={t('projectsModule.settings.runNotes')} value={project.runNotes} multiline onChange={(value) => updateProject(project.id, { runNotes: value })} />
           </div>}
           {settingsTab === 'advanced' && <div className="space-y-6">
-            <section><div className="mb-3 flex items-center justify-between"><div><h2 className="text-[13px] font-semibold">{t('projectsModule.settings.sites')}</h2><p className="mt-1 text-[10px] text-[var(--ink-muted)]">{t('projectsModule.settings.noSites')}</p></div><button type="button" onClick={() => setDialog('site')} className="rounded-lg border border-[var(--border-hairline)] px-3 py-2 text-[10px]">{t('projectsModule.settings.addSite')}</button></div>{project.sites.map((site) => <div key={site.id} className="flex justify-between border-b border-[var(--border-hairline)] py-2 text-[11px]"><span>{site.name} · {site.origins.join(', ')}</span><button type="button" onClick={() => updateProject(project.id, { sites: project.sites.filter((item) => item.id !== site.id) })} aria-label={t('projectsModule.common.remove')}><X className="h-3.5 w-3.5" /></button></div>)}</section>
-            <section className="rounded-lg border border-red-200 p-4"><h2 className="text-[12px] font-semibold">{t('projectsModule.settings.projectManagement')}</h2><p className="my-2 text-[10px] text-[var(--ink-muted)]">{t('projectsModule.settings.deleteHint')}</p><button type="button" onClick={() => setDeleteProjectId(project.id)} className="rounded-md bg-red-600 px-3 py-2 text-[10px] font-medium text-white">{t('projectsModule.settings.deleteProject')}</button></section>
+            <section><div className="mb-3 flex items-center justify-between"><div><h2 className="text-md font-semibold">{t('projectsModule.settings.sites')}</h2><p className="mt-1 text-2xs text-[var(--ink-muted)]">{t('projectsModule.settings.noSites')}</p></div><button type="button" onClick={() => setDialog('site')} className="rounded-lg border border-[var(--border-hairline)] px-3 py-2 text-2xs">{t('projectsModule.settings.addSite')}</button></div>{project.sites.map((site) => <div key={site.id} className="flex justify-between border-b border-[var(--border-hairline)] py-2 text-xs"><span>{site.name} · {site.origins.join(', ')}</span><button type="button" onClick={() => updateProject(project.id, { sites: project.sites.filter((item) => item.id !== site.id) })} aria-label={t('projectsModule.common.remove')}><X className="h-3.5 w-3.5" /></button></div>)}</section>
+            <section className="rounded-lg border border-red-200 p-4"><h2 className="text-sm font-semibold">{t('projectsModule.settings.projectManagement')}</h2><p className="my-2 text-2xs text-[var(--ink-muted)]">{t('projectsModule.settings.deleteHint')}</p><button type="button" onClick={() => setDeleteProjectId(project.id)} className="rounded-md bg-red-600 px-3 py-2 text-2xs font-medium text-white">{t('projectsModule.settings.deleteProject')}</button></section>
           </div>}
         </div>
       </div>
@@ -1057,14 +1057,14 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
             onClick={() => setSwitcherOpen((value) => !value)}
             aria-expanded={switcherOpen}
             aria-haspopup="dialog"
-            className="flex max-w-full items-center gap-1.5 rounded-lg px-1.5 py-1 text-[13px] font-semibold text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+            className="flex max-w-full items-center gap-1.5 rounded-lg px-1.5 py-1 text-md font-semibold text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
           >
             <ProjectLogo project={project} />
             <span className="truncate">{project.name}</span>
             <ChevronsUpDown className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)]" />
           </button>
           {switcherOpen && (
-            <div role="dialog" className="popover-surface absolute start-0 top-full z-50 mt-1 w-[260px] rounded-[14px] p-1.5">
+            <div role="dialog" className="popover-surface absolute start-0 top-full z-50 mt-1 w-[260px] rounded-2xl p-1.5">
               <label className="flex h-8 items-center gap-2 rounded-lg border border-[var(--border-hairline)] px-2 text-[var(--ink-muted)]">
                 <Search className="h-3.5 w-3.5 shrink-0" />
                 <input
@@ -1072,7 +1072,7 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
                   value={switcherQuery}
                   onChange={(event) => setSwitcherQuery(event.target.value)}
                   placeholder={t('projectsModule.switcher.search')}
-                  className="min-w-0 flex-1 bg-transparent text-[12px] text-[var(--ink-primary)] outline-none placeholder:text-[var(--ink-muted)]"
+                  className="min-w-0 flex-1 bg-transparent text-sm text-[var(--ink-primary)] outline-none placeholder:text-[var(--ink-muted)]"
                 />
               </label>
               <div className="mt-1 max-h-56 overflow-y-auto">
@@ -1085,7 +1085,7 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
                       setSwitcherOpen(false);
                       setSwitcherQuery('');
                     }}
-                    className="flex w-full items-center gap-2 rounded-lg px-2 py-2 text-start text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                    className="flex w-full items-center gap-2 rounded-lg px-2 py-2 text-start text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                   >
                     <ProjectLogo project={item} />
                     <span className="min-w-0 flex-1 truncate font-medium">{item.name}</span>
@@ -1093,7 +1093,7 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
                   </button>
                 ))}
                 {switcherProjects.length === 0 && (
-                  <div className="px-2 py-3 text-[11px] text-[var(--ink-muted)]">{t('projectsModule.switcher.noProjects')}</div>
+                  <div className="px-2 py-3 text-xs text-[var(--ink-muted)]">{t('projectsModule.switcher.noProjects')}</div>
                 )}
               </div>
             </div>
@@ -1120,7 +1120,7 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
           type="button"
           onClick={() => changeTab('home')}
           className={cn(
-            'flex h-8 w-full items-center gap-2 rounded-[10px] px-2.5 text-start text-[13px] transition-colors',
+            'flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-start text-md transition-colors',
             tab === 'home' && projectView === 'home'
               ? 'bg-[var(--surface-active)] font-medium text-[var(--ink-primary)]'
               : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -1133,7 +1133,7 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
           type="button"
           onClick={() => changeTab('tasks')}
           className={cn(
-            'flex h-8 w-full items-center gap-2 rounded-[10px] px-2.5 text-start text-[13px] transition-colors',
+            'flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-start text-md transition-colors',
             (tab === 'tasks' || tab === 'goals')
               ? 'bg-[var(--surface-active)] font-medium text-[var(--ink-primary)]'
               : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -1146,7 +1146,7 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
           type="button"
           onClick={() => changeTab('settings')}
           className={cn(
-            'flex h-8 w-full items-center gap-2 rounded-[10px] px-2.5 text-start text-[13px] transition-colors',
+            'flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-start text-md transition-colors',
             tab === 'settings'
               ? 'bg-[var(--surface-active)] font-medium text-[var(--ink-primary)]'
               : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -1166,7 +1166,7 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
               type="button"
               aria-expanded={agentsSectionOpen}
               onClick={() => setAgentsSectionOpen((value) => !value)}
-              className="flex min-w-0 flex-1 items-center gap-1 text-[11.5px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+              className="flex min-w-0 flex-1 items-center gap-1 text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
             >
               <span className="truncate">{t('projectsModule.home.agents')}</span>
               <ChevronDown
@@ -1193,19 +1193,19 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
               {projectMemberAgents.map((agent) => (
                 <div
                   key={agent.id}
-                  className="flex min-h-8 w-full items-center gap-2 rounded-[10px] px-2 py-1 text-start text-[12.5px] text-[var(--ink-secondary)]"
+                  className="flex min-h-8 w-full items-center gap-2 rounded-lg px-2 py-1 text-start text-sm text-[var(--ink-secondary)]"
                 >
                   <ZinokLogo color={agent.color} size="xs" />
                   <div className="min-w-0 flex-1">
                     <div className="truncate font-medium leading-tight text-[var(--ink-primary)]">{agent.name}</div>
-                    <div className="truncate text-[11px] leading-tight text-[var(--ink-muted)]">
+                    <div className="truncate text-xs leading-tight text-[var(--ink-muted)]">
                       {agent.role || t('projectsModule.home.coordinator')}
                     </div>
                   </div>
                 </div>
               ))}
               {projectMemberAgents.length === 0 && (
-                <p className="px-2 py-1 text-[11.5px] text-[var(--ink-muted)]">{t('projectsModule.dialogs.noAgents')}</p>
+                <p className="px-2 py-1 text-xs text-[var(--ink-muted)]">{t('projectsModule.dialogs.noAgents')}</p>
               )}
             </div>
           )}
@@ -1218,7 +1218,7 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
               type="button"
               aria-expanded={topicsSectionOpen}
               onClick={() => setTopicsSectionOpen((value) => !value)}
-              className="flex min-w-0 flex-1 items-center gap-1 text-[11.5px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+              className="flex min-w-0 flex-1 items-center gap-1 text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
             >
               <span className="truncate">{t('projectsModule.home.topics')}</span>
               <ChevronDown
@@ -1242,7 +1242,7 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
               </button>
               {topicFilterOpen && (
                 <div role="menu" className="popover-surface absolute end-0 top-full z-50 mt-1 w-[210px] rounded-xl p-1.5">
-                  <div className="px-2 pb-1 pt-0.5 text-[10.5px] font-medium text-[var(--ink-muted)]">
+                  <div className="px-2 pb-1 pt-0.5 text-2xs font-medium text-[var(--ink-muted)]">
                     {t('projectsModule.home.groupTopics')}
                   </div>
                   <button
@@ -1253,7 +1253,7 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
                       setGroupByNone(false);
                       setTopicFilterOpen(false);
                     }}
-                    className="flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-start text-[12px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                    className="flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-start text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                   >
                     <span>{t('projectsModule.home.groupByAgent')}</span>
                     {!groupByNone && <Check className="h-3.5 w-3.5" />}
@@ -1266,7 +1266,7 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
                       setGroupByNone(true);
                       setTopicFilterOpen(false);
                     }}
-                    className="flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-start text-[12px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                    className="flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-start text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                   >
                     <span>{t('projectsModule.home.groupByNone')}</span>
                     {groupByNone && <Check className="h-3.5 w-3.5" />}
@@ -1294,7 +1294,7 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
                     <button
                       type="button"
                       onClick={startNewTopic}
-                      className="flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-start text-[12px] text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                      className="flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-start text-sm text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                     >
                       <MessageCircle className="h-3.5 w-3.5" />
                       <span className="truncate">{t('projectsModule.home.newTopic')}</span>
@@ -1306,7 +1306,7 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
                         type="button"
                         onClick={() => openTopic(conversation.id)}
                         className={cn(
-                          'flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-start text-[12px] hover:bg-[var(--surface-hover)]',
+                          'flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-start text-sm hover:bg-[var(--surface-hover)]',
                           activeConversationId === conversation.id && projectView === 'topic'
                             ? 'bg-[var(--surface-active)] font-medium text-[var(--ink-primary)]'
                             : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -1325,11 +1325,11 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
                       type="button"
                       aria-expanded={agentGroupOpen}
                       onClick={() => setAgentGroupOpen((value) => !value)}
-                      className="flex min-w-0 flex-1 items-center gap-1.5 text-[11.5px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                      className="flex min-w-0 flex-1 items-center gap-1.5 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
                     >
                       <ZinokLogo color={mainAgent?.color} size="xs" className="h-4 w-4" />
                       <span className="truncate">{mainAgent?.name ?? 'Zinok'}</span>
-                      <span className="shrink-0 rounded bg-[var(--surface-active)] px-1 py-0.5 text-[9px] text-[var(--ink-muted)]">
+                      <span className="shrink-0 rounded bg-[var(--surface-active)] px-1 py-0.5 text-2xs text-[var(--ink-muted)]">
                         {t('projectsModule.home.lead')}
                       </span>
                       <ChevronDown
@@ -1356,7 +1356,7 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
                         <button
                           type="button"
                           onClick={startNewTopic}
-                          className="flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-start text-[12px] text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                          className="flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-start text-sm text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                         >
                           <MessageCircle className="h-3.5 w-3.5" />
                           <span className="truncate">{t('projectsModule.home.newTopic')}</span>
@@ -1368,7 +1368,7 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
                           type="button"
                           onClick={() => openTopic(conversation.id)}
                           className={cn(
-                            'flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-start text-[12px] hover:bg-[var(--surface-hover)]',
+                            'flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-start text-sm hover:bg-[var(--surface-hover)]',
                             activeConversationId === conversation.id && projectView === 'topic'
                               ? 'bg-[var(--surface-active)] font-medium text-[var(--ink-primary)]'
                               : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -1409,7 +1409,7 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
                   openHelpCenter('docs');
                   setModal('help', true);
                 }}
-                className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-[12.5px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
               >
                 <BookOpen className="h-4 w-4 text-[var(--ink-secondary)]" strokeWidth={1.75} />
                 <span>{locale === 'ar' ? 'التوثيق' : 'Documentation'}</span>
@@ -1422,7 +1422,7 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
                   openHelpCenter('contact');
                   setModal('help', true);
                 }}
-                className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-[12.5px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
               >
                 <MessageCircle className="h-4 w-4 text-[var(--ink-secondary)]" strokeWidth={1.75} />
                 <span>{locale === 'ar' ? 'تواصل معنا' : 'Contact us'}</span>
@@ -1439,7 +1439,7 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
         >
           <Settings className="h-[16px] w-[16px]" strokeWidth={1.75} />
         </button>
-        <span className="ms-auto truncate text-[11px] text-[var(--ink-muted)]">
+        <span className="ms-auto truncate text-xs text-[var(--ink-muted)]">
           {authUser?.displayName || settings.displayName}
         </span>
       </div>
@@ -1482,7 +1482,7 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
           >
             <Menu className="h-4 w-4" />
           </button>
-          <span className="min-w-0 flex-1 truncate text-[12.5px] font-semibold">
+          <span className="min-w-0 flex-1 truncate text-sm font-semibold">
             {tab === 'home'
               ? projectView === 'topic'
                 ? activeConversation?.title ?? t('projectsModule.home.newTopic')
@@ -1519,11 +1519,11 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
       </main>
 
       {createDialogOpen && <ProjectCreateDialog agents={agents} onClose={() => setCreateDialogOpen(false)} onCreate={createBlankProject} />}
-      {dialog === 'code' && <ModalFrame title={t('projectsModule.dialogs.codeTitle')} onClose={() => setDialog(null)}><div className="space-y-3 p-5"><p className="text-[11px] leading-5 text-[var(--ink-secondary)]">{t('projectsModule.dialogs.noDeviceHint')}</p><label className="block space-y-1 text-[11px]">{t('projectsModule.dialogs.device')}<select disabled className="h-9 w-full rounded-md border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2 text-[11px] text-[var(--ink-muted)]"><option>{t('projectsModule.dialogs.noDevice')}</option></select></label><label className="block space-y-1 text-[11px]">{t('projectsModule.dialogs.directory')}<input disabled placeholder="/home/user/project" className="h-9 w-full rounded-md border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2 text-[11px]" /></label><footer className="flex justify-end border-t border-[var(--border-hairline)] pt-3"><button type="button" onClick={() => setDialog(null)} className="rounded-md border border-[var(--border-hairline)] px-3 py-2 text-[10px]">{t('projectsModule.common.cancel')}</button></footer></div></ModalFrame>}
-      {dialog === 'site' && <ModalFrame title={t('projectsModule.dialogs.siteTitle')} onClose={() => setDialog(null)}><form onSubmit={addSite} className="space-y-3 p-5"><ProjectDialogInput label={t('projectsModule.dialogs.siteName')} value={siteName} onChange={setSiteName} placeholder="Marketing site" /><ProjectDialogInput label={t('projectsModule.dialogs.origins')} value={siteOrigin} onChange={setSiteOrigin} placeholder={t('projectsModule.dialogs.originPlaceholder')} /><p className="text-[10px] leading-4 text-[var(--ink-muted)]">{t('projectsModule.dialogs.siteHint')}</p>{siteError && <p role="alert" className="text-[10px] text-red-600">{siteError}</p>}<footer className="flex justify-end gap-2 border-t border-[var(--border-hairline)] pt-3"><button type="button" onClick={() => setDialog(null)} className="rounded-md border border-[var(--border-hairline)] px-3 py-2 text-[10px]">{t('projectsModule.common.cancel')}</button><button type="submit" className="rounded-md bg-[var(--ink-primary)] px-3 py-2 text-[10px] text-[var(--surface-card)]">{t('projectsModule.settings.addSite')}</button></footer></form></ModalFrame>}
-      {dialog === 'knowledge' && <ModalFrame title={t('projectsModule.dialogs.kbTitle')} onClose={() => { setDialog(null); setKnowledgeQuery(''); }}><div className="border-b border-[var(--border-hairline)] p-2"><label className="flex h-8 items-center gap-2 rounded-md border border-[var(--border-hairline)] px-2 text-[var(--ink-muted)]"><Search className="h-3 w-3" /><input autoFocus value={knowledgeQuery} onChange={(event) => setKnowledgeQuery(event.target.value)} placeholder={t('projectsModule.dialogs.searchKbs')} className="min-w-0 flex-1 bg-transparent text-[11px] outline-none" /></label></div><div className="max-h-[55vh] overflow-y-auto p-2">{knowledgeBases.filter((kb) => kb.name.toLowerCase().includes(knowledgeQuery.toLowerCase())).map((kb) => { const linked = project.knowledgeBaseIds.includes(kb.id); return <button key={kb.id} type="button" onClick={() => toggleKnowledgeBase(kb.id)} className="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-start hover:bg-[var(--surface-hover)]"><FileText className="h-4 w-4 text-blue-600" /><span className="min-w-0 flex-1 truncate text-[12px]">{kb.name}</span><span className="text-[10px] text-[var(--ink-muted)]">{t(linked ? 'projectsModule.dialogs.linked' : 'projectsModule.dialogs.link')}</span>{linked && <Check className="h-3.5 w-3.5" />}</button>; })}{knowledgeBases.length === 0 && <EmptyState title={t('projectsModule.settings.noKnowledgeBases')} />}</div></ModalFrame>}
-      {dialog === 'invite' && <ModalFrame title={t('projectsModule.dialogs.inviteTitle')} onClose={() => setDialog(null)}><div className="max-h-[60vh] overflow-y-auto p-2">{agents.filter((agent) => !project.memberAgentIds.includes(agent.id)).map((agent) => <button key={agent.id} type="button" onClick={() => updateProject(project.id, { memberAgentIds: [...project.memberAgentIds, agent.id] })} className="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-start hover:bg-[var(--surface-hover)]"><ZinokLogo color={agent.color} size="xs" /><span className="min-w-0 flex-1 truncate text-[12px]">{agent.name}</span><Plus className="h-3.5 w-3.5" /></button>)}{agents.every((agent) => project.memberAgentIds.includes(agent.id)) && <EmptyState title={t('projectsModule.dialogs.noAgents')} />}</div></ModalFrame>}
-      {deleteProjectId && <ModalFrame title={t('projectsModule.common.delete')} onClose={() => setDeleteProjectId(null)} width="max-w-[400px]"><div className="p-5"><p className="text-[12px] leading-5 text-[var(--ink-secondary)]">{t('projectsModule.common.confirmDelete')}</p><footer className="mt-5 flex justify-end gap-2"><button type="button" onClick={() => setDeleteProjectId(null)} className="rounded-lg border border-[var(--border-hairline)] px-3 py-2 text-[11px]">{t('projectsModule.common.cancel')}</button><button type="button" onClick={() => { deleteProject(deleteProjectId); setDeleteProjectId(null); closeProject(); }} className="rounded-lg bg-red-600 px-3 py-2 text-[11px] font-medium text-white">{t('projectsModule.common.delete')}</button></footer></div></ModalFrame>}
+      {dialog === 'code' && <ModalFrame title={t('projectsModule.dialogs.codeTitle')} onClose={() => setDialog(null)}><div className="space-y-3 p-5"><p className="text-xs leading-5 text-[var(--ink-secondary)]">{t('projectsModule.dialogs.noDeviceHint')}</p><label className="block space-y-1 text-xs">{t('projectsModule.dialogs.device')}<select disabled className="h-9 w-full rounded-md border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2 text-xs text-[var(--ink-muted)]"><option>{t('projectsModule.dialogs.noDevice')}</option></select></label><label className="block space-y-1 text-xs">{t('projectsModule.dialogs.directory')}<input disabled placeholder="/home/user/project" className="h-9 w-full rounded-md border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2 text-xs" /></label><footer className="flex justify-end border-t border-[var(--border-hairline)] pt-3"><button type="button" onClick={() => setDialog(null)} className="rounded-md border border-[var(--border-hairline)] px-3 py-2 text-2xs">{t('projectsModule.common.cancel')}</button></footer></div></ModalFrame>}
+      {dialog === 'site' && <ModalFrame title={t('projectsModule.dialogs.siteTitle')} onClose={() => setDialog(null)}><form onSubmit={addSite} className="space-y-3 p-5"><ProjectDialogInput label={t('projectsModule.dialogs.siteName')} value={siteName} onChange={setSiteName} placeholder="Marketing site" /><ProjectDialogInput label={t('projectsModule.dialogs.origins')} value={siteOrigin} onChange={setSiteOrigin} placeholder={t('projectsModule.dialogs.originPlaceholder')} /><p className="text-2xs leading-4 text-[var(--ink-muted)]">{t('projectsModule.dialogs.siteHint')}</p>{siteError && <p role="alert" className="text-2xs text-red-600">{siteError}</p>}<footer className="flex justify-end gap-2 border-t border-[var(--border-hairline)] pt-3"><button type="button" onClick={() => setDialog(null)} className="rounded-md border border-[var(--border-hairline)] px-3 py-2 text-2xs">{t('projectsModule.common.cancel')}</button><button type="submit" className="rounded-md bg-[var(--ink-primary)] px-3 py-2 text-2xs text-[var(--surface-card)]">{t('projectsModule.settings.addSite')}</button></footer></form></ModalFrame>}
+      {dialog === 'knowledge' && <ModalFrame title={t('projectsModule.dialogs.kbTitle')} onClose={() => { setDialog(null); setKnowledgeQuery(''); }}><div className="border-b border-[var(--border-hairline)] p-2"><label className="flex h-8 items-center gap-2 rounded-md border border-[var(--border-hairline)] px-2 text-[var(--ink-muted)]"><Search className="h-3 w-3" /><input autoFocus value={knowledgeQuery} onChange={(event) => setKnowledgeQuery(event.target.value)} placeholder={t('projectsModule.dialogs.searchKbs')} className="min-w-0 flex-1 bg-transparent text-xs outline-none" /></label></div><div className="max-h-[55vh] overflow-y-auto p-2">{knowledgeBases.filter((kb) => kb.name.toLowerCase().includes(knowledgeQuery.toLowerCase())).map((kb) => { const linked = project.knowledgeBaseIds.includes(kb.id); return <button key={kb.id} type="button" onClick={() => toggleKnowledgeBase(kb.id)} className="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-start hover:bg-[var(--surface-hover)]"><FileText className="h-4 w-4 text-blue-600" /><span className="min-w-0 flex-1 truncate text-sm">{kb.name}</span><span className="text-2xs text-[var(--ink-muted)]">{t(linked ? 'projectsModule.dialogs.linked' : 'projectsModule.dialogs.link')}</span>{linked && <Check className="h-3.5 w-3.5" />}</button>; })}{knowledgeBases.length === 0 && <EmptyState title={t('projectsModule.settings.noKnowledgeBases')} />}</div></ModalFrame>}
+      {dialog === 'invite' && <ModalFrame title={t('projectsModule.dialogs.inviteTitle')} onClose={() => setDialog(null)}><div className="max-h-[60vh] overflow-y-auto p-2">{agents.filter((agent) => !project.memberAgentIds.includes(agent.id)).map((agent) => <button key={agent.id} type="button" onClick={() => updateProject(project.id, { memberAgentIds: [...project.memberAgentIds, agent.id] })} className="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-start hover:bg-[var(--surface-hover)]"><ZinokLogo color={agent.color} size="xs" /><span className="min-w-0 flex-1 truncate text-sm">{agent.name}</span><Plus className="h-3.5 w-3.5" /></button>)}{agents.every((agent) => project.memberAgentIds.includes(agent.id)) && <EmptyState title={t('projectsModule.dialogs.noAgents')} />}</div></ModalFrame>}
+      {deleteProjectId && <ModalFrame title={t('projectsModule.common.delete')} onClose={() => setDeleteProjectId(null)} width="max-w-[400px]"><div className="p-5"><p className="text-sm leading-5 text-[var(--ink-secondary)]">{t('projectsModule.common.confirmDelete')}</p><footer className="mt-5 flex justify-end gap-2"><button type="button" onClick={() => setDeleteProjectId(null)} className="rounded-lg border border-[var(--border-hairline)] px-3 py-2 text-xs">{t('projectsModule.common.cancel')}</button><button type="button" onClick={() => { deleteProject(deleteProjectId); setDeleteProjectId(null); closeProject(); }} className="rounded-lg bg-red-600 px-3 py-2 text-xs font-medium text-white">{t('projectsModule.common.delete')}</button></footer></div></ModalFrame>}
     </div>
   );
 }
@@ -1535,32 +1535,32 @@ function ConnectCard({ icon, title, description, onClick }: { icon: React.ReactN
       onClick={onClick}
       className="flex min-w-0 flex-col gap-1 rounded-lg border border-[var(--border-hairline)] px-2.5 py-2.5 text-start transition-colors hover:bg-[var(--surface-hover)]"
     >
-      <span className="flex items-center gap-1.5 text-[12px] font-medium text-[var(--ink-primary)]">
+      <span className="flex items-center gap-1.5 text-sm font-medium text-[var(--ink-primary)]">
         <span className="shrink-0 text-[var(--ink-secondary)]">{icon}</span>
         <span className="truncate">{title}</span>
       </span>
-      <span className="block truncate text-[11.5px] text-[var(--ink-muted)]">{description}</span>
+      <span className="block truncate text-xs text-[var(--ink-muted)]">{description}</span>
     </button>
   );
 }
 
 function ProjectField({ label, value, onChange, multiline = false }: { label: string; value: string; onChange: (value: string) => void; multiline?: boolean }) {
-  return <label className="block overflow-hidden rounded-lg border border-[var(--border-hairline)]"><span className="block px-3.5 pt-3 text-[11px] font-semibold">{label}</span>{multiline ? <textarea value={value} onChange={(event) => onChange(event.target.value)} rows={3} className="w-full resize-y bg-transparent px-3.5 py-2 text-[11px] outline-none" /> : <input value={value} onChange={(event) => onChange(event.target.value)} className="h-9 w-full bg-transparent px-3.5 text-[11px] outline-none" />}<span className="block border-t border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-3.5 py-2 text-[9px] text-[var(--ink-muted)]"> </span></label>;
+  return <label className="block overflow-hidden rounded-lg border border-[var(--border-hairline)]"><span className="block px-3.5 pt-3 text-xs font-semibold">{label}</span>{multiline ? <textarea value={value} onChange={(event) => onChange(event.target.value)} rows={3} className="w-full resize-y bg-transparent px-3.5 py-2 text-xs outline-none" /> : <input value={value} onChange={(event) => onChange(event.target.value)} className="h-9 w-full bg-transparent px-3.5 text-xs outline-none" />}<span className="block border-t border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-3.5 py-2 text-2xs text-[var(--ink-muted)]"> </span></label>;
 }
 
 function ProjectDialogInput({ label, value, onChange, placeholder }: { label: string; value: string; onChange: (value: string) => void; placeholder: string }) {
-  return <label className="block space-y-1 text-[11px] font-medium text-[var(--ink-primary)]">{label}<input value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder} className="h-9 w-full rounded-md border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-[11px] font-normal outline-none focus:border-[var(--border-strong)]" /></label>;
+  return <label className="block space-y-1 text-xs font-medium text-[var(--ink-primary)]">{label}<input value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder} className="h-9 w-full rounded-md border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-xs font-normal outline-none focus:border-[var(--border-strong)]" /></label>;
 }
 
 function EmptyState({ title, icon }: { title: string; icon?: React.ReactNode }) {
-  return <div className="flex flex-col items-center justify-center gap-2 py-10 text-center text-[11px] text-[var(--ink-muted)]">{icon && <span>{icon}</span>}<p>{title}</p></div>;
+  return <div className="flex flex-col items-center justify-center gap-2 py-10 text-center text-xs text-[var(--ink-muted)]">{icon && <span>{icon}</span>}<p>{title}</p></div>;
 }
 
 function ProjectTaskRow({ task, onToggle, t }: { task: WorkTaskItem; onToggle: () => void; t: (key: string) => string }) {
   const statusKey = task.status === 'in_progress' ? 'in_progress' : task.status === 'pending_review' ? 'pending_review' : task.status === 'completed' ? 'completed' : 'backlog';
-  return <div className="flex items-center gap-3 px-3.5 py-3"><button type="button" aria-label={t(`projectsModule.tasks.status.${statusKey}`)} onClick={onToggle} className="text-[var(--ink-muted)]">{task.status === 'completed' ? <Check className="h-4 w-4 text-emerald-600" /> : <Circle className="h-4 w-4" />}</button><span className={cn('min-w-0 flex-1 truncate text-[12px]', task.status === 'completed' && 'text-[var(--ink-muted)] line-through')}>{task.title}</span><span className="rounded-md bg-[var(--surface-subtle)] px-2 py-1 text-[9px] text-[var(--ink-muted)]">{t(`projectsModule.tasks.status.${statusKey}`)}</span><span className="text-[9px] text-[var(--ink-muted)]">{task.key}</span></div>;
+  return <div className="flex items-center gap-3 px-3.5 py-3"><button type="button" aria-label={t(`projectsModule.tasks.status.${statusKey}`)} onClick={onToggle} className="text-[var(--ink-muted)]">{task.status === 'completed' ? <Check className="h-4 w-4 text-emerald-600" /> : <Circle className="h-4 w-4" />}</button><span className={cn('min-w-0 flex-1 truncate text-sm', task.status === 'completed' && 'text-[var(--ink-muted)] line-through')}>{task.title}</span><span className="rounded-md bg-[var(--surface-subtle)] px-2 py-1 text-2xs text-[var(--ink-muted)]">{t(`projectsModule.tasks.status.${statusKey}`)}</span><span className="text-2xs text-[var(--ink-muted)]">{task.key}</span></div>;
 }
 
 function ProjectGoalRow({ goal }: { goal: GoalItem }) {
-  return <div className="flex items-center gap-3 px-3.5 py-3"><Goal className="h-4 w-4 text-[var(--ink-muted)]" /><span className="min-w-0 flex-1 truncate text-[12px] font-medium">{goal.title}</span><span className="text-[10px] text-[var(--ink-muted)]">{goal.status}</span><ChevronRight className="h-3.5 w-3.5 text-[var(--ink-muted)]" /></div>;
+  return <div className="flex items-center gap-3 px-3.5 py-3"><Goal className="h-4 w-4 text-[var(--ink-muted)]" /><span className="min-w-0 flex-1 truncate text-sm font-medium">{goal.title}</span><span className="text-2xs text-[var(--ink-muted)]">{goal.status}</span><ChevronRight className="h-3.5 w-3.5 text-[var(--ink-muted)]" /></div>;
 }

@@ -86,7 +86,7 @@ function ToolToggleSwitch({
       <span
         aria-hidden="true"
         className={cn(
-          'h-[17px] w-[17px] rounded-full bg-white shadow-[0_1px_2px_rgba(0,0,0,0.16)] transition-transform dark:bg-[#18181B]',
+          'h-[17px] w-[17px] rounded-full bg-white shadow-elevation-1 transition-transform dark:bg-[#18181B]',
           !checked && 'dark:bg-zinc-200',
           checked
             ? isAr
@@ -190,10 +190,10 @@ export function AgentToolsTab({
     <div className="mx-auto max-w-[820px] pb-10">
       {/* Page Title */}
       <div className="mb-7">
-        <h1 className="font-display text-[25px] font-bold tracking-[-0.025em] text-[var(--ink-primary)] sm:text-[27px]">
+        <h1 className="font-display text-3xl font-bold tracking-[-0.025em] text-[var(--ink-primary)] sm:text-4xl">
           {isAr ? 'الأدوات والموصّلات' : 'Tools and connectors'}
         </h1>
-        <p className="mt-1.5 text-[13.5px] text-[var(--ink-muted)]">
+        <p className="mt-1.5 text-md text-[var(--ink-muted)]">
           {isAr
             ? 'اربط ما يمكن للوكيل التفاعل معه: البحث، قراءة الملفات، واستدعاء خدماتك.'
             : 'Connect what it can act on: look things up, read files, call your services.'}
@@ -203,10 +203,10 @@ export function AgentToolsTab({
       {/* Sub-header row */}
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
         <div className="flex items-baseline gap-2.5">
-          <h2 className="text-[13.5px] font-semibold text-[var(--ink-primary)]">
+          <h2 className="text-md font-semibold text-[var(--ink-primary)]">
             {isAr ? 'أدوات هذا الوكيل' : "This agent's tools"}
           </h2>
-          <span className="text-[12.5px] text-[var(--ink-muted)] tabular-nums">
+          <span className="text-sm text-[var(--ink-muted)] tabular-nums">
             {isAr
               ? `${enabledCount} من ${totalCount} مفعّلة`
               : `${enabledCount} of ${totalCount} turned on`}
@@ -220,7 +220,7 @@ export function AgentToolsTab({
             setManageFilter('all');
             setManageOpen(true);
           }}
-          className="text-[12.5px] font-semibold text-[var(--ink-primary)] transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40 rounded-md px-1 py-0.5"
+          className="text-sm font-semibold text-[var(--ink-primary)] transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40 rounded-md px-1 py-0.5"
         >
           {isAr ? 'إدارة المكتبة' : 'Manage library'}
         </button>
@@ -245,7 +245,7 @@ export function AgentToolsTab({
             >
               <span
                 className={cn(
-                  'inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px]',
+                  'inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg',
                   tool.tintBg,
                   tool.tintColor,
                   !enabled && 'opacity-60'
@@ -256,20 +256,20 @@ export function AgentToolsTab({
               </span>
 
               <div className={cn('min-w-0 flex-1', !enabled && 'opacity-70')}>
-                <div className="truncate text-[13.5px] font-semibold text-[var(--ink-primary)]">
+                <div className="truncate text-md font-semibold text-[var(--ink-primary)]">
                   {name}
                 </div>
-                <p className="mt-0.5 truncate text-[12.5px] text-[var(--ink-muted)]">
+                <p className="mt-0.5 truncate text-sm text-[var(--ink-muted)]">
                   {description}
                 </p>
               </div>
 
               <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
-                <span className="hidden text-[12px] text-[var(--ink-muted)] tabular-nums sm:inline">
+                <span className="hidden text-sm text-[var(--ink-muted)] tabular-nums sm:inline">
                   {countLabel}
                 </span>
 
-                <span className="hidden rounded-[6px] bg-[var(--surface-active)]/80 px-2 py-0.5 text-[11.5px] font-medium text-[var(--ink-secondary)] md:inline-block">
+                <span className="hidden rounded-md bg-[var(--surface-active)]/80 px-2 py-0.5 text-xs font-medium text-[var(--ink-secondary)] md:inline-block">
                   {isAr ? 'أداة مدمجة' : 'Built-in tool'}
                 </span>
 
@@ -319,14 +319,14 @@ export function AgentToolsTab({
               exit={{ opacity: 0, scale: 0.97, y: 6 }}
               transition={{ duration: 0.16 }}
               onClick={(e) => e.stopPropagation()}
-              className="flex max-h-[80vh] w-full max-w-lg flex-col rounded-[18px] border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-[0_24px_60px_rgba(0,0,0,0.18)]"
+              className="flex max-h-[80vh] w-full max-w-lg flex-col rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-elevation-4"
             >
               <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-5 py-4">
                 <div>
-                  <h3 className="font-display text-[16px] font-semibold text-[var(--ink-primary)]">
+                  <h3 className="font-display text-xl font-semibold text-[var(--ink-primary)]">
                     {isAr ? 'إدارة مكتبة الأدوات' : 'Manage tool library'}
                   </h3>
-                  <p className="mt-0.5 text-[12px] text-[var(--ink-muted)] tabular-nums">
+                  <p className="mt-0.5 text-sm text-[var(--ink-muted)] tabular-nums">
                     {isAr
                       ? `${enabledCount} من ${totalCount} أداة مفعّلة لهذا الوكيل`
                       : `${enabledCount} of ${totalCount} tools turned on for ${agent.name}`}
@@ -350,12 +350,12 @@ export function AgentToolsTab({
                     value={manageQuery}
                     onChange={(e) => setManageQuery(e.target.value)}
                     placeholder={isAr ? 'ابحث في الأدوات...' : 'Search tools...'}
-                    className="h-9 w-full rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-subtle)] ps-9 pe-3 text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--theme-accent)] focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] ps-9 pe-3 text-md text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--theme-accent)] focus:outline-none"
                   />
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-1 rounded-[9px] bg-[var(--surface-subtle)] p-0.5 text-[12px]">
+                  <div className="flex items-center gap-1 rounded-lg bg-[var(--surface-subtle)] p-0.5 text-sm">
                     {(
                       [
                         { id: 'all', ar: 'الكل', en: 'All' },
@@ -368,9 +368,9 @@ export function AgentToolsTab({
                         type="button"
                         onClick={() => setManageFilter(tab.id)}
                         className={cn(
-                          'rounded-[7px] px-2.5 py-1 font-medium transition-colors',
+                          'rounded-md px-2.5 py-1 font-medium transition-colors',
                           manageFilter === tab.id
-                            ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
+                            ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-elevation-1'
                             : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
                         )}
                       >
@@ -379,7 +379,7 @@ export function AgentToolsTab({
                     ))}
                   </div>
 
-                  <div className="flex items-center gap-2 text-[12px] font-medium">
+                  <div className="flex items-center gap-2 text-sm font-medium">
                     <button
                       type="button"
                       onClick={() => handleBulkSet(true)}
@@ -400,7 +400,7 @@ export function AgentToolsTab({
 
               <div className="flex-1 overflow-y-auto px-5 py-2">
                 {filteredTools.length === 0 ? (
-                  <p className="py-8 text-center text-[13px] text-[var(--ink-muted)]">
+                  <p className="py-8 text-center text-md text-[var(--ink-muted)]">
                     {isAr ? 'لا توجد أدوات مطابقة.' : 'No matching tools found.'}
                   </p>
                 ) : (
@@ -413,7 +413,7 @@ export function AgentToolsTab({
                         <li key={tool.id} className="flex items-center gap-3 py-2.5">
                           <span
                             className={cn(
-                              'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px]',
+                              'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg',
                               tool.tintBg,
                               tool.tintColor
                             )}
@@ -422,10 +422,10 @@ export function AgentToolsTab({
                             <Icon className="h-4 w-4" strokeWidth={1.85} />
                           </span>
                           <div className="min-w-0 flex-1">
-                            <div className="truncate text-[13px] font-medium text-[var(--ink-primary)]">
+                            <div className="truncate text-md font-medium text-[var(--ink-primary)]">
                               {name}
                             </div>
-                            <div className="text-[11.5px] text-[var(--ink-muted)] tabular-nums">
+                            <div className="text-xs text-[var(--ink-muted)] tabular-nums">
                               {isAr ? `${tool.toolCount} أداة` : `${tool.toolCount} tools`}
                             </div>
                           </div>
@@ -450,7 +450,7 @@ export function AgentToolsTab({
                 <button
                   type="button"
                   onClick={() => setManageOpen(false)}
-                  className="inline-flex h-8 items-center rounded-lg bg-[var(--ink-primary)] px-4 text-[12.5px] font-medium text-[var(--surface-canvas)] hover:opacity-90"
+                  className="inline-flex h-8 items-center rounded-lg bg-[var(--ink-primary)] px-4 text-sm font-medium text-[var(--surface-canvas)] hover:opacity-90"
                 >
                   {isAr ? 'تم' : 'Done'}
                 </button>
@@ -480,14 +480,14 @@ export function AgentToolsTab({
               transition={{ duration: 0.16 }}
               onClick={(e) => e.stopPropagation()}
               onSubmit={saveMemoryConfig}
-              className="w-full max-w-md rounded-[18px] border border-[var(--border-hairline)] bg-[var(--surface-card)] p-5 shadow-[0_24px_60px_rgba(0,0,0,0.18)]"
+              className="w-full max-w-md rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-5 shadow-elevation-4"
             >
               <div className="flex items-center justify-between pb-4">
                 <div className="flex items-center gap-2.5">
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-[9px] bg-pink-50 text-pink-500 dark:bg-pink-950/40 dark:text-pink-400">
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-pink-50 text-pink-500 dark:bg-pink-950/40 dark:text-pink-400">
                     <Brain className="h-4 w-4" strokeWidth={1.85} />
                   </span>
-                  <h3 className="font-display text-[15.5px] font-semibold text-[var(--ink-primary)]">
+                  <h3 className="font-display text-xl font-semibold text-[var(--ink-primary)]">
                     {isAr ? 'إعدادات الذاكرة' : 'Memory settings'}
                   </h3>
                 </div>
@@ -503,14 +503,14 @@ export function AgentToolsTab({
 
               <div className="space-y-4">
                 <div>
-                  <div className="mb-1.5 flex items-center justify-between text-[13px]">
+                  <div className="mb-1.5 flex items-center justify-between text-md">
                     <label
                       htmlFor="agent-memory-max-items"
                       className="font-medium text-[var(--ink-primary)]"
                     >
                       {isAr ? 'الحد الأقصى لعناصر الذاكرة المستدعاة' : 'Max recalled memory items'}
                     </label>
-                    <span className="font-mono text-[12px] text-[var(--ink-muted)] tabular-nums">
+                    <span className="font-mono text-sm text-[var(--ink-muted)] tabular-nums">
                       {draftMaxItems}
                     </span>
                   </div>
@@ -524,18 +524,18 @@ export function AgentToolsTab({
                     onChange={(e) => setDraftMaxItems(Number(e.target.value))}
                     className="w-full accent-[#18181B] dark:accent-zinc-100"
                   />
-                  <div className="mt-1 flex justify-between text-[11px] text-[var(--ink-muted)] tabular-nums">
+                  <div className="mt-1 flex justify-between text-xs text-[var(--ink-muted)] tabular-nums">
                     <span>5</span>
                     <span>100</span>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between gap-3 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/70 px-3.5 py-3">
+                <div className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)]/70 px-3.5 py-3">
                   <div>
-                    <div className="text-[13px] font-medium text-[var(--ink-primary)]">
+                    <div className="text-md font-medium text-[var(--ink-primary)]">
                       {isAr ? 'الحفظ التلقائي للتفضيلات' : 'Auto-save preferences'}
                     </div>
-                    <p className="mt-0.5 text-[12px] text-[var(--ink-muted)]">
+                    <p className="mt-0.5 text-sm text-[var(--ink-muted)]">
                       {isAr
                         ? 'يستخلص الوكيل التفضيلات المهمة تلقائياً أثناء المحادثة.'
                         : 'Automatically capture useful preferences during chats.'}
@@ -554,13 +554,13 @@ export function AgentToolsTab({
                 <button
                   type="button"
                   onClick={() => setMemoryModalOpen(false)}
-                  className="h-8 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12.5px] font-medium text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]"
+                  className="h-8 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-sm font-medium text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]"
                 >
                   {isAr ? 'إلغاء' : 'Cancel'}
                 </button>
                 <button
                   type="submit"
-                  className="h-8 rounded-lg bg-[var(--ink-primary)] px-4 text-[12.5px] font-medium text-[var(--surface-canvas)] hover:opacity-90"
+                  className="h-8 rounded-lg bg-[var(--ink-primary)] px-4 text-sm font-medium text-[var(--surface-canvas)] hover:opacity-90"
                 >
                   {isAr ? 'حفظ' : 'Save'}
                 </button>

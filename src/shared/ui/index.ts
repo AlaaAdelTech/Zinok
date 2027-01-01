@@ -1,0 +1,14 @@
+/**
+ * @file src/shared/ui/index.ts
+ * @description Barrel for the shared UI primitive layer.
+ *
+ * This layer is the only place new presentational primitives should be added. Components in
+ * `features/*` and `components/*` consume from here; they must not re-implement a dialog,
+ * an avatar or a button variant locally.
+ *
+ * Roadmap (docs/ARCHITECTURE.md §8): Avatar, AvatarGroup, Button, IconButton, Field,
+ * Popover, Tooltip, Skeleton, Toast, EmptyState.
+ */
+
+export { Modal, type ModalProps } from './Modal';
+export { useFocusTrap } from './useFocusTrap';

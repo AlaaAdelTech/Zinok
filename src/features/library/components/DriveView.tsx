@@ -234,7 +234,7 @@ export function DriveView({
                 setSelectedIds([]);
               }}
               className={cn(
-                'rounded-lg px-2.5 py-1.5 text-[12.5px] font-medium transition whitespace-nowrap',
+                'rounded-lg px-2.5 py-1.5 text-sm font-medium transition whitespace-nowrap',
                 activeTab === cat.id
                   ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-sm'
                   : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -250,7 +250,7 @@ export function DriveView({
             type="button"
             onClick={() => setActiveTab('channels')}
             className={cn(
-              'inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[12.5px] font-medium transition whitespace-nowrap',
+              'inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium transition whitespace-nowrap',
               activeTab === 'channels'
                 ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-sm'
                 : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -259,7 +259,7 @@ export function DriveView({
             <Cloud className="h-3.5 w-3.5" strokeWidth={1.8} />
             <span>{t('libraryModule.drive.tabChannels')}</span>
             {pendingConsentCount > 0 && (
-              <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--theme-accent)] px-1 text-[10px] font-bold text-white tabular-nums">
+              <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--theme-accent)] px-1 text-2xs font-bold text-white tabular-nums">
                 {pendingConsentCount}
               </span>
             )}
@@ -269,7 +269,7 @@ export function DriveView({
             type="button"
             onClick={() => setActiveTab('storage')}
             className={cn(
-              'inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[12.5px] font-medium transition whitespace-nowrap',
+              'inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium transition whitespace-nowrap',
               activeTab === 'storage'
                 ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-sm'
                 : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -288,7 +288,7 @@ export function DriveView({
                 onDeleteFiles(selectedIds);
                 setSelectedIds([]);
               }}
-              className="inline-flex h-8 items-center gap-1 rounded-lg border border-rose-500/30 bg-rose-500/5 px-2.5 text-[12px] font-medium text-rose-600 hover:bg-rose-500/12"
+              className="inline-flex h-8 items-center gap-1 rounded-lg border border-rose-500/30 bg-rose-500/5 px-2.5 text-sm font-medium text-rose-600 hover:bg-rose-500/12"
             >
               <Trash2 className="h-3.5 w-3.5" />
               <span>{t('libraryModule.common.delete')} ({selectedIds.length})</span>
@@ -309,7 +309,7 @@ export function DriveView({
                       if (!query.trim()) setSearchOpen(false);
                     }}
                     placeholder={t('libraryModule.common.searchFiles')}
-                    className="w-full min-w-0 bg-transparent text-[12.5px] text-[var(--ink-primary)] focus:outline-none"
+                    className="w-full min-w-0 bg-transparent text-sm text-[var(--ink-primary)] focus:outline-none"
                   />
                 </div>
               ) : (
@@ -369,7 +369,7 @@ export function DriveView({
               type="button"
               onClick={() => setProviderFilter('all')}
               className={cn(
-                'rounded-lg px-2.5 py-1 text-[12px] font-medium transition',
+                'rounded-lg px-2.5 py-1 text-sm font-medium transition',
                 providerFilter === 'all'
                   ? 'bg-[var(--surface-active)] text-[var(--ink-primary)]'
                   : 'text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -384,7 +384,7 @@ export function DriveView({
                 type="button"
                 onClick={() => setProviderFilter(target.providerId)}
                 className={cn(
-                  'inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[12px] font-medium transition',
+                  'inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-sm font-medium transition',
                   providerFilter === target.providerId
                     ? 'bg-[var(--surface-active)] text-[var(--ink-primary)]'
                     : 'text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -402,7 +402,7 @@ export function DriveView({
               <button
                 type="button"
                 onClick={() => setActiveTab('channels')}
-                className="inline-flex items-center gap-1 rounded-lg bg-amber-500/12 px-2.5 py-1 text-[11.5px] font-medium text-amber-800 hover:bg-amber-500/20 dark:text-amber-300"
+                className="inline-flex items-center gap-1 rounded-lg bg-amber-500/12 px-2.5 py-1 text-xs font-medium text-amber-800 hover:bg-amber-500/20 dark:text-amber-300"
               >
                 <Cloud className="h-3 w-3" />
                 <span>
@@ -416,7 +416,7 @@ export function DriveView({
           <button
             type="button"
             onClick={() => setActiveTab('storage')}
-            className="flex items-center gap-2.5 rounded-lg px-2 py-1 text-[11.5px] text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)]"
+            className="flex items-center gap-2.5 rounded-lg px-2 py-1 text-xs text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)]"
           >
             <HardDrive className="h-3.5 w-3.5 text-[var(--theme-accent)]" />
             <span dir="ltr" className="tabular-nums font-medium">
@@ -435,7 +435,7 @@ export function DriveView({
       {/* Images Source Filter Row */}
       {activeTab === 'images' && (
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)]/60 px-5 py-2">
-          <div className="flex items-center gap-2.5 text-[12.5px] text-[var(--ink-secondary)]">
+          <div className="flex items-center gap-2.5 text-sm text-[var(--ink-secondary)]">
             <input
               type="checkbox"
               checked={allSelected}
@@ -454,7 +454,7 @@ export function DriveView({
                 type="button"
                 onClick={() => setImageSource(chip.id)}
                 className={cn(
-                  'rounded-lg px-2.5 py-1 text-[12px] font-medium transition',
+                  'rounded-lg px-2.5 py-1 text-sm font-medium transition',
                   imageSource === chip.id
                     ? 'bg-[var(--surface-active)] text-[var(--ink-primary)]'
                     : 'text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -494,13 +494,13 @@ export function DriveView({
           activeTab === 'images' && imageSource !== 'all' ? (
             <div className="flex min-h-[55vh] flex-col items-center justify-center text-center">
               <ImageIcon className="mb-3 h-9 w-9 text-[var(--ink-muted)]/70" strokeWidth={1.6} />
-              <h2 className="text-[14.5px] font-semibold text-[var(--ink-primary)]">
+              <h2 className="text-lg font-semibold text-[var(--ink-primary)]">
                 {t('libraryModule.drive.emptySourceTitle')}
               </h2>
               <button
                 type="button"
                 onClick={() => setImageSource('all')}
-                className="mt-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 py-1.5 text-[12.5px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                className="mt-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 py-1.5 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
               >
                 {t('libraryModule.drive.showAllSources')}
               </button>
@@ -514,14 +514,14 @@ export function DriveView({
                   : 'border-[var(--border-hairline)] bg-[var(--surface-subtle)]/35'
               )}
             >
-              <h2 className="text-[14.5px] font-semibold text-[var(--ink-primary)]">
+              <h2 className="text-lg font-semibold text-[var(--ink-primary)]">
                 {t('libraryModule.kb.dragFilesTitle')}
               </h2>
-              <p className="mt-1 text-[12px] text-[var(--ink-muted)]">{t('libraryModule.kb.or')}</p>
+              <p className="mt-1 text-sm text-[var(--ink-muted)]">{t('libraryModule.kb.or')}</p>
 
               {/* Upload destination picker when multiple channels are connected */}
               {connectedTargets.length > 1 && (
-                <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5 text-[12px]">
+                <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5 text-sm">
                   <span className="text-[var(--ink-muted)]">
                     {t('libraryModule.drive.targetUploadLabel')}
                   </span>
@@ -602,7 +602,7 @@ export function DriveView({
                     />
                   </div>
                   <div className="p-3 space-y-2">
-                    <div className="truncate text-[13px] font-medium text-[var(--ink-primary)]">
+                    <div className="truncate text-md font-medium text-[var(--ink-primary)]">
                       {item.name}
                     </div>
                     <div className="flex items-center justify-between gap-2">
@@ -611,7 +611,7 @@ export function DriveView({
                         label={locale === 'ar' ? meta.nameAr : meta.name}
                         color={meta.accentColor}
                       />
-                      <span dir="ltr" className="text-[11.5px] text-[var(--ink-muted)] tabular-nums">
+                      <span dir="ltr" className="text-xs text-[var(--ink-muted)] tabular-nums">
                         {formatStorageSize(item.sizeBytes)}
                       </span>
                     </div>
@@ -626,20 +626,20 @@ export function DriveView({
                               mode: 'move',
                             })
                           }
-                          className="inline-flex h-7 items-center gap-1 rounded-lg bg-[var(--theme-accent)]/10 px-2 text-[11px] font-medium text-[var(--theme-accent)] hover:bg-[var(--theme-accent)]/18"
+                          className="inline-flex h-7 items-center gap-1 rounded-lg bg-[var(--theme-accent)]/10 px-2 text-xs font-medium text-[var(--theme-accent)] hover:bg-[var(--theme-accent)]/18"
                         >
                           <ArrowDownToLine className="h-3 w-3" />
                           <span>{t('libraryModule.drive.pullToZinok')}</span>
                         </button>
                       ) : (
-                        <span className="text-[11px] text-[var(--ink-muted)] tabular-nums">
+                        <span className="text-xs text-[var(--ink-muted)] tabular-nums">
                           {formatRelativeTimestamp(item.createdAt, locale)}
                         </span>
                       )}
                       <button
                         type="button"
                         onClick={() => setTransferFile(item)}
-                        className="inline-flex h-7 items-center gap-1 rounded-lg border border-[var(--border-hairline)] px-2 text-[11px] font-medium text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                        className="inline-flex h-7 items-center gap-1 rounded-lg border border-[var(--border-hairline)] px-2 text-xs font-medium text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                       >
                         <ArrowLeftRight className="h-3 w-3" />
                         <span>{t('libraryModule.drive.moveTo')}</span>
@@ -652,9 +652,9 @@ export function DriveView({
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[740px] border-collapse text-[13px]">
+            <table className="w-full min-w-[740px] border-collapse text-md">
               <thead>
-                <tr className="border-b border-[var(--border-hairline)] text-start text-[12px] font-medium text-[var(--ink-muted)]">
+                <tr className="border-b border-[var(--border-hairline)] text-start text-sm font-medium text-[var(--ink-muted)]">
                   <th className="w-10 py-2.5 ps-2 text-start">
                     <input
                       type="checkbox"
@@ -734,7 +734,7 @@ export function DriveView({
                             </span>
                           </div>
                           {status === 'chunking' && (
-                            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-sky-500/12 px-2 py-0.5 text-[11px] font-medium text-sky-700 dark:text-sky-300">
+                            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-sky-500/12 px-2 py-0.5 text-xs font-medium text-sky-700 dark:text-sky-300">
                               <span
                                 className="h-1.5 w-1.5 rounded-full bg-sky-500 animate-pulse"
                                 aria-hidden="true"
@@ -775,7 +775,7 @@ export function DriveView({
                                   mode: 'move',
                                 })
                               }
-                              className="inline-flex h-7 items-center gap-1 rounded-lg bg-[var(--theme-accent)]/10 px-2.5 text-[11.5px] font-medium text-[var(--theme-accent)] hover:bg-[var(--theme-accent)]/18 whitespace-nowrap"
+                              className="inline-flex h-7 items-center gap-1 rounded-lg bg-[var(--theme-accent)]/10 px-2.5 text-xs font-medium text-[var(--theme-accent)] hover:bg-[var(--theme-accent)]/18 whitespace-nowrap"
                             >
                               <ArrowDownToLine className="h-3.5 w-3.5" />
                               <span>{t('libraryModule.drive.pullToZinok')}</span>
@@ -784,7 +784,7 @@ export function DriveView({
                           <button
                             type="button"
                             onClick={() => setTransferFile(item)}
-                            className="inline-flex h-7 items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-[11.5px] font-medium text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] whitespace-nowrap"
+                            className="inline-flex h-7 items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-xs font-medium text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] whitespace-nowrap"
                           >
                             <ArrowLeftRight className="h-3 w-3" />
                             <span>{t('libraryModule.drive.moveTo')}</span>

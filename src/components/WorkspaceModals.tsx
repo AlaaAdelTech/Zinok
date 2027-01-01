@@ -1,7 +1,5 @@
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState } from 'react';
 import {
-  X,
   BookOpen,
   Feather,
   History,
@@ -14,6 +12,7 @@ import { resolveEffectiveLocale } from '../features/onboarding/onboardingLogic';
 import { CreateAgentModal } from '../features/agents/components/CreateAgentModal';
 import type { HelpCenterTab } from '../types/workspace';
 import { cn } from '../utils/cn';
+import { Modal } from '../shared/ui/Modal';
 
 function ModalShell({
   open,
@@ -28,60 +27,10 @@ function ModalShell({
   maxWidth?: string;
   children: React.ReactNode;
 }) {
-  useEffect(() => {
-    if (!open) return;
-    function onKey(e: KeyboardEvent) {
-      if (e.key === 'Escape') onClose();
-    }
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open, onClose]);
-
   return (
-    <AnimatePresence>
-      {open && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-label={title}
-        >
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.15 }}
-            onClick={onClose}
-            className="absolute inset-0 bg-black/30 backdrop-blur-[2px]"
-          />
-          <motion.div
-            initial={{ opacity: 0, scale: 0.97, y: 8 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.97, y: 8 }}
-            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className={cn(
-              'popover-surface relative z-10 w-full rounded-2xl overflow-hidden',
-              maxWidth
-            )}
-          >
-            <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-5 py-3.5">
-              <h2 className="font-display text-[15.5px] font-semibold text-[var(--ink-primary)]">
-                {title}
-              </h2>
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="إغلاق النافذة"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-            <div className="max-h-[80vh] overflow-y-auto p-5">{children}</div>
-          </motion.div>
-        </div>
-      )}
-    </AnimatePresence>
+    <Modal open={open} onClose={onClose} title={title} maxWidth={maxWidth}>
+      {children}
+    </Modal>
   );
 }
 
@@ -144,7 +93,7 @@ export function WorkspaceModals() {
                   type="button"
                   onClick={() => openHelpCenter(tab.id)}
                   className={cn(
-                    'inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[12.5px] font-medium transition-colors',
+                    'inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors',
                     active
                       ? 'bg-[var(--surface-active)] text-[var(--ink-primary)]'
                       : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -158,14 +107,14 @@ export function WorkspaceModals() {
           </div>
 
           {helpCenterTab === 'docs' && (
-            <div className="space-y-3 text-[13.5px]">
+            <div className="space-y-3 text-md">
               <div className="flex items-center justify-between border-b border-[var(--border-hairline)] pb-2.5">
                 <span className="text-[var(--ink-secondary)]">
                   {isAr ? 'البحث السريع ولوحة الأوامر' : 'Search & command palette'}
                 </span>
                 <kbd
                   dir="ltr"
-                  className="rounded-md bg-[var(--surface-active)] px-2 py-0.5 font-mono text-[12px] text-[var(--ink-primary)]"
+                  className="rounded-md bg-[var(--surface-active)] px-2 py-0.5 font-mono text-sm text-[var(--ink-primary)]"
                 >
                   ⌘ / Ctrl + K
                 </kbd>
@@ -176,7 +125,7 @@ export function WorkspaceModals() {
                 </span>
                 <kbd
                   dir="ltr"
-                  className="rounded-md bg-[var(--surface-active)] px-2 py-0.5 font-mono text-[12px] text-[var(--ink-primary)]"
+                  className="rounded-md bg-[var(--surface-active)] px-2 py-0.5 font-mono text-sm text-[var(--ink-primary)]"
                 >
                   Enter
                 </kbd>
@@ -187,7 +136,7 @@ export function WorkspaceModals() {
                 </span>
                 <kbd
                   dir="ltr"
-                  className="rounded-md bg-[var(--surface-active)] px-2 py-0.5 font-mono text-[12px] text-[var(--ink-primary)]"
+                  className="rounded-md bg-[var(--surface-active)] px-2 py-0.5 font-mono text-sm text-[var(--ink-primary)]"
                 >
                   Shift + Enter
                 </kbd>
@@ -198,12 +147,12 @@ export function WorkspaceModals() {
                 </span>
                 <kbd
                   dir="ltr"
-                  className="rounded-md bg-[var(--surface-active)] px-2 py-0.5 font-mono text-[12px] text-[var(--ink-primary)]"
+                  className="rounded-md bg-[var(--surface-active)] px-2 py-0.5 font-mono text-sm text-[var(--ink-primary)]"
                 >
                   Esc
                 </kbd>
               </div>
-              <p className="pt-2 text-[12.5px] leading-relaxed text-[var(--ink-muted)]">
+              <p className="pt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
                 {isAr
                   ? 'تُحفظ محادثاتك ووكلاؤك ومهامك ومستنداتك محلياً في المتصفح مع إمكانية المزامنة عبر تسجيل الدخول بحساب Google.'
                   : 'Conversations, agents, tasks, and documents are saved locally in your browser, with optional Google sign-in.'}
@@ -226,7 +175,7 @@ export function WorkspaceModals() {
                 setModal('help', false);
               }}
             >
-              <p className="text-[13px] text-[var(--ink-secondary)]">
+              <p className="text-md text-[var(--ink-secondary)]">
                 {isAr
                   ? 'أرسل اقتراحك أو ملاحظتك لتحسين تجربة العمل في Zinok.'
                   : 'Share feedback or feature requests to help improve Zinok.'}
@@ -236,12 +185,12 @@ export function WorkspaceModals() {
                 value={feedbackNote}
                 onChange={(e) => setFeedbackNote(e.target.value)}
                 placeholder={isAr ? 'اكتب رسالتك هنا...' : 'Write your message here...'}
-                className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3 text-[13.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--theme-accent)] focus:outline-none"
+                className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3 text-md text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--theme-accent)] focus:outline-none"
               />
               <div className="flex justify-end">
                 <button
                   type="submit"
-                  className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[var(--theme-accent)] px-4 text-[13px] font-medium text-white hover:bg-[var(--theme-accent-hover)]"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[var(--theme-accent)] px-4 text-md font-medium text-white hover:bg-[var(--theme-accent-hover)]"
                 >
                   <Check className="h-3.5 w-3.5" />
                   <span>{isAr ? 'إرسال' : 'Send'}</span>
@@ -251,11 +200,11 @@ export function WorkspaceModals() {
           )}
 
           {helpCenterTab === 'changelog' && (
-            <div className="space-y-3 text-[13px]">
+            <div className="space-y-3 text-md">
               <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)] p-3.5">
                 <div className="flex items-center justify-between font-medium text-[var(--ink-primary)]">
                   <span>{isAr ? 'تحديث الشريط الجانبي ولوحة الأوامر' : 'Sidebar & Command Palette'}</span>
-                  <span className="font-mono text-[11.5px] text-[var(--ink-muted)]">2026-12</span>
+                  <span className="font-mono text-xs text-[var(--ink-muted)]">2026-12</span>
                 </div>
                 <p className="mt-1.5 text-[var(--ink-secondary)]">
                   {isAr
@@ -266,7 +215,7 @@ export function WorkspaceModals() {
               <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)] p-3.5">
                 <div className="flex items-center justify-between font-medium text-[var(--ink-primary)]">
                   <span>{isAr ? 'تسجيل الدخول وحساب Google' : 'Authentication & Google Sign-In'}</span>
-                  <span className="font-mono text-[11.5px] text-[var(--ink-muted)]">2026-12</span>
+                  <span className="font-mono text-xs text-[var(--ink-muted)]">2026-12</span>
                 </div>
                 <p className="mt-1.5 text-[var(--ink-secondary)]">
                   {isAr
@@ -278,7 +227,7 @@ export function WorkspaceModals() {
           )}
 
           {helpCenterTab === 'download' && (
-            <div className="space-y-3 text-[13.5px]">
+            <div className="space-y-3 text-md">
               <p className="text-[var(--ink-secondary)]">
                 {isAr
                   ? 'يمكنك تثبيت Zinok كتطبيق سريع من قائمة المتصفح (Add to Dock / Install app) للوصول المباشر من سطح المكتب أو الجوال.'
@@ -287,13 +236,13 @@ export function WorkspaceModals() {
               <div className="grid gap-2 sm:grid-cols-2">
                 <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)] p-3">
                   <div className="font-medium text-[var(--ink-primary)]">macOS / Windows</div>
-                  <div className="mt-0.5 text-[12px] text-[var(--ink-muted)]">
+                  <div className="mt-0.5 text-sm text-[var(--ink-muted)]">
                     {isAr ? 'تثبيت من شريط العنوان في Chrome أو Edge' : 'Install from address bar in Chrome or Edge'}
                   </div>
                 </div>
                 <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)] p-3">
                   <div className="font-medium text-[var(--ink-primary)]">iOS / Android</div>
-                  <div className="mt-0.5 text-[12px] text-[var(--ink-muted)]">
+                  <div className="mt-0.5 text-sm text-[var(--ink-muted)]">
                     {isAr ? 'إضافة إلى الشاشة الرئيسية' : 'Add to Home Screen'}
                   </div>
                 </div>
@@ -302,7 +251,7 @@ export function WorkspaceModals() {
           )}
 
           {helpCenterTab === 'community' && (
-            <div className="space-y-3 text-[13.5px]">
+            <div className="space-y-3 text-md">
               <p className="text-[var(--ink-secondary)]">
                 {isAr
                   ? 'انضم إلى مجتمع مطوري ومستخدمي Zinok لمشاركة القوالب والمهارات وطرح الأسئلة.'
@@ -311,13 +260,13 @@ export function WorkspaceModals() {
               <div className="grid gap-2 sm:grid-cols-2">
                 <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)] p-3.5">
                   <div className="font-semibold text-[var(--ink-primary)]">Discord</div>
-                  <div className="mt-1 text-[12px] text-[var(--ink-muted)]">
+                  <div className="mt-1 text-sm text-[var(--ink-muted)]">
                     {isAr ? 'نقاشات يومية ودعم المجتمع' : 'Daily discussions & peer support'}
                   </div>
                 </div>
                 <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)] p-3.5">
                   <div className="font-semibold text-[var(--ink-primary)]">GitHub</div>
-                  <div className="mt-1 text-[12px] text-[var(--ink-muted)]">
+                  <div className="mt-1 text-sm text-[var(--ink-muted)]">
                     {isAr ? 'المستودع والمقترحات المفتوحة' : 'Repository, issues & roadmap'}
                   </div>
                 </div>

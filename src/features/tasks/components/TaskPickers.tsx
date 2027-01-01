@@ -84,7 +84,7 @@ export function PriorityPicker({
         aria-haspopup="listbox"
         aria-expanded={open}
         className={cn(
-          'inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-[12.5px] font-medium transition-colors whitespace-nowrap',
+          'inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-sm font-medium transition-colors whitespace-nowrap',
           value === 'none'
             ? 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
             : 'bg-[var(--surface-subtle)] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]',
@@ -118,7 +118,7 @@ export function PriorityPicker({
                     setOpen(false);
                   }}
                   className={cn(
-                    'flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-[13px] transition-colors',
+                    'flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-md transition-colors',
                     selected
                       ? 'bg-[var(--surface-hover)] text-[var(--ink-primary)] font-medium'
                       : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -128,7 +128,7 @@ export function PriorityPicker({
                     <TaskPriorityIcon priority={opt.id} />
                     <span>{t(`tasksModule.priorities.${opt.id}`)}</span>
                   </span>
-                  <span className="flex items-center gap-2 text-[11.5px] text-[var(--ink-muted)] tabular-nums">
+                  <span className="flex items-center gap-2 text-xs text-[var(--ink-muted)] tabular-nums">
                     {selected && <Check className="h-3.5 w-3.5 text-[var(--ink-primary)]" />}
                     <span>{opt.shortcut}</span>
                   </span>
@@ -183,7 +183,7 @@ export function LabelsPicker({
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         className={cn(
-          'inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-[12.5px] font-medium transition-colors whitespace-nowrap',
+          'inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-sm font-medium transition-colors whitespace-nowrap',
           selectedLabels.length > 0
             ? 'bg-[var(--surface-subtle)] text-[var(--ink-primary)]'
             : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -221,13 +221,13 @@ export function LabelsPicker({
                   }
                 }}
                 placeholder={t('tasksModule.pickers.searchLabels')}
-                className="w-full bg-transparent px-1.5 py-1 text-[12.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+                className="w-full bg-transparent px-1.5 py-1 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
               />
             </div>
 
             <div className="max-h-52 overflow-y-auto p-1.5">
               {filtered.length === 0 && !canCreate && (
-                <div className="px-2.5 py-4 text-center text-[12px] text-[var(--ink-muted)]">
+                <div className="px-2.5 py-4 text-center text-sm text-[var(--ink-muted)]">
                   {t('tasksModule.pickers.noLabels')}
                 </div>
               )}
@@ -239,7 +239,7 @@ export function LabelsPicker({
                     key={lbl}
                     type="button"
                     onClick={() => onToggleLabel(lbl)}
-                    className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
+                    className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
                   >
                     <span className="flex items-center gap-2 truncate">
                       <Tag className="h-3.5 w-3.5 text-[var(--ink-muted)] shrink-0" />
@@ -254,7 +254,7 @@ export function LabelsPicker({
                 <button
                   type="button"
                   onClick={handleCreate}
-                  className="mt-0.5 flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] font-medium text-[var(--theme-accent)] transition hover:bg-[var(--theme-accent)]/10"
+                  className="mt-0.5 flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm font-medium text-[var(--theme-accent)] transition hover:bg-[var(--theme-accent)]/10"
                 >
                   <Plus className="h-3.5 w-3.5 shrink-0" />
                   <span className="truncate">
@@ -302,7 +302,7 @@ export function ProjectPicker({
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         className={cn(
-          'inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-[12.5px] font-medium transition-colors whitespace-nowrap',
+          'inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-sm font-medium transition-colors whitespace-nowrap',
           selectedFolder
             ? 'bg-[var(--surface-subtle)] text-[var(--ink-primary)]'
             : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -330,7 +330,7 @@ export function ProjectPicker({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={t('tasksModule.pickers.searchProjects')}
-                className="w-full bg-transparent px-1.5 py-1 text-[12.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+                className="w-full bg-transparent px-1.5 py-1 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
               />
             </div>
 
@@ -341,7 +341,7 @@ export function ProjectPicker({
                   onChange(null);
                   setOpen(false);
                 }}
-                className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
               >
                 <span className="flex items-center gap-2">
                   <Folder className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
@@ -360,7 +360,7 @@ export function ProjectPicker({
                       onChange(folder.id);
                       setOpen(false);
                     }}
-                    className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
+                    className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
                   >
                     <span className="flex items-center gap-2 truncate">
                       <span className="h-2.5 w-2.5 rounded-full bg-[var(--theme-accent)]/80 shrink-0" />
@@ -381,10 +381,10 @@ export function ProjectPicker({
                       onChange(project.id);
                       setOpen(false);
                     }}
-                    className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
+                    className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
                   >
                     <span className="flex min-w-0 items-center gap-2 truncate">
-                      <span className="h-2.5 w-2.5 shrink-0 rounded-[3px]" style={{ backgroundColor: project.logoColor }} />
+                      <span className="h-2.5 w-2.5 shrink-0 rounded-sm" style={{ backgroundColor: project.logoColor }} />
                       <span className="truncate">{project.name}</span>
                     </span>
                     {selected && <Check className="h-3.5 w-3.5 text-[var(--ink-primary)]" />}
@@ -432,7 +432,7 @@ export function AgentPicker({
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         className={cn(
-          'inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-[12.5px] font-medium transition-colors whitespace-nowrap',
+          'inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-sm font-medium transition-colors whitespace-nowrap',
           selectedAgent
             ? 'bg-[var(--surface-subtle)] text-[var(--ink-primary)]'
             : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]',
@@ -441,7 +441,7 @@ export function AgentPicker({
       >
         {selectedAgent ? (
           <span
-            className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[9px] font-semibold text-white"
+            className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-2xs font-semibold text-white"
             style={{ backgroundColor: selectedAgent.color }}
             aria-hidden="true"
           >
@@ -473,7 +473,7 @@ export function AgentPicker({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={t('tasksModule.pickers.searchAgent')}
-                className="w-full bg-transparent px-1.5 py-1 text-[12.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+                className="w-full bg-transparent px-1.5 py-1 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
               />
             </div>
 
@@ -484,7 +484,7 @@ export function AgentPicker({
                   onChange(null);
                   setOpen(false);
                 }}
-                className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
               >
                 <span className="flex items-center gap-2">
                   <UserRound className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
@@ -503,11 +503,11 @@ export function AgentPicker({
                       onChange(agent.id);
                       setOpen(false);
                     }}
-                    className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
+                    className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
                   >
                     <span className="flex items-center gap-2 min-w-0">
                       <span
-                        className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold text-white"
+                        className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-2xs font-semibold text-white"
                         style={{ backgroundColor: agent.color }}
                         aria-hidden="true"
                       >

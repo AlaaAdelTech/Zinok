@@ -67,7 +67,7 @@ export function FileTypeBadge({
   return (
     <span
       className={cn(
-        'inline-flex h-5 min-w-[26px] shrink-0 items-center justify-center rounded px-1 font-mono text-[9px] font-bold tracking-tight uppercase select-none',
+        'inline-flex h-5 min-w-[26px] shrink-0 items-center justify-center rounded px-1 font-mono text-2xs font-bold tracking-tight uppercase select-none',
         meta.bgClass,
         meta.textClass,
         className
@@ -95,7 +95,7 @@ export function TactileDropActionCard({
       onClick={onClick}
       className="group relative flex h-[132px] w-full flex-col items-center justify-between overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-sidebar)] px-4 pt-4 pb-0 text-center transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)]"
     >
-      <span className="relative z-10 text-[13.5px] font-medium text-[var(--ink-secondary)] group-hover:text-[var(--ink-primary)]">
+      <span className="relative z-10 text-md font-medium text-[var(--ink-secondary)] group-hover:text-[var(--ink-primary)]">
         {label}
       </span>
 
@@ -111,7 +111,7 @@ export function TactileDropActionCard({
       />
 
       {tone === 'amber' && (
-        <span className="relative z-10 flex h-12 w-12 translate-y-2 items-center justify-center rounded-t-xl rounded-tr-[18px] bg-gradient-to-br from-[#f6b128] to-[#df8300] text-white shadow-md transition-transform duration-150 group-hover:translate-y-1">
+        <span className="relative z-10 flex h-12 w-12 translate-y-2 items-center justify-center rounded-t-xl rounded-tr-2xl bg-gradient-to-br from-[#f6b128] to-[#df8300] text-white shadow-md transition-transform duration-150 group-hover:translate-y-1">
           <ArrowUp className="h-5 w-5" strokeWidth={2.3} />
         </span>
       )}
@@ -212,7 +212,7 @@ export function LibrarySortPopover({
             isRtl ? 'start-0' : 'end-0'
           )}
         >
-          <div className="px-2.5 pt-1.5 pb-1 text-[10.5px] font-semibold tracking-wider text-[var(--ink-muted)]">
+          <div className="px-2.5 pt-1.5 pb-1 text-2xs font-semibold tracking-wider text-[var(--ink-muted)]">
             {labels.sortBy}
           </div>
           {fields.map((field) => (
@@ -223,7 +223,7 @@ export function LibrarySortPopover({
                 onChange({ ...value, field: field.id });
                 setOpen(false);
               }}
-              className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-start text-[12.5px] text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
+              className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-start text-sm text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
             >
               <span className="inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center">
                 {value.field === field.id && <Check className="h-3.5 w-3.5 text-[var(--ink-primary)]" />}
@@ -234,7 +234,7 @@ export function LibrarySortPopover({
 
           <div className="my-1.5 border-t border-[var(--border-hairline)]" />
 
-          <div className="px-2.5 pt-0.5 pb-1 text-[10.5px] font-semibold tracking-wider text-[var(--ink-muted)]">
+          <div className="px-2.5 pt-0.5 pb-1 text-2xs font-semibold tracking-wider text-[var(--ink-muted)]">
             {labels.direction}
           </div>
           {directions.map((dir) => (
@@ -245,7 +245,7 @@ export function LibrarySortPopover({
                 onChange({ ...value, direction: dir.id });
                 setOpen(false);
               }}
-              className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-start text-[12.5px] text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
+              className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-start text-sm text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
             >
               <span className="inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center">
                 {value.direction === dir.id && <Check className="h-3.5 w-3.5 text-[var(--ink-primary)]" />}
@@ -313,7 +313,7 @@ export function LibraryViewModeMenu({
               onChange('list');
               setOpen(false);
             }}
-            className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+            className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
           >
             <span className="inline-flex items-center gap-2">
               <List className="h-3.5 w-3.5 text-[var(--ink-secondary)]" />
@@ -327,7 +327,7 @@ export function LibraryViewModeMenu({
               onChange('grid');
               setOpen(false);
             }}
-            className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+            className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
           >
             <span className="inline-flex items-center gap-2">
               <LayoutGrid className="h-3.5 w-3.5 text-[var(--ink-secondary)]" />
@@ -394,7 +394,7 @@ export function LibraryAddMenu({
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--theme-accent)] px-3.5 text-[12.5px] font-medium text-white shadow-sm transition hover:bg-[var(--theme-accent-hover)] whitespace-nowrap"
+        className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--theme-accent)] px-3.5 text-sm font-medium text-white shadow-sm transition hover:bg-[var(--theme-accent-hover)] whitespace-nowrap"
       >
         <Plus className="h-3.5 w-3.5" strokeWidth={2.2} />
         <span>{label}</span>
@@ -409,7 +409,7 @@ export function LibraryAddMenu({
                 setOpen(false);
                 onNewPage();
               }}
-              className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+              className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
             >
               <FilePlus2 className="h-4 w-4 text-[var(--ink-secondary)]" strokeWidth={1.7} />
               <span>{newPageLabel}</span>
@@ -422,7 +422,7 @@ export function LibraryAddMenu({
                 setOpen(false);
                 onNewFolder();
               }}
-              className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+              className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
             >
               <FolderPlus className="h-4 w-4 text-[var(--ink-secondary)]" strokeWidth={1.7} />
               <span>{newFolderLabel}</span>
@@ -435,7 +435,7 @@ export function LibraryAddMenu({
                 setOpen(false);
                 onNewKb();
               }}
-              className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+              className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
             >
               <KnowledgeBaseIcon className="h-4 w-4" />
               <span>{newKbLabel}</span>
@@ -452,7 +452,7 @@ export function LibraryAddMenu({
               setOpen(false);
               onUploadFile();
             }}
-            className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+            className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
           >
             <Upload className="h-4 w-4 text-[var(--ink-secondary)]" strokeWidth={1.7} />
             <span>{uploadFileLabel}</span>
@@ -464,7 +464,7 @@ export function LibraryAddMenu({
               setOpen(false);
               onUploadFolder();
             }}
-            className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+            className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
           >
             <FolderUp className="h-4 w-4 text-[var(--ink-secondary)]" strokeWidth={1.7} />
             <span>{uploadFolderLabel}</span>
@@ -481,7 +481,7 @@ export function LibraryAddMenu({
                 <button
                   type="button"
                   onClick={() => setConnectOpen((prev) => !prev)}
-                  className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                  className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                 >
                   <span className="inline-flex items-center gap-2.5">
                     <Link2 className="h-4 w-4 text-[var(--ink-secondary)]" strokeWidth={1.7} />
@@ -499,9 +499,9 @@ export function LibraryAddMenu({
                         setConnectOpen(false);
                         onConnectNotion();
                       }}
-                      className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-[12.5px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                      className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                     >
-                      <span className="inline-flex h-5 w-5 items-center justify-center rounded border border-[var(--border-strong)] bg-[var(--surface-card)] font-serif text-[12px] font-bold">
+                      <span className="inline-flex h-5 w-5 items-center justify-center rounded border border-[var(--border-strong)] bg-[var(--surface-card)] font-serif text-sm font-bold">
                         N
                       </span>
                       <span>Notion</span>
@@ -565,7 +565,7 @@ export function KbMoreMenu({
               setOpen(false);
               onDelete();
             }}
-            className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-[12.5px] font-medium text-rose-600 transition hover:bg-rose-500/10"
+            className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium text-rose-600 transition hover:bg-rose-500/10"
           >
             <Trash2 className="h-4 w-4" strokeWidth={1.75} />
             <span>{deleteLabel}</span>
@@ -662,7 +662,7 @@ export function CoverPicker({
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12px] font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
+          className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-sm font-medium text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)]"
         >
           <ImagePlus className="h-3.5 w-3.5 text-[var(--ink-secondary)]" />
           <span>{uploadLabel}</span>
@@ -672,13 +672,13 @@ export function CoverPicker({
           <button
             type="button"
             onClick={onUseDefault}
-            className="text-[12px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+            className="text-sm font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
           >
             {useDefaultLabel}
           </button>
         ) : (
           hintLabel && (
-            <span className="text-[11.5px] text-[var(--ink-muted)]">{hintLabel}</span>
+            <span className="text-xs text-[var(--ink-muted)]">{hintLabel}</span>
           )
         )}
       </div>

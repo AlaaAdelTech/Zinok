@@ -142,7 +142,7 @@ export function MemoryView() {
               type="button"
               onClick={() => setActiveView('home')}
               aria-label={t('memoryModule.backHome')}
-              className="inline-flex min-w-0 items-center gap-1.5 rounded-lg px-1.5 py-1 text-[13px] font-medium text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+              className="inline-flex min-w-0 items-center gap-1.5 rounded-lg px-1.5 py-1 text-md font-medium text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
             >
               <Home className="h-4 w-4 shrink-0" strokeWidth={1.7} />
               <ChevronRight
@@ -162,7 +162,7 @@ export function MemoryView() {
               setMobileNavOpen(false);
               setModal('search', true);
             }}
-            className="mb-2.5 flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13.5px] font-medium text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+            className="mb-2.5 flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-md font-medium text-[var(--ink-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
           >
             <Search className="h-4 w-4 shrink-0" strokeWidth={1.75} />
             <span className="truncate">{t('memoryModule.search')}</span>
@@ -179,7 +179,7 @@ export function MemoryView() {
                   type="button"
                   onClick={() => handleSelectTab(item.id)}
                   className={cn(
-                    'flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13.5px] font-medium transition',
+                    'flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-md font-medium transition',
                     isActive
                       ? 'bg-[var(--surface-active)] text-[var(--ink-primary)]'
                       : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
@@ -307,7 +307,7 @@ export function MemoryView() {
                   placeholder={t('memoryModule.searchPlaceholder')}
                   aria-label={t('memoryModule.searchPlaceholder')}
                   className={cn(
-                    'h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--border-strong)] focus:outline-none',
+                    'h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] text-md text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--border-strong)] focus:outline-none',
                     isRtl ? 'pr-9 pl-3' : 'pl-9 pr-3'
                   )}
                 />
@@ -315,7 +315,7 @@ export function MemoryView() {
               <button
                 type="button"
                 onClick={() => setAnalysisOpen(true)}
-                className="inline-flex h-9 items-center gap-2 rounded-lg bg-[var(--ink-primary)] px-3.5 text-[13px] font-medium text-[var(--surface-card)] transition hover:opacity-90 whitespace-nowrap"
+                className="inline-flex h-9 items-center gap-2 rounded-lg bg-[var(--ink-primary)] px-3.5 text-md font-medium text-[var(--surface-card)] transition hover:opacity-90 whitespace-nowrap"
               >
                 <CalendarPlus className="h-4 w-4" strokeWidth={1.8} />
                 <span>{t('memoryModule.requestAnalysis')}</span>
@@ -324,7 +324,7 @@ export function MemoryView() {
           )}
 
           {filteredItems.length === 0 ? (
-            <div className="py-16 text-center text-[13.5px] text-[var(--ink-muted)]">
+            <div className="py-16 text-center text-md text-[var(--ink-muted)]">
               {t('memoryModule.noSearchResults')}
             </div>
           ) : (
@@ -344,10 +344,10 @@ export function MemoryView() {
       return (
         <div className="flex flex-1 flex-col items-center justify-center px-4 py-12">
           <div className="flex w-full max-w-[760px] flex-col items-center text-center">
-            <h2 className="text-[19px] font-semibold tracking-[-0.015em] text-[var(--ink-primary)]">
+            <h2 className="text-2xl font-semibold tracking-[-0.015em] text-[var(--ink-primary)]">
               {t('memoryModule.empty.contextsTitle')}
             </h2>
-            <p className="mt-2 max-w-[460px] text-[13.5px] leading-[1.6] text-[var(--ink-secondary)]">
+            <p className="mt-2 max-w-[460px] text-md leading-relaxed text-[var(--ink-secondary)]">
               {t('memoryModule.empty.contextsDesc')}
             </p>
 
@@ -369,10 +369,10 @@ export function MemoryView() {
                       <CatIcon className="h-4 w-4" strokeWidth={1.8} />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <h3 className="text-[13.5px] font-semibold text-[var(--ink-primary)]">
+                      <h3 className="text-md font-semibold text-[var(--ink-primary)]">
                         {t(`memoryModule.contextCategories.${cat.id}.title`)}
                       </h3>
-                      <p className="mt-0.5 text-[12.5px] leading-[1.45] text-[var(--ink-secondary)]">
+                      <p className="mt-0.5 text-sm leading-normal text-[var(--ink-secondary)]">
                         {t(`memoryModule.contextCategories.${cat.id}.example`)}
                       </p>
                     </div>
@@ -384,7 +384,7 @@ export function MemoryView() {
             <button
               type="button"
               onClick={() => setAnalysisOpen(true)}
-              className="mt-8 inline-flex h-9 w-full max-w-[300px] items-center justify-center gap-2 rounded-lg bg-[var(--ink-primary)] px-4 text-[13px] font-medium text-[var(--surface-card)] transition hover:opacity-90"
+              className="mt-8 inline-flex h-9 w-full max-w-[300px] items-center justify-center gap-2 rounded-lg bg-[var(--ink-primary)] px-4 text-md font-medium text-[var(--surface-card)] transition hover:opacity-90"
             >
               <CalendarPlus className="h-4 w-4" strokeWidth={1.8} />
               <span>{t('memoryModule.requestAnalysis')}</span>
@@ -457,7 +457,7 @@ export function MemoryView() {
             >
               <Menu className="h-4 w-4" />
             </button>
-            <span className="text-[14px] font-semibold text-[var(--ink-primary)]">
+            <span className="text-lg font-semibold text-[var(--ink-primary)]">
               {t(`memoryModule.nav.${activeTab}`)}
             </span>
             <button
@@ -490,7 +490,7 @@ export function MemoryView() {
                       placeholder={t('memoryModule.searchPlaceholder')}
                       aria-label={t('memoryModule.searchPlaceholder')}
                       className={cn(
-                        'h-10 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--border-strong)] focus:outline-none',
+                        'h-10 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] text-md text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--border-strong)] focus:outline-none',
                         isRtl ? 'pr-10 pl-3.5' : 'pl-10 pr-3.5'
                       )}
                     />
@@ -525,10 +525,10 @@ export function MemoryView() {
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-[400px] rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-5 shadow-xl"
           >
-            <h3 className="text-[15.5px] font-semibold text-[var(--ink-primary)]">
+            <h3 className="text-xl font-semibold text-[var(--ink-primary)]">
               {t('memoryModule.clearConfirmTitle')}
             </h3>
-            <p className="mt-2 text-[13.5px] leading-relaxed text-[var(--ink-secondary)]">
+            <p className="mt-2 text-md leading-relaxed text-[var(--ink-secondary)]">
               {t('memoryModule.clearConfirmDesc', {
                 count: memories.filter((m) => resolveMemoryLayer(m) === confirmClearLayer).length,
                 section: t(`memoryModule.nav.${confirmClearLayer}`),
@@ -538,14 +538,14 @@ export function MemoryView() {
               <button
                 type="button"
                 onClick={() => setConfirmClearLayer(null)}
-                className="inline-flex h-9 items-center justify-center rounded-lg border border-[var(--border-hairline)] px-4 text-[13px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                className="inline-flex h-9 items-center justify-center rounded-lg border border-[var(--border-hairline)] px-4 text-md font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
               >
                 {t('memoryModule.cancel')}
               </button>
               <button
                 type="button"
                 onClick={handleConfirmClear}
-                className="inline-flex h-9 items-center justify-center rounded-lg bg-red-600 px-4 text-[13px] font-medium text-white hover:bg-red-700"
+                className="inline-flex h-9 items-center justify-center rounded-lg bg-red-600 px-4 text-md font-medium text-white hover:bg-red-700"
               >
                 {t('memoryModule.clearConfirmBtn')}
               </button>

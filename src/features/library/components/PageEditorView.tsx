@@ -415,7 +415,7 @@ export function PageEditorView({
               {isRtl ? <ArrowRight className="h-4 w-4" /> : <ArrowLeft className="h-4 w-4" />}
             </button>
 
-            <span dir="auto" className="truncate text-[13.5px] font-semibold text-[var(--ink-primary)]">
+            <span dir="auto" className="truncate text-md font-semibold text-[var(--ink-primary)]">
               {doc.title.trim() || t('libraryModule.editor.titlePlaceholder')}
             </span>
 
@@ -431,7 +431,7 @@ export function PageEditorView({
               />
             </button>
 
-            <span className="hidden items-center gap-1.5 text-[11.5px] text-[var(--ink-muted)] sm:inline-flex">
+            <span className="hidden items-center gap-1.5 text-xs text-[var(--ink-muted)] sm:inline-flex">
               <Cloud className="h-3.5 w-3.5" strokeWidth={1.7} />
               <span>
                 {savedFlag ? t('libraryModule.editor.savedAgo') : t('libraryModule.editor.latestVersion')}
@@ -457,13 +457,13 @@ export function PageEditorView({
 
               {shareOpen && (
                 <div className="popover-surface absolute end-0 top-full z-50 mt-2 w-[308px] rounded-2xl p-4 space-y-3.5">
-                  <div className="text-[13.5px] font-semibold text-[var(--ink-primary)]">
+                  <div className="text-md font-semibold text-[var(--ink-primary)]">
                     {t('libraryModule.editor.sharePage')}
                   </div>
 
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[12.5px] text-[var(--ink-secondary)]">
+                      <span className="text-sm text-[var(--ink-secondary)]">
                         {t('libraryModule.editor.visibility')}
                       </span>
 
@@ -471,7 +471,7 @@ export function PageEditorView({
                         <button
                           type="button"
                           onClick={() => setVisMenuOpen((prev) => !prev)}
-                          className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-[12px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                          className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                         >
                           {doc.visibility === 'private' ? (
                             <Lock className="h-3.5 w-3.5 text-[var(--ink-secondary)]" />
@@ -496,7 +496,7 @@ export function PageEditorView({
                                   onUpdateDoc(doc.id, { visibility: vis });
                                   setVisMenuOpen(false);
                                 }}
-                                className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-start text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                                className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-start text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                               >
                                 <span className="inline-flex items-center gap-2">
                                   {vis === 'private' ? (
@@ -518,7 +518,7 @@ export function PageEditorView({
                       </div>
                     </div>
 
-                    <p className="text-[11.5px] text-[var(--ink-muted)]">
+                    <p className="text-xs text-[var(--ink-muted)]">
                       {doc.visibility === 'private'
                         ? t('libraryModule.editor.privateDesc')
                         : t('libraryModule.editor.anyoneWithLinkDesc')}
@@ -526,13 +526,13 @@ export function PageEditorView({
                   </div>
 
                   <div className="flex items-center justify-between border-t border-[var(--border-hairline)] pt-3">
-                    <span className="text-[12px] text-[var(--ink-muted)] tabular-nums">
+                    <span className="text-sm text-[var(--ink-muted)] tabular-nums">
                       {t('libraryModule.editor.views', { count: doc.views })}
                     </span>
                     <button
                       type="button"
                       onClick={copyShareLink}
-                      className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--theme-accent)] px-3 text-[12px] font-medium text-white transition hover:bg-[var(--theme-accent-hover)]"
+                      className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--theme-accent)] px-3 text-sm font-medium text-white transition hover:bg-[var(--theme-accent-hover)]"
                     >
                       <Link2 className="h-3.5 w-3.5" />
                       <span>{t('libraryModule.editor.copyLink')}</span>
@@ -558,7 +558,7 @@ export function PageEditorView({
               </button>
 
               {moreOpen && (
-                <div className="popover-surface absolute end-0 top-full z-50 mt-2 w-60 rounded-2xl p-1.5 text-[12.5px]">
+                <div className="popover-surface absolute end-0 top-full z-50 mt-2 w-60 rounded-2xl p-1.5 text-sm">
                   {/* Full width toggle */}
                   <button
                     type="button"
@@ -605,7 +605,7 @@ export function PageEditorView({
                           : t('libraryModule.docMenu.addFavorite')}
                       </span>
                     </span>
-                    <span className="font-mono text-[10.5px] text-[var(--ink-muted)]">Alt F</span>
+                    <span className="font-mono text-2xs text-[var(--ink-muted)]">Alt F</span>
                   </button>
 
                   <button
@@ -620,7 +620,7 @@ export function PageEditorView({
                       <Search className="h-3.5 w-3.5 text-[var(--ink-secondary)]" />
                       <span>{t('libraryModule.editor.findInPage')}</span>
                     </span>
-                    <span className="font-mono text-[10.5px] text-[var(--ink-muted)]">Ctrl F</span>
+                    <span className="font-mono text-2xs text-[var(--ink-muted)]">Ctrl F</span>
                   </button>
 
                   <button
@@ -684,7 +684,7 @@ export function PageEditorView({
                             key={fmt}
                             type="button"
                             onClick={() => handleExport(fmt)}
-                            className="flex w-full items-center rounded-lg px-2.5 py-1.5 text-start text-[12px] font-medium uppercase text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                            className="flex w-full items-center rounded-lg px-2.5 py-1.5 text-start text-sm font-medium uppercase text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                           >
                             {fmt === 'markdown' ? 'Markdown (.md)' : fmt === 'html' ? 'HTML (.html)' : 'Text (.txt)'}
                           </button>
@@ -707,7 +707,7 @@ export function PageEditorView({
                     <span>{t('libraryModule.docMenu.delete')}</span>
                   </button>
 
-                  <div className="mt-1 border-t border-[var(--border-hairline)] px-2.5 pt-2 pb-1 text-[11px] text-[var(--ink-muted)] tabular-nums">
+                  <div className="mt-1 border-t border-[var(--border-hairline)] px-2.5 pt-2 pb-1 text-xs text-[var(--ink-muted)] tabular-nums">
                     {t('libraryModule.editor.lastEdited', { date: lastEditedFormatted })}
                   </div>
                 </div>
@@ -736,9 +736,9 @@ export function PageEditorView({
               </button>
 
               {askTooltipOpen && (
-                <div className="popover-surface pointer-events-none absolute end-0 top-full z-50 mt-2 flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-[11.5px] text-[var(--ink-primary)] whitespace-nowrap">
+                <div className="popover-surface pointer-events-none absolute end-0 top-full z-50 mt-2 flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs text-[var(--ink-primary)] whitespace-nowrap">
                   <span>{t('libraryModule.editor.askAi')}</span>
-                  <span className="rounded bg-[var(--surface-active)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--ink-muted)]">
+                  <span className="rounded bg-[var(--surface-active)] px-1.5 py-0.5 font-mono text-2xs text-[var(--ink-muted)]">
                     {t('libraryModule.editor.askAiShortcut')}
                   </span>
                 </div>
@@ -764,10 +764,10 @@ export function PageEditorView({
                   value={findQuery}
                   onChange={(e) => setFindQuery(e.target.value)}
                   placeholder={t('libraryModule.editor.findPlaceholder')}
-                  className="flex-1 bg-transparent text-[12.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+                  className="flex-1 bg-transparent text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
                 />
                 {findQuery.trim() && (
-                  <span className="text-[11.5px] text-[var(--ink-muted)] tabular-nums">
+                  <span className="text-xs text-[var(--ink-muted)] tabular-nums">
                     {findMatchCount}
                   </span>
                 )}
@@ -802,7 +802,7 @@ export function PageEditorView({
               value={doc.title}
               onChange={(e) => handleTitleChange(e.target.value)}
               placeholder={t('libraryModule.editor.titlePlaceholder')}
-              className="w-full bg-transparent font-display text-[32px] font-bold leading-tight tracking-tight text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]/60 focus:outline-none"
+              className="w-full bg-transparent font-display text-4xl font-bold leading-tight tracking-tight text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]/60 focus:outline-none"
             />
 
             <div className="group/body relative mt-5">
@@ -841,13 +841,13 @@ export function PageEditorView({
                 }}
                 placeholder={t('libraryModule.editor.placeholder')}
                 rows={18}
-                className="min-h-[55vh] w-full resize-none bg-transparent text-[15px] leading-[1.75] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]/80 focus:outline-none"
+                className="min-h-[55vh] w-full resize-none bg-transparent text-lg leading-relaxed text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]/80 focus:outline-none"
               />
 
               {/* Slash Command Menu */}
               {slashOpen && (
                 <div className="popover-surface absolute start-0 top-10 z-40 w-60 rounded-2xl p-1.5">
-                  <div className="flex items-center justify-between px-2.5 py-1 text-[10.5px] font-semibold tracking-wider text-[var(--ink-muted)]">
+                  <div className="flex items-center justify-between px-2.5 py-1 text-2xs font-semibold tracking-wider text-[var(--ink-muted)]">
                     <span>/</span>
                     <button
                       type="button"
@@ -868,7 +868,7 @@ export function PageEditorView({
                           key={item.id}
                           type="button"
                           onClick={() => applySlashCommand(item.snippet, item.aiAction)}
-                          className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-start text-[12.5px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                          className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-start text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                         >
                           <Icon
                             className={cn(
@@ -910,7 +910,7 @@ export function PageEditorView({
             >
               {/* Drawer Header */}
               <div className="flex h-12 shrink-0 items-center justify-between border-b border-[var(--border-hairline)] px-3.5">
-                <span className="truncate text-[13px] font-semibold text-[var(--ink-secondary)]">
+                <span className="truncate text-md font-semibold text-[var(--ink-secondary)]">
                   {activeTopic?.title ?? t('libraryModule.pageAgent.topic')}
                 </span>
                 <div className="flex items-center gap-0.5">
@@ -942,7 +942,7 @@ export function PageEditorView({
                   <div className="flex min-h-full flex-col justify-end gap-4 pb-2">
                     <div className="flex flex-col items-start gap-2">
                       <ZinokLogo color={selectedAgent?.color ?? 'var(--theme-accent)'} size="md" />
-                      <h3 className="font-display text-[19px] font-bold text-[var(--ink-primary)]">
+                      <h3 className="font-display text-2xl font-bold text-[var(--ink-primary)]">
                         {t('libraryModule.pageAgent.title')}
                       </h3>
                     </div>
@@ -955,10 +955,10 @@ export function PageEditorView({
                           onClick={() => handleSendAgent(prompt.title)}
                           className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3 text-start transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-subtle)]"
                         >
-                          <div className="text-[13px] font-semibold text-[var(--ink-primary)]">
+                          <div className="text-md font-semibold text-[var(--ink-primary)]">
                             {prompt.title}
                           </div>
-                          <div className="mt-1 line-clamp-2 text-[11.5px] leading-relaxed text-[var(--ink-muted)]">
+                          <div className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--ink-muted)]">
                             {prompt.desc}
                           </div>
                         </button>
@@ -968,7 +968,7 @@ export function PageEditorView({
                     <button
                       type="button"
                       onClick={() => setPromptSetIdx((prev) => prev + 1)}
-                      className="inline-flex w-fit items-center gap-1.5 rounded-lg px-2 py-1 text-[12px] font-medium text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                      className="inline-flex w-fit items-center gap-1.5 rounded-lg px-2 py-1 text-sm font-medium text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                     >
                       <RefreshCw className="h-3.5 w-3.5" />
                       <span>{t('libraryModule.pageAgent.switchPrompts')}</span>
@@ -980,7 +980,7 @@ export function PageEditorView({
                       <div
                         key={msg.id}
                         className={cn(
-                          'rounded-2xl px-3.5 py-2.5 text-[13px] leading-relaxed',
+                          'rounded-2xl px-3.5 py-2.5 text-md leading-relaxed',
                           msg.role === 'user'
                             ? 'ms-6 bg-[var(--surface-active)] text-[var(--ink-primary)]'
                             : 'me-2 border border-[var(--border-hairline)] bg-[var(--surface-subtle)] text-[var(--ink-primary)]'
@@ -994,7 +994,7 @@ export function PageEditorView({
                               onUpdateDoc(doc.id, { content: msg.suggestedContent });
                               onToast(t('libraryModule.pageAgent.appliedToast'));
                             }}
-                            className="mt-2.5 inline-flex h-7 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-[11.5px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                            className="mt-2.5 inline-flex h-7 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-xs font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                           >
                             <FileText className="h-3 w-3 text-[var(--theme-accent)]" />
                             <span>{t('libraryModule.pageAgent.applyToPage')}</span>
@@ -1008,7 +1008,7 @@ export function PageEditorView({
 
               {/* Dismissible Info Banner */}
               {!bannerDismissed && (
-                <div className="mx-3 mb-2.5 flex items-start gap-2.5 rounded-xl border border-blue-200/80 bg-blue-50/75 p-3 text-[12px] text-[var(--ink-primary)] dark:border-blue-500/25 dark:bg-blue-500/10">
+                <div className="mx-3 mb-2.5 flex items-start gap-2.5 rounded-xl border border-blue-200/80 bg-blue-50/75 p-3 text-sm text-[var(--ink-primary)] dark:border-blue-500/25 dark:bg-blue-500/10">
                   <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#1d78f2]" />
                   <p className="flex-1 leading-snug text-[var(--ink-secondary)]">
                     {t('libraryModule.pageAgent.bannerText')}
@@ -1016,7 +1016,7 @@ export function PageEditorView({
                   <button
                     type="button"
                     onClick={onConnectMarket}
-                    className="shrink-0 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 py-1 text-[11.5px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                    className="shrink-0 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 py-1 text-xs font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                   >
                     {t('libraryModule.pageAgent.connectMarket')}
                   </button>
@@ -1046,7 +1046,7 @@ export function PageEditorView({
                       }
                     }}
                     placeholder={t('libraryModule.pageAgent.placeholder')}
-                    className="w-full resize-none bg-transparent px-1 text-[12.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+                    className="w-full resize-none bg-transparent px-1 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
                   />
 
                   <div className="mt-1.5 flex items-center justify-between gap-2">
@@ -1071,7 +1071,7 @@ export function PageEditorView({
                                   setSelectedAgentId(ag.id);
                                   setAgentPickerOpen(false);
                                 }}
-                                className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-[12px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                                className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                               >
                                 <ZinokLogo color={ag.color} size="xs" />
                                 <span className="truncate">{ag.name}</span>
@@ -1103,7 +1103,7 @@ export function PageEditorView({
                         <button
                           type="button"
                           onClick={() => setModelPickerOpen((prev) => !prev)}
-                          className="inline-flex h-7 max-w-[140px] items-center gap-1 rounded-lg px-2 text-[11.5px] text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                          className="inline-flex h-7 max-w-[140px] items-center gap-1 rounded-lg px-2 text-xs text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                         >
                           <ModelGlyph glyph={selectedModel.glyph} className="h-3.5 w-3.5" />
                           <span className="truncate">{selectedModel.label}</span>
@@ -1119,7 +1119,7 @@ export function PageEditorView({
                                   setSelectedModelId(model.id);
                                   setModelPickerOpen(false);
                                 }}
-                                className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-[12px] text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                                className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                               >
                                 <ModelGlyph glyph={model.glyph} className="h-3.5 w-3.5" />
                                 <span className="truncate">{model.label}</span>
@@ -1165,7 +1165,7 @@ export function PageEditorView({
               className="popover-surface w-full max-w-md rounded-2xl p-5 space-y-4"
             >
               <div className="flex items-center justify-between">
-                <h2 className="text-[15px] font-semibold text-[var(--ink-primary)]">
+                <h2 className="text-lg font-semibold text-[var(--ink-primary)]">
                   {t('libraryModule.editor.versionHistory')}
                 </h2>
                 <button
@@ -1183,10 +1183,10 @@ export function PageEditorView({
                     className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)] p-3"
                   >
                     <div className="min-w-0">
-                      <div className="truncate text-[13px] font-medium text-[var(--ink-primary)]">
+                      <div className="truncate text-md font-medium text-[var(--ink-primary)]">
                         {ver.title || t('libraryModule.editor.titlePlaceholder')}
                       </div>
-                      <div className="mt-0.5 text-[11.5px] text-[var(--ink-muted)] tabular-nums">
+                      <div className="mt-0.5 text-xs text-[var(--ink-muted)] tabular-nums">
                         {formatShortClockOrDate(ver.savedAt, locale)} · {ver.author}
                       </div>
                     </div>
@@ -1197,7 +1197,7 @@ export function PageEditorView({
                         setHistoryOpen(false);
                         onToast(t('libraryModule.editor.versionRestored'));
                       }}
-                      className="shrink-0 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 py-1 text-[12px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                      className="shrink-0 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 py-1 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                     >
                       {t('libraryModule.editor.restoreVersion')}
                     </button>

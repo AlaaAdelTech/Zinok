@@ -150,12 +150,12 @@ export function ComposerCard({ compact = false }: { compact?: boolean }) {
 
   return (
     <div ref={containerRef} dir={isAr ? 'rtl' : 'ltr'} className="relative z-20 w-full">
-      <div className="composer-surface rounded-[18px] transition-shadow duration-200 focus-within:border-[var(--border-strong)]">
+      <div className="composer-surface rounded-2xl transition-shadow duration-200 focus-within:border-[var(--border-strong)]">
         {/* Inline Goal badge + Attachments strip */}
         {(composerAttachments.length > 0 || goalMode) && (
           <div className="flex flex-wrap items-center gap-2 border-b border-[var(--border-hairline)] px-4 pt-3 pb-2">
             {goalMode && (
-              <span className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--theme-accent)]/10 px-2.5 py-1 text-[12px] font-medium text-[var(--theme-accent)]">
+              <span className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--theme-accent)]/10 px-2.5 py-1 text-sm font-medium text-[var(--theme-accent)]">
                 <Target className="h-3.5 w-3.5" />
                 <span>{isAr ? 'وضع الهدف' : 'Goal mode'}</span>
                 <button
@@ -171,11 +171,11 @@ export function ComposerCard({ compact = false }: { compact?: boolean }) {
             {composerAttachments.map((att) => (
               <span
                 key={att.id}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--surface-active)] px-2.5 py-1 text-[12px] text-[var(--ink-primary)]"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--surface-active)] px-2.5 py-1 text-sm text-[var(--ink-primary)]"
               >
                 <Paperclip className="h-3 w-3 text-[var(--ink-muted)]" />
                 <span className="max-w-[160px] truncate">{att.name}</span>
-                <span className="font-mono text-[11px] text-[var(--ink-muted)]">
+                <span className="font-mono text-xs text-[var(--ink-muted)]">
                   {att.sizeLabel}
                 </span>
                 <button
@@ -276,8 +276,8 @@ export function ComposerCard({ compact = false }: { compact?: boolean }) {
           aria-label={isAr ? 'حقل إدخال الرسالة أو المهمة' : 'Prompt input'}
           rows={compact ? 2 : 3}
           className={cn(
-            'block w-full resize-none bg-transparent px-4 pt-4 pb-2 text-[14.5px] leading-relaxed text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none',
-            settings.fontSize === 'comfortable' && 'text-[15.5px]'
+            'block w-full resize-none bg-transparent px-4 pt-4 pb-2 text-lg leading-relaxed text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none',
+            settings.fontSize === 'comfortable' && 'text-xl'
           )}
         />
 
@@ -313,7 +313,7 @@ export function ComposerCard({ compact = false }: { compact?: boolean }) {
                     exit={{ opacity: 0, y: 4, scale: 0.98 }}
                     transition={{ duration: 0.13 }}
                     className={cn(
-                      'popover-surface absolute start-0 z-40 w-[224px] rounded-[14px] p-1.5',
+                      'popover-surface absolute start-0 z-40 w-[224px] rounded-2xl p-1.5',
                       compact ? 'bottom-10' : 'top-10'
                     )}
                   >
@@ -321,7 +321,7 @@ export function ComposerCard({ compact = false }: { compact?: boolean }) {
                       type="button"
                       role="menuitem"
                       onClick={() => fileInputRef.current?.click()}
-                      className="flex w-full items-center gap-2.5 rounded-[9px] px-2.5 py-2 text-start text-[13px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                      className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-md font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                     >
                       <FileUp className="h-4 w-4 shrink-0 text-[var(--ink-secondary)]" strokeWidth={1.75} />
                       <span>{isAr ? 'رفع ملف أو صورة' : 'Upload file or image'}</span>
@@ -337,7 +337,7 @@ export function ComposerCard({ compact = false }: { compact?: boolean }) {
                         setOpenMenu(null);
                         textareaRef.current?.focus();
                       }}
-                      className="flex w-full items-center justify-between gap-2 rounded-[9px] px-2.5 py-2 text-start text-[13px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                      className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-start text-md font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                     >
                       <span className="inline-flex items-center gap-2.5">
                         <Target className="h-4 w-4 shrink-0 text-[var(--ink-secondary)]" strokeWidth={1.75} />
@@ -351,7 +351,7 @@ export function ComposerCard({ compact = false }: { compact?: boolean }) {
                       role="menuitemcheckbox"
                       aria-checked={formattingOpen}
                       onClick={() => setFormattingOpen((prev) => !prev)}
-                      className="flex w-full items-center justify-between gap-2 rounded-[9px] px-2.5 py-2 text-start text-[13px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+                      className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-start text-md font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
                     >
                       <span className="inline-flex items-center gap-2.5">
                         <Type className="h-4 w-4 shrink-0 text-[var(--ink-secondary)]" strokeWidth={1.75} />
@@ -399,7 +399,7 @@ export function ComposerCard({ compact = false }: { compact?: boolean }) {
                     : `Select model, current ${selectedModelShort} ${activeEffort.en}`
                 }
                 className={cn(
-                  'inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-[12.5px] text-[var(--ink-primary)] transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
+                  'inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-sm text-[var(--ink-primary)] transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
                   openMenu === 'model'
                     ? 'bg-[var(--surface-active)]'
                     : 'hover:bg-[var(--surface-hover)]'
@@ -408,7 +408,7 @@ export function ComposerCard({ compact = false }: { compact?: boolean }) {
                 <span dir="ltr" className="max-w-[140px] truncate font-medium sm:max-w-none">
                   {selectedModelShort}
                 </span>
-                <span className="text-[12px] text-[var(--ink-muted)]">
+                <span className="text-sm text-[var(--ink-muted)]">
                   {isAr ? activeEffort.ar : activeEffort.en}
                 </span>
                 <ChevronDown className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)]" />
@@ -457,9 +457,9 @@ export function ComposerCard({ compact = false }: { compact?: boolean }) {
 
         {/* (7) Bottom "New" Quick Model Strip with dismiss × */}
         {!compact && settings.showNewStrip && (
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-b-[18px] border-t border-[var(--border-hairline)] bg-[var(--surface-subtle)]/70 px-3.5 py-2">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-b-2xl border-t border-[var(--border-hairline)] bg-[var(--surface-subtle)]/70 px-3.5 py-2">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-              <span className="text-[11.5px] font-medium text-[var(--ink-muted)]">
+              <span className="text-xs font-medium text-[var(--ink-muted)]">
                 {isAr ? 'جديد' : 'New'}
               </span>
               {newStripModels.map((model) => {
@@ -481,7 +481,7 @@ export function ComposerCard({ compact = false }: { compact?: boolean }) {
                       textareaRef.current?.focus();
                     }}
                     className={cn(
-                      'inline-flex items-center gap-1.5 rounded-md px-1 py-0.5 text-[12px] whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
+                      'inline-flex items-center gap-1.5 rounded-md px-1 py-0.5 text-sm whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40',
                       isSelected
                         ? 'font-semibold text-[var(--ink-primary)]'
                         : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'

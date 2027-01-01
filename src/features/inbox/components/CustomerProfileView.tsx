@@ -142,14 +142,14 @@ export function CustomerProfileView({
       <div className="mx-auto max-w-[1040px] space-y-5">
         {/* Scoped conversation banner (screenshot 06) */}
         {scopedToConversation && (
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--theme-accent)]/25 bg-[var(--theme-accent)]/6 px-4 py-2.5 text-[12.5px]">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--theme-accent)]/25 bg-[var(--theme-accent)]/6 px-4 py-2.5 text-sm">
             <span className="font-medium text-[#c24d00] dark:text-orange-300">
               عرض حصري لعميل المحادثة الحالية
             </span>
             <button
               type="button"
               onClick={onShowAllCustomers}
-              className="rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 py-1 text-[12px] font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
+              className="rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 py-1 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-hover)]"
             >
               عرض كل العملاء
             </button>
@@ -176,15 +176,15 @@ export function CustomerProfileView({
               showChannelBadge
             />
             <div>
-              <h1 className="font-display text-[19px] font-bold text-[var(--ink-primary)]">
+              <h1 className="font-display text-2xl font-bold text-[var(--ink-primary)]">
                 {customer.name}
               </h1>
-              <div className="flex flex-wrap items-center gap-2 text-[12px] text-[var(--ink-muted)]">
+              <div className="flex flex-wrap items-center gap-2 text-sm text-[var(--ink-muted)]">
                 <span dir="ltr" className="tabular-nums">
                   {customer.phone || customer.email || '—'}
                 </span>
                 {resolvedAvatar.sourceChannel && (
-                  <span className="inline-flex items-center gap-1 rounded-md bg-[var(--surface-sidebar)] px-1.5 py-0.5 text-[10.5px] font-medium text-[var(--ink-secondary)]">
+                  <span className="inline-flex items-center gap-1 rounded-md bg-[var(--surface-sidebar)] px-1.5 py-0.5 text-2xs font-medium text-[var(--ink-secondary)]">
                     صورة من {getChannelMeta(resolvedAvatar.sourceChannel).labelAr} (تلقائي)
                   </span>
                 )}
@@ -203,7 +203,7 @@ export function CustomerProfileView({
                 setEditCountry(customer.country);
                 setEditing((v) => !v);
               }}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-[12px] font-medium hover:bg-[var(--surface-hover)]"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-sm font-medium hover:bg-[var(--surface-hover)]"
             >
               <Pencil className="h-3.5 w-3.5" />
               <span>تعديل</span>
@@ -211,7 +211,7 @@ export function CustomerProfileView({
             <button
               type="button"
               onClick={onDeleteCustomer}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-rose-500/25 bg-rose-500/5 px-3 text-[12px] font-medium text-rose-600 hover:bg-rose-500/12"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-rose-500/25 bg-rose-500/5 px-3 text-sm font-medium text-rose-600 hover:bg-rose-500/12"
             >
               <Trash2 className="h-3.5 w-3.5" />
               <span>حذف</span>
@@ -227,7 +227,7 @@ export function CustomerProfileView({
               value={editName}
               onChange={(e) => setEditName(e.target.value)}
               placeholder="الاسم"
-              className="h-9 rounded-lg border border-[var(--border-hairline)] px-3 text-[12.5px]"
+              className="h-9 rounded-lg border border-[var(--border-hairline)] px-3 text-sm"
             />
             <input
               type="text"
@@ -235,7 +235,7 @@ export function CustomerProfileView({
               value={editPhone}
               onChange={(e) => setEditPhone(e.target.value)}
               placeholder="الهاتف"
-              className="h-9 rounded-lg border border-[var(--border-hairline)] px-3 text-[12.5px]"
+              className="h-9 rounded-lg border border-[var(--border-hairline)] px-3 text-sm"
             />
             <input
               type="email"
@@ -243,34 +243,34 @@ export function CustomerProfileView({
               value={editEmail}
               onChange={(e) => setEditEmail(e.target.value)}
               placeholder="البريد الإلكتروني"
-              className="h-9 rounded-lg border border-[var(--border-hairline)] px-3 text-[12.5px]"
+              className="h-9 rounded-lg border border-[var(--border-hairline)] px-3 text-sm"
             />
             <input
               type="text"
               value={editCity}
               onChange={(e) => setEditCity(e.target.value)}
               placeholder="المدينة"
-              className="h-9 rounded-lg border border-[var(--border-hairline)] px-3 text-[12.5px]"
+              className="h-9 rounded-lg border border-[var(--border-hairline)] px-3 text-sm"
             />
             <input
               type="text"
               value={editCountry}
               onChange={(e) => setEditCountry(e.target.value)}
               placeholder="الدولة"
-              className="h-9 rounded-lg border border-[var(--border-hairline)] px-3 text-[12.5px]"
+              className="h-9 rounded-lg border border-[var(--border-hairline)] px-3 text-sm"
             />
             <div className="flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setEditing(false)}
-                className="h-9 rounded-lg border border-[var(--border-hairline)] px-3 text-[12px]"
+                className="h-9 rounded-lg border border-[var(--border-hairline)] px-3 text-sm"
               >
                 إلغاء
               </button>
               <button
                 type="button"
                 onClick={handleSaveEdit}
-                className="h-9 rounded-lg bg-[var(--theme-accent)] px-4 text-[12px] font-medium text-white"
+                className="h-9 rounded-lg bg-[var(--theme-accent)] px-4 text-sm font-medium text-white"
               >
                 حفظ
               </button>
@@ -282,26 +282,26 @@ export function CustomerProfileView({
         <div className="space-y-2">
           <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--border-hairline)] sm:grid-cols-4">
             <div className="bg-[var(--surface-card)] p-4">
-              <div className="text-[11.5px] text-[var(--ink-muted)]">إجمالي الطلبات</div>
-              <div className="mt-1 font-display text-[20px] font-bold tabular-nums">
+              <div className="text-xs text-[var(--ink-muted)]">إجمالي الطلبات</div>
+              <div className="mt-1 font-display text-2xl font-bold tabular-nums">
                 {customerOrders.length}
               </div>
             </div>
             <div className="bg-[var(--surface-card)] p-4">
-              <div className="text-[11.5px] text-[var(--ink-muted)]">طلبات مفتوحة</div>
-              <div className="mt-1 font-display text-[20px] font-bold tabular-nums">
+              <div className="text-xs text-[var(--ink-muted)]">طلبات مفتوحة</div>
+              <div className="mt-1 font-display text-2xl font-bold tabular-nums">
                 {openOrders.length}
               </div>
             </div>
             <div className="bg-[var(--surface-card)] p-4">
-              <div className="text-[11.5px] text-[var(--ink-muted)]">إجمالي القيمة</div>
-              <div className="mt-1 font-display text-[20px] font-bold tabular-nums">
+              <div className="text-xs text-[var(--ink-muted)]">إجمالي القيمة</div>
+              <div className="mt-1 font-display text-2xl font-bold tabular-nums">
                 <span>{formatCurrency(totalValue)}</span>
               </div>
             </div>
             <div className="bg-[var(--surface-card)] p-4">
-              <div className="text-[11.5px] text-[var(--ink-muted)]">اكتمال الملف</div>
-              <div className="mt-1 font-display text-[20px] font-bold text-[var(--theme-accent)] tabular-nums">
+              <div className="text-xs text-[var(--ink-muted)]">اكتمال الملف</div>
+              <div className="mt-1 font-display text-2xl font-bold text-[var(--theme-accent)] tabular-nums">
                 <span dir="ltr">{completion}%</span>
               </div>
             </div>
@@ -320,10 +320,10 @@ export function CustomerProfileView({
           <div className="space-y-4 lg:col-span-5">
             {/* Identity Details */}
             <section className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-4">
-              <h2 className="mb-3 text-[13.5px] font-bold text-[var(--ink-primary)]">
+              <h2 className="mb-3 text-md font-bold text-[var(--ink-primary)]">
                 بيانات الهوية
               </h2>
-              <dl className="divide-y divide-[var(--border-hairline)]/60 text-[12.5px]">
+              <dl className="divide-y divide-[var(--border-hairline)]/60 text-sm">
                 {[
                   ['الهاتف', customer.phone || '—', true],
                   ['البريد الإلكتروني', customer.email || '—', true],
@@ -349,15 +349,15 @@ export function CustomerProfileView({
 
             {/* Custom Fields */}
             <section className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-4 space-y-3">
-              <h2 className="text-[13.5px] font-bold text-[var(--ink-primary)]">الحقول المخصصة</h2>
+              <h2 className="text-md font-bold text-[var(--ink-primary)]">الحقول المخصصة</h2>
               {customer.customFields.length === 0 ? (
-                <p className="text-[12px] text-[var(--ink-muted)]">لا توجد حقول مخصصة لهذا العميل بعد.</p>
+                <p className="text-sm text-[var(--ink-muted)]">لا توجد حقول مخصصة لهذا العميل بعد.</p>
               ) : (
                 <div className="space-y-1.5">
                   {customer.customFields.map((f) => (
                     <div
                       key={f.id}
-                      className="flex items-center justify-between rounded-lg bg-[var(--surface-subtle)] px-2.5 py-1.5 text-[12px]"
+                      className="flex items-center justify-between rounded-lg bg-[var(--surface-subtle)] px-2.5 py-1.5 text-sm"
                     >
                       <span className="text-[var(--ink-muted)]">{f.label}</span>
                       <div className="flex items-center gap-2">
@@ -381,13 +381,13 @@ export function CustomerProfileView({
                   value={cfLabel}
                   onChange={(e) => setCfLabel(e.target.value)}
                   placeholder="اسم الحقل (مثال: رقم العضوية)"
-                  className="h-8.5 w-full rounded-lg border border-[var(--border-hairline)] px-3 text-[12px]"
+                  className="h-8.5 w-full rounded-lg border border-[var(--border-hairline)] px-3 text-sm"
                 />
                 <div className="flex gap-2">
                   <select
                     value={cfType}
                     onChange={(e) => setCfType(e.target.value as 'text' | 'number' | 'date')}
-                    className="h-8.5 rounded-lg border border-[var(--border-hairline)] px-2 text-[12px]"
+                    className="h-8.5 rounded-lg border border-[var(--border-hairline)] px-2 text-sm"
                   >
                     <option value="text">نص</option>
                     <option value="number">رقم</option>
@@ -398,7 +398,7 @@ export function CustomerProfileView({
                     value={cfValue}
                     onChange={(e) => setCfValue(e.target.value)}
                     placeholder="القيمة"
-                    className="h-8.5 flex-1 min-w-0 rounded-lg border border-[var(--border-hairline)] px-2.5 text-[12px]"
+                    className="h-8.5 flex-1 min-w-0 rounded-lg border border-[var(--border-hairline)] px-2.5 text-sm"
                   />
                 </div>
                 <button
@@ -409,7 +409,7 @@ export function CustomerProfileView({
                     setCfLabel('');
                     setCfValue('');
                   }}
-                  className="h-8.5 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] text-[12px] font-medium hover:bg-[var(--surface-hover)] disabled:opacity-45"
+                  className="h-8.5 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] text-sm font-medium hover:bg-[var(--surface-hover)] disabled:opacity-45"
                 >
                   + إضافة حقل
                 </button>
@@ -418,15 +418,15 @@ export function CustomerProfileView({
 
             {/* Linked Channels */}
             <section className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-4 space-y-3">
-              <h2 className="text-[13.5px] font-bold text-[var(--ink-primary)]">القنوات المرتبطة</h2>
+              <h2 className="text-md font-bold text-[var(--ink-primary)]">القنوات المرتبطة</h2>
               <div className="space-y-1.5">
                 {customer.linkedChannels.map((lc) => (
                   <div
                     key={lc.id}
-                    className="flex items-center justify-between rounded-lg border border-[var(--border-hairline)] px-2.5 py-2 text-[12px]"
+                    className="flex items-center justify-between rounded-lg border border-[var(--border-hairline)] px-2.5 py-2 text-sm"
                   >
                     <ChannelBadge channel={lc.channel} subtle />
-                    <span dir="ltr" className="font-mono text-[11.5px] text-[var(--ink-secondary)]">
+                    <span dir="ltr" className="font-mono text-xs text-[var(--ink-secondary)]">
                       {lc.handle}
                     </span>
                   </div>
@@ -436,7 +436,7 @@ export function CustomerProfileView({
                 <select
                   value={chType}
                   onChange={(e) => setChType(e.target.value as InboxChannelId)}
-                  className="h-8.5 rounded-lg border border-[var(--border-hairline)] px-2 text-[12px]"
+                  className="h-8.5 rounded-lg border border-[var(--border-hairline)] px-2 text-sm"
                 >
                   {INBOX_CHANNELS.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -450,7 +450,7 @@ export function CustomerProfileView({
                   value={chHandle}
                   onChange={(e) => setChHandle(e.target.value)}
                   placeholder="@handle / +20..."
-                  className="h-8.5 flex-1 min-w-0 rounded-lg border border-[var(--border-hairline)] px-2.5 text-[12px]"
+                  className="h-8.5 flex-1 min-w-0 rounded-lg border border-[var(--border-hairline)] px-2.5 text-sm"
                 />
               </div>
               <button
@@ -460,7 +460,7 @@ export function CustomerProfileView({
                   onLinkChannel(chType, chHandle.trim());
                   setChHandle('');
                 }}
-                className="h-8 rounded-lg border border-[var(--border-hairline)] px-3 text-[12px] font-medium hover:bg-[var(--surface-hover)] disabled:opacity-45"
+                className="h-8 rounded-lg border border-[var(--border-hairline)] px-3 text-sm font-medium hover:bg-[var(--surface-hover)] disabled:opacity-45"
               >
                 ربط قناة
               </button>
@@ -468,7 +468,7 @@ export function CustomerProfileView({
 
             {/* Preferences (screenshot 07) */}
             <section className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-4 space-y-2.5">
-              <h2 className="text-[13.5px] font-bold text-[var(--ink-primary)]">تفضيلات التواصل</h2>
+              <h2 className="text-md font-bold text-[var(--ink-primary)]">تفضيلات التواصل</h2>
               {(
                 [
                   ['marketing', 'رسائل تسويقية'],
@@ -478,7 +478,7 @@ export function CustomerProfileView({
               ).map(([key, label]) => (
                 <label
                   key={key}
-                  className="flex cursor-pointer items-center justify-between text-[12.5px] text-[var(--ink-secondary)]"
+                  className="flex cursor-pointer items-center justify-between text-sm text-[var(--ink-secondary)]"
                 >
                   <span>{label}</span>
                   <input
@@ -493,30 +493,30 @@ export function CustomerProfileView({
 
             {/* Saved Addresses (screenshot 07) */}
             <section className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-4 space-y-3">
-              <h2 className="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[var(--ink-primary)]">
+              <h2 className="inline-flex items-center gap-1.5 text-md font-bold text-[var(--ink-primary)]">
                 <MapPin className="h-4 w-4 text-[var(--theme-accent)]" />
                 <span>العناوين</span>
               </h2>
               {customer.addresses.length === 0 ? (
-                <p className="text-[12px] text-[var(--ink-muted)]">لا توجد عناوين محفوظة.</p>
+                <p className="text-sm text-[var(--ink-muted)]">لا توجد عناوين محفوظة.</p>
               ) : (
                 <div className="space-y-2">
                   {customer.addresses.map((addr) => (
                     <div
                       key={addr.id}
-                      className="flex items-start justify-between gap-2 rounded-xl border border-[var(--border-hairline)] p-2.5 text-[12px]"
+                      className="flex items-start justify-between gap-2 rounded-xl border border-[var(--border-hairline)] p-2.5 text-sm"
                     >
                       <div>
                         <div className="font-semibold text-[var(--ink-primary)]">
                           {addr.label}{' '}
                           {addr.isDefault && (
-                            <span className="ms-1 rounded bg-[var(--theme-accent)]/10 px-1.5 py-0.5 text-[10px] text-[var(--theme-accent)]">
+                            <span className="ms-1 rounded bg-[var(--theme-accent)]/10 px-1.5 py-0.5 text-2xs text-[var(--theme-accent)]">
                               افتراضي للملء التلقائي
                             </span>
                           )}
                         </div>
                         <div className="mt-0.5 text-[var(--ink-secondary)]">{addr.street}</div>
-                        <div className="text-[11px] text-[var(--ink-muted)]">{addr.city}</div>
+                        <div className="text-xs text-[var(--ink-muted)]">{addr.city}</div>
                       </div>
                       <button
                         type="button"
@@ -537,21 +537,21 @@ export function CustomerProfileView({
                   value={addrLabel}
                   onChange={(e) => setAddrLabel(e.target.value)}
                   placeholder="التسمية (المنزل / العمل)"
-                  className="h-8.5 w-full rounded-lg border border-[var(--border-hairline)] px-3 text-[12px]"
+                  className="h-8.5 w-full rounded-lg border border-[var(--border-hairline)] px-3 text-sm"
                 />
                 <input
                   type="text"
                   value={addrStreet}
                   onChange={(e) => setAddrStreet(e.target.value)}
                   placeholder="العنوان التفصيلي"
-                  className="h-8.5 w-full rounded-lg border border-[var(--border-hairline)] px-3 text-[12px]"
+                  className="h-8.5 w-full rounded-lg border border-[var(--border-hairline)] px-3 text-sm"
                 />
                 <input
                   type="text"
                   value={addrCity}
                   onChange={(e) => setAddrCity(e.target.value)}
                   placeholder="المدينة"
-                  className="h-8.5 w-full rounded-lg border border-[var(--border-hairline)] px-3 text-[12px]"
+                  className="h-8.5 w-full rounded-lg border border-[var(--border-hairline)] px-3 text-sm"
                 />
                 <button
                   type="button"
@@ -567,7 +567,7 @@ export function CustomerProfileView({
                     setAddrStreet('');
                     setAddrCity('');
                   }}
-                  className="h-8.5 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] text-[12px] font-medium hover:bg-[var(--surface-hover)] disabled:opacity-45"
+                  className="h-8.5 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] text-sm font-medium hover:bg-[var(--surface-hover)] disabled:opacity-45"
                 >
                   + إضافة عنوان
                 </button>
@@ -580,14 +580,14 @@ export function CustomerProfileView({
             {/* Unified Orders History (single action opens full PlaceOrderModal with autofill & store picker) */}
             <section className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[var(--ink-primary)]">
+                <h2 className="inline-flex items-center gap-1.5 text-md font-bold text-[var(--ink-primary)]">
                   <Package className="h-4 w-4 text-[var(--theme-accent)]" />
                   <span>سجل الطلبات</span>
                 </h2>
                 <button
                   type="button"
                   onClick={onOpenPlaceOrder}
-                  className="inline-flex h-8.5 items-center gap-1.5 rounded-lg bg-[var(--theme-accent)] px-3.5 text-[12px] font-semibold text-white transition hover:bg-[var(--theme-accent-hover)]"
+                  className="inline-flex h-8.5 items-center gap-1.5 rounded-lg bg-[var(--theme-accent)] px-3.5 text-sm font-semibold text-white transition hover:bg-[var(--theme-accent-hover)]"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span>إضافة طلب</span>
@@ -595,7 +595,7 @@ export function CustomerProfileView({
               </div>
 
               {customerOrders.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-[var(--border-hairline)] py-6 text-center text-[12px] text-[var(--ink-muted)]">
+                <div className="rounded-xl border border-dashed border-[var(--border-hairline)] py-6 text-center text-sm text-[var(--ink-muted)]">
                   لا توجد طلبات مسجلة لهذا العميل بعد. اضغط «إضافة طلب» لاختيار المتجر وملء البيانات تلقائياً.
                 </div>
               ) : (
@@ -605,14 +605,14 @@ export function CustomerProfileView({
                     return (
                       <div
                         key={ord.id}
-                        className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border-hairline)] p-3 text-[12.5px]"
+                        className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border-hairline)] p-3 text-sm"
                       >
                         <div>
                           <div className="flex items-center gap-2">
                             <span dir="ltr" className="font-mono font-semibold text-[var(--ink-primary)]">
                               {ord.orderNumber}
                             </span>
-                            <span className={cn('rounded-md px-2 py-0.5 text-[10.5px] font-medium', meta.badgeClass)}>
+                            <span className={cn('rounded-md px-2 py-0.5 text-2xs font-medium', meta.badgeClass)}>
                               {meta.labelAr}
                             </span>
                           </div>
@@ -622,7 +622,7 @@ export function CustomerProfileView({
                               ×{ord.quantity}
                             </span>
                           </div>
-                          <div className="text-[11px] text-[var(--ink-muted)]">
+                          <div className="text-xs text-[var(--ink-muted)]">
                             {ord.storeName}
                             {ord.shippingCity ? ` · ${ord.shippingCity}` : ''}
                             {ord.trackingNumber ? ` · ` : ''}
@@ -645,7 +645,7 @@ export function CustomerProfileView({
 
             {/* Internal Notes */}
             <section className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-4 space-y-3">
-              <h2 className="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[var(--ink-primary)]">
+              <h2 className="inline-flex items-center gap-1.5 text-md font-bold text-[var(--ink-primary)]">
                 <StickyNote className="h-4 w-4 text-[var(--theme-accent)]" />
                 <span>الملاحظات الداخلية</span>
               </h2>
@@ -655,7 +655,7 @@ export function CustomerProfileView({
                   value={noteDraft}
                   onChange={(e) => setNoteDraft(e.target.value)}
                   placeholder="اكتب ملاحظة حول العميل أو تفضيلاته..."
-                  className="h-9 flex-1 rounded-lg border border-[var(--border-hairline)] px-3 text-[12.5px] focus:border-[var(--theme-accent)] focus:outline-none"
+                  className="h-9 flex-1 rounded-lg border border-[var(--border-hairline)] px-3 text-sm focus:border-[var(--theme-accent)] focus:outline-none"
                 />
                 <button
                   type="button"
@@ -664,13 +664,13 @@ export function CustomerProfileView({
                     onAddNote(noteDraft.trim());
                     setNoteDraft('');
                   }}
-                  className="h-9 shrink-0 rounded-lg bg-[var(--theme-accent)] px-3.5 text-[12px] font-medium text-white disabled:opacity-45"
+                  className="h-9 shrink-0 rounded-lg bg-[var(--theme-accent)] px-3.5 text-sm font-medium text-white disabled:opacity-45"
                 >
                   إضافة ملاحظة
                 </button>
               </div>
               {customer.notes.length === 0 ? (
-                <p className="text-[12px] text-[var(--ink-muted)]">لا توجد ملاحظات بعد.</p>
+                <p className="text-sm text-[var(--ink-muted)]">لا توجد ملاحظات بعد.</p>
               ) : (
                 <div className="space-y-2">
                   {customer.notes.map((n) => {
@@ -678,7 +678,7 @@ export function CustomerProfileView({
                     return (
                       <div
                         key={n.id}
-                        className="rounded-xl border border-amber-400/35 bg-amber-50/45 p-3 text-[12.5px] dark:bg-amber-500/5"
+                        className="rounded-xl border border-amber-400/35 bg-amber-50/45 p-3 text-sm dark:bg-amber-500/5"
                       >
                         {isEditingNote ? (
                           <div className="space-y-2">
@@ -697,13 +697,13 @@ export function CustomerProfileView({
                                   }
                                 }
                               }}
-                              className="w-full resize-none rounded-lg border border-[var(--theme-accent)]/60 bg-[var(--surface-card)] p-2.5 text-[12.5px] focus:outline-none"
+                              className="w-full resize-none rounded-lg border border-[var(--theme-accent)]/60 bg-[var(--surface-card)] p-2.5 text-sm focus:outline-none"
                             />
                             <div className="flex items-center justify-end gap-1.5">
                               <button
                                 type="button"
                                 onClick={() => setEditingNoteId(null)}
-                                className="inline-flex h-7 items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-[11.5px] text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]"
+                                className="inline-flex h-7 items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-xs text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]"
                               >
                                 <X className="h-3 w-3" />
                                 <span>إلغاء</span>
@@ -716,7 +716,7 @@ export function CustomerProfileView({
                                   onUpdateNote(n.id, editingNoteText.trim());
                                   setEditingNoteId(null);
                                 }}
-                                className="inline-flex h-7 items-center gap-1 rounded-lg bg-[var(--theme-accent)] px-3 text-[11.5px] font-semibold text-white hover:bg-[var(--theme-accent-hover)] disabled:opacity-45"
+                                className="inline-flex h-7 items-center gap-1 rounded-lg bg-[var(--theme-accent)] px-3 text-xs font-semibold text-white hover:bg-[var(--theme-accent-hover)] disabled:opacity-45"
                               >
                                 <Check className="h-3 w-3" />
                                 <span>حفظ</span>
@@ -726,7 +726,7 @@ export function CustomerProfileView({
                         ) : (
                           <>
                             <p className="text-[var(--ink-primary)] whitespace-pre-wrap">{n.content}</p>
-                            <div className="mt-1.5 flex items-center justify-between gap-2 text-[11px] text-[var(--ink-muted)]">
+                            <div className="mt-1.5 flex items-center justify-between gap-2 text-xs text-[var(--ink-muted)]">
                               <span>
                                 {n.authorName} · {formatInboxTime(n.updatedAt ?? n.createdAt)}
                                 {n.updatedAt ? ' (معدلة)' : ''}
@@ -740,7 +740,7 @@ export function CustomerProfileView({
                                   }}
                                   aria-label="تعديل الملاحظة"
                                   title="تعديل الملاحظة"
-                                  className="inline-flex h-6 items-center gap-1 rounded-md px-2 text-[11px] text-[var(--ink-secondary)] hover:bg-amber-500/15 hover:text-[var(--theme-accent)]"
+                                  className="inline-flex h-6 items-center gap-1 rounded-md px-2 text-xs text-[var(--ink-secondary)] hover:bg-amber-500/15 hover:text-[var(--theme-accent)]"
                                 >
                                   <Pencil className="h-3 w-3" />
                                   <span>تعديل</span>
@@ -767,12 +767,12 @@ export function CustomerProfileView({
 
             {/* Linked Conversations */}
             <section className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-4 space-y-2.5">
-              <h2 className="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[var(--ink-primary)]">
+              <h2 className="inline-flex items-center gap-1.5 text-md font-bold text-[var(--ink-primary)]">
                 <MessageSquare className="h-4 w-4 text-[var(--theme-accent)]" />
                 <span>المحادثات المرتبطة</span>
               </h2>
               {linkedConvs.length === 0 ? (
-                <p className="text-[12px] text-[var(--ink-muted)]">لا توجد محادثات مرتبطة.</p>
+                <p className="text-sm text-[var(--ink-muted)]">لا توجد محادثات مرتبطة.</p>
               ) : (
                 linkedConvs.map((conv) => {
                   const last = conv.messages[conv.messages.length - 1];
@@ -785,11 +785,11 @@ export function CustomerProfileView({
                     >
                       <div className="min-w-0">
                         <ChannelBadge channel={conv.channel} subtle />
-                        <div className="mt-1 truncate text-[12.5px] text-[var(--ink-primary)]">
+                        <div className="mt-1 truncate text-sm text-[var(--ink-primary)]">
                           {last?.content ?? 'لا توجد رسائل بعد'}
                         </div>
                       </div>
-                      <span className="shrink-0 text-[11px] text-[var(--ink-muted)] tabular-nums">
+                      <span className="shrink-0 text-xs text-[var(--ink-muted)] tabular-nums">
                         {formatInboxTime(conv.updatedAt)}
                       </span>
                     </button>
@@ -800,7 +800,7 @@ export function CustomerProfileView({
 
             {/* Activity Timeline */}
             <section className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-4 space-y-2.5">
-              <h2 className="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[var(--ink-primary)]">
+              <h2 className="inline-flex items-center gap-1.5 text-md font-bold text-[var(--ink-primary)]">
                 <Clock className="h-4 w-4 text-[var(--theme-accent)]" />
                 <span>الخط الزمني للنشاط</span>
               </h2>
@@ -808,10 +808,10 @@ export function CustomerProfileView({
                 {customer.activities.map((act) => (
                   <div
                     key={act.id}
-                    className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)]/50 pb-2 text-[12.5px] last:border-b-0 last:pb-0"
+                    className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)]/50 pb-2 text-sm last:border-b-0 last:pb-0"
                   >
                     <span className="text-[var(--ink-primary)]">{act.text}</span>
-                    <span className="shrink-0 text-[11px] text-[var(--ink-muted)] tabular-nums">
+                    <span className="shrink-0 text-xs text-[var(--ink-muted)] tabular-nums">
                       {formatInboxTime(act.createdAt)}
                     </span>
                   </div>

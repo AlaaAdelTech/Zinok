@@ -70,13 +70,13 @@ export function HomeWidgets({ isAr }: { isAr: boolean }) {
             <button
               type="button"
               onClick={() => setActiveView('inbox')}
-              className="flex items-center justify-between rounded-[14px] border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 py-2.5 text-start transition-colors hover:bg-[var(--surface-hover)]"
+              className="flex items-center justify-between rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 py-2.5 text-start transition-colors hover:bg-[var(--surface-hover)]"
             >
-              <span className="flex items-center gap-2 text-[12.5px] font-medium text-[var(--ink-secondary)]">
+              <span className="flex items-center gap-2 text-sm font-medium text-[var(--ink-secondary)]">
                 <Inbox className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
                 {isAr ? 'غير المقروء' : 'Unread'}
               </span>
-              <span className="font-mono text-[13px] font-semibold text-[var(--ink-primary)]">
+              <span className="font-mono text-md font-semibold text-[var(--ink-primary)]">
                 0
               </span>
             </button>
@@ -86,25 +86,25 @@ export function HomeWidgets({ isAr }: { isAr: boolean }) {
             <button
               type="button"
               onClick={() => setActiveView('tasks')}
-              className="flex items-center justify-between rounded-[14px] border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 py-2.5 text-start transition-colors hover:bg-[var(--surface-hover)]"
+              className="flex items-center justify-between rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 py-2.5 text-start transition-colors hover:bg-[var(--surface-hover)]"
             >
-              <span className="flex items-center gap-2 text-[12.5px] font-medium text-[var(--ink-secondary)]">
+              <span className="flex items-center gap-2 text-sm font-medium text-[var(--ink-secondary)]">
                 <AlertCircle className="h-3.5 w-3.5 text-[var(--theme-accent)]" />
                 {isAr ? 'تحتاج إليك' : 'Needs you'}
               </span>
-              <span className="font-mono text-[13px] font-semibold text-[var(--ink-primary)]">
+              <span className="font-mono text-md font-semibold text-[var(--ink-primary)]">
                 {needsYouTasks.length}
               </span>
             </button>
           )}
 
           {homeLayout.showRunning && (
-            <div className="flex items-center justify-between rounded-[14px] border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 py-2.5 text-start">
-              <span className="flex items-center gap-2 text-[12.5px] font-medium text-[var(--ink-secondary)]">
+            <div className="flex items-center justify-between rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 py-2.5 text-start">
+              <span className="flex items-center gap-2 text-sm font-medium text-[var(--ink-secondary)]">
                 <Clock className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
                 {isAr ? 'قيد التشغيل' : 'Running'}
               </span>
-              <span className="font-mono text-[13px] font-semibold text-[var(--ink-primary)]">
+              <span className="font-mono text-md font-semibold text-[var(--ink-primary)]">
                 {isGenerating ? 1 : 0}
               </span>
             </div>
@@ -114,18 +114,18 @@ export function HomeWidgets({ isAr }: { isAr: boolean }) {
 
       {/* Recent Threads Widget */}
       {homeLayout.showRecentThreads && (
-        <div className="rounded-[16px] border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3.5">
+        <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3.5">
           <div className="mb-2 flex items-center justify-between">
-            <span className="flex items-center gap-1.5 text-[12px] font-semibold text-[var(--ink-secondary)]">
+            <span className="flex items-center gap-1.5 text-sm font-semibold text-[var(--ink-secondary)]">
               <MessageSquare className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
               {isAr ? 'المواضيع الأخيرة' : 'Recent threads'}
             </span>
-            <span className="font-mono text-[11px] text-[var(--ink-muted)]">
+            <span className="font-mono text-xs text-[var(--ink-muted)]">
               {recentThreads.length}/{homeLayout.recentThreadsLimit}
             </span>
           </div>
           {recentThreads.length === 0 ? (
-            <p className="py-1.5 text-[12.5px] text-[var(--ink-muted)]">
+            <p className="py-1.5 text-sm text-[var(--ink-muted)]">
               {isAr
                 ? 'لا توجد محادثات بعد. ابدأ بكتابة سؤالك أعلاه.'
                 : 'No threads yet. Start a conversation above.'}
@@ -137,7 +137,7 @@ export function HomeWidgets({ isAr }: { isAr: boolean }) {
                   key={conv.id}
                   type="button"
                   onClick={() => openConversation(conv.id)}
-                  className="flex w-full items-center justify-between gap-2 rounded-[9px] px-2.5 py-1.5 text-start text-[12.5px] text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)]"
+                  className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-start text-sm text-[var(--ink-primary)] transition-colors hover:bg-[var(--surface-hover)]"
                 >
                   <span className="truncate">{conv.title}</span>
                   <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)]" />
@@ -152,33 +152,33 @@ export function HomeWidgets({ isAr }: { isAr: boolean }) {
       {(homeLayout.showGoals || homeLayout.showNews || homeLayout.showSuggestions) && (
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           {homeLayout.showGoals && (
-            <div className="rounded-[16px] border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3.5">
+            <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3.5">
               <div className="mb-2 flex items-center justify-between">
-                <span className="flex items-center gap-1.5 text-[12px] font-semibold text-[var(--ink-secondary)]">
+                <span className="flex items-center gap-1.5 text-sm font-semibold text-[var(--ink-secondary)]">
                   <Target className="h-3.5 w-3.5 text-[var(--theme-accent)]" />
                   {isAr ? 'الأهداف' : 'Goals'}
                 </span>
                 <button
                   type="button"
                   onClick={() => setActiveView('tasks')}
-                  className="text-[11.5px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+                  className="text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
                 >
                   {isAr ? 'عرض الكل' : 'View all'}
                 </button>
               </div>
               <div className="space-y-1.5">
                 {pendingGoals.length === 0 ? (
-                  <p className="text-[12.5px] text-[var(--ink-muted)]">
+                  <p className="text-sm text-[var(--ink-muted)]">
                     {isAr ? 'جميع أهدافك مكتملة!' : 'All goals completed!'}
                   </p>
                 ) : (
                   pendingGoals.map((goal) => (
                     <div
                       key={goal.id}
-                      className="flex items-center justify-between gap-2 text-[12.5px] text-[var(--ink-primary)]"
+                      className="flex items-center justify-between gap-2 text-sm text-[var(--ink-primary)]"
                     >
                       <span className="truncate">{goal.title}</span>
-                      <span className="shrink-0 font-mono text-[11px] text-[var(--ink-muted)]">
+                      <span className="shrink-0 font-mono text-xs text-[var(--ink-muted)]">
                         {goal.progress}%
                       </span>
                     </div>
@@ -189,8 +189,8 @@ export function HomeWidgets({ isAr }: { isAr: boolean }) {
           )}
 
           {homeLayout.showSuggestions && (
-            <div className="rounded-[16px] border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3.5">
-              <div className="mb-2 flex items-center gap-1.5 text-[12px] font-semibold text-[var(--ink-secondary)]">
+            <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3.5">
+              <div className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-[var(--ink-secondary)]">
                 <Sparkles className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
                 {isAr ? 'اقتراحات' : 'Suggestions'}
               </div>
@@ -200,7 +200,7 @@ export function HomeWidgets({ isAr }: { isAr: boolean }) {
                     key={prompt}
                     type="button"
                     onClick={() => setComposerDraft(prompt)}
-                    className="block w-full truncate rounded-[8px] px-2 py-1 text-start text-[12.5px] text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                    className="block w-full truncate rounded-lg px-2 py-1 text-start text-sm text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                   >
                     {prompt}
                   </button>
@@ -212,11 +212,11 @@ export function HomeWidgets({ isAr }: { isAr: boolean }) {
           {homeLayout.showNews && (
             <div
               className={cn(
-                'rounded-[16px] border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3.5',
+                'rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3.5',
                 homeLayout.showGoals && homeLayout.showSuggestions && 'sm:col-span-2'
               )}
             >
-              <div className="mb-2 flex items-center gap-1.5 text-[12px] font-semibold text-[var(--ink-secondary)]">
+              <div className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-[var(--ink-secondary)]">
                 <Newspaper className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
                 {isAr ? 'الأخبار والتحديثات' : 'News'}
               </div>
@@ -224,10 +224,10 @@ export function HomeWidgets({ isAr }: { isAr: boolean }) {
                 {newsItems.map((item) => (
                   <div
                     key={item.title}
-                    className="flex items-center justify-between gap-2 text-[12.5px]"
+                    className="flex items-center justify-between gap-2 text-sm"
                   >
                     <span className="truncate text-[var(--ink-primary)]">{item.title}</span>
-                    <span className="shrink-0 rounded bg-emerald-500/12 px-1.5 py-0.5 text-[10.5px] font-medium text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">
+                    <span className="shrink-0 rounded bg-emerald-500/12 px-1.5 py-0.5 text-2xs font-medium text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">
                       {item.tag}
                     </span>
                   </div>

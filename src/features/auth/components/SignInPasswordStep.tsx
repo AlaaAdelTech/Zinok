@@ -51,11 +51,11 @@ export function SignInPasswordStep({
 
   return (
     <div className="w-full max-w-[420px]">
-      <h1 className="font-display text-[28px] font-bold leading-[1.2] tracking-[-0.02em] text-[var(--ink-primary)] sm:text-[30px]">
+      <h1 className="font-display text-4xl font-bold leading-tight tracking-[-0.02em] text-[var(--ink-primary)] sm:text-4xl">
         {copy.signInPassword.title}
       </h1>
 
-      <p dir="ltr" className="mt-2.5 truncate text-start text-[15px] font-medium text-[var(--ink-muted)]">
+      <p dir="ltr" className="mt-2.5 truncate text-start text-lg font-medium text-[var(--ink-muted)]">
         {email}
       </p>
 
@@ -82,7 +82,7 @@ export function SignInPasswordStep({
               }}
               placeholder={copy.signInPassword.passwordPlaceholder}
               className={cn(
-                'h-11 w-full rounded-[10px] border bg-[var(--surface-card)] ps-10 pe-10 text-[14px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] transition-colors focus:outline-none',
+                'h-11 w-full rounded-lg border bg-[var(--surface-card)] ps-10 pe-10 text-lg text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] transition-colors focus:outline-none',
                 errorCode
                   ? 'border-red-500 ring-2 ring-red-500/15'
                   : 'border-[var(--border-strong)] focus:border-[var(--ink-primary)]'
@@ -110,7 +110,7 @@ export function SignInPasswordStep({
         {errorCode && (
           <p
             role="alert"
-            className="text-[12.5px] font-medium leading-relaxed text-red-600 dark:text-red-400"
+            className="text-sm font-medium leading-relaxed text-red-600 dark:text-red-400"
           >
             {copy.errors[errorCode]}
           </p>
@@ -119,13 +119,13 @@ export function SignInPasswordStep({
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex h-11 w-full items-center justify-center rounded-[10px] bg-[var(--ink-primary)] px-5 text-[14px] font-semibold text-[var(--surface-canvas)] transition hover:opacity-90 active:scale-[0.99] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/50"
+          className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-[var(--ink-primary)] px-5 text-lg font-semibold text-[var(--surface-canvas)] transition hover:opacity-90 active:scale-[0.99] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/50"
         >
           {copy.signInPassword.signInButton}
         </button>
       </form>
 
-      <div className="mt-5 flex flex-col items-center gap-3 text-[13px] text-[var(--ink-muted)]">
+      <div className="mt-5 flex flex-col items-center gap-3 text-md text-[var(--ink-muted)]">
         <button
           type="button"
           onClick={onForgotPassword}
