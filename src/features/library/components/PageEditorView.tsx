@@ -55,6 +55,8 @@ import {
 import { useResizablePane } from '../hooks/useResizablePane';
 import type { DocVisibility, LibraryDoc, PageAgentTopic } from '../types';
 import { ResizablePaneHandle } from './ResizablePaneHandle';
+import { Collapse } from '../../../shared/ui';
+import { DURATION } from '../../../lib/motion';
 
 interface PageEditorViewProps {
   doc: LibraryDoc;
@@ -748,44 +750,35 @@ export function PageEditorView({
         </header>
 
         {/* Inline Find-in-page bar */}
-        <AnimatePresence>
-          {findOpen && (
-            <m.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              className="overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--surface-subtle)]"
+        <Collapse open={findOpen} className="border-b border-[var(--border-hairline)] bg-[var(--surface-subtle)]" duration={DURATION.base}>
+          <div className="flex items-center gap-2 px-4 py-2">
+            <Search className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
+            <input
+              type="text"
+              autoFocus
+              value={findQuery}
+              onChange={(e) => setFindQuery(e.target.value)}
+              placeholder={t('libraryModule.editor.findPlaceholder')}
+              className="flex-1 bg-transparent text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+            />
+            {findQuery.trim() && (
+              <span className="text-xs text-[var(--ink-muted)] tabular-nums">
+                {findMatchCount}
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={() => {
+                setFindOpen(false);
+                setFindQuery('');
+              }}
+              aria-label={t('libraryModule.common.close')}
+              className="inline-flex h-6 w-6 items-center justify-center rounded text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
             >
-              <div className="flex items-center gap-2 px-4 py-2">
-                <Search className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
-                <input
-                  type="text"
-                  autoFocus
-                  value={findQuery}
-                  onChange={(e) => setFindQuery(e.target.value)}
-                  placeholder={t('libraryModule.editor.findPlaceholder')}
-                  className="flex-1 bg-transparent text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
-                />
-                {findQuery.trim() && (
-                  <span className="text-xs text-[var(--ink-muted)] tabular-nums">
-                    {findMatchCount}
-                  </span>
-                )}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setFindOpen(false);
-                    setFindQuery('');
-                  }}
-                  aria-label={t('libraryModule.common.close')}
-                  className="inline-flex h-6 w-6 items-center justify-center rounded text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
-                >
-                  <X className="h-3.5 w-3.5" />
-                </button>
-              </div>
-            </m.div>
-          )}
-        </AnimatePresence>
+              <X className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </Collapse>
 
         {/* Editor Canvas */}
         <div className="relative flex-1 overflow-y-auto px-6 py-10 sm:px-12">

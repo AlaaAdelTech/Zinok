@@ -13,6 +13,7 @@ import { cn } from '../../../utils/cn';
 import type { WorkTaskPriority, WorkTaskStatus } from '../types';
 import { AgentPicker, LabelsPicker, PriorityPicker, ProjectPicker } from './TaskPickers';
 import { DURATION } from '../../../lib/motion';
+import { Collapse } from '../../../shared/ui';
 
 interface TaskComposerCardProps {
   agents: Agent[];
@@ -154,125 +155,115 @@ export function TaskComposerCard({
       </div>
 
       {/* Expandable toolbar + attachments */}
-      <AnimatePresence initial={false}>
-        {!collapsed && (
-          <m.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: DURATION.fast }}
-            className="overflow-visible border-t border-[var(--border-hairline)]/80"
-          >
-            {attachments.length > 0 && (
-              <div className="flex flex-wrap gap-1.5 px-3.5 pt-2.5">
-                {attachments.map((att) => (
-                  <span
-                    key={att.id}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2 py-1 text-xs text-[var(--ink-secondary)]"
-                  >
-                    <span className="max-w-[160px] truncate">{att.name}</span>
-                    <button
-                      type="button"
-                      onClick={() => setAttachments((prev) => prev.filter((a) => a.id !== att.id))}
-                      aria-label={`Remove ${att.name}`}
-                      className="text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
-                    >
-                      <X className="h-3 w-3" />
-                    </button>
-                  </span>
-                ))}
-              </div>
-            )}
-
-            <div className="flex flex-wrap items-center justify-between gap-2 px-2.5 py-2">
-              <div className="flex flex-wrap items-center gap-0.5">
-                <PriorityPicker value={priority} onChange={setPriority} />
-                <LabelsPicker
-                  selectedLabels={labels}
-                  allLabels={allLabels}
-                  onToggleLabel={handleToggleLabel}
-                  onCreateLabel={onCreateLabel}
-                />
-                <ProjectPicker value={projectId} folders={folders} onChange={setProjectId} />
-                <AgentPicker value={agentId} agents={agents} onChange={setAgentId} />
-
-                <input
-                  ref={fileRef}
-                  type="file"
-                  multiple
-                  className="hidden"
-                  onChange={handleFileChange}
-                />
+      <Collapse open={!collapsed} className="border-t border-[var(--border-hairline)]/80" clip={false} duration={DURATION.fast}>
+        {attachments.length > 0 && (
+          <div className="flex flex-wrap gap-1.5 px-3.5 pt-2.5">
+            {attachments.map((att) => (
+              <span
+                key={att.id}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2 py-1 text-xs text-[var(--ink-secondary)]"
+              >
+                <span className="max-w-[160px] truncate">{att.name}</span>
                 <button
                   type="button"
-                  onClick={() => fileRef.current?.click()}
-                  aria-label={t('tasksModule.composer.addAttachment')}
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                  onClick={() => setAttachments((prev) => prev.filter((a) => a.id !== att.id))}
+                  aria-label={`Remove ${att.name}`}
+                  className="text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
                 >
-                  <Paperclip className="h-3.5 w-3.5" />
+                  <X className="h-3 w-3" />
                 </button>
-              </div>
-
-              {/* Orange split Create task button */}
-              <div className="flex items-center gap-1" ref={splitRef}>
-                <div className="relative inline-flex items-center">
-                  <button
-                    type="button"
-                    disabled={!canSubmit}
-                    onClick={() => commit(defaultStatus)}
-                    className={cn(
-                      'inline-flex h-8 items-center rounded-lg bg-[var(--theme-accent)] px-3.5 text-sm font-medium text-white transition whitespace-nowrap',
-                      canSubmit
-                        ? 'hover:bg-[var(--theme-accent-hover)]'
-                        : 'opacity-50 cursor-not-allowed'
-                    )}
-                  >
-                    {t('tasksModule.composer.createTask')}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setSplitMenuOpen((v) => !v)}
-                    aria-label="More create actions"
-                    aria-expanded={splitMenuOpen}
-                    className="ms-0.5 inline-flex h-8 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
-                  >
-                    <ChevronDown className="h-3.5 w-3.5" />
-                  </button>
-
-                  <AnimatePresence>
-                    {splitMenuOpen && (
-                      <m.div
-                        initial={{ opacity: 0, y: 4, scale: 0.98 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 4, scale: 0.98 }}
-                        transition={{ duration: DURATION.fast }}
-                        className="popover-surface absolute end-0 top-full z-40 mt-1.5 w-48 rounded-xl p-1"
-                      >
-                        <button
-                          type="button"
-                          disabled={!canSubmit}
-                          onClick={() => commit('in_progress')}
-                          className="flex w-full items-center rounded-lg px-2.5 py-2 text-sm text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)] disabled:opacity-45"
-                        >
-                          {t('tasksModule.composer.createAndStart')}
-                        </button>
-                        <button
-                          type="button"
-                          disabled={!canSubmit}
-                          onClick={() => commit('pending_review')}
-                          className="flex w-full items-center rounded-lg px-2.5 py-2 text-sm text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)] disabled:opacity-45"
-                        >
-                          {t('tasksModule.composer.createInReview')}
-                        </button>
-                      </m.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              </div>
-            </div>
-          </m.div>
+              </span>
+            ))}
+          </div>
         )}
-      </AnimatePresence>
+
+        <div className="flex flex-wrap items-center justify-between gap-2 px-2.5 py-2">
+          <div className="flex flex-wrap items-center gap-0.5">
+            <PriorityPicker value={priority} onChange={setPriority} />
+            <LabelsPicker
+              selectedLabels={labels}
+              allLabels={allLabels}
+              onToggleLabel={handleToggleLabel}
+              onCreateLabel={onCreateLabel}
+            />
+            <ProjectPicker value={projectId} folders={folders} onChange={setProjectId} />
+            <AgentPicker value={agentId} agents={agents} onChange={setAgentId} />
+
+            <input
+              ref={fileRef}
+              type="file"
+              multiple
+              className="hidden"
+              onChange={handleFileChange}
+            />
+            <button
+              type="button"
+              onClick={() => fileRef.current?.click()}
+              aria-label={t('tasksModule.composer.addAttachment')}
+              className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+            >
+              <Paperclip className="h-3.5 w-3.5" />
+            </button>
+          </div>
+
+          {/* Orange split Create task button */}
+          <div className="flex items-center gap-1" ref={splitRef}>
+            <div className="relative inline-flex items-center">
+              <button
+                type="button"
+                disabled={!canSubmit}
+                onClick={() => commit(defaultStatus)}
+                className={cn(
+                  'inline-flex h-8 items-center rounded-lg bg-[var(--theme-accent)] px-3.5 text-sm font-medium text-white transition whitespace-nowrap',
+                  canSubmit
+                    ? 'hover:bg-[var(--theme-accent-hover)]'
+                    : 'opacity-50 cursor-not-allowed'
+                )}
+              >
+                {t('tasksModule.composer.createTask')}
+              </button>
+              <button
+                type="button"
+                onClick={() => setSplitMenuOpen((v) => !v)}
+                aria-label="More create actions"
+                aria-expanded={splitMenuOpen}
+                className="ms-0.5 inline-flex h-8 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+              >
+                <ChevronDown className="h-3.5 w-3.5" />
+              </button>
+
+              <AnimatePresence>
+                {splitMenuOpen && (
+                  <m.div
+                    initial={{ opacity: 0, y: 4, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 4, scale: 0.98 }}
+                    transition={{ duration: DURATION.fast }}
+                    className="popover-surface absolute end-0 top-full z-40 mt-1.5 w-48 rounded-xl p-1"
+                  >
+                    <button
+                      type="button"
+                      disabled={!canSubmit}
+                      onClick={() => commit('in_progress')}
+                      className="flex w-full items-center rounded-lg px-2.5 py-2 text-sm text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)] disabled:opacity-45"
+                    >
+                      {t('tasksModule.composer.createAndStart')}
+                    </button>
+                    <button
+                      type="button"
+                      disabled={!canSubmit}
+                      onClick={() => commit('pending_review')}
+                      className="flex w-full items-center rounded-lg px-2.5 py-2 text-sm text-[var(--ink-primary)] transition hover:bg-[var(--surface-hover)] disabled:opacity-45"
+                    >
+                      {t('tasksModule.composer.createInReview')}
+                    </button>
+                  </m.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </div>
+        </div>
+      </Collapse>
     </div>
   );
 }

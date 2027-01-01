@@ -58,6 +58,7 @@ import {
   CollapsedPaneRailButton,
   ResizablePaneHandle,
 } from '../features/library/components/ResizablePaneHandle';
+import { Collapse } from '../shared/ui';
 
 const NAV_META: Record<SidebarNavId, { ar: string; en: string; icon: typeof ListChecks }> = {
   tasks: { ar: 'المهام والأهداف', en: 'Tasks and goals', icon: ListChecks },
@@ -494,80 +495,70 @@ export function Sidebar() {
             addAriaLabel: isAr ? 'إنشاء مشروع جديد' : 'Create new project',
           })}
 
-          <AnimatePresence initial={false}>
-            {expanded && (
-              <m.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: DURATION.base }}
-                className="flex flex-col gap-0.5 overflow-hidden"
-              >
-                {creatingProject && (
-                  <form onSubmit={handleCreateProjectSubmit} className="px-1 pb-1">
-                    <input
-                      ref={projectInputRef}
-                      type="text"
-                      value={newProjectName}
-                      onChange={(e) => setNewProjectName(e.target.value)}
-                      onBlur={() => {
-                        if (!newProjectName.trim()) setCreatingProject(false);
-                      }}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Escape') {
-                          setNewProjectName('');
-                          setCreatingProject(false);
-                        }
-                      }}
-                      placeholder={isAr ? 'اسم المشروع...' : 'Project name...'}
-                      className="h-8 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface-card)] px-2.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--theme-accent)] focus:outline-none"
-                    />
-                  </form>
-                )}
-
-                {shownProjects.length === 0 && shownFolders.length === 0 && !creatingProject ? (
-                  <button
-                    type="button"
-                    onClick={() => setCreatingProject(true)}
-                    className="flex h-9 w-full items-center gap-2 rounded-lg px-2.5 text-md text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
-                  >
-                    <Plus className="h-4 w-4 shrink-0" />
-                    <span className="truncate">
-                      {isAr ? 'أنشئ أول مشروع' : 'Create your first project'}
-                    </span>
-                  </button>
-                ) : (
-                  <>
-                  {shownProjects.map((project) => (
-                    <button
-                      key={project.id}
-                      type="button"
-                      onClick={() => openProject(project.id)}
-                      className="flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-start text-sm text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
-                    >
-                      <span
-                        className="h-4 w-4 shrink-0 rounded-sm border border-black/5"
-                        style={{ backgroundColor: project.logoColor }}
-                      />
-                      <span className="truncate">{project.name}</span>
-                    </button>
-                  ))}
-                  {shownFolders.map((folder) => (
-                    <button
-                      key={folder.id}
-                      type="button"
-                      onClick={() => setActiveView('library')}
-                      className="flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-start text-sm text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
-                    >
-                      <Folder className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)]" />
-                      <span className="truncate">{folder.name}</span>
-                    </button>
-                  ))}
-                  </>
-                )}
-              </m.div>
+          <Collapse open={expanded} contentClassName="flex flex-col gap-0.5" duration={DURATION.base}>
+            {creatingProject && (
+              <form onSubmit={handleCreateProjectSubmit} className="px-1 pb-1">
+                <input
+                  ref={projectInputRef}
+                  type="text"
+                  value={newProjectName}
+                  onChange={(e) => setNewProjectName(e.target.value)}
+                  onBlur={() => {
+                    if (!newProjectName.trim()) setCreatingProject(false);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Escape') {
+                      setNewProjectName('');
+                      setCreatingProject(false);
+                    }
+                  }}
+                  placeholder={isAr ? 'اسم المشروع...' : 'Project name...'}
+                  className="h-8 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface-card)] px-2.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--theme-accent)] focus:outline-none"
+                />
+              </form>
             )}
-          </AnimatePresence>
+
+            {shownProjects.length === 0 && shownFolders.length === 0 && !creatingProject ? (
+              <button
+                type="button"
+                onClick={() => setCreatingProject(true)}
+                className="flex h-9 w-full items-center gap-2 rounded-lg px-2.5 text-md text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+              >
+                <Plus className="h-4 w-4 shrink-0" />
+                <span className="truncate">
+                  {isAr ? 'أنشئ أول مشروع' : 'Create your first project'}
+                </span>
+              </button>
+            ) : (
+              <>
+              {shownProjects.map((project) => (
+                <button
+                  key={project.id}
+                  type="button"
+                  onClick={() => openProject(project.id)}
+                  className="flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-start text-sm text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                >
+                  <span
+                    className="h-4 w-4 shrink-0 rounded-sm border border-black/5"
+                    style={{ backgroundColor: project.logoColor }}
+                  />
+                  <span className="truncate">{project.name}</span>
+                </button>
+              ))}
+              {shownFolders.map((folder) => (
+                <button
+                  key={folder.id}
+                  type="button"
+                  onClick={() => setActiveView('library')}
+                  className="flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-start text-sm text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                >
+                  <Folder className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)]" />
+                  <span className="truncate">{folder.name}</span>
+                </button>
+              ))}
+              </>
+            )}
+          </Collapse>
         </div>
       );
     }
@@ -589,63 +580,53 @@ export function Sidebar() {
             addAriaLabel: isAr ? 'إضافة وكيل' : 'Add agent',
           })}
 
-          <AnimatePresence initial={false}>
-            {!agentsCollapsed && (
-              <m.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: DURATION.base }}
-                className="flex flex-col gap-0.5 overflow-hidden"
-              >
-                {shownAgents.map((agent) => {
-                  const isActive =
-                    (activeView === 'home' || activeView === 'agent') &&
-                    activeAgentId === agent.id;
-                  return (
-                    <div
-                      key={agent.id}
-                      className={cn(
-                        'group flex h-9 items-center justify-between rounded-lg px-2 transition-colors',
-                        isActive
-                          ? 'text-[var(--ink-primary)]'
-                          : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
-                      )}
-                    >
-                      <button
-                        type="button"
-                        onClick={() => openAgentPage(agent.id)}
-                        className="flex flex-1 items-center gap-2.5 overflow-hidden rounded-md py-1 text-start text-md font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
-                      >
-                        <ZinokLogo color={agent.color} size="xs" />
-                        <span className="truncate">{agent.name}</span>
-                      </button>
-
-                      {!agent.isDefault && (
-                        <button
-                          type="button"
-                          onClick={() => deleteAgent(agent.id)}
-                          aria-label={isAr ? `حذف الوكيل ${agent.name}` : `Delete agent ${agent.name}`}
-                          className="ms-1 inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--ink-muted)] opacity-0 transition hover:bg-red-500/10 hover:text-red-600 group-hover:opacity-100"
-                        >
-                          <Trash2 className="h-3.5 w-3.5" />
-                        </button>
-                      )}
-                    </div>
-                  );
-                })}
-
-                <button
-                  type="button"
-                  onClick={() => setModal('addAgent', true)}
-                  className="mt-0.5 flex h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-md text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
+          <Collapse open={!agentsCollapsed} contentClassName="flex flex-col gap-0.5" duration={DURATION.base}>
+            {shownAgents.map((agent) => {
+              const isActive =
+                (activeView === 'home' || activeView === 'agent') &&
+                activeAgentId === agent.id;
+              return (
+                <div
+                  key={agent.id}
+                  className={cn(
+                    'group flex h-9 items-center justify-between rounded-lg px-2 transition-colors',
+                    isActive
+                      ? 'text-[var(--ink-primary)]'
+                      : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
+                  )}
                 >
-                  <Plus className="h-4 w-4 shrink-0" />
-                  <span>{isAr ? 'إضافة وكيل' : 'Add agent'}</span>
-                </button>
-              </m.div>
-            )}
-          </AnimatePresence>
+                  <button
+                    type="button"
+                    onClick={() => openAgentPage(agent.id)}
+                    className="flex flex-1 items-center gap-2.5 overflow-hidden rounded-md py-1 text-start text-md font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
+                  >
+                    <ZinokLogo color={agent.color} size="xs" />
+                    <span className="truncate">{agent.name}</span>
+                  </button>
+
+                  {!agent.isDefault && (
+                    <button
+                      type="button"
+                      onClick={() => deleteAgent(agent.id)}
+                      aria-label={isAr ? `حذف الوكيل ${agent.name}` : `Delete agent ${agent.name}`}
+                      className="ms-1 inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--ink-muted)] opacity-0 transition hover:bg-red-500/10 hover:text-red-600 group-hover:opacity-100"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  )}
+                </div>
+              );
+            })}
+
+            <button
+              type="button"
+              onClick={() => setModal('addAgent', true)}
+              className="mt-0.5 flex h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-md text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
+            >
+              <Plus className="h-4 w-4 shrink-0" />
+              <span>{isAr ? 'إضافة وكيل' : 'Add agent'}</span>
+            </button>
+          </Collapse>
         </div>
       );
     }

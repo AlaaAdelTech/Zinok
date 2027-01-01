@@ -48,6 +48,7 @@ import type {
 import { TaskPriorityIcon } from './TaskIcons';
 import { AgentPicker, LabelsPicker, PriorityPicker, ProjectPicker } from './TaskPickers';
 import { DURATION } from '../../../lib/motion';
+import { Collapse } from '../../../shared/ui';
 
 interface ScheduledTabProps {
   layout: ScheduledLayoutMode;
@@ -703,78 +704,68 @@ export function ScheduledTab({
                               />
                             </button>
 
-                            <AnimatePresence initial={false}>
-                              {advancedOpen && (
-                                <m.div
-                                  initial={{ height: 0, opacity: 0 }}
-                                  animate={{ height: 'auto', opacity: 1 }}
-                                  exit={{ height: 0, opacity: 0 }}
-                                  transition={{ duration: DURATION.fast }}
-                                  className="overflow-hidden pt-3 space-y-3"
+                            <Collapse open={advancedOpen} contentClassName="pt-3 space-y-3" duration={DURATION.fast}>
+                              <div>
+                                <label className="mb-1 flex items-center gap-1.5 text-xs text-[var(--ink-muted)]">
+                                  <Globe className="h-3 w-3" />
+                                  <span>{t('scheduled.scheduler.timezone')}</span>
+                                </label>
+                                <select
+                                  value={schedule.timezone}
+                                  onChange={(e) =>
+                                    setSchedule((prev) => ({
+                                      ...prev,
+                                      timezone: e.target.value,
+                                    }))
+                                  }
+                                  className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-sm text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
                                 >
-                                  <div>
-                                    <label className="mb-1 flex items-center gap-1.5 text-xs text-[var(--ink-muted)]">
-                                      <Globe className="h-3 w-3" />
-                                      <span>{t('scheduled.scheduler.timezone')}</span>
-                                    </label>
-                                    <select
-                                      value={schedule.timezone}
+                                  {timezoneList.map((tz) => (
+                                    <option key={tz} value={tz}>
+                                      {tz}
+                                    </option>
+                                  ))}
+                                </select>
+                              </div>
+
+                              <div>
+                                <label className="mb-1 flex items-center gap-1.5 text-xs text-[var(--ink-muted)]">
+                                  <Hash className="h-3 w-3" />
+                                  <span>{t('scheduled.scheduler.maxRuns')}</span>
+                                </label>
+                                <div className="flex items-center gap-3">
+                                  <input
+                                    type="number"
+                                    min={1}
+                                    disabled={schedule.continuous}
+                                    value={schedule.continuous ? '' : schedule.maxRuns ?? 1}
+                                    onChange={(e) =>
+                                      setSchedule((prev) => ({
+                                        ...prev,
+                                        maxRuns: Math.max(1, Number(e.target.value) || 1),
+                                      }))
+                                    }
+                                    placeholder={t('scheduled.scheduler.unlimited')}
+                                    className="h-9 min-w-0 flex-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] disabled:opacity-60 tabular-nums focus:border-[var(--theme-accent)] focus:outline-none"
+                                  />
+                                  <label className="flex shrink-0 cursor-pointer items-center gap-1.5 text-sm text-[var(--ink-primary)] whitespace-nowrap">
+                                    <input
+                                      type="checkbox"
+                                      checked={schedule.continuous}
                                       onChange={(e) =>
                                         setSchedule((prev) => ({
                                           ...prev,
-                                          timezone: e.target.value,
+                                          continuous: e.target.checked,
+                                          maxRuns: e.target.checked ? null : prev.maxRuns ?? 10,
                                         }))
                                       }
-                                      className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-2.5 text-sm text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
-                                    >
-                                      {timezoneList.map((tz) => (
-                                        <option key={tz} value={tz}>
-                                          {tz}
-                                        </option>
-                                      ))}
-                                    </select>
-                                  </div>
-
-                                  <div>
-                                    <label className="mb-1 flex items-center gap-1.5 text-xs text-[var(--ink-muted)]">
-                                      <Hash className="h-3 w-3" />
-                                      <span>{t('scheduled.scheduler.maxRuns')}</span>
-                                    </label>
-                                    <div className="flex items-center gap-3">
-                                      <input
-                                        type="number"
-                                        min={1}
-                                        disabled={schedule.continuous}
-                                        value={schedule.continuous ? '' : schedule.maxRuns ?? 1}
-                                        onChange={(e) =>
-                                          setSchedule((prev) => ({
-                                            ...prev,
-                                            maxRuns: Math.max(1, Number(e.target.value) || 1),
-                                          }))
-                                        }
-                                        placeholder={t('scheduled.scheduler.unlimited')}
-                                        className="h-9 min-w-0 flex-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] disabled:opacity-60 tabular-nums focus:border-[var(--theme-accent)] focus:outline-none"
-                                      />
-                                      <label className="flex shrink-0 cursor-pointer items-center gap-1.5 text-sm text-[var(--ink-primary)] whitespace-nowrap">
-                                        <input
-                                          type="checkbox"
-                                          checked={schedule.continuous}
-                                          onChange={(e) =>
-                                            setSchedule((prev) => ({
-                                              ...prev,
-                                              continuous: e.target.checked,
-                                              maxRuns: e.target.checked ? null : prev.maxRuns ?? 10,
-                                            }))
-                                          }
-                                          className="h-4 w-4 accent-[var(--theme-accent)]"
-                                        />
-                                        <span>{t('scheduled.scheduler.continuous')}</span>
-                                      </label>
-                                    </div>
-                                  </div>
-                                </m.div>
-                              )}
-                            </AnimatePresence>
+                                      className="h-4 w-4 accent-[var(--theme-accent)]"
+                                    />
+                                    <span>{t('scheduled.scheduler.continuous')}</span>
+                                  </label>
+                                </div>
+                              </div>
+                            </Collapse>
                           </div>
                         </m.div>
                       )}

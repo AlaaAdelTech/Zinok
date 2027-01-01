@@ -28,6 +28,7 @@ import {
 } from './ModelPickerPopover';
 import { cn } from '../utils/cn';
 import { DURATION } from '../lib/motion';
+import { Collapse } from '../shared/ui';
 
 type OpenMenu = 'attach' | 'model' | null;
 
@@ -193,65 +194,55 @@ export function ComposerCard({ compact = false }: { compact?: boolean }) {
         )}
 
         {/* Optional Inline Formatting Toolbar toggled from + menu */}
-        <AnimatePresence initial={false}>
-          {formattingOpen && (
-            <m.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: DURATION.fast }}
-              className="overflow-hidden border-b border-[var(--border-hairline)]"
+        <Collapse open={formattingOpen} className="border-b border-[var(--border-hairline)]" duration={DURATION.fast}>
+          <div className="flex items-center gap-1 px-3 py-1.5">
+            <button
+              type="button"
+              onClick={() => insertFormatting('**', '**')}
+              title={isAr ? 'عريض' : 'Bold'}
+              aria-label={isAr ? 'تنسيق عريض' : 'Bold'}
+              className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
             >
-              <div className="flex items-center gap-1 px-3 py-1.5">
-                <button
-                  type="button"
-                  onClick={() => insertFormatting('**', '**')}
-                  title={isAr ? 'عريض' : 'Bold'}
-                  aria-label={isAr ? 'تنسيق عريض' : 'Bold'}
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
-                >
-                  <Bold className="h-3.5 w-3.5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => insertFormatting('*', '*')}
-                  title={isAr ? 'مائل' : 'Italic'}
-                  aria-label={isAr ? 'تنسيق مائل' : 'Italic'}
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
-                >
-                  <Italic className="h-3.5 w-3.5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => insertFormatting('`', '`')}
-                  title={isAr ? 'شيفرة' : 'Code'}
-                  aria-label={isAr ? 'شيفرة مضمّنة' : 'Inline code'}
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
-                >
-                  <Code className="h-3.5 w-3.5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => insertFormatting('## ')}
-                  title={isAr ? 'عنوان' : 'Heading'}
-                  aria-label={isAr ? 'عنوان فرعي' : 'Heading'}
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
-                >
-                  <Heading2 className="h-3.5 w-3.5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => insertFormatting('- ')}
-                  title={isAr ? 'قائمة نقطية' : 'List'}
-                  aria-label={isAr ? 'قائمة نقطية' : 'Bullet list'}
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
-                >
-                  <List className="h-3.5 w-3.5" />
-                </button>
-              </div>
-            </m.div>
-          )}
-        </AnimatePresence>
+              <Bold className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => insertFormatting('*', '*')}
+              title={isAr ? 'مائل' : 'Italic'}
+              aria-label={isAr ? 'تنسيق مائل' : 'Italic'}
+              className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+            >
+              <Italic className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => insertFormatting('`', '`')}
+              title={isAr ? 'شيفرة' : 'Code'}
+              aria-label={isAr ? 'شيفرة مضمّنة' : 'Inline code'}
+              className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+            >
+              <Code className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => insertFormatting('## ')}
+              title={isAr ? 'عنوان' : 'Heading'}
+              aria-label={isAr ? 'عنوان فرعي' : 'Heading'}
+              className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+            >
+              <Heading2 className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => insertFormatting('- ')}
+              title={isAr ? 'قائمة نقطية' : 'List'}
+              aria-label={isAr ? 'قائمة نقطية' : 'Bullet list'}
+              className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+            >
+              <List className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </Collapse>
 
         {/* Hidden file input */}
         <input

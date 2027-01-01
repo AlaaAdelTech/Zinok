@@ -205,8 +205,12 @@ Entry chunk: 1,522 kB → 1,470 kB (−52 kB), gzip 458 kB → 443 kB (−15 kB)
 
 ### Still open
 
-- Seven `animate={{ height: 'auto' }}` transitions still reflow per frame; they should use the
-  `grid-template-rows: 0fr → 1fr` technique.
+- **`Collapse` is the only way to animate height.** `src/shared/ui/Collapse.tsx` wraps the
+  `AnimatePresence` + `grid-template-rows: 0fr → 1fr` technique behind `open`,
+  `className` (outer grid element: borders, margins) and `contentClassName` (padding, gap,
+  flex). Padding must never sit on the grid element or the clipping wrapper or it survives
+  the collapse as a visible stub — that is why the primitive has three layers. All seven
+  former `animate={{ height: 'auto' }}` sites now use it.
 - `MotionConfig reducedMotion="user"` is global and `src/index.css` has a
   `prefers-reduced-motion` kill-switch — both must be preserved.
 
@@ -218,7 +222,7 @@ Entry chunk: 1,522 kB → 1,470 kB (−52 kB), gzip 458 kB → 443 kB (−15 kB)
 | Gate | Command | Current result |
 | :--- | :--- | :--- |
 | Types | `npm run typecheck` | passes |
-| Unit tests | `npm test` | 142 tests / 0 failures |
+| Unit tests | `npm test` | 148 tests / 0 failures |
 | Both | `npm run verify` | — |
 
 Notes:
@@ -236,14 +240,14 @@ Notes:
 
 1. Move base64 images out of `localStorage` into IndexedDB (asset ids in state, object URLs at
    render).
-2. Replace the seven `animate={{ height: 'auto' }}` transitions with `grid-template-rows`.
-3. Finish the primitive layer: `Button`, `IconButton`, `Field`, `Popover`, `Tooltip`,
-   `Skeleton`, `Toast`, `EmptyState`. `Modal`, `useFocusTrap`, `Avatar` and `AvatarGroup` are done.
-4. Accessibility: migrate the remaining dialogs to the shared `Modal`. 21 components still
+2. Finish the primitive layer: `Button`, `IconButton`, `Field`, `Popover`, `Tooltip`,
+   `Skeleton`, `Toast`, `EmptyState`. Done: `Modal`, `useFocusTrap`, `Avatar`, `AvatarGroup`,
+   `Collapse`.
+3. Accessibility: migrate the remaining dialogs to the shared `Modal`. 21 components still
    declare `aria-modal="true"` on a hand-rolled shell with no focus trap.
-5. Enforce a bundle budget in CI (entry chunk is now 1,470 kB / 443 kB gzip).
-6. Surface `agent.coverImage` in the agent avatar.
-7. Drop the `latin` subset of the display face if a Latin-free heading pass lands (472 kB of
+4. Enforce a bundle budget in CI (entry chunk is now 1,472 kB / 444 kB gzip).
+5. Surface `agent.coverImage` in the agent avatar.
+6. Drop the `latin` subset of the display face if a Latin-free heading pass lands (472 kB of
    fonts are versioned; the browser only downloads the subset a page needs).
 
 ---

@@ -22,6 +22,7 @@ import { cn } from '../../../utils/cn';
 import { filterAgentsForSwitcher } from '../agentsLogic';
 import type { AgentWorkspaceSection } from '../types';
 import { DURATION } from '../../../lib/motion';
+import { Collapse } from '../../../shared/ui';
 
 interface AgentSidebarProps {
   agent: Agent;
@@ -297,57 +298,47 @@ export function AgentSidebar({
             />
           </button>
 
-          <AnimatePresence initial={false}>
-            {topicsOpen && (
-              <m.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: DURATION.base }}
-                className="mt-1 space-y-0.5 overflow-hidden"
-              >
-                {topics.map((topic) => {
-                  const isActive = activeSection === 'chat' && activeTopicId === topic.id;
-                  return (
-                    <div
-                      key={topic.id}
-                      className={cn(
-                        'group flex h-[32px] items-center justify-between rounded-lg px-2 transition-colors',
-                        isActive
-                          ? 'bg-[var(--surface-active)] text-[var(--ink-primary)]'
-                          : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
-                      )}
-                    >
-                      <button
-                        type="button"
-                        onClick={() => onSelectTopic(topic.id)}
-                        className="flex min-w-0 flex-1 items-center gap-2 text-start text-sm focus-visible:outline-none"
-                      >
-                        <span className="truncate font-medium">{topic.title}</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => onDeleteTopic(topic.id)}
-                        aria-label={isAr ? `حذف الموضوع ${topic.title}` : `Delete topic ${topic.title}`}
-                        className="ms-1 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded text-[var(--ink-muted)] opacity-0 transition hover:bg-red-500/10 hover:text-red-600 group-hover:opacity-100"
-                      >
-                        <Trash2 className="h-3 w-3" />
-                      </button>
-                    </div>
-                  );
-                })}
-
-                <button
-                  type="button"
-                  onClick={onStartNewTopic}
-                  className="flex h-[32px] w-full items-center gap-2 rounded-lg px-2 text-start text-sm text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+          <Collapse open={topicsOpen} className="mt-1" contentClassName="space-y-0.5" duration={DURATION.base}>
+            {topics.map((topic) => {
+              const isActive = activeSection === 'chat' && activeTopicId === topic.id;
+              return (
+                <div
+                  key={topic.id}
+                  className={cn(
+                    'group flex h-[32px] items-center justify-between rounded-lg px-2 transition-colors',
+                    isActive
+                      ? 'bg-[var(--surface-active)] text-[var(--ink-primary)]'
+                      : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
+                  )}
                 >
-                  <Plus className="h-3.5 w-3.5 shrink-0" />
-                  <span>{isAr ? 'بدء موضوع جديد' : 'Start new topic'}</span>
-                </button>
-              </m.div>
-            )}
-          </AnimatePresence>
+                  <button
+                    type="button"
+                    onClick={() => onSelectTopic(topic.id)}
+                    className="flex min-w-0 flex-1 items-center gap-2 text-start text-sm focus-visible:outline-none"
+                  >
+                    <span className="truncate font-medium">{topic.title}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onDeleteTopic(topic.id)}
+                    aria-label={isAr ? `حذف الموضوع ${topic.title}` : `Delete topic ${topic.title}`}
+                    className="ms-1 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded text-[var(--ink-muted)] opacity-0 transition hover:bg-red-500/10 hover:text-red-600 group-hover:opacity-100"
+                  >
+                    <Trash2 className="h-3 w-3" />
+                  </button>
+                </div>
+              );
+            })}
+
+            <button
+              type="button"
+              onClick={onStartNewTopic}
+              className="flex h-[32px] w-full items-center gap-2 rounded-lg px-2 text-start text-sm text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+            >
+              <Plus className="h-3.5 w-3.5 shrink-0" />
+              <span>{isAr ? 'بدء موضوع جديد' : 'Start new topic'}</span>
+            </button>
+          </Collapse>
         </div>
       </div>
 
