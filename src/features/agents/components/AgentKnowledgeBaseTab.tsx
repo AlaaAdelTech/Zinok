@@ -20,6 +20,7 @@ import {
   normalizeKnowledgeConfig,
   toggleKnowledgeBaseEnabled,
 } from '../agentsLogic';
+import { IconButton } from '../../../shared/ui';
 
 interface AgentKnowledgeBaseTabProps {
   agent: Agent;
@@ -397,14 +398,12 @@ export function AgentKnowledgeBaseTab({
                 <h3 className="font-display text-lg font-semibold text-[var(--ink-primary)]">
                   {isAr ? 'ربط قاعدة معرفة من المكتبة' : 'Attach knowledge base'}
                 </h3>
-                <button
-                  type="button"
+                <IconButton
                   onClick={() => setAddKbOpen(false)}
-                  aria-label={isAr ? 'إغلاق' : 'Close'}
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)]"
+                  label={isAr ? 'إغلاق' : 'Close'}
                 >
                   <X className="h-4 w-4" />
-                </button>
+                </IconButton>
               </div>
 
               <div className="max-h-[300px] overflow-y-auto p-2 space-y-1">
@@ -477,14 +476,12 @@ export function AgentKnowledgeBaseTab({
                 <h3 className="font-display text-lg font-semibold text-[var(--ink-primary)]">
                   {isAr ? 'قواعد المستندات' : 'Document rules'}
                 </h3>
-                <button
-                  type="button"
+                <IconButton
                   onClick={() => setRulesOpen(false)}
-                  aria-label={isAr ? 'إغلاق' : 'Close'}
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)]"
+                  label={isAr ? 'إغلاق' : 'Close'}
                 >
                   <X className="h-4 w-4" />
-                </button>
+                </IconButton>
               </div>
 
               <div className="p-4 space-y-3">

@@ -58,7 +58,7 @@ import {
   CollapsedPaneRailButton,
   ResizablePaneHandle,
 } from '../features/library/components/ResizablePaneHandle';
-import { Collapse } from '../shared/ui';
+import { IconButton, Collapse } from '../shared/ui';
 
 const NAV_META: Record<SidebarNavId, { ar: string; en: string; icon: typeof ListChecks }> = {
   tasks: { ar: 'المهام والأهداف', en: 'Tasks and goals', icon: ListChecks },
@@ -776,15 +776,14 @@ export function Sidebar() {
           </div>
 
           <div className="flex shrink-0 items-center gap-0.5">
-            <button
-              type="button"
+            <IconButton
+              size="md"
               onClick={() => setModal('search', true)}
               title={isAr ? 'بحث سريع (⌘K)' : 'Search (⌘K)'}
-              aria-label={isAr ? 'البحث في مساحة العمل' : 'Search workspace'}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
+              label={isAr ? 'البحث في مساحة العمل' : 'Search workspace'}
             >
               <Search className="h-[16px] w-[16px]" strokeWidth={1.85} />
-            </button>
+            </IconButton>
 
             <button
               type="button"
@@ -993,15 +992,14 @@ export function Sidebar() {
           </AnimatePresence>
         </div>
 
-        <button
-          type="button"
+        <IconButton
+          size="md"
           onClick={() => setModal('settings', true)}
           title={isAr ? 'الإعدادات' : 'Settings'}
-          aria-label={isAr ? 'الإعدادات' : 'Settings'}
-          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
+          label={isAr ? 'الإعدادات' : 'Settings'}
         >
           <Settings className="h-[16px] w-[16px]" strokeWidth={1.75} />
-        </button>
+        </IconButton>
       </div>
     </div>
   );

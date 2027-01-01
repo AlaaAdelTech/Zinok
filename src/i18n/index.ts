@@ -9,6 +9,10 @@ import { initReactI18next } from 'react-i18next';
 const resources = {
   ar: {
     translation: {
+      common: {
+        close: 'إغلاق',
+        dismiss: 'إغلاق',
+      },
       tasksModule: {
         tabs: {
           tasks: 'المهام',
@@ -291,6 +295,10 @@ const resources = {
   },
   en: {
     translation: {
+      common: {
+        close: 'Close',
+        dismiss: 'Dismiss',
+      },
       tasksModule: {
         tabs: {
           tasks: 'Tasks',

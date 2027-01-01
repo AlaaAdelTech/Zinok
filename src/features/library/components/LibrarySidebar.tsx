@@ -50,6 +50,7 @@ import type {
 } from '../types';
 import { KnowledgeBaseIcon, LibraryAddMenu, LibrarySortPopover } from './LibraryPrimitives';
 import { DURATION } from '../../../lib/motion';
+import { IconButton } from '../../../shared/ui';
 
 interface LibrarySidebarProps {
   activeTarget: LibraryTabKind;
@@ -240,17 +241,15 @@ export function LibrarySidebar({
           </div>
 
           <div className="flex shrink-0 items-center gap-0.5">
-            <button
-              type="button"
+            <IconButton
               onClick={() => onToggleFavoriteKb(activeKb.id)}
-              aria-label={t('libraryModule.docMenu.addFavorite')}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+              label={t('libraryModule.docMenu.addFavorite')}
             >
               <Star
                 className={cn('h-3.5 w-3.5', activeKb.favorite && 'fill-amber-400 text-amber-500')}
                 strokeWidth={1.8}
               />
-            </button>
+            </IconButton>
             <button
               type="button"
               onClick={() => onOpenKb(activeKb.id, true)}
@@ -695,26 +694,22 @@ export function LibrarySidebar({
       {(onOpenHelp || onOpenSettings) && (
         <div className="flex h-10 shrink-0 items-center gap-1 border-t border-[var(--border-hairline)]/60 px-2.5">
           {onOpenHelp && (
-            <button
-              type="button"
+            <IconButton
               onClick={onOpenHelp}
-              aria-label={isRtl ? 'المساعدة والاختصارات' : 'Help & shortcuts'}
+              label={isRtl ? 'المساعدة والاختصارات' : 'Help & shortcuts'}
               title={isRtl ? 'المساعدة والاختصارات' : 'Help & shortcuts'}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
             >
               <HelpCircle className="h-3.5 w-3.5" strokeWidth={1.75} />
-            </button>
+            </IconButton>
           )}
           {onOpenSettings && (
-            <button
-              type="button"
+            <IconButton
               onClick={onOpenSettings}
-              aria-label={isRtl ? 'الإعدادات' : 'Settings'}
+              label={isRtl ? 'الإعدادات' : 'Settings'}
               title={isRtl ? 'الإعدادات' : 'Settings'}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
             >
               <Settings className="h-3.5 w-3.5" strokeWidth={1.75} />
-            </button>
+            </IconButton>
           )}
         </div>
       )}
@@ -781,14 +776,13 @@ export function MyDocsFloatingPanel({
                   desc: t('libraryModule.sort.desc'),
                 }}
               />
-              <button
-                type="button"
+              <IconButton
+                size="xs"
                 onClick={onClose}
-                aria-label={t('libraryModule.common.close')}
-                className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                label={t('libraryModule.common.close')}
               >
                 <X className="h-3.5 w-3.5" />
-              </button>
+              </IconButton>
             </div>
           </div>
 

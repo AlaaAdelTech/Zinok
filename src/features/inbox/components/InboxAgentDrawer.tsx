@@ -56,6 +56,7 @@ import type {
 } from '../types';
 import { ChannelBadge } from './InboxPrimitives';
 import { DURATION } from '../../../lib/motion';
+import { IconButton } from '../../../shared/ui';
 
 type StreamViewMode = 'all' | 'dialogue' | 'tracking';
 
@@ -595,14 +596,15 @@ export function InboxAgentDrawer({
                                 <Archive className="h-3.5 w-3.5" />
                               )}
                             </button>
-                            <button
-                              type="button"
+                            <IconButton
+                              size="xs"
+                              tone="danger"
                               onClick={() => onDeleteThread(th.id)}
                               title={isAr ? 'حذف المحادثة' : 'Delete thread'}
-                              className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--ink-muted)] hover:bg-rose-500/10 hover:text-rose-600"
+                              label={isAr ? 'حذف المحادثة' : 'Delete thread'}
                             >
                               <Trash2 className="h-3.5 w-3.5" />
-                            </button>
+                            </IconButton>
                           </div>
                         </div>
                       </div>

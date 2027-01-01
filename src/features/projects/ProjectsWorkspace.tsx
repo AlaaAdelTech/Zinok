@@ -43,6 +43,7 @@ import type { ProjectDraft, WorkspaceProject } from './types';
 import type { GoalItem, WorkTaskItem } from '../tasks/types';
 import { ZinokLogo } from '../../components/BrandMarks';
 import { cn } from '../../utils/cn';
+import { IconButton } from '../../shared/ui';
 
 const logoColors = ['#fa8a35', '#7b6ef6', '#4b9b8d', '#df6f7a', '#548bd7', '#cf9d39'];
 const settingsTabs = ['general', 'members', 'knowledgeBases', 'runners', 'environment', 'advanced'] as const;
@@ -835,14 +836,12 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
                     {t('projectsModule.home.progress', { done: completedStartSteps, total: 2 })}
                   </span>
                 </div>
-                <button
-                  type="button"
+                <IconButton
                   onClick={() => setStartCardHidden(true)}
-                  aria-label={t('projectsModule.common.close')}
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                  label={t('projectsModule.common.close')}
                 >
                   <X className="h-3.5 w-3.5" />
-                </button>
+                </IconButton>
               </div>
               <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[var(--surface-active)]">
                 <div
@@ -906,17 +905,15 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
     <div className="flex h-full flex-col overflow-hidden">
       <div className="flex h-[44px] shrink-0 items-center justify-between gap-2 border-b border-[var(--border-hairline)] px-3 sm:px-5">
         <div className="flex min-w-0 items-center gap-2">
-          <button
-            type="button"
+          <IconButton
             onClick={() => {
               setProjectView('home');
               useWorkspaceStore.setState({ activeConversationId: null });
             }}
-            aria-label={t('projectsModule.home.topicBack')}
-            className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+            label={t('projectsModule.home.topicBack')}
           >
             <ChevronLeft className={cn('h-4 w-4', isRtl && 'rotate-180')} />
-          </button>
+          </IconButton>
           <span className="truncate text-md font-semibold text-[var(--ink-primary)]">
             {activeConversation?.title ?? t('projectsModule.home.newTopic')}
           </span>
@@ -1177,15 +1174,14 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
               />
             </button>
             <div className="flex shrink-0 items-center gap-0.5">
-              <button
-                type="button"
+              <IconButton
+                size="xs"
                 onClick={() => setDialog('invite')}
-                aria-label={t('projectsModule.home.inviteAgents')}
+                label={t('projectsModule.home.inviteAgents')}
                 title={t('projectsModule.home.inviteAgents')}
-                className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
               >
                 <Plus className="h-3.5 w-3.5" strokeWidth={1.75} />
-              </button>
+              </IconButton>
             </div>
           </div>
           {agentsSectionOpen && (
@@ -1230,16 +1226,16 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
             </button>
 
             <div className="relative" ref={topicFilterRef}>
-              <button
-                type="button"
+              <IconButton
+                size="xs"
                 onClick={() => setTopicFilterOpen((value) => !value)}
                 aria-expanded={topicFilterOpen}
                 aria-haspopup="menu"
                 title={t('projectsModule.home.groupTopics')}
-                className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                label={t('projectsModule.home.groupTopics')}
               >
                 <ListFilter className="h-3.5 w-3.5" strokeWidth={1.75} />
-              </button>
+              </IconButton>
               {topicFilterOpen && (
                 <div role="menu" className="popover-surface absolute end-0 top-full z-50 mt-1 w-[210px] rounded-xl p-1.5">
                   <div className="px-2 pb-1 pt-0.5 text-2xs font-medium text-[var(--ink-muted)]">
@@ -1275,15 +1271,14 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
               )}
             </div>
 
-            <button
-              type="button"
+            <IconButton
+              size="xs"
               onClick={startNewTopic}
-              aria-label={t('projectsModule.home.newTopic')}
+              label={t('projectsModule.home.newTopic')}
               title={t('projectsModule.home.newTopic')}
-              className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
             >
               <Plus className="h-3.5 w-3.5" strokeWidth={1.75} />
-            </button>
+            </IconButton>
           </div>
 
           {topicsSectionOpen && (
@@ -1340,14 +1335,13 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
                       />
                     </button>
 
-                    <button
-                      type="button"
+                    <IconButton
+                      size="xs"
                       onClick={startNewTopic}
-                      aria-label={t('projectsModule.home.newTopic')}
-                      className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                      label={t('projectsModule.home.newTopic')}
                     >
                       <Plus className="h-3.5 w-3.5" strokeWidth={1.75} />
-                    </button>
+                    </IconButton>
                   </div>
 
                   {agentGroupOpen && (
@@ -1390,15 +1384,14 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
       {/* Footer */}
       <div className="flex shrink-0 items-center gap-1 border-t border-[var(--border-hairline)] px-2.5 py-2">
         <div className="relative" ref={helpMenuRef}>
-          <button
-            type="button"
+          <IconButton
+            size="md"
             onClick={() => setHelpMenuOpen((value) => !value)}
-            aria-label={t('projectsModule.home.helpCenter')}
+            label={t('projectsModule.home.helpCenter')}
             aria-expanded={helpMenuOpen}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
           >
             <CircleHelp className="h-[16px] w-[16px]" strokeWidth={1.75} />
-          </button>
+          </IconButton>
           {helpMenuOpen && (
             <div role="menu" className="popover-surface absolute bottom-10 start-0 z-50 w-[190px] rounded-xl p-1.5">
               <button
@@ -1430,15 +1423,14 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
             </div>
           )}
         </div>
-        <button
-          type="button"
+        <IconButton
+          size="md"
           onClick={openProjectSettingsTab}
-          aria-label={t('projectsModule.nav.settings')}
+          label={t('projectsModule.nav.settings')}
           title={t('projectsModule.nav.settings')}
-          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
         >
           <Settings className="h-[16px] w-[16px]" strokeWidth={1.75} />
-        </button>
+        </IconButton>
         <span className="ms-auto truncate text-xs text-[var(--ink-muted)]">
           {authUser?.displayName || settings.displayName}
         </span>
@@ -1474,14 +1466,12 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
       <main className="flex min-w-0 flex-1 flex-col overflow-hidden bg-[var(--surface-canvas)]">
         {/* Mobile top bar with driver + settings access */}
         <div className="flex h-[44px] shrink-0 items-center gap-2 border-b border-[var(--border-hairline)] px-2.5 md:hidden">
-          <button
-            type="button"
+          <IconButton
             onClick={() => setMobileDriverOpen(true)}
-            aria-label={t('projectsModule.home.workingPanel')}
-            className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)]"
+            label={t('projectsModule.home.workingPanel')}
           >
             <Menu className="h-4 w-4" />
-          </button>
+          </IconButton>
           <span className="min-w-0 flex-1 truncate text-sm font-semibold">
             {tab === 'home'
               ? projectView === 'topic'
@@ -1493,14 +1483,12 @@ export function ProjectsWorkspace({ projectId }: { projectId: string | null }) {
                   ? t('projectsModule.nav.goals')
                   : t('projectsModule.nav.settings')}
           </span>
-          <button
-            type="button"
+          <IconButton
             onClick={() => changeTab('settings')}
-            aria-label={t('projectsModule.nav.settings')}
-            className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)]"
+            label={t('projectsModule.nav.settings')}
           >
             <Settings className="h-4 w-4" />
-          </button>
+          </IconButton>
         </div>
 
         <div className="min-h-0 flex-1 overflow-hidden">

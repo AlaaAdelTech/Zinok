@@ -54,6 +54,7 @@ import type {
 import { AgentPicker } from './TaskPickers';
 import { GoalTargetIcon } from './TaskIcons';
 import { DURATION } from '../../../lib/motion';
+import { IconButton } from '../../../shared/ui';
 
 interface GoalsTabProps {
   goals: GoalItem[];
@@ -668,14 +669,13 @@ export function GoalsTab({
                         </span>
                       </div>
 
-                      <button
-                        type="button"
+                      <IconButton
+                        tone="danger"
                         onClick={() => onDeleteGoal(goal.id)}
-                        aria-label={t('goals.card.deleteAria', { title: goal.title })}
-                        className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-rose-500/10 hover:text-rose-600"
+                        label={t('goals.card.deleteAria', { title: goal.title })}
                       >
                         <Trash2 className="h-3.5 w-3.5" />
-                      </button>
+                      </IconButton>
                     </div>
                   </article>
                 );
@@ -746,15 +746,13 @@ export function GoalsTab({
                       </span>
 
                       <div className="relative" data-goal-popover>
-                        <button
-                          type="button"
+                        <IconButton
                           onClick={() => setOpenGoalMenuId((curr) => (curr === goal.id ? null : goal.id))}
-                          aria-label={isRtl ? 'إجراءات الهدف' : 'More goal actions'}
+                          label={isRtl ? 'إجراءات الهدف' : 'More goal actions'}
                           aria-expanded={menuOpen}
-                          className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                         >
                           <MoreHorizontal className="h-4 w-4" />
-                        </button>
+                        </IconButton>
 
                         {menuOpen && (
                           <div
@@ -870,14 +868,12 @@ export function GoalsTab({
                 <h3 className="font-display text-xl font-semibold text-[var(--ink-primary)]">
                   {t('goals.howItWorks')}
                 </h3>
-                <button
-                  type="button"
+                <IconButton
                   onClick={() => setHowItWorksOpen(false)}
-                  aria-label={t('goals.close')}
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                  label={t('goals.close')}
                 >
                   <X className="h-4 w-4" />
-                </button>
+                </IconButton>
               </div>
               <p className="mt-3 text-md leading-6 text-[var(--ink-secondary)]">
                 {t('goals.howItWorksBody')}
@@ -923,14 +919,13 @@ export function GoalsTab({
                     <h2 className="font-display text-2xl font-semibold text-[var(--ink-primary)]">
                       {t('goals.wizard.step1Title')}
                     </h2>
-                    <button
-                      type="button"
+                    <IconButton
+                      size="md"
                       onClick={() => setWizardOpen(false)}
-                      aria-label={t('goals.close')}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                      label={t('goals.close')}
                     >
                       <X className="h-4 w-4" />
-                    </button>
+                    </IconButton>
                   </div>
 
                   <div className="flex-1 px-6 py-2">
@@ -993,14 +988,13 @@ export function GoalsTab({
                       <BackIcon className="h-3.5 w-3.5" />
                       <span>{t('goals.wizard.step2Label')}</span>
                     </button>
-                    <button
-                      type="button"
+                    <IconButton
+                      size="md"
                       onClick={() => setWizardOpen(false)}
-                      aria-label={t('goals.close')}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                      label={t('goals.close')}
                     >
                       <X className="h-4 w-4" />
-                    </button>
+                    </IconButton>
                   </div>
 
                   <div className="flex-1 overflow-y-auto px-6 py-2 space-y-5">
@@ -1080,24 +1074,21 @@ export function GoalsTab({
                                   {t('goals.wizard.required')}
                                 </span>
                               )}
-                              <button
-                                type="button"
+                              <IconButton
                                 onClick={() => openEditCriterion(item)}
-                                aria-label={t('goals.wizard.editCriterionAria')}
-                                className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                                label={t('goals.wizard.editCriterionAria')}
                               >
                                 <Pencil className="h-3.5 w-3.5" />
-                              </button>
-                              <button
-                                type="button"
+                              </IconButton>
+                              <IconButton
+                                tone="danger"
                                 onClick={() =>
                                   setCriteria((prev) => prev.filter((c) => c.id !== item.id))
                                 }
-                                aria-label={t('goals.wizard.deleteCriterionAria')}
-                                className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-rose-500/10 hover:text-rose-600"
+                                label={t('goals.wizard.deleteCriterionAria')}
                               >
                                 <Trash2 className="h-3.5 w-3.5" />
-                              </button>
+                              </IconButton>
                             </div>
                           </div>
                         ))}
@@ -1184,14 +1175,13 @@ export function GoalsTab({
                         className="hidden"
                         onChange={handleFiles}
                       />
-                      <button
-                        type="button"
+                      <IconButton
+                        size="md"
                         onClick={() => fileRef.current?.click()}
-                        aria-label={t('tasksModule.composer.addAttachment')}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                        label={t('tasksModule.composer.addAttachment')}
                       >
                         <Paperclip className="h-4 w-4" />
-                      </button>
+                      </IconButton>
                       {attachments.length > 0 && (
                         <span className="text-sm text-[var(--ink-muted)] tabular-nums">
                           {attachments.length}
@@ -1243,14 +1233,12 @@ export function GoalsTab({
                     ? t('goals.criterionModal.titleEdit')
                     : t('goals.criterionModal.titleAdd')}
                 </h3>
-                <button
-                  type="button"
+                <IconButton
                   onClick={() => setCriterionModalOpen(false)}
-                  aria-label={t('goals.close')}
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                  label={t('goals.close')}
                 >
                   <X className="h-4 w-4" />
-                </button>
+                </IconButton>
               </div>
 
               <div className="space-y-4 px-5 pb-4">

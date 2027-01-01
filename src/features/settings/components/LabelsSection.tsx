@@ -11,6 +11,7 @@ import type { WorkspaceLabelItem, WorkspaceLabelScope } from '../types';
 import { useWorkspaceStore } from '../../../store/useWorkspaceStore';
 import { cn } from '../../../utils/cn';
 import { SettingsDialog } from './SettingsPrimitives';
+import { IconButton } from '../../../shared/ui';
 
 const LABEL_SWATCHES = ['#2563eb', '#ff6700', '#059669', '#e11d48', '#7c3aed', '#d97706', '#0891b2', '#52525b'];
 
@@ -166,14 +167,13 @@ export function LabelsSection() {
                   </span>
                 </div>
                 <div className="flex items-center gap-1">
-                  <button
-                    type="button"
+                  <IconButton
+                    size="md"
                     onClick={() => openEdit(item)}
-                    aria-label={`${t('settingsModule.edit')} ${item.name}`}
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                    label={`${t('settingsModule.edit')} ${item.name}`}
                   >
                     <Pencil className="h-3.5 w-3.5" />
-                  </button>
+                  </IconButton>
                   <button
                     type="button"
                     onClick={() => handleDelete(item.id)}

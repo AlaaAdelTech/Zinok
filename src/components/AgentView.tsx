@@ -45,6 +45,7 @@ import type {
   AgentExecutionMode,
   AgentWorkspaceSection,
 } from '../features/agents/types';
+import { IconButton } from '../shared/ui';
 
 export function AgentView() {
   const isGenerating = useIsGenerating();
@@ -386,15 +387,13 @@ export function AgentView() {
 
             {section === 'chat' && (
               <div className="relative" ref={topicMenuRef}>
-                <button
-                  type="button"
+                <IconButton
                   onClick={() => setTopicMenuOpen((open) => !open)}
-                  aria-label={isAr ? 'خيارات الموضوع' : 'Topic options'}
+                  label={isAr ? 'خيارات الموضوع' : 'Topic options'}
                   aria-expanded={topicMenuOpen}
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                 >
                   <MoreHorizontal className="h-4 w-4" />
-                </button>
+                </IconButton>
 
                 <AnimatePresence>
                   {topicMenuOpen && (
@@ -453,15 +452,14 @@ export function AgentView() {
           </div>
 
           <div className="flex items-center gap-1">
-            <button
-              type="button"
+            <IconButton
+              size="md"
               onClick={() => setSection(section === 'skills' ? 'chat' : 'skills')}
-              aria-label={isAr ? 'أدوات ومهارات مساحة العمل' : 'Workspace skills'}
+              label={isAr ? 'أدوات ومهارات مساحة العمل' : 'Workspace skills'}
               title={isAr ? 'المهارات' : 'Skills'}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
             >
               <LayoutGrid className="h-[16px] w-[16px]" strokeWidth={1.75} />
-            </button>
+            </IconButton>
 
             {section === 'chat' && !isDockOpen && (
               <button

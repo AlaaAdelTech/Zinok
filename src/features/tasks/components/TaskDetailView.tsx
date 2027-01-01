@@ -64,6 +64,7 @@ import {
   PriorityPicker,
   ProjectPicker,
 } from './TaskPickers';
+import { IconButton } from '../../../shared/ui';
 
 const SCHEDULE_PRESETS = [
   { id: 'none', en: 'Set schedule', ar: 'تعيين جدولة' },
@@ -311,40 +312,34 @@ export function TaskDetailView({
 
         {/* Right utility actions */}
         <div className="flex shrink-0 items-center gap-1" data-detail-popover>
-          <button
-            type="button"
+          <IconButton
             onClick={onBackWithSearch}
-            aria-label={isAr ? 'بحث في المهام' : 'Search tasks'}
-            className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+            label={isAr ? 'بحث في المهام' : 'Search tasks'}
           >
             <Search className="h-[15px] w-[15px]" strokeWidth={1.75} />
-          </button>
+          </IconButton>
 
-          <button
-            type="button"
+          <IconButton
             onClick={() => handleCopy('link')}
-            aria-label={isAr ? 'نسخ رابط المهمة' : 'Copy task link'}
-            className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+            label={isAr ? 'نسخ رابط المهمة' : 'Copy task link'}
           >
             {copiedType === 'link' ? (
               <Check className="h-[15px] w-[15px] text-emerald-600" strokeWidth={2} />
             ) : (
               <Link2 className="h-[15px] w-[15px]" strokeWidth={1.75} />
             )}
-          </button>
+          </IconButton>
 
-          <button
-            type="button"
+          <IconButton
             onClick={() => handleCopy('key')}
-            aria-label={isAr ? 'نسخ رمز المهمة' : 'Copy task key'}
-            className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+            label={isAr ? 'نسخ رمز المهمة' : 'Copy task key'}
           >
             {copiedType === 'key' ? (
               <Check className="h-[15px] w-[15px] text-emerald-600" strokeWidth={2} />
             ) : (
               <Copy className="h-[15px] w-[15px]" strokeWidth={1.75} />
             )}
-          </button>
+          </IconButton>
 
           <button
             type="button"
@@ -363,29 +358,25 @@ export function TaskDetailView({
             />
           </button>
 
-          <button
-            type="button"
+          <IconButton
             onClick={() => {
               onUpdateTask(task.id, { archived: !task.archived });
               if (!task.archived) onBack();
             }}
-            aria-label={isAr ? 'أرشفة المهمة' : 'Archive task'}
+            label={isAr ? 'أرشفة المهمة' : 'Archive task'}
             title={isAr ? 'أرشفة المهمة' : 'Archive task'}
-            className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
           >
             <Archive className="h-[15px] w-[15px]" strokeWidth={1.75} />
-          </button>
+          </IconButton>
 
           <div className="relative">
-            <button
-              type="button"
+            <IconButton
               onClick={() => setOpenMenu((m) => (m === 'more' ? null : 'more'))}
-              aria-label={isAr ? 'خيارات إضافية' : 'More task actions'}
+              label={isAr ? 'خيارات إضافية' : 'More task actions'}
               aria-expanded={openMenu === 'more'}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
             >
               <MoreHorizontal className="h-[15px] w-[15px]" strokeWidth={1.75} />
-            </button>
+            </IconButton>
 
             {openMenu === 'more' && (
               <div
@@ -691,14 +682,14 @@ export function TaskDetailView({
                     <ExternalLink className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
                     <span>{isAr ? 'تقرير القبول' : 'Acceptance report'}</span>
                   </button>
-                  <button
-                    type="button"
+                  <IconButton
+                    size="xs"
+                    tone="danger"
                     onClick={() => onUpdateTask(task.id, { acceptanceSummary: '' })}
-                    aria-label={isAr ? 'مسح ملخص القبول' : 'Clear acceptance goal'}
-                    className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--ink-muted)] hover:bg-rose-500/10 hover:text-rose-600"
+                    label={isAr ? 'مسح ملخص القبول' : 'Clear acceptance goal'}
                   >
                     <Trash2 className="h-3.5 w-3.5" />
-                  </button>
+                  </IconButton>
                 </div>
               </div>
 
@@ -1308,14 +1299,12 @@ export function TaskDetailView({
                     {isAr ? 'تقرير القبول والتحقق' : 'Acceptance report'}
                   </h3>
                 </div>
-                <button
-                  type="button"
+                <IconButton
                   onClick={() => setAcceptanceReportOpen(false)}
-                  aria-label={isAr ? 'إغلاق' : 'Close'}
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)]"
+                  label={isAr ? 'إغلاق' : 'Close'}
                 >
                   <X className="h-4 w-4" />
-                </button>
+                </IconButton>
               </div>
 
               <div className="mt-4 space-y-3 text-md">

@@ -55,7 +55,7 @@ import {
 import { useResizablePane } from '../hooks/useResizablePane';
 import type { DocVisibility, LibraryDoc, PageAgentTopic } from '../types';
 import { ResizablePaneHandle } from './ResizablePaneHandle';
-import { Collapse } from '../../../shared/ui';
+import { IconButton, Collapse } from '../../../shared/ui';
 import { DURATION } from '../../../lib/motion';
 
 interface PageEditorViewProps {
@@ -907,25 +907,21 @@ export function PageEditorView({
                   {activeTopic?.title ?? t('libraryModule.pageAgent.topic')}
                 </span>
                 <div className="flex items-center gap-0.5">
-                  <button
-                    type="button"
+                  <IconButton
                     onClick={() => {
                       const id = onCreateAgentTopic(doc.id);
                       setActiveTopicId(id);
                     }}
-                    aria-label={t('libraryModule.common.newTab')}
-                    className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                    label={t('libraryModule.common.newTab')}
                   >
                     <Plus className="h-4 w-4" />
-                  </button>
-                  <button
-                    type="button"
+                  </IconButton>
+                  <IconButton
                     onClick={() => onDrawerOpenChange(false)}
-                    aria-label={t('libraryModule.common.close')}
-                    className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                    label={t('libraryModule.common.close')}
                   >
                     <PanelRightClose className="h-4 w-4" strokeWidth={1.75} />
-                  </button>
+                  </IconButton>
                 </div>
               </div>
 
@@ -1161,13 +1157,9 @@ export function PageEditorView({
                 <h2 className="text-lg font-semibold text-[var(--ink-primary)]">
                   {t('libraryModule.editor.versionHistory')}
                 </h2>
-                <button
-                  type="button"
-                  onClick={() => setHistoryOpen(false)}
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)]"
-                >
+                <IconButton onClick={() => setHistoryOpen(false)} label={t('common.close')}>
                   <X className="h-4 w-4" />
-                </button>
+                </IconButton>
               </div>
               <div className="max-h-72 space-y-2 overflow-y-auto">
                 {doc.versions.map((ver) => (

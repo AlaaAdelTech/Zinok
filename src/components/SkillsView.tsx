@@ -41,6 +41,7 @@ import {
   filterSkillsByView,
   type SkillImportTab,
 } from '../features/skills/skillsLogic';
+import { IconButton } from '../shared/ui';
 
 type SkillsPane = 'library' | 'install';
 
@@ -269,22 +270,18 @@ export function SkillsView() {
 
       {/* Bottom Utilities */}
       <div className="mt-auto flex items-center gap-1 border-t border-[var(--border-hairline)]/60 pt-2">
-        <button
-          type="button"
+        <IconButton
           onClick={() => setModal('help', true)}
-          aria-label="Help center"
-          className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+          label="Help center"
         >
           <HelpCircle className="h-4 w-4" strokeWidth={1.75} />
-        </button>
-        <button
-          type="button"
+        </IconButton>
+        <IconButton
           onClick={() => setModal('settings', true)}
-          aria-label="Settings"
-          className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+          label="Settings"
         >
           <Settings className="h-4 w-4" strokeWidth={1.75} />
-        </button>
+        </IconButton>
       </div>
     </div>
   );
@@ -752,14 +749,13 @@ export function SkillsView() {
                           <ArrowUpLeft className="h-3.5 w-3.5 rtl:rotate-0 ltr:rotate-90" />
                         </button>
 
-                        <button
-                          type="button"
+                        <IconButton
+                          tone="danger"
                           onClick={() => deleteSkill(skill.id)}
-                          aria-label={t('skillsModule.deleteSkill')}
-                          className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-rose-500/10 hover:text-rose-600"
+                          label={t('skillsModule.deleteSkill')}
                         >
                           <Trash2 className="h-3.5 w-3.5" />
-                        </button>
+                        </IconButton>
                       </div>
                     </article>
                   ))}
@@ -809,14 +805,14 @@ export function SkillsView() {
                           <span className="inline-block h-5 w-5 rounded-full bg-white shadow-sm transition-transform duration-150" />
                         </button>
 
-                        <button
-                          type="button"
+                        <IconButton
+                          size="md"
+                          tone="danger"
                           onClick={() => deleteSkill(skill.id)}
-                          aria-label={t('skillsModule.deleteSkill')}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-rose-500/10 hover:text-rose-600"
+                          label={t('skillsModule.deleteSkill')}
                         >
                           <Trash2 className="h-3.5 w-3.5" />
-                        </button>
+                        </IconButton>
                       </div>
                     </div>
                   ))}

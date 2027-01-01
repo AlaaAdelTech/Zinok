@@ -22,7 +22,7 @@ import { cn } from '../../../utils/cn';
 import { filterAgentsForSwitcher } from '../agentsLogic';
 import type { AgentWorkspaceSection } from '../types';
 import { DURATION } from '../../../lib/motion';
-import { Collapse } from '../../../shared/ui';
+import { IconButton, Collapse } from '../../../shared/ui';
 
 interface AgentSidebarProps {
   agent: Agent;
@@ -344,24 +344,20 @@ export function AgentSidebar({
 
       {/* Footer Icons matching the reference bottom bar */}
       <div className="flex items-center gap-1 border-t border-[var(--border-hairline)]/60 px-2.5 py-2">
-        <button
-          type="button"
+        <IconButton
           onClick={onOpenHelp}
-          aria-label={isAr ? 'مركز المساعدة' : 'Help center'}
+          label={isAr ? 'مركز المساعدة' : 'Help center'}
           title={isAr ? 'مركز المساعدة' : 'Help center'}
-          className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
         >
           <HelpCircle className="h-[15px] w-[15px]" strokeWidth={1.75} />
-        </button>
-        <button
-          type="button"
+        </IconButton>
+        <IconButton
           onClick={onOpenWorkspaceSettings}
-          aria-label={isAr ? 'إعدادات مساحة العمل' : 'Workspace settings'}
+          label={isAr ? 'إعدادات مساحة العمل' : 'Workspace settings'}
           title={isAr ? 'إعدادات مساحة العمل' : 'Workspace settings'}
-          className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
         >
           <Settings className="h-[15px] w-[15px]" strokeWidth={1.75} />
-        </button>
+        </IconButton>
       </div>
     </aside>
   );

@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { cn } from '../../../utils/cn';
 import { DURATION, EASE } from '../../../lib/motion';
+import { IconButton } from '../../../shared/ui';
 import {
   type ChannelStorageStats,
   formatStorageSize,
@@ -680,13 +681,9 @@ export function DriveTransferModal({
                   {file.name} · <span dir="ltr">{formatStorageSize(file.sizeBytes)}</span>
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={onClose}
-                className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)]"
-              >
+              <IconButton onClick={onClose} label={t('common.close')}>
                 <X className="h-4 w-4" />
-              </button>
+              </IconButton>
             </div>
 
             {/* Move / Copy Toggle */}

@@ -9,6 +9,7 @@ import { Box, Eye, EyeOff, KeyRound, Plus, RefreshCw, Trash2 } from 'lucide-reac
 import { useWorkspaceStore } from '../../../store/useWorkspaceStore';
 import { cn } from '../../../utils/cn';
 import { SettingsDialog } from './SettingsPrimitives';
+import { IconButton } from '../../../shared/ui';
 
 export function EnvironmentsVaultSection() {
   const { t, i18n } = useTranslation();
@@ -217,14 +218,13 @@ export function EnvironmentsVaultSection() {
                   </div>
                 </div>
                 <div className="flex shrink-0 items-center gap-1">
-                  <button
-                    type="button"
+                  <IconButton
+                    size="md"
                     onClick={() => toggleReveal(sec.id)}
-                    aria-label="Toggle secret visibility"
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                    label="Toggle secret visibility"
                   >
                     {revealed ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
-                  </button>
+                  </IconButton>
                   <button
                     type="button"
                     onClick={() => {

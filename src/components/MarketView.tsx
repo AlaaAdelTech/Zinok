@@ -69,6 +69,7 @@ import { AppDetailView } from '../features/marketplace/components/AppDetailView'
 import { CreatorCtaBanner } from '../features/marketplace/components/CreatorCtaBanner';
 import { ZinokLogo } from './BrandMarks';
 import { cn } from '../utils/cn';
+import { IconButton } from '../shared/ui';
 
 export function MarketView() {
   const { t, i18n } = useTranslation();
@@ -375,22 +376,20 @@ export function MarketView() {
 
         {/* Bottom Help / Settings footer */}
         <div className="flex items-center gap-1 pt-3">
-          <button
-            type="button"
+          <IconButton
+            size="md"
             onClick={() => setModal('help', true)}
-            aria-label={t('marketModule.common.help')}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+            label={t('marketModule.common.help')}
           >
             <HelpCircle className="h-4 w-4" strokeWidth={1.75} />
-          </button>
-          <button
-            type="button"
+          </IconButton>
+          <IconButton
+            size="md"
             onClick={() => setModal('settings', true)}
-            aria-label={t('marketModule.common.settings')}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+            label={t('marketModule.common.settings')}
           >
             <Settings className="h-4 w-4" strokeWidth={1.75} />
-          </button>
+          </IconButton>
         </div>
       </div>
     );
@@ -1019,14 +1018,14 @@ export function MarketView() {
                             >
                               <span className="inline-block h-5 w-5 rounded-full bg-white shadow-sm" />
                             </button>
-                            <button
-                              type="button"
+                            <IconButton
+                              size="md"
+                              tone="danger"
                               onClick={() => deleteSkill(skill.id)}
-                              aria-label={t('skillsModule.deleteSkill')}
-                              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-rose-500/10 hover:text-rose-600"
+                              label={t('skillsModule.deleteSkill')}
                             >
                               <Trash2 className="h-3.5 w-3.5" />
-                            </button>
+                            </IconButton>
                           </div>
                         </div>
                       ))}
@@ -1469,17 +1468,17 @@ export function MarketView() {
                             >
                               <span className="inline-block h-5 w-5 rounded-full bg-white shadow-sm" />
                             </button>
-                            <button
-                              type="button"
+                            <IconButton
+                              size="md"
+                              tone="danger"
                               onClick={() => {
                                 deleteMcpServer(srv.id);
                                 showToast(t('marketModule.mcp.removedToast', { name: srv.name }));
                               }}
-                              aria-label={t('marketModule.mcp.deleteServer')}
-                              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-rose-500/10 hover:text-rose-600"
+                              label={t('marketModule.mcp.deleteServer')}
                             >
                               <Trash2 className="h-3.5 w-3.5" />
-                            </button>
+                            </IconButton>
                           </div>
                         </div>
                       ))}

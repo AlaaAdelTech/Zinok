@@ -43,6 +43,7 @@ import {
 import type { GoalItem, WorkTaskItem } from '../types';
 import { AgentPicker } from './TaskPickers';
 import { TaskStatusIcon } from './TaskIcons';
+import { IconButton } from '../../../shared/ui';
 
 interface GoalDetailViewProps {
   goal: GoalItem;
@@ -523,10 +524,10 @@ export function GoalDetailView({
                 <h2 className="font-display text-md font-semibold text-[var(--ink-primary)]">
                   {isRtl ? 'خريطة الاستكشاف' : 'Exploration map'}
                 </h2>
-                <button
-                  type="button"
+                <IconButton
+                  size="xs"
                   onClick={() => setMapExpanded((v) => !v)}
-                  aria-label={
+                  label={
                     mapExpanded
                       ? isRtl
                         ? 'تصغير الخريطة'
@@ -535,14 +536,13 @@ export function GoalDetailView({
                       ? 'توسيع الخريطة'
                       : 'Expand map'
                   }
-                  className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                 >
                   {mapExpanded ? (
                     <Minimize2 className="h-3.5 w-3.5" />
                   ) : (
                     <Maximize2 className="h-3.5 w-3.5" />
                   )}
-                </button>
+                </IconButton>
               </div>
 
               {/* Map legend */}

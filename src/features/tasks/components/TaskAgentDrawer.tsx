@@ -24,6 +24,7 @@ import { MarkdownMessage } from '../../../components/MarkdownMessage';
 import { cn } from '../../../utils/cn';
 import type { TaskAgentTopic, WebSearchMode } from '../types';
 import { DURATION } from '../../../lib/motion';
+import { IconButton } from '../../../shared/ui';
 
 interface TaskAgentDrawerProps {
   open: boolean;
@@ -146,25 +147,21 @@ export function TaskAgentDrawer({
               </span>
 
               <div className="flex items-center gap-0.5 shrink-0">
-                <button
-                  type="button"
+                <IconButton
                   onClick={onNewTopic}
-                  aria-label={t('taskDrawer.newTopicAria')}
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                  label={t('taskDrawer.newTopicAria')}
                 >
                   <Plus className="h-4 w-4" />
-                </button>
+                </IconButton>
 
                 <div className="relative" ref={historyRef}>
-                  <button
-                    type="button"
+                  <IconButton
                     onClick={() => setHistoryOpen((v) => !v)}
-                    aria-label={t('taskDrawer.historyAria')}
+                    label={t('taskDrawer.historyAria')}
                     aria-expanded={historyOpen}
-                    className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                   >
                     <History className="h-3.5 w-3.5" />
-                  </button>
+                  </IconButton>
 
                   {historyOpen && (
                     <div className="popover-surface absolute end-0 top-full z-50 mt-1.5 w-60 rounded-xl p-1.5">
@@ -196,14 +193,12 @@ export function TaskAgentDrawer({
                   )}
                 </div>
 
-                <button
-                  type="button"
+                <IconButton
                   onClick={onClose}
-                  aria-label={t('taskDrawer.closeAria')}
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                  label={t('taskDrawer.closeAria')}
                 >
                   <PanelRightClose className="h-4 w-4" />
-                </button>
+                </IconButton>
               </div>
             </div>
 

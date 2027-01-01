@@ -37,6 +37,7 @@ import {
 import type { TaskDisplayOptions, TaskFilterState } from '../types';
 import { TaskPriorityIcon, TaskStatusIcon } from './TaskIcons';
 import { DURATION } from '../../../lib/motion';
+import { IconButton } from '../../../shared/ui';
 
 type FilterCategory =
   | 'status'
@@ -632,19 +633,17 @@ export function TaskDisplayPopover({
                   {t('tasksModule.display.sortBy')}
                 </label>
                 <div className="flex items-center gap-1">
-                  <button
-                    type="button"
-                    aria-label={t('tasksModule.display.sortDirectionAria')}
+                  <IconButton
+                    label={t('tasksModule.display.sortDirectionAria')}
                     onClick={() =>
                       onChange({
                         ...options,
                         sortDirection: sortDirection === 'asc' ? 'desc' : 'asc',
                       })
                     }
-                    className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                   >
                     <SortDirIcon className="h-3.5 w-3.5" />
-                  </button>
+                  </IconButton>
                   <select
                     aria-label={t('tasksModule.display.sortBy')}
                     value={options.sortBy === 'newest' ? 'updated_at' : options.sortBy === 'oldest' ? 'created_at' : options.sortBy}

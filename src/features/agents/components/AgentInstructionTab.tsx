@@ -21,6 +21,7 @@ import {
 } from '../agentsLogic';
 import type { AgentMentionMatch } from '../types';
 import { DURATION, EASE } from '../../../lib/motion';
+import { IconButton } from '../../../shared/ui';
 
 interface AgentInstructionTabProps {
   agent: Agent;
@@ -297,14 +298,12 @@ export function AgentInstructionTab({
                   <Sparkles className="h-4 w-4 text-[var(--theme-accent)]" />
                   <span>{isAr ? 'مساعد بناء الوكيل' : 'Agent builder'}</span>
                 </div>
-                <button
-                  type="button"
+                <IconButton
                   onClick={onCloseBuilder}
-                  aria-label={isAr ? 'إغلاق المساعد' : 'Close Agent builder'}
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                  label={isAr ? 'إغلاق المساعد' : 'Close Agent builder'}
                 >
                   <X className="h-4 w-4" />
-                </button>
+                </IconButton>
               </div>
 
               <div className="flex-1 overflow-y-auto p-4 space-y-4">

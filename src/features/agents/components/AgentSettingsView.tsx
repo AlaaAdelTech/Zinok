@@ -50,6 +50,7 @@ import { AgentCredentialsTab } from './AgentCredentialsTab';
 import { AgentImBotsTab } from './AgentImBotsTab';
 import { AgentStatisticsTab } from './AgentStatisticsTab';
 import { DURATION } from '../../../lib/motion';
+import { IconButton } from '../../../shared/ui';
 
 interface AgentSettingsViewProps {
   agent: Agent;
@@ -368,22 +369,18 @@ export function AgentSettingsView({
 
       {/* Bottom Footer Icons */}
       <div className="flex items-center gap-1 border-t border-[var(--border-hairline)]/60 px-2.5 py-2">
-        <button
-          type="button"
+        <IconButton
           onClick={onOpenHelp}
-          aria-label={isAr ? 'مركز المساعدة' : 'Help center'}
-          className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+          label={isAr ? 'مركز المساعدة' : 'Help center'}
         >
           <HelpCircle className="h-[15px] w-[15px]" strokeWidth={1.75} />
-        </button>
-        <button
-          type="button"
+        </IconButton>
+        <IconButton
           onClick={onOpenWorkspaceSettings}
-          aria-label={isAr ? 'إعدادات مساحة العمل' : 'Workspace settings'}
-          className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+          label={isAr ? 'إعدادات مساحة العمل' : 'Workspace settings'}
         >
           <Settings className="h-[15px] w-[15px]" strokeWidth={1.75} />
-        </button>
+        </IconButton>
       </div>
     </aside>
   );
@@ -455,28 +452,26 @@ export function AgentSettingsView({
           activeTab === 'im-bots' ? (
           <div className="flex items-center gap-1">
             {activeTab !== 'im-bots' && (
-              <button
-                type="button"
+              <IconButton
+                size="md"
                 onClick={() => {
                   navigator.clipboard?.writeText(handleSlug).catch(() => {});
                   onNotify(isAr ? 'تم نسخ معرّف الوكيل' : 'Agent handle copied');
                 }}
-                aria-label={isAr ? 'مشاركة الملف التعريفي' : 'Share profile'}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                label={isAr ? 'مشاركة الملف التعريفي' : 'Share profile'}
               >
                 <Share2 className="h-[15px] w-[15px]" strokeWidth={1.75} />
-              </button>
+              </IconButton>
             )}
 
             <div className="relative" ref={moreRef}>
-              <button
-                type="button"
+              <IconButton
+                size="md"
                 onClick={() => setMoreMenuOpen((open) => !open)}
-                aria-label={isAr ? 'المزيد من الخيارات' : 'More options'}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                label={isAr ? 'المزيد من الخيارات' : 'More options'}
               >
                 <MoreHorizontal className="h-[16px] w-[16px]" strokeWidth={1.75} />
-              </button>
+              </IconButton>
 
               <AnimatePresence>
                 {moreMenuOpen && (
@@ -533,8 +528,8 @@ export function AgentSettingsView({
             </div>
 
             {activeTab !== 'im-bots' && (
-              <button
-                type="button"
+              <IconButton
+                size="md"
                 onClick={() => {
                   if (activeTab === 'instruction') {
                     setBuilderOpen(true);
@@ -543,11 +538,10 @@ export function AgentSettingsView({
                     setBuilderOpen(true);
                   }
                 }}
-                aria-label={isAr ? 'مساعد بناء الوكيل' : 'Agent builder'}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                label={isAr ? 'مساعد بناء الوكيل' : 'Agent builder'}
               >
                 <Sparkles className="h-[15px] w-[15px]" strokeWidth={1.75} />
-              </button>
+              </IconButton>
             )}
           </div>
           ) : null}

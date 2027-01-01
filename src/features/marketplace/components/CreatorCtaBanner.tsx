@@ -6,6 +6,7 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { X, Sparkles } from 'lucide-react';
+import { IconButton } from '../../../shared/ui';
 
 export function CreatorCtaBanner() {
   const { t } = useTranslation();
@@ -75,14 +76,13 @@ export function CreatorCtaBanner() {
                   {t('marketModule.creator.modalTitle')}
                 </h3>
               </div>
-              <button
-                type="button"
+              <IconButton
+                size="md"
                 onClick={() => setInfoOpen(false)}
-                aria-label={t('marketModule.common.close')}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                label={t('marketModule.common.close')}
               >
                 <X className="h-4 w-4" />
-              </button>
+              </IconButton>
             </div>
             <p className="mt-3 text-md leading-relaxed text-[var(--ink-secondary)]">
               {t('marketModule.creator.modalBody')}

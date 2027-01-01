@@ -87,6 +87,7 @@ import {
   CustomersDirectoryView,
   OrdersManagementView,
 } from '../features/inbox/components/CustomersAndOrdersViews';
+import { IconButton } from '../shared/ui';
 
 export function InboxView() {
   const { setActiveView, agents: workspaceAgents, preferredLanguage } = useWorkspaceStore();
@@ -1370,15 +1371,13 @@ export function InboxView() {
                       >
                         <ArrowLeftRight className="h-3.5 w-3.5" />
                       </button>
-                      <button
-                        type="button"
+                      <IconButton
                         onClick={() => setInboxAgentDrawerOpen(false)}
                         title="إغلاق الواجهة الجانبية"
-                        aria-label="إغلاق الواجهة الجانبية"
-                        className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)]"
+                        label="إغلاق الواجهة الجانبية"
                       >
                         <X className="h-3.5 w-3.5" />
-                      </button>
+                      </IconButton>
                     </div>
                   </div>
                 )}

@@ -13,6 +13,7 @@ import { SignInPasswordStep } from './components/SignInPasswordStep';
 import { SignUpStep } from './components/SignUpStep';
 import { ForgotPasswordStep } from './components/ForgotPasswordStep';
 import { DURATION, EASE } from '../../lib/motion';
+import { IconButton } from '../../shared/ui';
 
 interface AuthFlowProps {
   onSuccess: () => void;
@@ -177,14 +178,13 @@ export function AuthFlow({ onSuccess, onClose }: AuthFlowProps) {
                     ? copy.policies.termsTitle
                     : copy.policies.privacyTitle}
                 </h2>
-                <button
-                  type="button"
+                <IconButton
+                  size="md"
                   onClick={() => setActivePolicy(null)}
-                  aria-label={copy.footer.returnToWorkspace}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                  label={copy.footer.returnToWorkspace}
                 >
                   <X className="h-4 w-4" />
-                </button>
+                </IconButton>
               </div>
               <div className="mt-4 space-y-2.5 text-md leading-relaxed text-[var(--ink-secondary)]">
                 {(activePolicy === 'terms'

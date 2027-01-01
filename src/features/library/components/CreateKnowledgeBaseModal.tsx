@@ -10,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { validateKnowledgeBaseDraft } from '../libraryLogic';
 import { CoverPicker } from './LibraryPrimitives';
 import { DURATION } from '../../../lib/motion';
+import { IconButton } from '../../../shared/ui';
 
 interface CreateKnowledgeBaseModalProps {
   open: boolean;
@@ -99,14 +100,12 @@ export function CreateKnowledgeBaseModal({
               >
                 {t('libraryModule.kbModal.title')}
               </h2>
-              <button
-                type="button"
+              <IconButton
                 onClick={onClose}
-                aria-label={t('libraryModule.common.close')}
-                className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                label={t('libraryModule.common.close')}
               >
                 <X className="h-4 w-4" />
-              </button>
+              </IconButton>
             </div>
 
             <div className="space-y-1.5">

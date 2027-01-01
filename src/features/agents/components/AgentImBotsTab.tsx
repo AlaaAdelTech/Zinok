@@ -24,6 +24,7 @@ import {
   type ImBotChannelCatalogItem,
   type ImBotChannelId,
 } from '../agentsLogic';
+import { IconButton } from '../../../shared/ui';
 
 interface AgentImBotsTabProps {
   agent: Agent;
@@ -416,14 +417,13 @@ export function AgentImBotsTab({
                     </p>
                   </div>
                 </div>
-                <button
-                  type="button"
+                <IconButton
+                  size="md"
                   onClick={() => setSelectedChannel(null)}
-                  aria-label={isAr ? 'إغلاق' : 'Close'}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                  label={isAr ? 'إغلاق' : 'Close'}
                 >
                   <X className="h-4 w-4" />
-                </button>
+                </IconButton>
               </div>
 
               <p className="mt-4 text-md leading-relaxed text-[var(--ink-secondary)]">

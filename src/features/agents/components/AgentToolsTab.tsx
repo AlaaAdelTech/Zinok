@@ -32,6 +32,7 @@ import {
   toggleAgentTool,
   type AgentToolCatalogItem,
 } from '../agentsLogic';
+import { IconButton } from '../../../shared/ui';
 
 interface AgentToolsTabProps {
   agent: Agent;
@@ -333,14 +334,13 @@ export function AgentToolsTab({
                       : `${enabledCount} of ${totalCount} tools turned on for ${agent.name}`}
                   </p>
                 </div>
-                <button
-                  type="button"
+                <IconButton
+                  size="md"
                   onClick={() => setManageOpen(false)}
-                  aria-label={isAr ? 'إغلاق' : 'Close'}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                  label={isAr ? 'إغلاق' : 'Close'}
                 >
                   <X className="h-4 w-4" />
-                </button>
+                </IconButton>
               </div>
 
               <div className="space-y-3 border-b border-[var(--border-hairline)] px-5 py-3">
@@ -492,14 +492,13 @@ export function AgentToolsTab({
                     {isAr ? 'إعدادات الذاكرة' : 'Memory settings'}
                   </h3>
                 </div>
-                <button
-                  type="button"
+                <IconButton
+                  size="md"
                   onClick={() => setMemoryModalOpen(false)}
-                  aria-label={isAr ? 'إغلاق' : 'Close'}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                  label={isAr ? 'إغلاق' : 'Close'}
                 >
                   <X className="h-4 w-4" />
-                </button>
+                </IconButton>
               </div>
 
               <div className="space-y-4">

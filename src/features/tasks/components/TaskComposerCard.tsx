@@ -13,7 +13,7 @@ import { cn } from '../../../utils/cn';
 import type { WorkTaskPriority, WorkTaskStatus } from '../types';
 import { AgentPicker, LabelsPicker, PriorityPicker, ProjectPicker } from './TaskPickers';
 import { DURATION } from '../../../lib/motion';
-import { Collapse } from '../../../shared/ui';
+import { IconButton, Collapse } from '../../../shared/ui';
 
 interface TaskComposerCardProps {
   agents: Agent[];
@@ -140,18 +140,16 @@ export function TaskComposerCard({
           aria-label={t('tasksModule.composer.placeholder')}
           className="h-7 flex-1 bg-transparent text-md text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
         />
-        <button
-          type="button"
+        <IconButton
           onClick={onToggleCollapsed}
-          aria-label={
+          label={
             collapsed
               ? t('tasksModule.composer.expandAria')
               : t('tasksModule.composer.collapseAria')
           }
-          className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
         >
           {collapsed ? <ChevronDown className="h-4 w-4" /> : <ChevronUp className="h-4 w-4" />}
-        </button>
+        </IconButton>
       </div>
 
       {/* Expandable toolbar + attachments */}
@@ -196,14 +194,12 @@ export function TaskComposerCard({
               className="hidden"
               onChange={handleFileChange}
             />
-            <button
-              type="button"
+            <IconButton
               onClick={() => fileRef.current?.click()}
-              aria-label={t('tasksModule.composer.addAttachment')}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+              label={t('tasksModule.composer.addAttachment')}
             >
               <Paperclip className="h-3.5 w-3.5" />
-            </button>
+            </IconButton>
           </div>
 
           {/* Orange split Create task button */}

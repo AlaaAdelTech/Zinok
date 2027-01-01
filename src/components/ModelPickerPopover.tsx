@@ -6,6 +6,7 @@ import type { ModelOption, ReasoningEffort } from '../types/workspace';
 import { ModelGlyph, ProviderRailGlyph, type ProviderFilterId } from './BrandMarks';
 import { cn } from '../utils/cn';
 import { DURATION } from '../lib/motion';
+import { IconButton } from '../shared/ui';
 
 const MODEL_DISPLAY_NAMES: Record<string, string> = {
   'deepseek-v4.1-flash:free': 'DeepSeek V4.1 Flash',
@@ -143,15 +144,14 @@ export function ModelPickerPopover({
             })}
           </div>
 
-          <button
-            type="button"
+          <IconButton
+            size="md"
             onClick={onOpenSettings}
             title={isAr ? 'إدارة النماذج والمزوّدين' : 'Manage models and providers'}
-            aria-label={isAr ? 'إدارة النماذج والمزوّدين' : 'Manage models and providers'}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
+            label={isAr ? 'إدارة النماذج والمزوّدين' : 'Manage models and providers'}
           >
             <Settings className="h-4 w-4" strokeWidth={1.75} />
-          </button>
+          </IconButton>
         </div>
 
         {/* Main Column: Search + Scrollable Models */}

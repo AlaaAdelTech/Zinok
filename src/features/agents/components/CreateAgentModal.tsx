@@ -19,6 +19,7 @@ import {
   pickNextSuggestedAgentName,
   SUGGESTED_AGENT_NAMES,
 } from '../agentsLogic';
+import { IconButton } from '../../../shared/ui';
 
 interface CreateAgentModalProps {
   open: boolean;
@@ -151,14 +152,12 @@ export function CreateAgentModal({
                 </h2>
               </div>
 
-              <button
-                type="button"
+              <IconButton
                 onClick={onClose}
-                aria-label={isAr ? 'إغلاق' : 'Close'}
-                className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                label={isAr ? 'إغلاق' : 'Close'}
               >
                 <X className="h-4 w-4" />
-              </button>
+              </IconButton>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">

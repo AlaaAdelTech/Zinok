@@ -10,6 +10,7 @@ import {
 } from '../utils/homeLayout';
 import { cn } from '../utils/cn';
 import { DURATION, EASE } from '../lib/motion';
+import { IconButton } from '../shared/ui';
 
 const PRESET_OPTIONS: Array<{ id: HomePreset; en: string; ar: string }> = [
   { id: 'minimal', en: 'Minimal', ar: 'مبسّط' },
@@ -134,14 +135,12 @@ export function CustomizeHomeModal() {
               <h2 className="font-display text-lg font-semibold text-[var(--ink-primary)]">
                 {isAr ? 'تخصيص الرئيسية' : 'Customize home'}
               </h2>
-              <button
-                type="button"
+              <IconButton
                 onClick={() => setModal('customizeHome', false)}
-                aria-label={isAr ? 'إغلاق لوحة تخصيص الرئيسية' : 'Close customize home panel'}
-                className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                label={isAr ? 'إغلاق لوحة تخصيص الرئيسية' : 'Close customize home panel'}
               >
                 <X className="h-4 w-4" strokeWidth={1.85} />
-              </button>
+              </IconButton>
             </div>
 
             {/* Scrollable Body */}

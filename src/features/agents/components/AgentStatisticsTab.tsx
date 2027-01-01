@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Inbox } from 'lucide-react';
 import type { Agent, Conversation } from '../../../types/workspace';
 import { cn } from '../../../utils/cn';
+import { EmptyState } from '../../../shared/ui';
 import {
   computeAgentUsageStatistics,
   formatUsdCost,
@@ -61,21 +62,17 @@ function SegmentedToggle<T extends string | number>({
 
 function EmptyDataState({ isAr }: { isAr: boolean }) {
   return (
-    <div className="flex flex-col items-center justify-center py-16 text-center">
-      <Inbox
-        className="mb-3 h-9 w-9 text-[var(--ink-muted)]/60"
-        strokeWidth={1.35}
-        aria-hidden="true"
-      />
-      <p className="text-md font-semibold text-[var(--ink-primary)]">
-        {isAr ? 'لا توجد بيانات' : 'No Data'}
-      </p>
-      <p className="mt-1 text-sm text-[var(--ink-muted)]">
-        {isAr
+    <EmptyState
+      variant="bare"
+      className="py-16"
+      icon={<Inbox className="h-5 w-5" strokeWidth={1.35} />}
+      title={isAr ? 'لا توجد بيانات' : 'No Data'}
+      description={
+        isAr
           ? 'لا توجد بيانات متاحة للاختيار الحالي.'
-          : "There's no data available for your selection."}
-      </p>
-    </div>
+          : "There's no data available for your selection."
+      }
+    />
   );
 }
 

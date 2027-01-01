@@ -22,6 +22,7 @@ import { NameStep } from './components/NameStep';
 import { InterestsStep } from './components/InterestsStep';
 import { AgentTemplatesStep } from './components/AgentTemplatesStep';
 import { DURATION, EASE } from '../../lib/motion';
+import { IconButton } from '../../shared/ui';
 
 interface OnboardingFlowProps {
   onFinished: () => void;
@@ -224,14 +225,13 @@ export function OnboardingFlow({ onFinished }: OnboardingFlowProps) {
                     ? copy.policies.termsTitle
                     : copy.policies.privacyTitle}
                 </h2>
-                <button
-                  type="button"
+                <IconButton
+                  size="md"
                   onClick={() => setActivePolicy(null)}
-                  aria-label={copy.common.close}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                  label={copy.common.close}
                 >
                   <X className="h-4 w-4" />
-                </button>
+                </IconButton>
               </div>
               <div className="mt-4 space-y-2.5 text-md leading-relaxed text-[var(--ink-secondary)]">
                 {(activePolicy === 'terms'

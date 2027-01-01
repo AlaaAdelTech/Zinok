@@ -11,6 +11,7 @@ import { useWorkspaceStore } from '../store/useWorkspaceStore';
 import { resolveEffectiveLocale } from '../features/onboarding/onboardingLogic';
 import { cn } from '../utils/cn';
 import { DURATION } from '../lib/motion';
+import { IconButton } from '../shared/ui';
 
 export function FloatingCornerControls() {
   const {
@@ -60,8 +61,8 @@ export function FloatingCornerControls() {
       {/* Top-Left Display Sliders Button (hidden on Tasks, Library, Market, Inbox, Memory, Agent & Settings views which provide their own toolbars) */}
       {activeView !== 'tasks' && activeView !== 'library' && activeView !== 'skills' && activeView !== 'market' && activeView !== 'inbox' && activeView !== 'memory' && activeView !== 'agent' && activeView !== 'settings' && (
       <div className="fixed left-4 top-3.5 z-30 hidden lg:block" ref={displayRef}>
-        <button
-          type="button"
+        <IconButton
+          size="md"
           onClick={() => {
             if (activeView === 'home') {
               setModal('customizeHome', true);
@@ -69,7 +70,7 @@ export function FloatingCornerControls() {
             }
             setDisplayOpen((v) => !v);
           }}
-          aria-label={
+          label={
             activeView === 'home'
               ? isAr
                 ? 'تخصيص الصفحة الرئيسية'
@@ -79,10 +80,9 @@ export function FloatingCornerControls() {
                 : 'Display and appearance options'
           }
           aria-expanded={activeView === 'home' ? isCustomizeHomeOpen : displayOpen}
-          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
         >
           <SlidersHorizontal className="h-[16px] w-[16px]" strokeWidth={1.75} />
-        </button>
+        </IconButton>
 
         <AnimatePresence>
           {displayOpen && (

@@ -60,6 +60,7 @@ import { OAuthAppsSection } from '../features/settings/components/OAuthAppsSecti
 import { LabsSection } from '../features/settings/components/LabsSection';
 import { AboutSection } from '../features/settings/components/AboutSection';
 import { cn } from '../utils/cn';
+import { IconButton } from '../shared/ui';
 
 const TAB_ICON_MAP: Record<SettingsTab, typeof Settings> = {
   profile: Settings,
@@ -423,22 +424,20 @@ export function SettingsView() {
 
         {/* Footer icons */}
         <div className="flex items-center gap-1 pt-2.5">
-          <button
-            type="button"
+          <IconButton
+            size="md"
             onClick={() => setModal('help', true)}
-            aria-label={t('settingsModule.help')}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+            label={t('settingsModule.help')}
           >
             <HelpCircle className="h-4 w-4" strokeWidth={1.75} />
-          </button>
-          <button
-            type="button"
+          </IconButton>
+          <IconButton
+            size="md"
             onClick={() => selectTab('profile')}
-            aria-label={t('settingsModule.settings')}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+            label={t('settingsModule.settings')}
           >
             <Settings className="h-4 w-4" strokeWidth={1.75} />
-          </button>
+          </IconButton>
         </div>
       </div>
     );

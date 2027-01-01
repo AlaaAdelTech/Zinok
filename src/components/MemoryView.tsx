@@ -45,6 +45,7 @@ import { MemoryEmptyState } from '../features/memory/components/MemoryEmptyState
 import { MemoryListView } from '../features/memory/components/MemoryListView';
 import { RequestMemoryAnalysisModal } from '../features/memory/components/RequestMemoryAnalysisModal';
 import { cn } from '../utils/cn';
+import { IconButton } from '../shared/ui';
 
 const CONTEXT_ICON_MAP: Record<MemoryContextType, typeof Folder> = {
   projects: Folder,
@@ -195,22 +196,20 @@ export function MemoryView() {
 
         {/* Bottom Help / Settings footer */}
         <div className="flex items-center gap-1 pt-3">
-          <button
-            type="button"
+          <IconButton
+            size="md"
             onClick={() => setModal('help', true)}
-            aria-label={t('memoryModule.help')}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+            label={t('memoryModule.help')}
           >
             <HelpCircle className="h-4 w-4" strokeWidth={1.75} />
-          </button>
-          <button
-            type="button"
+          </IconButton>
+          <IconButton
+            size="md"
             onClick={() => setModal('settings', true)}
-            aria-label={t('memoryModule.settings')}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+            label={t('memoryModule.settings')}
           >
             <Settings className="h-4 w-4" strokeWidth={1.75} />
-          </button>
+          </IconButton>
         </div>
       </div>
     );

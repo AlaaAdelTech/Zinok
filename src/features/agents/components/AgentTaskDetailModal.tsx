@@ -8,6 +8,7 @@ import { formatShortTaskDate, WORK_TASK_STATUS_ORDER } from '../../tasks/tasksLo
 import type { WorkTaskItem, WorkTaskStatus } from '../../tasks/types';
 import { cn } from '../../../utils/cn';
 import { DURATION, EASE } from '../../../lib/motion';
+import { IconButton } from '../../../shared/ui';
 
 const STATUS_LABELS: Record<WorkTaskStatus, { ar: string; en: string }> = {
   backlog: { ar: 'قائمة الانتظار', en: 'Backlog' },
@@ -109,14 +110,13 @@ export function AgentTaskDetailModal({
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
-                <button
-                  type="button"
+                <IconButton
+                  size="md"
                   onClick={onClose}
-                  aria-label={isAr ? 'إغلاق' : 'Close'}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                  label={isAr ? 'إغلاق' : 'Close'}
                 >
                   <X className="h-4 w-4" />
-                </button>
+                </IconButton>
               </div>
             </div>
 

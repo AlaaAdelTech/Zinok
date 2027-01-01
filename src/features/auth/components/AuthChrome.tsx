@@ -13,6 +13,7 @@ import type {
 } from '../../onboarding/types';
 import type { AuthCopy } from '../i18n';
 import { DURATION } from '../../../lib/motion';
+import { IconButton } from '../../../shared/ui';
 
 interface AuthChromeProps {
   copy: AuthCopy;
@@ -88,14 +89,13 @@ export function AuthChrome({
         </button>
 
         {onClose && (
-          <button
-            type="button"
+          <IconButton
+            size="md"
             onClick={onClose}
-            aria-label={copy.footer.closeAria}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)]/40"
+            label={copy.footer.closeAria}
           >
             <X className="h-4 w-4" />
-          </button>
+          </IconButton>
         )}
       </header>
 

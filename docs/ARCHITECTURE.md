@@ -240,9 +240,11 @@ Notes:
 
 1. Move base64 images out of `localStorage` into IndexedDB (asset ids in state, object URLs at
    render).
-2. Finish the primitive layer: `Button`, `IconButton`, `Field`, `Popover`, `Tooltip`,
-   `Skeleton`, `Toast`, `EmptyState`. Done: `Modal`, `useFocusTrap`, `Avatar`, `AvatarGroup`,
-   `Collapse`.
+2. Finish the primitive layer: `Popover`, `Tooltip`, `Toast`. Done: `Modal`, `useFocusTrap`,
+   `Avatar`, `AvatarGroup`, `Collapse`, `Button`, `IconButton`, `Field`, `Skeleton`,
+   `SkeletonLines`, `EmptyState`. The 112 dominant icon-button class strings were migrated to
+   `IconButton`; ~113 one-off variants (different size, ink or hover colour) remain hand-rolled,
+   as do most of the 98 `text-center` empty blocks — both are mechanical follow-ups.
 3. Accessibility: migrate the remaining dialogs to the shared `Modal`. 21 components still
    declare `aria-modal="true"` on a hand-rolled shell with no focus trap.
 4. Enforce a bundle budget in CI (entry chunk is now 1,472 kB / 444 kB gzip).
@@ -302,8 +304,21 @@ consumed by `src/lib/motion.ts` when the motion system lands (item 3 above).
 ### Primitives
 
 `src/shared/ui/` is the only home for new presentational primitives. It exports `Modal`,
-`useFocusTrap`, `Avatar` and `AvatarGroup`; all are in use. Components must not re-implement a
-dialog, avatar or button variant locally.
+`useFocusTrap`, `Avatar`, `AvatarGroup`, `Collapse`, `Button`, `IconButton`, `Field`,
+`Skeleton`, `SkeletonLines` and `EmptyState`. Components must not re-implement a dialog,
+avatar, collapse or button variant locally.
+
+| Primitive | Contract |
+| :--- | :--- |
+| `Modal` | focus trap, Escape, backdrop click, scroll lock, `aria-labelledby` |
+| `useFocusTrap` | the trap alone, for dialogs that do not fit `Modal` |
+| `Avatar` / `AvatarGroup` | initials from `src/lib/avatarColor.ts`, presence dot, overflow stack |
+| `Collapse` | `grid-template-rows: 0fr → 1fr`; the only sanctioned height animation |
+| `Button` | `primary` / `secondary` / `ghost` / `soft` / `danger` × `sm` / `md` / `lg` |
+| `IconButton` | `label` is required — an icon alone is not an accessible name |
+| `Field` | label + control + hint/error, wires `htmlFor` and the described-by id |
+| `Skeleton` / `SkeletonLines` | `aria-hidden` placeholder; the owner announces busy |
+| `EmptyState` | `card` (dashed frame) or `bare`, icon + title + description + action |
 
 `Modal` owns: focus trap + focus restore, Escape, backdrop click, body scroll lock,
 `aria-labelledby` wired to the title, optional `description`, and the elevation-3 surface.

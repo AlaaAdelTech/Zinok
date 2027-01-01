@@ -19,6 +19,7 @@ import {
   validateSkillUrl,
   type SkillImportTab,
 } from '../skillsLogic';
+import { IconButton } from '../../../shared/ui';
 
 interface ImportSkillModalProps {
   open: boolean;
@@ -261,14 +262,12 @@ export function ImportSkillModal({
               >
                 {t('skillsModule.import.title')}
               </h2>
-              <button
-                type="button"
+              <IconButton
                 onClick={onClose}
-                aria-label={t('skillsModule.import.close')}
-                className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                label={t('skillsModule.import.close')}
               >
                 <X className="h-4 w-4" />
-              </button>
+              </IconButton>
             </div>
 
             {/* Segmented Tab Switcher: GitHub | Link | File */}

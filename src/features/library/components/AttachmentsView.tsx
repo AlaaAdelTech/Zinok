@@ -12,6 +12,7 @@ import { cn } from '../../../utils/cn';
 import { ZinokLogo } from '../../../components/BrandMarks';
 import { formatBytes, groupAttachments } from '../libraryLogic';
 import type { AttachmentGroup, LibraryAttachmentItem } from '../types';
+import { IconButton } from '../../../shared/ui';
 
 interface AttachmentsViewProps {
   items: LibraryAttachmentItem[];
@@ -168,14 +169,12 @@ export function AttachmentsView({ items, onDelete, onToast }: AttachmentsViewPro
                             {item.createdAt}
                           </span>
                           <div className="relative" ref={isOpen ? menuRef : undefined}>
-                            <button
-                              type="button"
+                            <IconButton
                               onClick={() => setMenuId((curr) => (curr === item.id ? null : item.id))}
-                              aria-label={`${item.name} options`}
-                              className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                              label={`${item.name} options`}
                             >
                               <MoreHorizontal className="h-4 w-4" />
-                            </button>
+                            </IconButton>
 
                             {isOpen && (
                               <div className="popover-surface absolute end-0 top-full z-50 mt-1 w-40 rounded-xl p-1">
@@ -247,13 +246,12 @@ export function AttachmentsView({ items, onDelete, onToast }: AttachmentsViewPro
                 <span className="truncate text-md font-semibold text-[var(--ink-primary)]">
                   {previewItem.name}
                 </span>
-                <button
-                  type="button"
+                <IconButton
                   onClick={() => setPreviewItem(null)}
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)]"
+                  label={t('common.close')}
                 >
                   <X className="h-4 w-4" />
-                </button>
+                </IconButton>
               </div>
               {previewItem.previewUrl && (
                 <img

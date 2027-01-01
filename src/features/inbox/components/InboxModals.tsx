@@ -36,6 +36,11 @@ import type {
 } from '../types';
 import { CustomerAvatar, InboxModalShell } from './InboxPrimitives';
 import { useInboxIsArabic } from '../useInboxLocale';
+import { Button, Field, IconButton } from '../../../shared/ui';
+
+/** Shared text-input chrome for the inbox dialogs. */
+const FIELD_INPUT_CLASS =
+  'h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-md focus:border-[var(--theme-accent)] focus:outline-none';
 
 /* =========================================================================
  * 1. Transfer Conversation Modal (screenshots 04 & 05)
@@ -285,97 +290,79 @@ export function AddCustomerModal({
   return (
     <InboxModalShell open={open} title={isAr ? 'إضافة عميل جديد' : 'Add a new customer'} onClose={onClose} maxWidth="max-w-md">
       <div className="space-y-3">
-        <div>
-          <label className="mb-1 block text-sm font-medium text-[var(--ink-secondary)]">
-            {isAr ? 'الاسم الكامل *' : 'Full name *'}
-          </label>
+        <Field label={isAr ? 'الاسم الكامل' : 'Full name'} htmlFor="inbox-add-customer-name" required>
           <input
+            id="inbox-add-customer-name"
             type="text"
             autoFocus
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-md focus:border-[var(--theme-accent)] focus:outline-none"
+            className={FIELD_INPUT_CLASS}
           />
-        </div>
+        </Field>
         <div className="grid gap-3 sm:grid-cols-2">
-          <div>
-            <label className="mb-1 block text-sm font-medium text-[var(--ink-secondary)]">
-              {isAr ? 'الهاتف' : 'Phone'}
-            </label>
+          <Field label={isAr ? 'الهاتف' : 'Phone'} htmlFor="inbox-add-customer-phone">
             <input
+              id="inbox-add-customer-phone"
               type="text"
               dir="ltr"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-md focus:border-[var(--theme-accent)] focus:outline-none"
+              className={FIELD_INPUT_CLASS}
             />
-          </div>
-          <div>
-            <label className="mb-1 block text-sm font-medium text-[var(--ink-secondary)]">
-              {isAr ? 'البريد الإلكتروني' : 'Email address'}
-            </label>
+          </Field>
+          <Field label={isAr ? 'البريد الإلكتروني' : 'Email address'} htmlFor="inbox-add-customer-email">
             <input
+              id="inbox-add-customer-email"
               type="email"
               dir="ltr"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-md focus:border-[var(--theme-accent)] focus:outline-none"
+              className={FIELD_INPUT_CLASS}
             />
-          </div>
+          </Field>
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
-          <div>
-            <label className="mb-1 block text-sm font-medium text-[var(--ink-secondary)]">
-              {isAr ? 'المدينة' : 'City'}
-            </label>
+          <Field label={isAr ? 'المدينة' : 'City'} htmlFor="inbox-add-customer-city">
             <input
+              id="inbox-add-customer-city"
               type="text"
               value={city}
               onChange={(e) => setCity(e.target.value)}
-              className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-md focus:border-[var(--theme-accent)] focus:outline-none"
+              className={FIELD_INPUT_CLASS}
             />
-          </div>
-          <div>
-            <label className="mb-1 block text-sm font-medium text-[var(--ink-secondary)]">
-              {isAr ? 'الدولة' : 'Country'}
-            </label>
+          </Field>
+          <Field label={isAr ? 'الدولة' : 'Country'} htmlFor="inbox-add-customer-country">
             <input
+              id="inbox-add-customer-country"
               type="text"
               value={country}
               onChange={(e) => setCountry(e.target.value)}
-              className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-md focus:border-[var(--theme-accent)] focus:outline-none"
+              className={FIELD_INPUT_CLASS}
             />
-          </div>
+          </Field>
         </div>
-        <div>
-          <label className="mb-1 block text-sm font-medium text-[var(--ink-secondary)]">
-            {isAr ? 'الوسوم (مفصولة بفاصلة)' : 'Tags (comma separated)'}
-          </label>
+        <Field
+          label={isAr ? 'الوسوم (مفصولة بفاصلة)' : 'Tags (comma separated)'}
+          htmlFor="inbox-add-customer-tags"
+        >
           <input
+            id="inbox-add-customer-tags"
             type="text"
             value={tagsRaw}
             onChange={(e) => setTagsRaw(e.target.value)}
             placeholder={isAr ? 'VIP, جملة' : 'VIP, wholesale'}
-            className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-md focus:border-[var(--theme-accent)] focus:outline-none"
+            className={FIELD_INPUT_CLASS}
           />
-        </div>
+        </Field>
 
         <div className="flex items-center justify-end gap-2 pt-2">
-          <button
-            type="button"
-            onClick={onClose}
-            className="h-9 rounded-lg border border-[var(--border-hairline)] px-4 text-sm font-medium text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]"
-          >
+          <Button variant="secondary" onClick={onClose}>
             {isAr ? 'إلغاء' : 'Cancel'}
-          </button>
-          <button
-            type="button"
-            disabled={!name.trim()}
-            onClick={handleSave}
-            className="h-9 rounded-lg bg-[var(--theme-accent)] px-5 text-sm font-medium text-white hover:bg-[var(--theme-accent-hover)] disabled:opacity-45"
-          >
+          </Button>
+          <Button disabled={!name.trim()} onClick={handleSave}>
             {isAr ? 'إنشاء' : 'Create'}
-          </button>
+          </Button>
         </div>
       </div>
     </InboxModalShell>
@@ -1447,14 +1434,14 @@ export function InboxSettingsModal({
                           : 'Manual reply'}
                     </button>
                     {!ag.isDefault && onDeleteAgent && (
-                      <button
-                        type="button"
+                      <IconButton
+                        size="md"
+                        tone="danger"
                         onClick={() => onDeleteAgent(ag.id)}
-                        aria-label={isAr ? 'إزالة الوكيل' : 'Remove agent'}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-rose-500/10 hover:text-rose-600"
+                        label={isAr ? 'إزالة الوكيل' : 'Remove agent'}
                       >
                         <Trash2 className="h-3.5 w-3.5" />
-                      </button>
+                      </IconButton>
                     )}
                   </div>
                 </div>

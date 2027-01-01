@@ -23,6 +23,7 @@ import {
 } from '../marketplaceLogic';
 import type { CustomMcpDraft, McpAuthType } from '../types';
 import { cn } from '../../../utils/cn';
+import { IconButton } from '../../../shared/ui';
 
 interface AddCustomMcpModalProps {
   open: boolean;
@@ -215,14 +216,13 @@ export function AddCustomMcpModal({
           >
             {t('marketModule.addMcpModal.title')}
           </h2>
-          <button
-            type="button"
+          <IconButton
+            size="md"
             onClick={resetAndClose}
-            aria-label={t('marketModule.common.close')}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+            label={t('marketModule.common.close')}
           >
             <X className="h-4 w-4" />
-          </button>
+          </IconButton>
         </div>
 
         {/* Mode toggle button (matches reference full-width dashed bar) */}

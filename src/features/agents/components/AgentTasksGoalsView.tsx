@@ -66,6 +66,7 @@ import {
 } from '../agentsLogic';
 import { TaskDetailView } from '../../tasks/components/TaskDetailView';
 import { DURATION } from '../../../lib/motion';
+import { IconButton } from '../../../shared/ui';
 
 type AgentTasksSubTab = 'tasks' | 'goals';
 type AgentFollowMode = 'follow' | 'manual' | 'auto';
@@ -497,14 +498,12 @@ export function AgentTasksGoalsView({
                 </button>
               </div>
             ) : (
-              <button
-                type="button"
+              <IconButton
                 onClick={() => setSearchOpen(true)}
-                aria-label={isAr ? 'بحث في المهام' : 'Search tasks'}
-                className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                label={isAr ? 'بحث في المهام' : 'Search tasks'}
               >
                 <Search className="h-[15px] w-[15px]" strokeWidth={1.75} />
-              </button>
+              </IconButton>
             )}
 
             {/* Status filter popover */}
@@ -545,8 +544,7 @@ export function AgentTasksGoalsView({
             </div>
 
             {/* Focus or open composer */}
-            <button
-              type="button"
+            <IconButton
               onClick={() => {
                 if (hasAnyAgentTasks) {
                   setInlineComposerOpen((prev) => {
@@ -558,23 +556,20 @@ export function AgentTasksGoalsView({
                   composerRef.current?.focus();
                 }
               }}
-              aria-label={isAr ? 'إضافة مهمة جديدة' : 'New task'}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+              label={isAr ? 'إضافة مهمة جديدة' : 'New task'}
             >
               <Plus className="h-[16px] w-[16px]" strokeWidth={1.75} />
-            </button>
+            </IconButton>
 
             {/* Display sliders popover */}
             <div className="relative">
-              <button
-                type="button"
+              <IconButton
                 onClick={() => setOpenMenu((m) => (m === 'sliders' ? null : 'sliders'))}
-                aria-label={isAr ? 'خيارات العرض' : 'Display options'}
+                label={isAr ? 'خيارات العرض' : 'Display options'}
                 aria-expanded={openMenu === 'sliders'}
-                className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
               >
                 <SlidersHorizontal className="h-[15px] w-[15px]" strokeWidth={1.75} />
-              </button>
+              </IconButton>
 
               {openMenu === 'sliders' && (
                 <div className="popover-surface absolute top-9 end-0 z-40 w-[184px] rounded-xl p-1">
@@ -594,15 +589,13 @@ export function AgentTasksGoalsView({
             </div>
 
             {/* Open full workspace Tasks Hub */}
-            <button
-              type="button"
+            <IconButton
               onClick={onOpenTasksHub}
-              aria-label={isAr ? 'فتح مركز المهام الكامل' : 'Open tasks hub'}
+              label={isAr ? 'فتح مركز المهام الكامل' : 'Open tasks hub'}
               title={isAr ? 'فتح مركز المهام' : 'Open tasks hub'}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
             >
               <PanelRight className="h-[15px] w-[15px]" strokeWidth={1.75} />
-            </button>
+            </IconButton>
           </div>
         )}
       </header>
@@ -688,14 +681,12 @@ export function AgentTasksGoalsView({
                         className="hidden"
                         onChange={handleFileChange}
                       />
-                      <button
-                        type="button"
+                      <IconButton
                         onClick={() => fileRef.current?.click()}
-                        aria-label={isAr ? 'إرفاق ملف' : 'Attach file'}
-                        className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                        label={isAr ? 'إرفاق ملف' : 'Attach file'}
                       >
                         <Paperclip className="h-3.5 w-3.5" strokeWidth={1.8} />
-                      </button>
+                      </IconButton>
                     </div>
 
                     <div className="flex items-center gap-1.5">
@@ -770,18 +761,17 @@ export function AgentTasksGoalsView({
                             </span>
                           </button>
 
-                          <button
-                            type="button"
+                          <IconButton
+                            size="xs"
                             onClick={() => openInlineComposer(groupStatus)}
-                            aria-label={
+                            label={
                               isAr
                                 ? `إضافة مهمة إلى ${STATUS_LABELS[groupStatus].ar}`
                                 : `Add task to ${STATUS_LABELS[groupStatus].en}`
                             }
-                            className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                           >
                             <Plus className="h-3.5 w-3.5" />
-                          </button>
+                          </IconButton>
                         </div>
 
                         {/* Group Rows */}
@@ -804,23 +794,22 @@ export function AgentTasksGoalsView({
                                   <div className="flex min-w-0 flex-1 items-center gap-2.5">
                                     {/* Row options menu */}
                                     <div className="relative" data-task-row-menu>
-                                      <button
-                                        type="button"
+                                      <IconButton
+                                        size="xs"
                                         onClick={() => {
                                           setOpenStatusRowId(null);
                                           setOpenRowMenuId((curr) =>
                                             curr === task.id ? null : task.id
                                           );
                                         }}
-                                        aria-label={
+                                        label={
                                           isAr
                                             ? `خيارات ${task.title}`
                                             : `Options for ${task.title}`
                                         }
-                                        className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                                       >
                                         <MoreHorizontal className="h-3.5 w-3.5" />
-                                      </button>
+                                      </IconButton>
 
                                       {rowMenuOpen && (
                                         <div
@@ -1138,14 +1127,12 @@ export function AgentTasksGoalsView({
                       className="hidden"
                       onChange={handleFileChange}
                     />
-                    <button
-                      type="button"
+                    <IconButton
                       onClick={() => fileRef.current?.click()}
-                      aria-label={isAr ? 'إرفاق ملف' : 'Attach file'}
-                      className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                      label={isAr ? 'إرفاق ملف' : 'Attach file'}
                     >
                       <Paperclip className="h-3.5 w-3.5" strokeWidth={1.8} />
-                    </button>
+                    </IconButton>
                   </div>
 
                   {/* Create task split button matching 0-typed.png */}

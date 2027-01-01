@@ -18,6 +18,7 @@ import {
   type AgentWorkspaceKbItem,
   type AgentWorkspaceKbSort,
 } from '../agentsLogic';
+import { IconButton } from '../../../shared/ui';
 
 export type AgentWorkspaceDockTab = 'knowledge' | 'skills';
 
@@ -180,33 +181,27 @@ export function AgentWorkspaceDock({
               {isAr ? 'قاعدة المعرفة' : 'Knowledge base'}
             </h2>
             <div className="flex items-center gap-0.5">
-              <button
-                type="button"
+              <IconButton
                 onClick={onOpenLibrary}
-                aria-label={isAr ? 'فتح المكتبة' : 'Open Library'}
+                label={isAr ? 'فتح المكتبة' : 'Open Library'}
                 title={isAr ? 'فتح المكتبة' : 'Open Library'}
-                className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
               >
                 <Library className="h-3.5 w-3.5" strokeWidth={1.7} />
-              </button>
-              <button
-                type="button"
+              </IconButton>
+              <IconButton
                 onClick={() => setSortOrder((prev) => cycleAgentWorkspaceKbSort(prev))}
-                aria-label={isAr ? `ترتيب المستندات (${sortLabel})` : `Sort documents (${sortLabel})`}
+                label={isAr ? `ترتيب المستندات (${sortLabel})` : `Sort documents (${sortLabel})`}
                 title={sortLabel}
-                className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
               >
                 <ArrowUpDown className="h-3.5 w-3.5" strokeWidth={1.7} />
-              </button>
-              <button
-                type="button"
+              </IconButton>
+              <IconButton
                 onClick={() => setCreating(true)}
-                aria-label={isAr ? 'إضافة مستند' : 'Create document'}
+                label={isAr ? 'إضافة مستند' : 'Create document'}
                 title={isAr ? 'إضافة مستند' : 'Create document'}
-                className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
               >
                 <Plus className="h-3.5 w-3.5" strokeWidth={1.9} />
-              </button>
+              </IconButton>
             </div>
           </div>
 

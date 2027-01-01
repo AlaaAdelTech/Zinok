@@ -13,6 +13,7 @@ import type { Agent, WorkspaceFolder } from '../../../types/workspace';
 import type { ScheduledLayoutMode, ScheduledTaskItem } from '../../tasks/types';
 import { ScheduledTab } from '../../tasks/components/ScheduledTab';
 import { cn } from '../../../utils/cn';
+import { IconButton } from '../../../shared/ui';
 
 type ScheduledStatusFilter = 'all' | 'enabled' | 'paused';
 
@@ -172,14 +173,12 @@ export function AgentScheduledView({
               </button>
             </div>
           ) : (
-            <button
-              type="button"
+            <IconButton
               onClick={() => setSearchOpen(true)}
-              aria-label={isAr ? 'بحث في المهام المجدولة' : 'Search scheduled tasks'}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+              label={isAr ? 'بحث في المهام المجدولة' : 'Search scheduled tasks'}
             >
               <Search className="h-[15px] w-[15px]" strokeWidth={1.75} />
-            </button>
+            </IconButton>
           )}
 
           <div className="relative" ref={filterRef}>
@@ -218,15 +217,13 @@ export function AgentScheduledView({
             )}
           </div>
 
-          <button
-            type="button"
+          <IconButton
             onClick={onOpenTasksHub}
-            aria-label={isAr ? 'فتح مركز المهام الكامل' : 'Open tasks hub'}
+            label={isAr ? 'فتح مركز المهام الكامل' : 'Open tasks hub'}
             title={isAr ? 'فتح مركز المهام' : 'Open tasks hub'}
-            className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
           >
             <PanelRight className="h-[15px] w-[15px]" strokeWidth={1.75} />
-          </button>
+          </IconButton>
         </div>
       </header>
 

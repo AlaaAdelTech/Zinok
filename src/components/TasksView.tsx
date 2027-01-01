@@ -51,6 +51,7 @@ import type {
   TasksViewTab,
   WorkTaskStatus,
 } from '../features/tasks/types';
+import { IconButton } from '../shared/ui';
 
 export function TasksView() {
   const { t, i18n } = useTranslation();
@@ -399,14 +400,13 @@ export function TasksView() {
                 </button>
               </div>
             ) : (
-              <button
-                type="button"
+              <IconButton
+                size="md"
                 onClick={() => setSearchOpen(true)}
-                aria-label={t('tasksModule.toolbar.searchAria')}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                label={t('tasksModule.toolbar.searchAria')}
               >
                 <Search className="h-4 w-4" strokeWidth={1.85} />
-              </button>
+              </IconButton>
             )}
 
             {/* Nested Filter Popover */}
@@ -423,8 +423,8 @@ export function TasksView() {
 
             {/* Quick-add task / scheduled button */}
             {(activeTab === 'tasks' || activeTab === 'scheduled') && (
-              <button
-                type="button"
+              <IconButton
+                size="md"
                 onClick={() => {
                   if (activeTab === 'scheduled') {
                     setScheduledCreateTrigger((c) => c + 1);
@@ -432,7 +432,7 @@ export function TasksView() {
                     quickAddToStatus(composerDefaultStatus);
                   }
                 }}
-                aria-label={
+                label={
                   activeTab === 'scheduled'
                     ? t('scheduled.createButton')
                     : t('tasksModule.row.quickAddAria')
@@ -442,10 +442,9 @@ export function TasksView() {
                     ? t('scheduled.createButton')
                     : t('tasksModule.row.quickAddAria')
                 }
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
               >
                 <Plus className="h-4 w-4" strokeWidth={1.85} />
-              </button>
+              </IconButton>
             )}
 
             {/* Display Sliders Popover */}
@@ -552,16 +551,15 @@ export function TasksView() {
                             </span>
                           </div>
                           {isStatusGrouping && (
-                            <button
-                              type="button"
+                            <IconButton
+                              size="xs"
                               onClick={() => quickAddToStatus(group.groupKey as WorkTaskStatus)}
-                              aria-label={t('tasksModule.composer.quickAddInGroup', {
+                              label={t('tasksModule.composer.quickAddInGroup', {
                                 status: getGroupLabel(group.groupKey),
                               })}
-                              className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                             >
                               <Plus className="h-3.5 w-3.5" />
-                            </button>
+                            </IconButton>
                           )}
                         </div>
                         <div className="space-y-2">
@@ -661,18 +659,17 @@ export function TasksView() {
                           </button>
 
                           {isStatusGrouping && (
-                            <button
-                              type="button"
+                            <IconButton
+                              size="xs"
                               onClick={() =>
                                 quickAddToStatus(group.groupKey as WorkTaskStatus)
                               }
-                              aria-label={t('tasksModule.composer.quickAddInGroup', {
+                              label={t('tasksModule.composer.quickAddInGroup', {
                                 status: getGroupLabel(group.groupKey),
                               })}
-                              className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                             >
                               <Plus className="h-3.5 w-3.5" />
-                            </button>
+                            </IconButton>
                           )}
                         </div>
 
@@ -693,22 +690,21 @@ export function TasksView() {
                                 >
                                   <div className="flex min-w-0 flex-1 items-center gap-2.5">
                                     <div className="relative" data-task-row-menu>
-                                      <button
-                                        type="button"
+                                      <IconButton
+                                        size="xs"
                                         onClick={() => {
                                           setOpenStatusRowId(null);
                                           setOpenRowMenuId((curr) =>
                                             curr === task.id ? null : task.id
                                           );
                                         }}
-                                        aria-label={t('tasksModule.row.optionsAria', {
+                                        label={t('tasksModule.row.optionsAria', {
                                           title: task.title,
                                         })}
                                         aria-expanded={openRowMenuId === task.id}
-                                        className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
                                       >
                                         <MoreHorizontal className="h-3.5 w-3.5" />
-                                      </button>
+                                      </IconButton>
 
                                       {openRowMenuId === task.id && (
                                         <div

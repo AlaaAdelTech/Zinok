@@ -34,6 +34,7 @@ import {
 } from '../utils/sidebarConfig';
 import { cn } from '../utils/cn';
 import { DURATION, EASE } from '../lib/motion';
+import { IconButton } from '../shared/ui';
 
 const NAV_META: Record<SidebarNavId, { ar: string; en: string; icon: typeof ListChecks }> = {
   tasks: { ar: 'المهام والأهداف', en: 'Tasks and goals', icon: ListChecks },
@@ -164,14 +165,13 @@ export function CustomizeSidebarModal() {
               <h2 className="font-display text-xl font-semibold text-[var(--ink-primary)]">
                 {isAr ? 'تخصيص الشريط الجانبي' : 'Customize sidebar'}
               </h2>
-              <button
-                type="button"
+              <IconButton
+                size="md"
                 onClick={() => setModal('customizeSidebar', false)}
-                aria-label={isAr ? 'إغلاق نافذة تخصيص الشريط الجانبي' : 'Close customize sidebar dialog'}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                label={isAr ? 'إغلاق نافذة تخصيص الشريط الجانبي' : 'Close customize sidebar dialog'}
               >
                 <X className="h-4 w-4" />
-              </button>
+              </IconButton>
             </div>
 
             <div className="max-h-[68vh] overflow-y-auto space-y-2.5">

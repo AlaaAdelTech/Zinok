@@ -48,7 +48,7 @@ import type {
 import { TaskPriorityIcon } from './TaskIcons';
 import { AgentPicker, LabelsPicker, PriorityPicker, ProjectPicker } from './TaskPickers';
 import { DURATION } from '../../../lib/motion';
-import { Collapse } from '../../../shared/ui';
+import { IconButton, Collapse } from '../../../shared/ui';
 
 interface ScheduledTabProps {
   layout: ScheduledLayoutMode;
@@ -267,14 +267,13 @@ export function ScheduledTab({
                       </span>
                     </button>
 
-                    <button
-                      type="button"
+                    <IconButton
+                      size="xs"
                       onClick={openCreateModal}
-                      aria-label={t('scheduled.createButton')}
-                      className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--ink-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                      label={t('scheduled.createButton')}
                     >
                       <Plus className="h-3.5 w-3.5" />
-                    </button>
+                    </IconButton>
                   </div>
 
                   {/* Scheduled table rows */}
@@ -414,22 +413,18 @@ export function ScheduledTab({
           {/* Calendar Toolbar */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-hairline)] px-4 py-2.5 sm:px-6">
             <div className="flex items-center gap-2">
-              <button
-                type="button"
+              <IconButton
                 onClick={() => setCurrentMonth((d) => subMonths(d, 1))}
-                aria-label="Previous month"
-                className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                label="Previous month"
               >
                 <PrevIcon className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
+              </IconButton>
+              <IconButton
                 onClick={() => setCurrentMonth((d) => addMonths(d, 1))}
-                aria-label="Next month"
-                className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                label="Next month"
               >
                 <NextIcon className="h-4 w-4" />
-              </button>
+              </IconButton>
               <span className="font-display px-2 text-lg font-semibold text-[var(--ink-primary)] whitespace-nowrap tabular-nums">
                 {monthTitle}
               </span>
@@ -793,14 +788,12 @@ export function ScheduledTab({
                     className="hidden"
                     onChange={handleFiles}
                   />
-                  <button
-                    type="button"
+                  <IconButton
                     onClick={() => fileRef.current?.click()}
-                    aria-label={t('tasksModule.composer.addAttachment')}
-                    className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]"
+                    label={t('tasksModule.composer.addAttachment')}
                   >
                     <Paperclip className="h-3.5 w-3.5" />
-                  </button>
+                  </IconButton>
                 </div>
 
                 <button
