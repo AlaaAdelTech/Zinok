@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import type { Agent } from '../../../types/workspace';
 import { cn } from '../../../utils/cn';
+import { DURATION } from '../../../lib/motion';
 import {
   BUILTIN_AGENT_TOOLS,
   countEnabledAgentTools,
@@ -317,7 +318,7 @@ export function AgentToolsTab({
               initial={{ opacity: 0, scale: 0.96, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97, y: 6 }}
-              transition={{ duration: 0.16 }}
+              transition={{ duration: DURATION.base }}
               onClick={(e) => e.stopPropagation()}
               className="flex max-h-[80vh] w-full max-w-lg flex-col rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-elevation-4"
             >
@@ -477,7 +478,7 @@ export function AgentToolsTab({
               initial={{ opacity: 0, scale: 0.96, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97, y: 6 }}
-              transition={{ duration: 0.16 }}
+              transition={{ duration: DURATION.base }}
               onClick={(e) => e.stopPropagation()}
               onSubmit={saveMemoryConfig}
               className="w-full max-w-md rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-5 shadow-elevation-4"

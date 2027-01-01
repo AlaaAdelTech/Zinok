@@ -9,6 +9,7 @@ import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { validateKnowledgeBaseDraft } from '../libraryLogic';
 import { CoverPicker } from './LibraryPrimitives';
+import { DURATION } from '../../../lib/motion';
 
 interface CreateKnowledgeBaseModalProps {
   open: boolean;
@@ -83,7 +84,7 @@ export function CreateKnowledgeBaseModal({
             initial={{ opacity: 0, scale: 0.96, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
-            transition={{ duration: 0.16 }}
+            transition={{ duration: DURATION.base }}
             onClick={(e) => e.stopPropagation()}
             onSubmit={handleSubmit}
             role="dialog"

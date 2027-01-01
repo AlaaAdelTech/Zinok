@@ -14,6 +14,7 @@ import { cn } from '../../../utils/cn';
 import { PRIORITY_OPTIONS } from '../tasksLogic';
 import type { WorkTaskPriority } from '../types';
 import { TaskPriorityIcon } from './TaskIcons';
+import { DURATION } from '../../../lib/motion';
 
 /** Hook to close popovers when clicking outside or pressing Escape. */
 function useDismissOnOutside(open: boolean, onClose: () => void) {
@@ -101,7 +102,7 @@ export function PriorityPicker({
             initial={{ opacity: 0, y: 4, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 4, scale: 0.98 }}
-            transition={{ duration: 0.12 }}
+            transition={{ duration: DURATION.fast }}
             role="listbox"
             className="popover-surface absolute start-0 top-full z-40 mt-1.5 w-48 rounded-xl p-1"
           >
@@ -205,7 +206,7 @@ export function LabelsPicker({
             initial={{ opacity: 0, y: 4, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 4, scale: 0.98 }}
-            transition={{ duration: 0.12 }}
+            transition={{ duration: DURATION.fast }}
             className="popover-surface absolute start-0 top-full z-40 mt-1.5 w-64 rounded-xl overflow-hidden"
           >
             <div className="border-b border-[var(--border-hairline)] p-2">
@@ -320,7 +321,7 @@ export function ProjectPicker({
             initial={{ opacity: 0, y: 4, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 4, scale: 0.98 }}
-            transition={{ duration: 0.12 }}
+            transition={{ duration: DURATION.fast }}
             className="popover-surface absolute start-0 top-full z-40 mt-1.5 w-56 rounded-xl overflow-hidden"
           >
             <div className="border-b border-[var(--border-hairline)] p-2">
@@ -463,7 +464,7 @@ export function AgentPicker({
             initial={{ opacity: 0, y: 4, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 4, scale: 0.98 }}
-            transition={{ duration: 0.12 }}
+            transition={{ duration: DURATION.fast }}
             className="popover-surface absolute start-0 top-full z-40 mt-1.5 w-60 rounded-xl overflow-hidden"
           >
             <div className="border-b border-[var(--border-hairline)] p-2">

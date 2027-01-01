@@ -21,6 +21,7 @@ import { LanguageStep } from './components/LanguageStep';
 import { NameStep } from './components/NameStep';
 import { InterestsStep } from './components/InterestsStep';
 import { AgentTemplatesStep } from './components/AgentTemplatesStep';
+import { DURATION, EASE } from '../../lib/motion';
 
 interface OnboardingFlowProps {
   onFinished: () => void;
@@ -121,7 +122,7 @@ export function OnboardingFlow({ onFinished }: OnboardingFlowProps) {
             initial={{ opacity: 0, x: enterOffsetX }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -enterOffsetX }}
-            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: DURATION.slow, ease: EASE.decelerate }}
             className="w-full"
           >
             {step === 'welcome' && (
@@ -214,7 +215,7 @@ export function OnboardingFlow({ onFinished }: OnboardingFlowProps) {
               initial={{ opacity: 0, scale: 0.97, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97, y: 8 }}
-              transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: DURATION.base, ease: EASE.decelerate }}
               className="popover-surface relative z-10 w-full max-w-md rounded-2xl p-5"
             >
               <div className="flex items-center justify-between border-b border-[var(--border-hairline)] pb-3">

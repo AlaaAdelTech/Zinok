@@ -5,6 +5,7 @@ import { DEFAULT_MODELS } from '../data/seedData';
 import type { ModelOption, ReasoningEffort } from '../types/workspace';
 import { ModelGlyph, ProviderRailGlyph, type ProviderFilterId } from './BrandMarks';
 import { cn } from '../utils/cn';
+import { DURATION } from '../lib/motion';
 
 const MODEL_DISPLAY_NAMES: Record<string, string> = {
   'deepseek-v4.1-flash:free': 'DeepSeek V4.1 Flash',
@@ -108,7 +109,7 @@ export function ModelPickerPopover({
       initial={{ opacity: 0, y: 6, scale: 0.985 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: 6, scale: 0.985 }}
-      transition={{ duration: 0.14 }}
+      transition={{ duration: DURATION.fast }}
       className="popover-surface absolute bottom-10 end-0 z-40 flex w-[364px] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl"
     >
       {/* Top two-column area: provider rail | search + list */}

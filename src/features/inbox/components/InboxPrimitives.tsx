@@ -24,6 +24,7 @@ import {
   getChannelMeta,
 } from '../inboxLogic';
 import type { ConversationStatus, InboxChannelId } from '../types';
+import { DURATION } from '../../../lib/motion';
 
 export function ChannelIcon({
   channel,
@@ -224,7 +225,7 @@ export function InboxModalShell({
             initial={{ opacity: 0, scale: 0.96, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
-            transition={{ duration: 0.16 }}
+            transition={{ duration: DURATION.base }}
             role="dialog"
             aria-modal="true"
             aria-label={title}

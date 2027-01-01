@@ -7,6 +7,7 @@ import { TaskPriorityIcon, TaskStatusIcon } from '../../tasks/components/TaskIco
 import { formatShortTaskDate, WORK_TASK_STATUS_ORDER } from '../../tasks/tasksLogic';
 import type { WorkTaskItem, WorkTaskStatus } from '../../tasks/types';
 import { cn } from '../../../utils/cn';
+import { DURATION, EASE } from '../../../lib/motion';
 
 const STATUS_LABELS: Record<WorkTaskStatus, { ar: string; en: string }> = {
   backlog: { ar: 'قائمة الانتظار', en: 'Backlog' },
@@ -75,7 +76,7 @@ export function AgentTaskDetailModal({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.14 }}
+            transition={{ duration: DURATION.fast }}
             onClick={onClose}
             className="absolute inset-0 bg-black/30 backdrop-blur-[2px]"
           />
@@ -84,7 +85,7 @@ export function AgentTaskDetailModal({
             initial={{ opacity: 0, scale: 0.97, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: 8 }}
-            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: DURATION.base, ease: EASE.decelerate }}
             className="popover-surface relative z-10 w-full max-w-xl overflow-hidden rounded-2xl"
           >
             {/* Header */}

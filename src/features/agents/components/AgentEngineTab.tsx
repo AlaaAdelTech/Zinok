@@ -5,6 +5,7 @@ import type { Agent, ReasoningEffort } from '../../../types/workspace';
 import { DEFAULT_MODELS } from '../../../data/seedData';
 import { ZinokLogo, ModelGlyph } from '../../../components/BrandMarks';
 import { cn } from '../../../utils/cn';
+import { DURATION } from '../../../lib/motion';
 import {
   ENGINE_CATALOG,
   getEngineMeta,
@@ -229,7 +230,7 @@ export function AgentEngineTab({
                         initial={{ opacity: 0, y: 4, scale: 0.98 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 4, scale: 0.98 }}
-                        transition={{ duration: 0.12 }}
+                        transition={{ duration: DURATION.fast }}
                         className="popover-surface absolute end-0 bottom-10 z-40 max-h-[260px] w-[260px] overflow-y-auto rounded-xl p-1"
                       >
                         {DEFAULT_MODELS.map((model) => {
@@ -310,7 +311,7 @@ export function AgentEngineTab({
                         initial={{ opacity: 0, y: 4, scale: 0.98 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 4, scale: 0.98 }}
-                        transition={{ duration: 0.12 }}
+                        transition={{ duration: DURATION.fast }}
                         className="popover-surface absolute end-0 bottom-10 z-40 w-[144px] rounded-xl p-1"
                       >
                         {EFFORT_OPTIONS.map((opt) => {

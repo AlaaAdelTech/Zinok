@@ -21,6 +21,7 @@ import type { Agent, Conversation, TaskItem } from '../../../types/workspace';
 import type { GoalItem, WorkTaskItem } from '../../tasks/types';
 import { ZinokLogo } from '../../../components/BrandMarks';
 import { cn } from '../../../utils/cn';
+import { DURATION, EASE } from '../../../lib/motion';
 import {
   AGENT_SEARCH_SCOPES,
   cycleAgentSearchScope,
@@ -339,7 +340,7 @@ export function AgentSearchModal({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.14 }}
+            transition={{ duration: DURATION.fast }}
             onClick={onClose}
             className="absolute inset-0 bg-black/30 backdrop-blur-[1px]"
           />
@@ -349,7 +350,7 @@ export function AgentSearchModal({
             initial={{ opacity: 0, scale: 0.97, y: -6 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: -6 }}
-            transition={{ duration: 0.15, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: DURATION.base, ease: EASE.decelerate }}
             className="popover-surface relative z-10 flex w-full max-w-[660px] flex-col rounded-2xl"
           >
             {/* 1. Input Header with Removable Agent Scope Chip + ESC */}

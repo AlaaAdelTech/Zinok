@@ -12,6 +12,7 @@ import { createId } from '../../../utils/workspaceLogic';
 import { cn } from '../../../utils/cn';
 import type { WorkTaskPriority, WorkTaskStatus } from '../types';
 import { AgentPicker, LabelsPicker, PriorityPicker, ProjectPicker } from './TaskPickers';
+import { DURATION } from '../../../lib/motion';
 
 interface TaskComposerCardProps {
   agents: Agent[];
@@ -159,7 +160,7 @@ export function TaskComposerCard({
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.14 }}
+            transition={{ duration: DURATION.fast }}
             className="overflow-visible border-t border-[var(--border-hairline)]/80"
           >
             {attachments.length > 0 && (
@@ -244,7 +245,7 @@ export function TaskComposerCard({
                         initial={{ opacity: 0, y: 4, scale: 0.98 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 4, scale: 0.98 }}
-                        transition={{ duration: 0.12 }}
+                        transition={{ duration: DURATION.fast }}
                         className="popover-surface absolute end-0 top-full z-40 mt-1.5 w-48 rounded-xl p-1"
                       >
                         <button

@@ -49,6 +49,7 @@ import { AgentToolsTab } from './AgentToolsTab';
 import { AgentCredentialsTab } from './AgentCredentialsTab';
 import { AgentImBotsTab } from './AgentImBotsTab';
 import { AgentStatisticsTab } from './AgentStatisticsTab';
+import { DURATION } from '../../../lib/motion';
 
 interface AgentSettingsViewProps {
   agent: Agent;
@@ -283,7 +284,7 @@ export function AgentSettingsView({
                 initial={{ opacity: 0, y: 4, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 4, scale: 0.98 }}
-                transition={{ duration: 0.12 }}
+                transition={{ duration: DURATION.fast }}
                 className="popover-surface absolute top-10 start-0 z-50 w-[232px] overflow-hidden rounded-2xl"
               >
                 <div className="flex items-center gap-2 border-b border-[var(--border-hairline)] px-2.5 py-2">
@@ -410,7 +411,7 @@ export function AgentSettingsView({
               initial={{ x: isAr ? '100%' : '-100%' }}
               animate={{ x: 0 }}
               exit={{ x: isAr ? '100%' : '-100%' }}
-              transition={{ duration: 0.18 }}
+              transition={{ duration: DURATION.base }}
               className="relative z-10 h-full shadow-xl"
             >
               {sidebarContent}
@@ -484,7 +485,7 @@ export function AgentSettingsView({
                     initial={{ opacity: 0, y: 4, scale: 0.98 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 4, scale: 0.98 }}
-                    transition={{ duration: 0.12 }}
+                    transition={{ duration: DURATION.fast }}
                     className="popover-surface absolute top-9 end-0 z-40 w-[190px] rounded-xl p-1"
                   >
                     <button

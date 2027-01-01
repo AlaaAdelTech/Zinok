@@ -12,6 +12,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { cn } from '../../utils/cn';
 import { useFocusTrap } from './useFocusTrap';
+import { DURATION, EASE } from '../../lib/motion';
 
 export interface ModalProps {
   open: boolean;
@@ -68,7 +69,7 @@ export function Modal({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.15 }}
+            transition={{ duration: DURATION.base }}
             onClick={onClose}
             className="absolute inset-0 bg-black/30 backdrop-blur-[2px]"
           />
@@ -78,7 +79,7 @@ export function Modal({
             initial={{ opacity: 0, scale: 0.97, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: 8 }}
-            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: DURATION.base, ease: EASE.decelerate }}
             className={cn(
               'popover-surface relative z-10 w-full overflow-hidden rounded-2xl outline-none',
               maxWidth

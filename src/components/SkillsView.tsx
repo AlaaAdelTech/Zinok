@@ -33,6 +33,7 @@ import { useWorkspaceStore } from '../store/useWorkspaceStore';
 import { cn } from '../utils/cn';
 import { ZinokLogo } from './BrandMarks';
 import { ImportSkillModal } from '../features/skills/components/ImportSkillModal';
+import { DURATION } from '../lib/motion';
 import {
   SKILL_INSTALL_CATEGORIES,
   countSkillsForAgent,
@@ -310,7 +311,7 @@ export function SkillsView() {
               initial={{ x: isRtl ? '100%' : '-100%' }}
               animate={{ x: 0 }}
               exit={{ x: isRtl ? '100%' : '-100%' }}
-              transition={{ duration: 0.2 }}
+              transition={{ duration: DURATION.base }}
               className="fixed inset-y-0 start-0 z-50 w-[256px] border-e border-[var(--border-hairline)] shadow-xl lg:hidden"
             >
               {sidebarContent}
@@ -499,7 +500,7 @@ export function SkillsView() {
                     initial={{ opacity: 0, y: -8 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.16 }}
+                    transition={{ duration: DURATION.base }}
                     onSubmit={handleCreate}
                     className="mb-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)] p-5 space-y-4"
                   >

@@ -13,6 +13,7 @@ import { AGENT_COLORS, DEFAULT_MODELS } from '../../../data/seedData';
 import type { Agent } from '../../../types/workspace';
 import { ZinokLogo } from '../../../components/BrandMarks';
 import { cn } from '../../../utils/cn';
+import { DURATION, EASE } from '../../../lib/motion';
 import {
   CLI_AGENT_PRESETS,
   pickNextSuggestedAgentName,
@@ -111,7 +112,7 @@ export function CreateAgentModal({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.14 }}
+            transition={{ duration: DURATION.fast }}
             className="fixed inset-0 bg-black/15 backdrop-blur-[1px]"
             onClick={onClose}
           />
@@ -123,7 +124,7 @@ export function CreateAgentModal({
             initial={{ opacity: 0, scale: 0.97, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: 6 }}
-            transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: DURATION.base, ease: EASE.decelerate }}
             className="popover-surface relative z-10 w-full max-w-[464px] overflow-hidden rounded-3xl p-5"
           >
             {/* Header */}

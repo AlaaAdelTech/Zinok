@@ -25,6 +25,7 @@ import {
   REASONING_STEPS,
 } from '../../../components/ModelPickerPopover';
 import { cn } from '../../../utils/cn';
+import { DURATION } from '../../../lib/motion';
 import {
   detectMentionTrigger,
   filterAgentsForSwitcher,
@@ -202,7 +203,7 @@ export function AgentComposer({
             initial={{ opacity: 0, y: 6, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 4, scale: 0.98 }}
-            transition={{ duration: 0.12 }}
+            transition={{ duration: DURATION.fast }}
             className="popover-surface absolute bottom-full start-0 z-40 mb-2 w-[240px] overflow-hidden rounded-2xl p-1.5"
           >
             <div className="px-2 py-1 text-xs font-medium text-[var(--ink-muted)]">
@@ -315,7 +316,7 @@ export function AgentComposer({
                   initial={{ opacity: 0, y: 4, scale: 0.98 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 4, scale: 0.98 }}
-                  transition={{ duration: 0.12 }}
+                  transition={{ duration: DURATION.fast }}
                   className="popover-surface absolute bottom-10 start-0 z-40 w-[212px] rounded-2xl p-1.5"
                 >
                   <button
@@ -432,7 +433,7 @@ export function AgentComposer({
                 initial={{ opacity: 0, y: 4, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 4, scale: 0.98 }}
-                transition={{ duration: 0.12 }}
+                transition={{ duration: DURATION.fast }}
                 className="popover-surface absolute bottom-8 start-0 z-40 w-[236px] rounded-xl p-1"
               >
                 {ENV_OPTIONS.map((envId) => (
@@ -480,7 +481,7 @@ export function AgentComposer({
                 initial={{ opacity: 0, y: 4, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 4, scale: 0.98 }}
-                transition={{ duration: 0.12 }}
+                transition={{ duration: DURATION.fast }}
                 className="popover-surface absolute bottom-8 end-0 z-40 w-[160px] rounded-xl p-1"
               >
                 {MODE_OPTIONS.map((modeId) => (

@@ -65,6 +65,7 @@ import {
   type AgentTaskTemplateIcon,
 } from '../agentsLogic';
 import { TaskDetailView } from '../../tasks/components/TaskDetailView';
+import { DURATION } from '../../../lib/motion';
 
 type AgentTasksSubTab = 'tasks' | 'goals';
 type AgentFollowMode = 'follow' | 'manual' | 'auto';
@@ -1178,7 +1179,7 @@ export function AgentTasksGoalsView({
                           initial={{ opacity: 0, y: 4, scale: 0.98 }}
                           animate={{ opacity: 1, y: 0, scale: 1 }}
                           exit={{ opacity: 0, y: 4, scale: 0.98 }}
-                          transition={{ duration: 0.12 }}
+                          transition={{ duration: DURATION.fast }}
                           className="popover-surface absolute end-0 top-full z-40 mt-1.5 w-48 rounded-xl p-1"
                         >
                           <button
@@ -1299,7 +1300,7 @@ export function AgentTasksGoalsView({
             initial={{ opacity: 0, y: 12, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.98 }}
-            transition={{ duration: 0.16 }}
+            transition={{ duration: DURATION.base }}
             className="popover-surface fixed bottom-5 end-5 z-50 w-[320px] max-w-[calc(100vw-2rem)] rounded-2xl p-4"
           >
             <div className="flex items-start justify-between gap-2">

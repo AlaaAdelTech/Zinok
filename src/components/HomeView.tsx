@@ -10,8 +10,11 @@ import {
 import { ZinokLogo } from './BrandMarks';
 import { ComposerCard } from './ComposerCard';
 import { HomeWidgets } from './HomeWidgets';
-import { MarkdownMessage } from './MarkdownMessage';
+import { StreamingMarkdown } from './StreamingMarkdown';
+import { ThinkingIndicator } from './ThinkingIndicator';
 import { cn } from '../utils/cn';
+import { DURATION, EASE } from '../lib/motion';
+import { useStreamingMessage } from '../lib/useStreamingMessage';
 
 /**
  * Primary Home view (03-home/00-home-overview):
@@ -45,6 +48,12 @@ export function HomeView() {
   const activeAgent = agents.find((a) => a.id === activeAgentId) ?? agents[0];
   const activeConversation =
     conversations.find((c) => c.id === activeConversationId) ?? null;
+  const responseAnimation = useWorkspaceStore(
+    (state) => state.settingsExtended.appearance.responseAnimation
+  );
+  const { streamingId, clearStreaming } = useStreamingMessage(
+    activeConversation?.messages ?? []
+  );
 
   const effectiveLocale = resolveEffectiveLocale(
     preferredLanguage,
@@ -139,7 +148,7 @@ export function HomeView() {
 
         {/* Scrollable Messages */}
         <div className="flex-1 overflow-y-auto px-4 py-6 sm:px-8">
-          <div className="mx-auto max-w-[740px] space-y-6">
+          <div className="density-stack mx-auto max-w-[740px] space-y-6">
             <AnimatePresence initial={false}>
               {activeConversation.messages.map((msg, idx) => {
                 const isUser = msg.role === 'user';
@@ -150,7 +159,7 @@ export function HomeView() {
                     key={msg.id}
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.2 }}
+                    transition={{ duration: DURATION.base }}
                     className={isUser ? 'flex justify-start' : 'flex items-start gap-3'}
                   >
                     {!isUser && (
@@ -188,7 +197,11 @@ export function HomeView() {
                               {msg.modelId}
                             </span>
                           </div>
-                          <MarkdownMessage content={msg.content} />
+                          <StreamingMarkdown
+                            content={msg.content}
+                            animation={msg.id === streamingId ? responseAnimation : 'off'}
+                            onRevealComplete={clearStreaming}
+                          />
                           <div className="mt-2 flex items-center gap-2">
                             <button
                               type="button"
@@ -230,9 +243,11 @@ export function HomeView() {
             </AnimatePresence>
 
             {isGenerating && (
-              <div className="flex items-center gap-3 text-md text-[var(--ink-muted)]">
+              <div className="flex items-center gap-3">
                 <ZinokLogo color={activeAgent.color} size="sm" animated />
-                <span>{isAr ? 'جارٍ إعداد الإجابة...' : 'Preparing response...'}</span>
+                <ThinkingIndicator
+                  label={isAr ? 'جارٍ إعداد الإجابة' : 'Preparing response'}
+                />
               </div>
             )}
             <div ref={bottomRef} />
@@ -263,7 +278,7 @@ export function HomeView() {
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: DURATION.slower, ease: EASE.decelerate }}
         className="my-auto w-full max-w-[740px]"
       >
         {/* Greeting + Mascot Row positioned directly above the Composer */}
@@ -308,7 +323,7 @@ export function HomeView() {
                     initial={{ opacity: 0, y: 6, scale: 0.98 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 4, scale: 0.98 }}
-                    transition={{ duration: 0.14 }}
+                    transition={{ duration: DURATION.fast }}
                     className="popover-surface absolute top-10 start-0 z-50 w-[276px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl"
                   >
                     {/* Search agent input */}
@@ -403,7 +418,7 @@ export function HomeView() {
                 <motion.div
                   initial={{ opacity: 0, x: isAr ? -8 : 8, scale: 0.96 }}
                   animate={{ opacity: 1, x: 0, scale: 1 }}
-                  transition={{ duration: 0.35, delay: 0.1 }}
+                  transition={{ duration: DURATION.slower, delay: 0.1 }}
                   className="mb-9 hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 py-2 text-sm text-[var(--ink-secondary)] shadow-elevation-2 sm:block whitespace-nowrap"
                 >
                   {greetingHintText}

@@ -36,6 +36,7 @@ import {
 } from '../tasksLogic';
 import type { TaskDisplayOptions, TaskFilterState } from '../types';
 import { TaskPriorityIcon, TaskStatusIcon } from './TaskIcons';
+import { DURATION } from '../../../lib/motion';
 
 type FilterCategory =
   | 'status'
@@ -378,7 +379,7 @@ export function TaskFilterPopover({
             initial={{ opacity: 0, y: 4, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 4, scale: 0.98 }}
-            transition={{ duration: 0.13 }}
+            transition={{ duration: DURATION.fast }}
             className="popover-surface absolute end-0 top-full z-40 mt-1.5 w-56 rounded-xl overflow-visible"
           >
             <div className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] px-3 py-2">
@@ -545,7 +546,7 @@ export function TaskDisplayPopover({
             initial={{ opacity: 0, y: 4, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 4, scale: 0.98 }}
-            transition={{ duration: 0.13 }}
+            transition={{ duration: DURATION.fast }}
             className="popover-surface absolute end-0 top-full z-40 mt-1.5 w-[296px] space-y-3 rounded-2xl p-3.5"
           >
             {/* Segmented List / Board toggle */}

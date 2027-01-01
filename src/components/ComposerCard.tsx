@@ -27,6 +27,7 @@ import {
   getModelDisplayName,
 } from './ModelPickerPopover';
 import { cn } from '../utils/cn';
+import { DURATION } from '../lib/motion';
 
 type OpenMenu = 'attach' | 'model' | null;
 
@@ -198,7 +199,7 @@ export function ComposerCard({ compact = false }: { compact?: boolean }) {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.14 }}
+              transition={{ duration: DURATION.fast }}
               className="overflow-hidden border-b border-[var(--border-hairline)]"
             >
               <div className="flex items-center gap-1 px-3 py-1.5">
@@ -311,7 +312,7 @@ export function ComposerCard({ compact = false }: { compact?: boolean }) {
                     initial={{ opacity: 0, y: 4, scale: 0.98 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 4, scale: 0.98 }}
-                    transition={{ duration: 0.13 }}
+                    transition={{ duration: DURATION.fast }}
                     className={cn(
                       'popover-surface absolute start-0 z-40 w-[224px] rounded-2xl p-1.5',
                       compact ? 'bottom-10' : 'top-10'

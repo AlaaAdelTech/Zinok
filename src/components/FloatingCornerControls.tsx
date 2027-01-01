@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { useWorkspaceStore } from '../store/useWorkspaceStore';
 import { cn } from '../utils/cn';
+import { DURATION } from '../lib/motion';
 
 export function FloatingCornerControls() {
   const {
@@ -73,7 +74,7 @@ export function FloatingCornerControls() {
               initial={{ opacity: 0, y: -6, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -6, scale: 0.98 }}
-              transition={{ duration: 0.14 }}
+              transition={{ duration: DURATION.fast }}
               className="popover-surface absolute left-0 top-10 w-64 rounded-2xl p-3 space-y-3"
             >
               <div className="text-sm font-semibold text-[var(--ink-primary)]">

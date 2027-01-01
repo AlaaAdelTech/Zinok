@@ -1,16 +1,8 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { MotionConfig, AnimatePresence, motion } from 'framer-motion';
 import { useWorkspaceStore } from './store/useWorkspaceStore';
 import { Sidebar } from './components/Sidebar';
 import { HomeView } from './components/HomeView';
-import { AgentView } from './components/AgentView';
-import { TasksView } from './components/TasksView';
-import { LibraryView } from './components/LibraryView';
-import { SkillsView } from './components/SkillsView';
-import { InboxView } from './components/InboxView';
-import { MemoryView } from './components/MemoryView';
-import { MarketView } from './components/MarketView';
-import { SettingsView } from './components/SettingsView';
 import { FloatingCornerControls } from './components/FloatingCornerControls';
 import { WorkspaceModals } from './components/WorkspaceModals';
 import { CommandPaletteModal } from './components/CommandPaletteModal';
@@ -24,11 +16,57 @@ import {
 } from './features/onboarding/onboardingLogic';
 import { AuthFlow } from './features/auth/AuthFlow';
 import { parseAuthQueryFlag } from './features/auth/authLogic';
-import { ProjectsWorkspace } from './features/projects/ProjectsWorkspace';
 import { resolveThemeAccentVars } from './features/settings/themeColor';
 import { subscribeFirebaseAuth } from './lib/firebase';
 import { setPersistWriteFailureListener } from './store/persistScope';
 import i18n from './i18n';
+import { DURATION, TRANSITION } from './lib/motion';
+
+/**
+ * Views are split into their own chunks. The landing view (Home) and the always-mounted
+ * chrome (Sidebar, modals) stay in the entry chunk; everything else loads on first visit.
+ * Before this, every view — Inbox, Market, Tasks, Library, Settings — was bundled into a
+ * single 2.76 MB entry chunk even though only one is ever on screen.
+ *
+ * Each declaration is written out longhand so the component keeps its real prop types.
+ */
+const AgentView = lazy(() =>
+  import('./components/AgentView').then((module) => ({ default: module.AgentView }))
+);
+const TasksView = lazy(() =>
+  import('./components/TasksView').then((module) => ({ default: module.TasksView }))
+);
+const LibraryView = lazy(() =>
+  import('./components/LibraryView').then((module) => ({ default: module.LibraryView }))
+);
+const SkillsView = lazy(() =>
+  import('./components/SkillsView').then((module) => ({ default: module.SkillsView }))
+);
+const InboxView = lazy(() =>
+  import('./components/InboxView').then((module) => ({ default: module.InboxView }))
+);
+const MemoryView = lazy(() =>
+  import('./components/MemoryView').then((module) => ({ default: module.MemoryView }))
+);
+const MarketView = lazy(() =>
+  import('./components/MarketView').then((module) => ({ default: module.MarketView }))
+);
+const SettingsView = lazy(() =>
+  import('./components/SettingsView').then((module) => ({ default: module.SettingsView }))
+);
+const ProjectsWorkspace = lazy(() =>
+  import('./features/projects/ProjectsWorkspace').then((module) => ({
+    default: module.ProjectsWorkspace,
+  }))
+);
+
+function ViewFallback() {
+  return (
+    <div className="flex h-full w-full items-center justify-center" aria-hidden="true">
+      <div className="h-6 w-6 animate-spin rounded-full border-2 border-[var(--border-hairline)] border-t-[var(--theme-accent)]" />
+    </div>
+  );
+}
 
 export default function App() {
   const {
@@ -83,6 +121,32 @@ export default function App() {
   );
   const documentDirection = effectiveLocale === 'ar' ? 'rtl' : 'ltr';
 
+  // View-level transition, driven by the user's `transitionAnimation` preference
+  // (Conversation settings). Previously this control was persisted and rendered but never
+  // read by anything — the viewport always cross-faded in 0.12s.
+  const transitionAnimation = settingsExtended.conversation.transitionAnimation;
+  const viewTransition =
+    transitionAnimation === 'none'
+      ? {
+          initial: false as const,
+          animate: { opacity: 1 },
+          exit: { opacity: 0 },
+          transition: { duration: 0 },
+        }
+      : transitionAnimation === 'fade'
+        ? {
+            initial: { opacity: 0 },
+            animate: { opacity: 1 },
+            exit: { opacity: 0 },
+            transition: TRANSITION.fast,
+          }
+        : {
+            initial: { opacity: 0, y: 8 },
+            animate: { opacity: 1, y: 0 },
+            exit: { opacity: 0, y: -6 },
+            transition: TRANSITION.base,
+          };
+
   // Sync Tailwind dark class on <html> including OS theme tracking
   useEffect(() => {
     const root = document.documentElement;
@@ -108,11 +172,17 @@ export default function App() {
   }, [effectiveLocale, documentDirection]);
 
   // Apply the selected theme accent color across the entire workspace.
+  // Apply the selected theme accent color across the entire workspace.
   useEffect(() => {
     const root = document.documentElement;
     const accentVars = resolveThemeAccentVars(settingsExtended.appearance.accentColor);
     Object.entries(accentVars).forEach(([name, value]) => root.style.setProperty(name, value));
   }, [settingsExtended.appearance.accentColor]);
+
+  // Interface density → <html data-density>, consumed by .density-stack in index.css.
+  useEffect(() => {
+    document.documentElement.dataset.density = settingsExtended.appearance.interfaceDensity;
+  }, [settingsExtended.appearance.interfaceDensity]);
 
   // Keep active Google Sign-In session synchronized with Firebase Auth
   useEffect(() => {
@@ -192,29 +262,31 @@ export default function App() {
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.div
                 key={activeProjectId ? `project:${activeProjectId}` : projectsIndexOpen ? 'projects-index' : activeView}
-                initial={false}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.12, ease: 'easeOut' }}
+                initial={viewTransition.initial}
+                animate={viewTransition.animate}
+                exit={viewTransition.exit}
+                transition={viewTransition.transition}
                 className="h-full w-full"
               >
-                {activeProjectId ? (
-                  <ProjectsWorkspace projectId={activeProjectId} />
-                ) : projectsIndexOpen ? (
-                  <ProjectsWorkspace projectId={null} />
-                ) : (
-                  <>
-                    {activeView === 'home' && <HomeView />}
-                    {activeView === 'agent' && <AgentView />}
-                    {activeView === 'tasks' && <TasksView />}
-                    {activeView === 'library' && <LibraryView />}
-                    {activeView === 'skills' && <SkillsView />}
-                    {activeView === 'inbox' && <InboxView />}
-                    {activeView === 'memory' && <MemoryView />}
-                    {activeView === 'market' && <MarketView />}
-                    {activeView === 'settings' && <SettingsView />}
-                  </>
-                )}
+                <Suspense fallback={<ViewFallback />}>
+                  {activeProjectId ? (
+                    <ProjectsWorkspace projectId={activeProjectId} />
+                  ) : projectsIndexOpen ? (
+                    <ProjectsWorkspace projectId={null} />
+                  ) : (
+                    <>
+                      {activeView === 'home' && <HomeView />}
+                      {activeView === 'agent' && <AgentView />}
+                      {activeView === 'tasks' && <TasksView />}
+                      {activeView === 'library' && <LibraryView />}
+                      {activeView === 'skills' && <SkillsView />}
+                      {activeView === 'inbox' && <InboxView />}
+                      {activeView === 'memory' && <MemoryView />}
+                      {activeView === 'market' && <MarketView />}
+                      {activeView === 'settings' && <SettingsView />}
+                    </>
+                  )}
+                </Suspense>
               </motion.div>
             </AnimatePresence>
           </main>
@@ -235,7 +307,7 @@ export default function App() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 12 }}
-                transition={{ duration: 0.18 }}
+                transition={{ duration: DURATION.base }}
                 role="status"
                 aria-live="polite"
                 dir="auto"

@@ -12,6 +12,7 @@ import { SignInEmailStep } from './components/SignInEmailStep';
 import { SignInPasswordStep } from './components/SignInPasswordStep';
 import { SignUpStep } from './components/SignUpStep';
 import { ForgotPasswordStep } from './components/ForgotPasswordStep';
+import { DURATION, EASE } from '../../lib/motion';
 
 interface AuthFlowProps {
   onSuccess: () => void;
@@ -81,7 +82,7 @@ export function AuthFlow({ onSuccess, onClose }: AuthFlowProps) {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: DURATION.base, ease: EASE.decelerate }}
           className="flex w-full justify-center"
         >
           {screen === 'signin-email' && (
@@ -167,7 +168,7 @@ export function AuthFlow({ onSuccess, onClose }: AuthFlowProps) {
               initial={{ opacity: 0, scale: 0.97, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97, y: 8 }}
-              transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: DURATION.base, ease: EASE.decelerate }}
               className="popover-surface relative z-10 w-full max-w-md rounded-2xl p-5"
             >
               <div className="flex items-center justify-between border-b border-[var(--border-hairline)] pb-3">

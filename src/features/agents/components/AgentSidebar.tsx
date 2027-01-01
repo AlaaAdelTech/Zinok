@@ -21,6 +21,7 @@ import { ZinokLogo } from '../../../components/BrandMarks';
 import { cn } from '../../../utils/cn';
 import { filterAgentsForSwitcher } from '../agentsLogic';
 import type { AgentWorkspaceSection } from '../types';
+import { DURATION } from '../../../lib/motion';
 
 interface AgentSidebarProps {
   agent: Agent;
@@ -160,7 +161,7 @@ export function AgentSidebar({
               initial={{ opacity: 0, y: 6, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 4, scale: 0.98 }}
-              transition={{ duration: 0.13 }}
+              transition={{ duration: DURATION.fast }}
               className="popover-surface absolute top-[48px] start-2.5 z-50 w-[232px] overflow-hidden rounded-2xl"
             >
               <div className="flex items-center gap-2 border-b border-[var(--border-hairline)] px-2.5 py-2">
@@ -302,7 +303,7 @@ export function AgentSidebar({
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.16 }}
+                transition={{ duration: DURATION.base }}
                 className="mt-1 space-y-0.5 overflow-hidden"
               >
                 {topics.map((topic) => {

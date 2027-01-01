@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import type { ModelOption } from '../types/workspace';
 import { cn } from '../utils/cn';
+import { DURATION, EASE } from '../lib/motion';
 
 const IDLE_OFFSETS = [
   { x: 0, y: 0 },
@@ -258,8 +259,8 @@ export function ZinokLogo({
         className={cn('relative inline-flex shrink-0 select-none items-center justify-center', dimensions, className)}
         initial={{ y: 12, opacity: 0, rotate: -6 }}
         animate={{ y: 0, opacity: 1, rotate: 0 }}
-        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] as const }}
-        whileHover={{ y: -4, rotate: 2, transition: { duration: 0.2 } }}
+        transition={{ duration: DURATION.slower, ease: EASE.decelerate }}
+        whileHover={{ y: -4, rotate: 2, transition: { duration: DURATION.base } }}
       >
         {svgContent}
       </motion.div>

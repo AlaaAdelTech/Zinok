@@ -136,21 +136,60 @@ persistence task (see §8).
 
 ## 6. Motion
 
-Current state (honest inventory):
+### Tokens — `src/lib/motion.ts`
 
-- 47 files import `motion` from `framer-motion`; ~97 inline `transition={{…}}` objects.
-- Durations are hardcoded per call site across eight values
-  (`0.12, 0.13, 0.14, 0.16, 0.18, 0.2, 0.28, 0.45`); the easing `[0.16, 1, 0.3, 1]` is repeated
-  by hand in ~20 places; springs appear twice (the mascot).
-- Three layout-animating `height: 'auto'` transitions cause per-frame reflow.
+One module holds every motion decision. It is plain data (no React, no framer-motion import)
+so it can be unit tested and reused from CSS.
+
+| Group | Values |
+| :--- | :--- |
+| `DURATION` | `instant` 0.09 · `fast` 0.14 · `base` 0.2 · `slow` 0.3 · `slower` 0.45 |
+| `EASE` | `standard` · `decelerate` `[0.16,1,0.3,1]` · `accelerate` · `emphasized` |
+| `SPRING` | `snappy` · `gentle` · `bouncy` |
+| `TRANSITION` | `instant` · `fast` · `base` · `slow` · `fade` · `settle` |
+| `VARIANTS` | `fadeUp` · `popover` · `dialog` · `backdrop` |
+
+`LEGACY_DURATION_MAP` records how the old literal durations were folded into the scale.
+
+Before this, 90 transition objects carried eight different hardcoded durations and the curve
+`[0.16, 1, 0.3, 1]` was pasted by hand 20 times. A codemod replaced 90 durations and 20
+easings across 43 files with the tokens.
+
+### Streaming replies
+
+- `src/lib/useStreamedText.ts` reveals text progressively; `STREAM_SPEEDS.agile` ≈ 250 chars/s,
+  `elegant` ≈ 77 chars/s.
+- `src/lib/useStreamingMessage.ts` decides *which* message streams. Only a message that
+  arrives after mount is streamed — rehydrated history renders instantly.
+- `src/components/StreamingMarkdown.tsx` wires the two together around `MarkdownMessage`.
+- `src/components/ThinkingIndicator.tsx` is the three-dot indicator shown during the wait. It
+  replaced a static "Preparing response…" string.
+
+### The three previously-dead settings are now live
+
+| Setting | Effect |
+| :--- | :--- |
+| `appearance.responseAnimation` (`off`/`agile`/`elegant`) | streaming speed of a new reply; `off` renders instantly |
+| `conversation.transitionAnimation` (`none`/`fade`/`smooth`) | view transition in `App.tsx` (instant / cross-fade / fade + rise) |
+| `appearance.interfaceDensity` (`compact`/`loose`) | `<html data-density>` → `--density-stack-gap` → `.density-stack` message stacks |
+
+### Code splitting
+
+`App.tsx` lazy-loads eight views plus `ProjectsWorkspace` behind one `<Suspense>` boundary.
+Home and the always-mounted chrome (Sidebar, modals) stay in the entry chunk.
+
+| | Before | After |
+| :--- | :--- | :--- |
+| Entry JS | 2,764 kB (708 kB gzip) | 1,522 kB (458 kB gzip) |
+| Per-view chunks | — | AgentView 216 kB · LibraryView 176 kB · SettingsView 171 kB · InboxView 166 kB · MarketView 111 kB · ProjectsWorkspace 89 kB · TasksView 79 kB · MemoryView 29 kB · SkillsView 23 kB |
+
+### Still open
+
+- Seven `animate={{ height: 'auto' }}` transitions still reflow per frame; they should use the
+  `grid-template-rows: 0fr → 1fr` technique.
+- 47 files still import `motion` (the full feature set) rather than `m` + `LazyMotion`.
 - `MotionConfig reducedMotion="user"` is global and `src/index.css` has a
-  `prefers-reduced-motion` kill-switch — both correct, must be preserved.
-- The appearance controls `responseAnimation`, `transitionAnimation` and `interfaceDensity` are
-  rendered in Settings and persisted, but **no code reads them yet**.
-
-Target state (not yet implemented): a single `src/lib/motion.ts` exporting durations, easings,
-springs and variants; `LazyMotion` + `m` instead of `motion`; `grid-template-rows` instead of
-`height: 'auto'`; the three settings wired to the tokens they claim to control.
+  `prefers-reduced-motion` kill-switch — both must be preserved.
 
 
 ---
@@ -178,16 +217,17 @@ Notes:
 
 1. Move base64 images out of `localStorage` into IndexedDB (asset ids in state, object URLs at
    render).
-2. Streamed replies instead of a single 550 ms timer (per-conversation generation state landed).
-3. Motion system: tokens, `LazyMotion`, layout-safe expands, wiring the three dead settings.
+2. Replace the seven `animate={{ height: 'auto' }}` transitions with `grid-template-rows`.
+3. Switch 47 files from `motion` to `m` + `LazyMotion` (the entry chunk still carries the full
+   framer-motion feature set).
 4. Finish the primitive layer: `Avatar`, `AvatarGroup`, `Button`, `IconButton`, `Field`,
    `Popover`, `Tooltip`, `Skeleton`, `Toast`, `EmptyState`. `Modal` + `useFocusTrap` are done.
 5. Unified `<Avatar>` primitive replacing the four current implementations.
 6. i18n cleanup: move inline Arabic literals into bundles so English mode is complete.
 7. Accessibility: migrate the remaining dialogs to the shared `Modal`. 26 components still
    declare `aria-modal="true"` on a hand-rolled shell with no focus trap.
-8. Route-level code splitting and a bundle budget.
-9. Self-host the three font families (remove the render-blocking Google Fonts request).
+8. Self-host the three font families (remove the render-blocking Google Fonts request).
+9. Enforce a bundle budget in CI (entry chunk is now 1,522 kB / 458 kB gzip).
 
 ---
 

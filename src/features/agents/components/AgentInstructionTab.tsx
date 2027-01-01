@@ -20,6 +20,7 @@ import {
   INSTRUCTION_SLASH_COMMANDS,
 } from '../agentsLogic';
 import type { AgentMentionMatch } from '../types';
+import { DURATION, EASE } from '../../../lib/motion';
 
 interface AgentInstructionTabProps {
   agent: Agent;
@@ -232,7 +233,7 @@ export function AgentInstructionTab({
               initial={{ opacity: 0, y: 6, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 4, scale: 0.98 }}
-              transition={{ duration: 0.12 }}
+              transition={{ duration: DURATION.fast }}
               className="popover-surface absolute start-4 top-12 z-30 w-[290px] overflow-hidden rounded-2xl p-1.5"
             >
               <div className="px-2.5 py-1.5 text-xs font-medium text-[var(--ink-muted)]">
@@ -288,7 +289,7 @@ export function AgentInstructionTab({
               initial={{ x: isAr ? '-100%' : '100%' }}
               animate={{ x: 0 }}
               exit={{ x: isAr ? '-100%' : '100%' }}
-              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: DURATION.base, ease: EASE.decelerate }}
               className="flex h-full w-full max-w-[340px] flex-col border-s border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-2xl"
             >
               <div className="flex h-[52px] items-center justify-between border-b border-[var(--border-hairline)] px-4">

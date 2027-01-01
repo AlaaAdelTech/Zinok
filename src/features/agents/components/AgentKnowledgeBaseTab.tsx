@@ -14,6 +14,7 @@ import type { Agent, AgentKnowledgeConfig } from '../../../types/workspace';
 import type { KnowledgeBaseItem, LibraryDoc } from '../../library/types';
 import { ZinokLogo } from '../../../components/BrandMarks';
 import { cn } from '../../../utils/cn';
+import { DURATION } from '../../../lib/motion';
 import {
   formatAttachmentBytes,
   normalizeKnowledgeConfig,
@@ -389,7 +390,7 @@ export function AgentKnowledgeBaseTab({
               initial={{ opacity: 0, y: 10, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 6, scale: 0.98 }}
-              transition={{ duration: 0.14 }}
+              transition={{ duration: DURATION.fast }}
               className="popover-surface w-full max-w-[440px] overflow-hidden rounded-2xl"
             >
               <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-4 py-3">
@@ -469,7 +470,7 @@ export function AgentKnowledgeBaseTab({
               initial={{ opacity: 0, y: 10, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 6, scale: 0.98 }}
-              transition={{ duration: 0.14 }}
+              transition={{ duration: DURATION.fast }}
               className="popover-surface w-full max-w-[480px] overflow-hidden rounded-2xl"
             >
               <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-4 py-3">

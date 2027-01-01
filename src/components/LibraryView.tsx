@@ -32,6 +32,7 @@ import { DriveView } from '../features/library/components/DriveView';
 import { WorksView } from '../features/library/components/WorksView';
 import { AttachmentsView } from '../features/library/components/AttachmentsView';
 import { CreateKnowledgeBaseModal } from '../features/library/components/CreateKnowledgeBaseModal';
+import { DURATION } from '../lib/motion';
 import type {
   LibrarySection,
   LibrarySortConfig,
@@ -309,7 +310,7 @@ export function LibraryView() {
               initial={{ x: isRtl ? '100%' : '-100%' }}
               animate={{ x: 0 }}
               exit={{ x: isRtl ? '100%' : '-100%' }}
-              transition={{ duration: 0.2 }}
+              transition={{ duration: DURATION.base }}
               className="fixed inset-y-0 start-0 z-50 w-[268px] border-e border-[var(--border-hairline)] shadow-xl lg:hidden"
             >
               <LibrarySidebar {...sidebarProps} onCloseMobile={() => setMobileLibSidebarOpen(false)} />

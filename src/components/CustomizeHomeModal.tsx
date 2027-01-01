@@ -9,6 +9,7 @@ import {
   type HomePreset,
 } from '../utils/homeLayout';
 import { cn } from '../utils/cn';
+import { DURATION, EASE } from '../lib/motion';
 
 const PRESET_OPTIONS: Array<{ id: HomePreset; en: string; ar: string }> = [
   { id: 'minimal', en: 'Minimal', ar: 'مبسّط' },
@@ -111,7 +112,7 @@ export function CustomizeHomeModal() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.16 }}
+            transition={{ duration: DURATION.base }}
             onClick={() => setModal('customizeHome', false)}
             className="absolute inset-0 bg-black/[0.08] backdrop-blur-[1px]"
             aria-hidden="true"
@@ -125,7 +126,7 @@ export function CustomizeHomeModal() {
             initial={{ opacity: 0, y: 8, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 6, scale: 0.98 }}
-            transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: DURATION.base, ease: EASE.decelerate }}
             className="popover-surface relative z-10 flex w-[432px] max-w-full flex-col overflow-hidden rounded-3xl bg-[var(--surface-card)]"
           >
             {/* Header */}

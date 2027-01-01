@@ -53,6 +53,7 @@ import {
 import { ZinokLogo, PixelMosaicLogo } from './BrandMarks';
 import { cn } from '../utils/cn';
 import { useResizablePane } from '../features/library/hooks/useResizablePane';
+import { DURATION, EASE } from '../lib/motion';
 import {
   CollapsedPaneRailButton,
   ResizablePaneHandle,
@@ -499,7 +500,7 @@ export function Sidebar() {
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.16 }}
+                transition={{ duration: DURATION.base }}
                 className="flex flex-col gap-0.5 overflow-hidden"
               >
                 {creatingProject && (
@@ -594,7 +595,7 @@ export function Sidebar() {
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.18 }}
+                transition={{ duration: DURATION.base }}
                 className="flex flex-col gap-0.5 overflow-hidden"
               >
                 {shownAgents.map((agent) => {
@@ -925,7 +926,7 @@ export function Sidebar() {
                 initial={{ opacity: 0, y: 6, scale: 0.97 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 4, scale: 0.97 }}
-                transition={{ duration: 0.14 }}
+                transition={{ duration: DURATION.fast }}
                 className="popover-surface absolute bottom-10 right-0 left-auto z-50 w-[198px] rounded-2xl p-1.5"
               >
                 <button
@@ -1061,7 +1062,7 @@ export function Sidebar() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.18 }}
+              transition={{ duration: DURATION.base }}
               onClick={() => setModal('mobileSidebar', false)}
               className="fixed inset-0 z-40 bg-black/25 backdrop-blur-[1px] lg:hidden"
               aria-hidden="true"
@@ -1070,7 +1071,7 @@ export function Sidebar() {
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
-              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: DURATION.slow, ease: EASE.decelerate }}
               className="fixed inset-y-0 right-0 z-50 w-[268px] border-l border-[var(--border-hairline)] shadow-xl lg:hidden"
             >
               {sidebarContent}
@@ -1090,7 +1091,7 @@ export function Sidebar() {
             initial={{ opacity: 0, y: 6, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 4, scale: 0.97 }}
-            transition={{ duration: 0.14 }}
+            transition={{ duration: DURATION.fast }}
             style={{ top: accountAnchor.top, left: accountAnchor.left }}
             className="popover-surface fixed z-50 w-[264px] rounded-2xl p-3 space-y-2.5"
           >
@@ -1248,7 +1249,7 @@ export function Sidebar() {
             initial={{ opacity: 0, scale: 0.96, x: moreAnchor.isMobile ? 0 : 8 }}
             animate={{ opacity: 1, scale: 1, x: 0 }}
             exit={{ opacity: 0, scale: 0.96, x: moreAnchor.isMobile ? 0 : 8 }}
-            transition={{ duration: 0.14, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: DURATION.fast, ease: EASE.decelerate }}
             style={{ top: moreAnchor.top, left: moreAnchor.left }}
             className="popover-surface fixed z-50 w-[224px] rounded-2xl p-1.5"
           >
@@ -1313,7 +1314,7 @@ export function Sidebar() {
             initial={{ opacity: 0, scale: 0.96, y: -4 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: -4 }}
-            transition={{ duration: 0.13 }}
+            transition={{ duration: DURATION.fast }}
             style={{ top: sectionMenu.top, left: sectionMenu.left }}
             className="popover-surface fixed z-50 w-[204px] rounded-2xl p-1.5"
           >

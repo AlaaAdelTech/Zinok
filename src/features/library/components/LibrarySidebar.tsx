@@ -49,6 +49,7 @@ import type {
   LibraryTabKind,
 } from '../types';
 import { KnowledgeBaseIcon, LibraryAddMenu, LibrarySortPopover } from './LibraryPrimitives';
+import { DURATION } from '../../../lib/motion';
 
 interface LibrarySidebarProps {
   activeTarget: LibraryTabKind;
@@ -754,7 +755,7 @@ export function MyDocsFloatingPanel({
           initial={{ opacity: 0, x: isRtl ? 16 : -16 }}
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: isRtl ? 16 : -16 }}
-          transition={{ duration: 0.16 }}
+          transition={{ duration: DURATION.base }}
           style={{ width }}
           className="absolute inset-y-0 start-0 z-30 flex max-w-[85vw] flex-col border-e border-[var(--border-hairline)] bg-[var(--surface-sidebar)] shadow-xl"
         >

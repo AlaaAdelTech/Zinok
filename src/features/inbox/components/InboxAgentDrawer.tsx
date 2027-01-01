@@ -54,6 +54,7 @@ import type {
   InboxTeamMember,
 } from '../types';
 import { ChannelBadge } from './InboxPrimitives';
+import { DURATION } from '../../../lib/motion';
 
 type StreamViewMode = 'all' | 'dialogue' | 'tracking';
 
@@ -321,7 +322,7 @@ export function InboxAgentDrawer({
               initial={{ opacity: 0, y: 6, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 6, scale: 0.98 }}
-              transition={{ duration: 0.14 }}
+              transition={{ duration: DURATION.fast }}
               className="popover-surface absolute end-2 start-2 top-full z-50 mt-1.5 flex max-h-[460px] flex-col overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-2xl"
             >
               <div className="space-y-2 border-b border-[var(--border-hairline)] p-2.5">

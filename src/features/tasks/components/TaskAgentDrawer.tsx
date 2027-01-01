@@ -23,6 +23,7 @@ import type { Agent, ModelOption } from '../../../types/workspace';
 import { MarkdownMessage } from '../../../components/MarkdownMessage';
 import { cn } from '../../../utils/cn';
 import type { TaskAgentTopic, WebSearchMode } from '../types';
+import { DURATION } from '../../../lib/motion';
 
 interface TaskAgentDrawerProps {
   open: boolean;
@@ -131,7 +132,7 @@ export function TaskAgentDrawer({
             initial={{ opacity: 0, x: isRtl ? -24 : 24 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: isRtl ? -24 : 24 }}
-            transition={{ duration: 0.16 }}
+            transition={{ duration: DURATION.base }}
             aria-label={t('taskDrawer.taskAgentLabel')}
             className={cn(
               'flex h-full flex-col border-s border-[var(--border-hairline)] bg-[var(--surface-canvas)]',

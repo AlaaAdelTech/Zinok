@@ -10,6 +10,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { FileUp, GitBranch, Link2, Upload, X } from 'lucide-react';
 import type { SkillItem } from '../../../types/workspace';
 import { cn } from '../../../utils/cn';
+import { DURATION } from '../../../lib/motion';
 import {
   extractSkillDraftFromMarkdown,
   parseGithubRepoUrl,
@@ -249,7 +250,7 @@ export function ImportSkillModal({
             initial={{ opacity: 0, scale: 0.96, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
-            transition={{ duration: 0.16 }}
+            transition={{ duration: DURATION.base }}
             className="popover-surface relative z-10 w-full max-w-[540px] rounded-2xl p-6 shadow-2xl"
           >
             {/* Header */}

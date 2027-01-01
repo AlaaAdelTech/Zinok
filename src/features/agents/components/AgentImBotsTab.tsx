@@ -12,6 +12,7 @@ import {
 import type { Agent } from '../../../types/workspace';
 import { ZinokLogo } from '../../../components/BrandMarks';
 import { cn } from '../../../utils/cn';
+import { DURATION } from '../../../lib/motion';
 import {
   getPersonalDeviceLabel,
   IM_BOT_CHANNELS,
@@ -265,7 +266,7 @@ export function AgentImBotsTab({
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, height: 0, marginBottom: 0, overflow: 'hidden' }}
-            transition={{ duration: 0.18 }}
+            transition={{ duration: DURATION.base }}
             role="status"
             aria-live="polite"
             className="mb-7 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-amber-200/80 bg-[#fffaf0] px-4 py-3.5 dark:border-amber-800/50 dark:bg-amber-950/25 sm:px-5"
@@ -397,7 +398,7 @@ export function AgentImBotsTab({
               initial={{ opacity: 0, scale: 0.96, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97, y: 6 }}
-              transition={{ duration: 0.16 }}
+              transition={{ duration: DURATION.base }}
               onClick={(e) => e.stopPropagation()}
               className="w-full max-w-md rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-5 shadow-elevation-4"
             >

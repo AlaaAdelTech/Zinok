@@ -22,6 +22,7 @@ import {
   X,
 } from 'lucide-react';
 import { cn } from '../../../utils/cn';
+import { DURATION, EASE } from '../../../lib/motion';
 import {
   type ChannelStorageStats,
   formatStorageSize,
@@ -61,7 +62,7 @@ export function StorageProgressBar({
       <motion.div
         initial={{ width: 0 }}
         animate={{ width: `${safe}%` }}
-        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: DURATION.slower, ease: EASE.decelerate }}
         className="h-full rounded-full"
         style={{ backgroundColor: barColor }}
       />
@@ -181,7 +182,7 @@ export function DriveStorageOverview({
               key={seg.providerId}
               initial={{ width: 0 }}
               animate={{ width: `${Math.max(seg.shareOfTotalQuota > 0 ? 1 : 0, seg.shareOfTotalQuota)}%` }}
-              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: DURATION.slower, ease: EASE.decelerate }}
               title={`${locale === 'ar' ? seg.labelAr : seg.labelEn}: ${formatStorageSize(seg.bytes)}`}
               className="h-full first:rounded-s-full"
               style={{ backgroundColor: seg.color }}

@@ -47,6 +47,7 @@ import type {
 } from '../types';
 import { TaskPriorityIcon } from './TaskIcons';
 import { AgentPicker, LabelsPicker, PriorityPicker, ProjectPicker } from './TaskPickers';
+import { DURATION } from '../../../lib/motion';
 
 interface ScheduledTabProps {
   layout: ScheduledLayoutMode;
@@ -547,7 +548,7 @@ export function ScheduledTab({
               initial={{ opacity: 0, scale: 0.97, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97, y: 10 }}
-              transition={{ duration: 0.15 }}
+              transition={{ duration: DURATION.base }}
               onClick={(e) => e.stopPropagation()}
               role="dialog"
               aria-modal="true"
@@ -611,7 +612,7 @@ export function ScheduledTab({
                           initial={{ opacity: 0, y: 6, scale: 0.98 }}
                           animate={{ opacity: 1, y: 0, scale: 1 }}
                           exit={{ opacity: 0, y: 6, scale: 0.98 }}
-                          transition={{ duration: 0.13 }}
+                          transition={{ duration: DURATION.fast }}
                           className="popover-surface absolute start-0 bottom-full z-50 mb-2 w-[340px] rounded-2xl p-4 space-y-4"
                         >
                           <div className="text-md font-semibold text-[var(--ink-primary)]">
@@ -708,7 +709,7 @@ export function ScheduledTab({
                                   initial={{ height: 0, opacity: 0 }}
                                   animate={{ height: 'auto', opacity: 1 }}
                                   exit={{ height: 0, opacity: 0 }}
-                                  transition={{ duration: 0.14 }}
+                                  transition={{ duration: DURATION.fast }}
                                   className="overflow-hidden pt-3 space-y-3"
                                 >
                                   <div>

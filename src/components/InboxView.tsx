@@ -82,6 +82,7 @@ import {
   type InboxSettingsTab,
 } from '../features/inbox/components/InboxModals';
 import { CustomerProfileView } from '../features/inbox/components/CustomerProfileView';
+import { DURATION } from '../lib/motion';
 import {
   CustomersDirectoryView,
   OrdersManagementView,
@@ -511,7 +512,7 @@ export function InboxView() {
               initial={{ opacity: 0, y: 6, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 6, scale: 0.97 }}
-              transition={{ duration: 0.14 }}
+              transition={{ duration: DURATION.fast }}
               className="popover-surface absolute bottom-full start-2 end-2 z-50 mb-1.5 rounded-2xl p-1.5 space-y-0.5"
             >
               <div className="px-2.5 py-1 text-xs font-medium text-[var(--ink-muted)]">
@@ -626,7 +627,7 @@ export function InboxView() {
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
-              transition={{ duration: 0.2 }}
+              transition={{ duration: DURATION.base }}
               className="fixed inset-y-0 right-0 z-50 w-[240px] border-e border-[var(--border-hairline)] shadow-xl lg:hidden"
             >
               {navRailContent}

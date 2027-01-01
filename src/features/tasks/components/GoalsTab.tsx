@@ -53,6 +53,7 @@ import type {
 } from '../types';
 import { AgentPicker } from './TaskPickers';
 import { GoalTargetIcon } from './TaskIcons';
+import { DURATION } from '../../../lib/motion';
 
 interface GoalsTabProps {
   goals: GoalItem[];
@@ -909,7 +910,7 @@ export function GoalsTab({
               initial={{ opacity: 0, scale: 0.97, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97, y: 10 }}
-              transition={{ duration: 0.16 }}
+              transition={{ duration: DURATION.base }}
               onClick={(e) => e.stopPropagation()}
               role="dialog"
               aria-modal="true"

@@ -44,6 +44,7 @@ import {
 import { ZinokLogo } from './BrandMarks';
 import { cn } from '../utils/cn';
 import type { NavView } from '../types/workspace';
+import { DURATION, EASE } from '../lib/motion';
 
 const TAB_LABELS: Record<PaletteFilterTab, { ar: string; en: string }> = {
   all: { ar: 'الكل', en: 'All' },
@@ -401,7 +402,7 @@ export function CommandPaletteModal() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.14 }}
+            transition={{ duration: DURATION.fast }}
             onClick={() => setModal('search', false)}
             className="absolute inset-0 bg-black/30 backdrop-blur-[1.5px]"
           />
@@ -411,7 +412,7 @@ export function CommandPaletteModal() {
             initial={{ opacity: 0, scale: 0.97, y: -6 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: -6 }}
-            transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: DURATION.base, ease: EASE.decelerate }}
             className="popover-surface relative z-10 flex w-full max-w-[660px] flex-col overflow-hidden rounded-3xl"
           >
             {/* 1. Search Input Header */}

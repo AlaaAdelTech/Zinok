@@ -33,6 +33,7 @@ import {
   toggleSectionVisibility,
 } from '../utils/sidebarConfig';
 import { cn } from '../utils/cn';
+import { DURATION, EASE } from '../lib/motion';
 
 const NAV_META: Record<SidebarNavId, { ar: string; en: string; icon: typeof ListChecks }> = {
   tasks: { ar: 'المهام والأهداف', en: 'Tasks and goals', icon: ListChecks },
@@ -146,7 +147,7 @@ export function CustomizeSidebarModal() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.14 }}
+            transition={{ duration: DURATION.fast }}
             onClick={() => setModal('customizeSidebar', false)}
             className="absolute inset-0 bg-black/20 backdrop-blur-[2px]"
           />
@@ -155,7 +156,7 @@ export function CustomizeSidebarModal() {
             initial={{ opacity: 0, scale: 0.97, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: 8 }}
-            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: DURATION.base, ease: EASE.decelerate }}
             className="popover-surface relative z-10 w-full max-w-[368px] rounded-3xl p-4"
           >
             {/* Header */}

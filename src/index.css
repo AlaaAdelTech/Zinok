@@ -192,3 +192,23 @@
 .workspace-divider {
   border-color: var(--border-hairline);
 }
+
+/* ---------------------------------------------------------------------
+ * Interface density
+ *
+ * Driven by `appearance.interfaceDensity` (Settings → Appearance), written to
+ * `<html data-density>` in src/App.tsx. `compact` is the default, so the
+ * default rhythm is the tighter one; `loose` opens the message stacks up.
+ * ------------------------------------------------------------------- */
+:root {
+  --density-stack-gap: 1.25rem;
+}
+
+[data-density='loose'] {
+  --density-stack-gap: 1.75rem;
+}
+
+/* Overrides Tailwind's `space-y-*` on the chat message stacks only. */
+.density-stack > :not([hidden]) ~ :not([hidden]) {
+  margin-top: var(--density-stack-gap);
+}

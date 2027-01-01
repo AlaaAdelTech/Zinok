@@ -17,8 +17,10 @@ import {
 import { useWorkspaceStore, useIsGenerating } from '../store/useWorkspaceStore';
 import { resolveEffectiveLocale } from '../features/onboarding/onboardingLogic';
 import { ZinokLogo } from './BrandMarks';
-import { MarkdownMessage } from './MarkdownMessage';
+import { StreamingMarkdown } from './StreamingMarkdown';
+import { ThinkingIndicator } from './ThinkingIndicator';
 import { cn } from '../utils/cn';
+import { useStreamingMessage } from '../lib/useStreamingMessage';
 import {
   buildAgentGreeting,
   filterAgentTopics,
@@ -37,6 +39,7 @@ import { AgentSettingsView } from '../features/agents/components/AgentSettingsVi
 import { AgentSearchModal } from '../features/agents/components/AgentSearchModal';
 import { AgentTasksGoalsView } from '../features/agents/components/AgentTasksGoalsView';
 import { AgentScheduledView } from '../features/agents/components/AgentScheduledView';
+import { DURATION, EASE } from '../lib/motion';
 import type {
   AgentEnvironmentId,
   AgentExecutionMode,
@@ -110,6 +113,10 @@ export function AgentView() {
   );
   const activeTopic =
     agentTopics.find((c) => c.id === activeConversationId) ?? null;
+  const responseAnimation = useWorkspaceStore(
+    (state) => state.settingsExtended.appearance.responseAnimation
+  );
+  const { streamingId, clearStreaming } = useStreamingMessage(activeTopic?.messages ?? []);
 
   const [section, setSection] = useState<AgentWorkspaceSection>('chat');
   const [workspaceOpen, setWorkspaceOpen] = useState(true);
@@ -324,7 +331,7 @@ export function AgentView() {
               initial={{ x: isAr ? '100%' : '-100%' }}
               animate={{ x: 0 }}
               exit={{ x: isAr ? '100%' : '-100%' }}
-              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: DURATION.base, ease: EASE.decelerate }}
               className="relative z-10 h-full shadow-xl"
             >
               {sidebarNode}
@@ -396,7 +403,7 @@ export function AgentView() {
                       initial={{ opacity: 0, y: 4, scale: 0.98 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 4, scale: 0.98 }}
-                      transition={{ duration: 0.12 }}
+                      transition={{ duration: DURATION.fast }}
                       className="popover-surface absolute top-8 start-0 z-40 w-[184px] rounded-xl p-1"
                     >
                       <button
@@ -489,7 +496,7 @@ export function AgentView() {
                     <motion.div
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                      transition={{ duration: DURATION.slow, ease: EASE.decelerate }}
                       className="space-y-3"
                     >
                       <ZinokLogo color={activeAgent.color} size="md" animated className="h-12 w-12" />
@@ -506,7 +513,7 @@ export function AgentView() {
                     </motion.div>
                   </div>
                 ) : (
-                  <div className="mx-auto w-full max-w-[760px] space-y-6 py-4">
+                  <div className="density-stack mx-auto w-full max-w-[760px] space-y-6 py-4">
                     <AnimatePresence initial={false}>
                       {activeTopic.messages.map((msg, idx) => {
                         const isUser = msg.role === 'user';
@@ -517,7 +524,7 @@ export function AgentView() {
                             key={msg.id}
                             initial={{ opacity: 0, y: 8 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.18 }}
+                            transition={{ duration: DURATION.base }}
                             className={isUser ? 'flex justify-start' : 'flex items-start gap-3'}
                           >
                             {!isUser && (
@@ -546,7 +553,13 @@ export function AgentView() {
                                       {msg.modelId}
                                     </span>
                                   </div>
-                                  <MarkdownMessage content={msg.content} />
+                                  <StreamingMarkdown
+                                    content={msg.content}
+                                    animation={
+                                      msg.id === streamingId ? responseAnimation : 'off'
+                                    }
+                                    onRevealComplete={clearStreaming}
+                                  />
                                   <div className="mt-2 flex items-center gap-2">
                                     <button
                                       type="button"
@@ -584,9 +597,11 @@ export function AgentView() {
                     </AnimatePresence>
 
                     {isGenerating && (
-                      <div className="flex items-center gap-3 text-md text-[var(--ink-muted)]">
+                      <div className="flex items-center gap-3">
                         <ZinokLogo color={activeAgent.color} size="sm" animated />
-                        <span>{isAr ? 'جارٍ إعداد الإجابة...' : 'Preparing response...'}</span>
+                        <ThinkingIndicator
+                          label={isAr ? 'جارٍ إعداد الإجابة' : 'Preparing response'}
+                        />
                       </div>
                     )}
                     <div ref={messagesEndRef} />
