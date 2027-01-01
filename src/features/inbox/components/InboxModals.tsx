@@ -35,6 +35,7 @@ import type {
   InboxTeamMember,
 } from '../types';
 import { CustomerAvatar, InboxModalShell } from './InboxPrimitives';
+import { useInboxIsArabic } from '../useInboxLocale';
 
 /* =========================================================================
  * 1. Transfer Conversation Modal (screenshots 04 & 05)
@@ -52,6 +53,7 @@ export function TransferConversationModal({
   onAddTeamMember: (payload: { name: string; role: string; handle: string }) => InboxTeamMember;
   onTransfer: (memberId: string, comment: string) => void;
 }) {
+  const isAr = useInboxIsArabic();
   const [selectedMemberId, setSelectedMemberId] = useState<string>(teamMembers[0]?.id ?? '');
   const [comment, setComment] = useState('');
   const [showAddForm, setShowAddForm] = useState(false);
@@ -69,7 +71,7 @@ export function TransferConversationModal({
     if (!newName.trim() || !newHandle.trim()) return;
     const created = onAddTeamMember({
       name: newName.trim(),
-      role: newRole.trim() || 'عضو فريق',
+      role: newRole.trim() || (isAr ? 'عضو فريق' : 'Team member'),
       handle: newHandle.trim(),
     });
     setSelectedMemberId(created.id);
@@ -82,20 +84,24 @@ export function TransferConversationModal({
   return (
     <InboxModalShell
       open={open}
-      title="تحويل المحادثة إلى عضو في الفريق"
-      description="يعتمد على بنية الفريق المتصلة بالمنصة. سيتم حفظ تعليقك كملاحظة داخلية مع إشارة للزميل."
+      title={isAr ? 'تحويل المحادثة إلى عضو في الفريق' : 'Transfer the conversation to a team member'}
+      description={
+        isAr
+          ? 'يعتمد على بنية الفريق المتصلة بالمنصة. سيتم حفظ تعليقك كملاحظة داخلية مع إشارة للزميل.'
+          : 'Depends on the team structure connected to the platform. Your comment is saved as an internal note with a mention for the colleague.'
+      }
       onClose={onClose}
     >
       <div className="space-y-4">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-md font-semibold text-[var(--ink-primary)]">اختر الزميل</span>
+          <span className="text-md font-semibold text-[var(--ink-primary)]">{isAr ? 'اختر الزميل' : 'Choose a colleague'}</span>
           <button
             type="button"
             onClick={() => setShowAddForm((prev) => !prev)}
             className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--theme-accent)]/40 bg-[var(--theme-accent)]/8 px-3 text-sm font-medium text-[var(--theme-accent)] hover:bg-[var(--theme-accent)]/14"
           >
             <UserPlus className="h-3.5 w-3.5" />
-            <span>إضافة عضو للفريق</span>
+            <span>{isAr ? 'إضافة عضو للفريق' : 'Add a team member'}</span>
           </button>
         </div>
 
@@ -107,14 +113,14 @@ export function TransferConversationModal({
                 type="text"
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
-                placeholder="اسم الزميل"
+                placeholder={isAr ? 'اسم الزميل' : 'Colleague name'}
                 className="h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-sm focus:border-[var(--theme-accent)] focus:outline-none"
               />
               <input
                 type="text"
                 value={newRole}
                 onChange={(e) => setNewRole(e.target.value)}
-                placeholder="الدور الوظيفي"
+                placeholder={isAr ? 'الدور الوظيفي' : 'Job title'}
                 className="h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-sm focus:border-[var(--theme-accent)] focus:outline-none"
               />
             </div>
@@ -124,7 +130,7 @@ export function TransferConversationModal({
                 dir="ltr"
                 value={newHandle}
                 onChange={(e) => setNewHandle(e.target.value)}
-                placeholder="المعرّف (@handle)"
+                placeholder={isAr ? 'المعرّف (@handle)' : 'Handle (@handle)'}
                 className="h-9 flex-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-sm focus:border-[var(--theme-accent)] focus:outline-none"
               />
               <button
@@ -134,7 +140,7 @@ export function TransferConversationModal({
                 className="inline-flex h-9 items-center gap-1 rounded-lg bg-[var(--theme-accent)] px-4 text-sm font-medium text-white hover:bg-[var(--theme-accent-hover)] disabled:opacity-45"
               >
                 <Plus className="h-3.5 w-3.5" />
-                <span>إضافة</span>
+                <span>{isAr ? 'إضافة' : 'Add'}</span>
               </button>
             </div>
           </div>
@@ -143,7 +149,9 @@ export function TransferConversationModal({
         {/* Team Member Picker */}
         {teamMembers.length === 0 ? (
           <div className="rounded-xl border border-dashed border-[var(--border-strong)] p-5 text-center text-sm text-[var(--ink-muted)]">
-            لم يتم استلام أعضاء فريق من المنصة بعد. يمكنك إضافة عضو يدوياً أعلاه.
+            {isAr
+              ? 'لم يتم استلام أعضاء فريق من المنصة بعد. يمكنك إضافة عضو يدوياً أعلاه.'
+              : 'No team members received from the platform yet. You can add one manually above.'}
           </div>
         ) : (
           <div className="space-y-1.5">
@@ -182,13 +190,17 @@ export function TransferConversationModal({
         {/* Internal comment */}
         <div>
           <label className="mb-1.5 block text-md font-semibold text-[var(--ink-primary)]">
-            تعليق للزميل (داخلي)
+            {isAr ? 'تعليق للزميل (داخلي)' : 'Comment for the colleague (internal)'}
           </label>
           <textarea
             rows={3}
             value={comment}
             onChange={(e) => setComment(e.target.value)}
-            placeholder="اشرح السياق أو المطلوب من الزميل عند الرد على العميل..."
+            placeholder={
+              isAr
+                ? 'اشرح السياق أو المطلوب من الزميل عند الرد على العميل...'
+                : 'Explain the context or what the colleague should do when replying to the customer...'
+            }
             className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3 text-sm text-[var(--ink-primary)] focus:border-[var(--theme-accent)] focus:outline-none"
           />
         </div>
@@ -199,7 +211,7 @@ export function TransferConversationModal({
             onClick={onClose}
             className="h-9 rounded-lg border border-[var(--border-hairline)] px-4 text-sm font-medium text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]"
           >
-            إلغاء
+            {isAr ? 'إلغاء' : 'Cancel'}
           </button>
           <button
             type="button"
@@ -213,7 +225,7 @@ export function TransferConversationModal({
             className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--theme-accent)] px-4 text-sm font-medium text-white hover:bg-[var(--theme-accent-hover)] disabled:opacity-45"
           >
             <Send className="h-3.5 w-3.5" />
-            <span>تحويل وإرسال الإشارة</span>
+            <span>{isAr ? 'تحويل وإرسال الإشارة' : 'Transfer and mention'}</span>
           </button>
         </div>
       </div>
@@ -240,6 +252,7 @@ export function AddCustomerModal({
     tags: string[];
   }) => void;
 }) {
+  const isAr = useInboxIsArabic();
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
@@ -270,11 +283,11 @@ export function AddCustomerModal({
   };
 
   return (
-    <InboxModalShell open={open} title="إضافة عميل جديد" onClose={onClose} maxWidth="max-w-md">
+    <InboxModalShell open={open} title={isAr ? 'إضافة عميل جديد' : 'Add a new customer'} onClose={onClose} maxWidth="max-w-md">
       <div className="space-y-3">
         <div>
           <label className="mb-1 block text-sm font-medium text-[var(--ink-secondary)]">
-            الاسم الكامل *
+            {isAr ? 'الاسم الكامل *' : 'Full name *'}
           </label>
           <input
             type="text"
@@ -287,7 +300,7 @@ export function AddCustomerModal({
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
             <label className="mb-1 block text-sm font-medium text-[var(--ink-secondary)]">
-              الهاتف
+              {isAr ? 'الهاتف' : 'Phone'}
             </label>
             <input
               type="text"
@@ -299,7 +312,7 @@ export function AddCustomerModal({
           </div>
           <div>
             <label className="mb-1 block text-sm font-medium text-[var(--ink-secondary)]">
-              البريد الإلكتروني
+              {isAr ? 'البريد الإلكتروني' : 'Email address'}
             </label>
             <input
               type="email"
@@ -313,7 +326,7 @@ export function AddCustomerModal({
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
             <label className="mb-1 block text-sm font-medium text-[var(--ink-secondary)]">
-              المدينة
+              {isAr ? 'المدينة' : 'City'}
             </label>
             <input
               type="text"
@@ -324,7 +337,7 @@ export function AddCustomerModal({
           </div>
           <div>
             <label className="mb-1 block text-sm font-medium text-[var(--ink-secondary)]">
-              الدولة
+              {isAr ? 'الدولة' : 'Country'}
             </label>
             <input
               type="text"
@@ -336,13 +349,13 @@ export function AddCustomerModal({
         </div>
         <div>
           <label className="mb-1 block text-sm font-medium text-[var(--ink-secondary)]">
-            الوسوم (مفصولة بفاصلة)
+            {isAr ? 'الوسوم (مفصولة بفاصلة)' : 'Tags (comma separated)'}
           </label>
           <input
             type="text"
             value={tagsRaw}
             onChange={(e) => setTagsRaw(e.target.value)}
-            placeholder="VIP, جملة"
+            placeholder={isAr ? 'VIP, جملة' : 'VIP, wholesale'}
             className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-md focus:border-[var(--theme-accent)] focus:outline-none"
           />
         </div>
@@ -353,7 +366,7 @@ export function AddCustomerModal({
             onClick={onClose}
             className="h-9 rounded-lg border border-[var(--border-hairline)] px-4 text-sm font-medium text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]"
           >
-            إلغاء
+            {isAr ? 'إلغاء' : 'Cancel'}
           </button>
           <button
             type="button"
@@ -361,7 +374,7 @@ export function AddCustomerModal({
             onClick={handleSave}
             className="h-9 rounded-lg bg-[var(--theme-accent)] px-5 text-sm font-medium text-white hover:bg-[var(--theme-accent-hover)] disabled:opacity-45"
           >
-            إنشاء
+            {isAr ? 'إنشاء' : 'Create'}
           </button>
         </div>
       </div>
@@ -392,6 +405,7 @@ export function NewConversationModal({
   }) => void;
   onQuickAddCustomer: (name: string, phone: string) => string;
 }) {
+  const isAr = useInboxIsArabic();
   const [customerId, setCustomerId] = useState(customers[0]?.id ?? '');
   const [newCustomerMode, setNewCustomerMode] = useState(false);
   const [newName, setNewName] = useState('');
@@ -425,16 +439,22 @@ export function NewConversationModal({
   };
 
   return (
-    <InboxModalShell open={open} title="بدء محادثة جديدة" onClose={onClose} maxWidth="max-w-md">
+    <InboxModalShell open={open} title={isAr ? 'بدء محادثة جديدة' : 'Start a new conversation'} onClose={onClose} maxWidth="max-w-md">
       <div className="space-y-3.5">
         <div className="flex items-center justify-between">
-          <label className="text-sm font-semibold text-[var(--ink-primary)]">العميل</label>
+          <label className="text-sm font-semibold text-[var(--ink-primary)]">{isAr ? 'العميل' : 'Customer'}</label>
           <button
             type="button"
             onClick={() => setNewCustomerMode((v) => !v)}
             className="text-xs font-medium text-[var(--theme-accent)] hover:underline"
           >
-            {newCustomerMode ? 'اختيار عميل حالي' : '+ إنشاء عميل جديد'}
+            {newCustomerMode
+              ? isAr
+                ? 'اختيار عميل حالي'
+                : 'Pick an existing customer'
+              : isAr
+                ? '+ إنشاء عميل جديد'
+                : '+ Create a new customer'}
           </button>
         </div>
 
@@ -444,7 +464,7 @@ export function NewConversationModal({
               type="text"
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
-              placeholder="اسم العميل *"
+              placeholder={isAr ? 'اسم العميل *' : 'Customer name *'}
               className="h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-sm focus:border-[var(--theme-accent)] focus:outline-none"
             />
             <input
@@ -473,7 +493,7 @@ export function NewConversationModal({
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
             <label className="mb-1 block text-sm font-medium text-[var(--ink-secondary)]">
-              القناة
+              {isAr ? 'القناة' : 'Channel'}
             </label>
             <select
               value={channel}
@@ -489,14 +509,14 @@ export function NewConversationModal({
           </div>
           <div>
             <label className="mb-1 block text-sm font-medium text-[var(--ink-secondary)]">
-              المجلد (اختياري)
+              {isAr ? 'المجلد (اختياري)' : 'Folder (optional)'}
             </label>
             <select
               value={folderId}
               onChange={(e) => setFolderId(e.target.value)}
               className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-sm focus:border-[var(--theme-accent)] focus:outline-none"
             >
-              <option value="">بدون مجلد</option>
+              <option value="">{isAr ? 'بدون مجلد' : 'No folder'}</option>
               {folders.map((f) => (
                 <option key={f.id} value={f.id}>
                   {f.name}
@@ -508,13 +528,17 @@ export function NewConversationModal({
 
         <div>
           <label className="mb-1 block text-sm font-medium text-[var(--ink-secondary)]">
-            أول رسالة من العميل (اختياري)
+            {isAr ? 'أول رسالة من العميل (اختياري)' : 'First message from the customer (optional)'}
           </label>
           <textarea
             rows={2}
             value={initialMessage}
             onChange={(e) => setInitialMessage(e.target.value)}
-            placeholder="مثال: أريد الاستفسار عن أسعار الجملة..."
+            placeholder={
+              isAr
+                ? 'مثال: أريد الاستفسار عن أسعار الجملة...'
+                : 'e.g. I would like to ask about wholesale prices...'
+            }
             className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] p-2.5 text-sm focus:border-[var(--theme-accent)] focus:outline-none"
           />
         </div>
@@ -525,14 +549,14 @@ export function NewConversationModal({
             onClick={onClose}
             className="h-9 rounded-lg border border-[var(--border-hairline)] px-4 text-sm text-[var(--ink-secondary)]"
           >
-            إلغاء
+            {isAr ? 'إلغاء' : 'Cancel'}
           </button>
           <button
             type="button"
             onClick={handleSubmit}
             className="h-9 rounded-lg bg-[var(--theme-accent)] px-5 text-sm font-medium text-white hover:bg-[var(--theme-accent-hover)]"
           >
-            بدء المحادثة
+            {isAr ? 'بدء المحادثة' : 'Start conversation'}
           </button>
         </div>
       </div>
@@ -576,6 +600,7 @@ export function PlaceOrderModal({
   }) => void;
 }) {
   const connectedStores = stores.filter((s) => s.connected);
+  const isAr = useInboxIsArabic();
   const [customerId, setCustomerId] = useState(defaultCustomerId ?? customers[0]?.id ?? '');
   const [storeId, setStoreId] = useState<string>(connectedStores[0]?.id ?? '');
   const [phone, setPhone] = useState('');
@@ -641,8 +666,12 @@ export function PlaceOrderModal({
   return (
     <InboxModalShell
       open={open}
-      title="تسجيل طلب جديد من متجر مربوط"
-      description="اختر المتجر المربوط أو اطلب مباشرة، مع ملء بيانات العميل تلقائياً وحفظها للاستخدام المستقبلي."
+      title={isAr ? 'تسجيل طلب جديد من متجر مربوط' : 'Record a new order from a connected store'}
+      description={
+        isAr
+          ? 'اختر المتجر المربوط أو اطلب مباشرة، مع ملء بيانات العميل تلقائياً وحفظها للاستخدام المستقبلي.'
+          : 'Pick a connected store or place a direct order, with customer details autofilled and saved for future use.'
+      }
       onClose={onClose}
       maxWidth="max-w-xl"
     >
@@ -651,7 +680,7 @@ export function PlaceOrderModal({
         <div>
           <div className="mb-1.5 flex items-center justify-between">
             <label className="text-sm font-semibold text-[var(--ink-primary)]">
-              اختر المتجر
+              {isAr ? 'اختر المتجر' : 'Choose a store'}
             </label>
             <button
               type="button"
@@ -661,7 +690,7 @@ export function PlaceOrderModal({
               }}
               className="text-xs font-medium text-[var(--theme-accent)] hover:underline"
             >
-              إدارة ربط المتاجر
+              {isAr ? 'إدارة ربط المتاجر' : 'Manage store connections'}
             </button>
           </div>
 
@@ -714,9 +743,9 @@ export function PlaceOrderModal({
               </span>
               <div className="min-w-0 flex-1">
                 <div className="text-sm font-semibold text-[var(--ink-primary)]">
-                  طلب مباشر (بدون متجر)
+                  {isAr ? 'طلب مباشر (بدون متجر)' : 'Direct order (no store)'}
                 </div>
-                <div className="text-xs text-[var(--ink-muted)]">تسجيل يدوي في السجل</div>
+                <div className="text-xs text-[var(--ink-muted)]">{isAr ? 'تسجيل يدوي في السجل' : 'Manual entry in the log'}</div>
               </div>
               {storeId === '' && <Check className="h-4 w-4 shrink-0 text-[var(--theme-accent)]" />}
             </button>
@@ -727,14 +756,14 @@ export function PlaceOrderModal({
         <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-subtle)] p-3 space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <label className="text-sm font-semibold text-[var(--ink-primary)]">
-              بيانات العميل (ملء تلقائي)
+              {isAr ? 'بيانات العميل (ملء تلقائي)' : 'Customer details (autofill)'}
             </label>
             <button
               type="button"
               onClick={() => applyAutofill(customerId)}
               className="text-xs font-medium text-[var(--theme-accent)] hover:underline"
             >
-              إعادة الملء من الملف المحفوظ
+              {isAr ? 'إعادة الملء من الملف المحفوظ' : 'Refill from the saved profile'}
             </button>
           </div>
           <select
@@ -758,14 +787,14 @@ export function PlaceOrderModal({
               dir="ltr"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              placeholder="رقم الهاتف"
+              placeholder={isAr ? 'رقم الهاتف' : 'Phone number'}
               className="h-8.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-end text-sm tabular-nums focus:border-[var(--theme-accent)] focus:outline-none"
             />
             <input
               type="text"
               value={shippingCity}
               onChange={(e) => setShippingCity(e.target.value)}
-              placeholder="المدينة"
+              placeholder={isAr ? 'المدينة' : 'City'}
               className="h-8.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-sm focus:border-[var(--theme-accent)] focus:outline-none"
             />
           </div>
@@ -773,7 +802,7 @@ export function PlaceOrderModal({
             type="text"
             value={shippingAddress}
             onChange={(e) => setShippingAddress(e.target.value)}
-            placeholder="عنوان التوصيل التفصيلي"
+            placeholder={isAr ? 'عنوان التوصيل التفصيلي' : 'Detailed delivery address'}
             className="h-8.5 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-sm focus:border-[var(--theme-accent)] focus:outline-none"
           />
 
@@ -784,7 +813,11 @@ export function PlaceOrderModal({
               onChange={(e) => setSaveForAutofill(e.target.checked)}
               className="h-4 w-4 rounded accent-[var(--theme-accent)]"
             />
-            <span>حفظ/تحديث بيانات العميل والعنوان للملء التلقائي مستقبلاً</span>
+            <span>
+              {isAr
+                ? 'حفظ/تحديث بيانات العميل والعنوان للملء التلقائي مستقبلاً'
+                : 'Save/update the customer details and address for future autofill'}
+            </span>
           </label>
         </div>
 
@@ -794,14 +827,14 @@ export function PlaceOrderModal({
             type="text"
             value={productName}
             onChange={(e) => setProductName(e.target.value)}
-            placeholder="اسم المنتج *"
+            placeholder={isAr ? 'اسم المنتج *' : 'Product name *'}
             className="h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-sm focus:border-[var(--theme-accent)] focus:outline-none"
           />
           <input
             type="text"
             value={variant}
             onChange={(e) => setVariant(e.target.value)}
-            placeholder="المقاس / اللون"
+            placeholder={isAr ? 'المقاس / اللون' : 'Size / colour'}
             className="h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-sm focus:border-[var(--theme-accent)] focus:outline-none"
           />
         </div>
@@ -812,7 +845,7 @@ export function PlaceOrderModal({
             min={1}
             value={quantity}
             onChange={(e) => setQuantity(Number(e.target.value))}
-            placeholder="الكمية"
+            placeholder={isAr ? 'الكمية' : 'Quantity'}
             className="h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-sm focus:border-[var(--theme-accent)] focus:outline-none"
           />
           <input
@@ -820,7 +853,7 @@ export function PlaceOrderModal({
             min={0}
             value={totalAmount}
             onChange={(e) => setTotalAmount(e.target.value)}
-            placeholder="الإجمالي"
+            placeholder={isAr ? 'الإجمالي' : 'Total'}
             className="h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-sm focus:border-[var(--theme-accent)] focus:outline-none"
           />
           <input
@@ -828,7 +861,7 @@ export function PlaceOrderModal({
             dir="ltr"
             value={trackingNumber}
             onChange={(e) => setTrackingNumber(e.target.value)}
-            placeholder="رقم التتبع (اختياري)"
+            placeholder={isAr ? 'رقم التتبع (اختياري)' : 'Tracking number (optional)'}
             className="h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-sm focus:border-[var(--theme-accent)] focus:outline-none"
           />
         </div>
@@ -837,7 +870,7 @@ export function PlaceOrderModal({
           type="text"
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
-          placeholder="ملاحظات على الطلب (اختياري)"
+          placeholder={isAr ? 'ملاحظات على الطلب (اختياري)' : 'Order notes (optional)'}
           className="h-9 w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 text-sm focus:border-[var(--theme-accent)] focus:outline-none"
         />
 
@@ -847,7 +880,7 @@ export function PlaceOrderModal({
             onClick={onClose}
             className="h-9 rounded-lg border border-[var(--border-hairline)] px-4 text-sm text-[var(--ink-secondary)]"
           >
-            إلغاء
+            {isAr ? 'إلغاء' : 'Cancel'}
           </button>
           <button
             type="button"
@@ -856,7 +889,7 @@ export function PlaceOrderModal({
             className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--theme-accent)] px-5 text-sm font-medium text-white hover:bg-[var(--theme-accent-hover)] disabled:opacity-45"
           >
             <Plus className="h-3.5 w-3.5" />
-            <span>تأكيد وتسجيل الطلب</span>
+            <span>{isAr ? 'تأكيد وتسجيل الطلب' : 'Confirm and record the order'}</span>
           </button>
         </div>
       </div>
@@ -913,6 +946,7 @@ export function DelegateAgentModal({
     (wa) => !hostedWorkspaceIds.has(wa.id)
   );
 
+  const isAr = useInboxIsArabic();
   const [agentId, setAgentId] = useState(myAgents[0]?.id ?? '');
   const [targetType, setTargetType] = useState<'conversation' | 'segment'>('conversation');
   const [segmentId, setSegmentId] = useState(folders[0]?.id ?? 'all-vip');
@@ -946,7 +980,9 @@ export function DelegateAgentModal({
       responsibleMemberId: ownerId,
       targetType: isConv ? 'conversation' : 'segment',
       targetId: isConv ? activeConversation.id : segmentId,
-      targetLabel: isConv ? activeCustomer.name : folder?.name ?? 'مجموعة العملاء',
+      targetLabel: isConv
+        ? activeCustomer.name
+        : folder?.name ?? (isAr ? 'مجموعة العملاء' : 'Customers group'),
       goal: goal.trim(),
       autoReply,
       insertOpeningDraft: Boolean(isConv && insertOpeningDraft),
@@ -958,15 +994,19 @@ export function DelegateAgentModal({
   return (
     <InboxModalShell
       open={open}
-      title="توكيل وكيلك بمهمة محددة"
-      description="التوكيل خاص بحسابك فقط؛ لا يمكن توكيل وكيل خاص بموظف آخر. تظهر اقتراحات وكيلك في صندوق الرد لتراجعها وترسلها بنفسك."
+      title={isAr ? 'توكيل وكيلك بمهمة محددة' : 'Delegate a specific task to your agent'}
+      description={
+        isAr
+          ? 'التوكيل خاص بحسابك فقط؛ لا يمكن توكيل وكيل خاص بموظف آخر. تظهر اقتراحات وكيلك في صندوق الرد لتراجعها وترسلها بنفسك.'
+          : 'Delegation is scoped to your account only; you cannot delegate another employee\u2019s agent. Your agent\u2019s suggestions appear in the reply box for you to review and send yourself.'
+      }
       onClose={onClose}
       maxWidth="max-w-md"
     >
       <div className="space-y-3.5">
         {/* Current owner read-only badge (no employee picker) */}
         <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--theme-accent)]/25 bg-[var(--theme-accent)]/5 px-3 py-2 text-sm">
-          <span className="text-[var(--ink-secondary)]">الوكلاء الخاصة بك — يظهر ردك في الشات باسم:</span>
+          <span className="text-[var(--ink-secondary)]">{isAr ? 'الوكلاء الخاصة بك — يظهر ردك في الشات باسم:' : 'Your own agents — your reply appears in chat as:'}</span>
           <bdi
             dir="ltr"
             className="shrink-0 rounded-md bg-[var(--theme-accent)]/12 px-2 py-0.5 font-semibold text-[var(--theme-accent)]"
@@ -979,7 +1019,7 @@ export function DelegateAgentModal({
         <div className="space-y-2">
           <div className="flex items-center justify-between gap-2">
             <label className="text-sm font-medium text-[var(--ink-secondary)]">
-              اختر وكيلك
+              {isAr ? 'اختر وكيلك' : 'Choose your agent'}
             </label>
             <button
               type="button"
@@ -987,7 +1027,7 @@ export function DelegateAgentModal({
               className="inline-flex items-center gap-1 rounded-lg border border-[var(--theme-accent)]/35 bg-[var(--theme-accent)]/8 px-2.5 py-1 text-xs font-semibold text-[var(--theme-accent)] transition hover:bg-[var(--theme-accent)]/15"
             >
               <Plus className="h-3 w-3" />
-              <span>استيراد وكلاء من مساحتي الخارجية</span>
+              <span>{isAr ? 'استيراد وكلاء من مساحتي الخارجية' : 'Import agents from my workspace'}</span>
             </button>
           </div>
 
@@ -998,7 +1038,16 @@ export function DelegateAgentModal({
           >
             {myAgents.map((a) => (
               <option key={a.id} value={a.id}>
-                {a.name} {a.isDefault ? '(افتراضي)' : a.source === 'workspace' ? '(مستورد من مساحتك)' : ''}
+                {a.name}{' '}
+                {a.isDefault
+                  ? isAr
+                    ? '(افتراضي)'
+                    : '(default)'
+                  : a.source === 'workspace'
+                    ? isAr
+                      ? '(مستورد من مساحتك)'
+                      : '(imported from your workspace)'
+                    : ''}
               </option>
             ))}
           </select>
@@ -1006,11 +1055,14 @@ export function DelegateAgentModal({
           {showImport && (
             <div className="rounded-xl border border-dashed border-[var(--theme-accent)]/40 bg-[var(--surface-sidebar)]/50 p-2.5 space-y-2">
               <div className="text-xs font-semibold text-[var(--ink-secondary)]">
-                وكلاؤك المتاحون خارج خدمة العملاء ({importableWorkspaceAgents.length})
+                {isAr ? 'وكلاؤك المتاحون خارج خدمة العملاء' : 'Your agents available outside customer service'}{' '}
+                ({importableWorkspaceAgents.length})
               </div>
               {importableWorkspaceAgents.length === 0 ? (
                 <p className="text-xs text-[var(--ink-muted)]">
-                  تم استيراد جميع وكلاء مساحتك الخارجية بالفعل، أو يمكنك إنشاء وكيل جديد من الصفحة الرئيسية.
+                  {isAr
+                    ? 'تم استيراد جميع وكلاء مساحتك الخارجية بالفعل، أو يمكنك إنشاء وكيل جديد من الصفحة الرئيسية.'
+                    : 'All of your workspace agents have already been imported, or you can create a new one from the home page.'}
                 </p>
               ) : (
                 <div className="space-y-1.5 max-h-40 overflow-y-auto">
@@ -1045,7 +1097,7 @@ export function DelegateAgentModal({
                         }}
                         className="shrink-0 rounded-md bg-[var(--theme-accent)] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[var(--theme-accent-hover)]"
                       >
-                        استيراد
+                        {isAr ? 'استيراد' : 'Import'}
                       </button>
                     </div>
                   ))}
@@ -1068,7 +1120,7 @@ export function DelegateAgentModal({
                 : 'text-[var(--ink-secondary)]'
             )}
           >
-            عميل المحادثة الحالية
+            {isAr ? 'عميل المحادثة الحالية' : 'Current conversation customer'}
           </button>
           <button
             type="button"
@@ -1080,7 +1132,7 @@ export function DelegateAgentModal({
                 : 'text-[var(--ink-secondary)]'
             )}
           >
-            مجموعة / مجلد عملاء
+            {isAr ? 'مجموعة / مجلد عملاء' : 'Customers group / folder'}
           </button>
         </div>
 
@@ -1092,7 +1144,7 @@ export function DelegateAgentModal({
           >
             {folders.map((f) => (
               <option key={f.id} value={f.id}>
-                مجلد: {f.name}
+                {isAr ? 'مجلد' : 'Folder'}: {f.name}
               </option>
             ))}
           </select>
@@ -1100,13 +1152,17 @@ export function DelegateAgentModal({
 
         <div>
           <label className="mb-1 block text-sm font-medium text-[var(--ink-secondary)]">
-            وصف المهمة / الهدف
+            {isAr ? 'وصف المهمة / الهدف' : 'Task / goal description'}
           </label>
           <textarea
             rows={3}
             value={goal}
             onChange={(e) => setGoal(e.target.value)}
-            placeholder="مثال: اقفل صفقة باقة المتجر السنوية مع خصم 10% وتأكيد عنوان الشحن..."
+            placeholder={
+              isAr
+                ? 'مثال: اقفل صفقة باقة المتجر السنوية مع خصم 10% وتأكيد عنوان الشحن...'
+                : 'e.g. Close the annual store bundle deal with a 10% discount and confirm the shipping address...'
+            }
             className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3 text-sm focus:border-[var(--theme-accent)] focus:outline-none"
           />
         </div>
@@ -1119,7 +1175,11 @@ export function DelegateAgentModal({
               onChange={(e) => setAutoReply(e.target.checked)}
               className="h-4 w-4 rounded accent-[var(--theme-accent)]"
             />
-            <span>اقتراح ردود ذكية تلقائياً في المسودة للمراجعة قبل الإرسال</span>
+            <span>
+              {isAr
+                ? 'اقتراح ردود ذكية تلقائياً في المسودة للمراجعة قبل الإرسال'
+                : 'Suggest smart replies in the draft for review before sending'}
+            </span>
           </label>
           {targetType === 'conversation' && activeConversation && (
             <label className="flex cursor-pointer items-center gap-2">
@@ -1129,7 +1189,11 @@ export function DelegateAgentModal({
                 onChange={(e) => setInsertOpeningDraft(e.target.checked)}
                 className="h-4 w-4 rounded accent-[var(--theme-accent)]"
               />
-              <span>إدراج مسودة افتتاحية في صندوق الرد (لا تُرسل تلقائياً)</span>
+              <span>
+                {isAr
+                  ? 'إدراج مسودة افتتاحية في صندوق الرد (لا تُرسل تلقائياً)'
+                  : 'Insert an opening draft into the reply box (not sent automatically)'}
+              </span>
             </label>
           )}
         </div>
@@ -1140,7 +1204,7 @@ export function DelegateAgentModal({
             onClick={onClose}
             className="h-9 rounded-lg border border-[var(--border-hairline)] px-4 text-sm text-[var(--ink-secondary)]"
           >
-            إلغاء
+            {isAr ? 'إلغاء' : 'Cancel'}
           </button>
           <button
             type="button"
@@ -1149,7 +1213,7 @@ export function DelegateAgentModal({
             className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--theme-accent)] px-5 text-sm font-medium text-white hover:bg-[var(--theme-accent-hover)] disabled:opacity-45"
           >
             <Target className="h-3.5 w-3.5" />
-            <span>تفعيل التوكيل</span>
+            <span>{isAr ? 'تفعيل التوكيل' : 'Enable delegation'}</span>
           </button>
         </div>
       </div>
@@ -1201,6 +1265,7 @@ export function InboxSettingsModal({
   onDeleteFolder: (folderId: string) => void;
   onToggleStore: (storeId: string) => void;
 }) {
+  const isAr = useInboxIsArabic();
   const [tab, setTab] = useState<InboxSettingsTab>(initialTab);
   const [newAgentName, setNewAgentName] = useState('');
   const [newAgentOwner, setNewAgentOwner] = useState(teamMembers[0]?.id ?? '');
@@ -1214,11 +1279,11 @@ export function InboxSettingsModal({
   }, [open, initialTab]);
 
   const tabs: Array<{ id: InboxSettingsTab; label: string; icon: typeof Bot }> = [
-    { id: 'agents', label: 'الوكلاء والإيجنت', icon: Bot },
-    { id: 'keys', label: 'مفاتيح الوكلاء', icon: KeyRound },
-    { id: 'folders', label: 'المجلدات والشارات', icon: FolderPlus },
-    { id: 'team', label: 'فريق العمل', icon: Users },
-    { id: 'stores', label: 'المتاجر المربوطة', icon: Store },
+    { id: 'agents', label: isAr ? 'الوكلاء والإيجنت' : 'Agents', icon: Bot },
+    { id: 'keys', label: isAr ? 'مفاتيح الوكلاء' : 'Agent keys', icon: KeyRound },
+    { id: 'folders', label: isAr ? 'المجلدات والشارات' : 'Folders and tags', icon: FolderPlus },
+    { id: 'team', label: isAr ? 'فريق العمل' : 'Team', icon: Users },
+    { id: 'stores', label: isAr ? 'المتاجر المربوطة' : 'Connected stores', icon: Store },
   ];
 
   const hostedWsIds = new Set(
@@ -1226,7 +1291,7 @@ export function InboxSettingsModal({
   );
 
   return (
-    <InboxModalShell open={open} title="إعدادات مركز خدمة العملاء" onClose={onClose} maxWidth="max-w-2xl">
+    <InboxModalShell open={open} title={isAr ? 'إعدادات مركز خدمة العملاء' : 'Customer service centre settings'} onClose={onClose} maxWidth="max-w-2xl">
       <div className="space-y-4">
         <div className="flex flex-wrap gap-1 rounded-xl bg-[var(--surface-sidebar)] p-1">
           {tabs.map((item) => {
@@ -1255,19 +1320,37 @@ export function InboxSettingsModal({
             {/* Onboarding Guide */}
             <div className="rounded-xl border border-[var(--theme-accent)]/25 bg-[var(--theme-accent)]/6 p-3.5 space-y-2">
               <div className="text-md font-bold text-[var(--ink-primary)]">
-                كيف تضيف أو تستضيف وكلاء في خدمة العملاء؟
+                {isAr
+                  ? 'كيف تضيف أو تستضيف وكلاء في خدمة العملاء؟'
+                  : 'How do you add or host agents in customer service?'}
               </div>
               <ol className="list-decimal list-inside space-y-1 text-sm leading-relaxed text-[var(--ink-secondary)]">
                 <li>
-                  الوكيل الافتراضي <strong className="text-[var(--ink-primary)]">Zinok Customer</strong> مخصص لخدمة العملاء وجاهز للعمل فوراً.
+                  {isAr ? 'الوكيل الافتراضي' : 'The default agent'}{' '}
+                  <strong className="text-[var(--ink-primary)]">Zinok Customer</strong>{' '}
+                  {isAr
+                    ? 'مخصص لخدمة العملاء وجاهز للعمل فوراً.'
+                    : 'is dedicated to customer service and ready to work right away.'}
                 </li>
                 <li>
-                  يمكنك <strong>استضافة أي وكيل</strong> أنشأته بالفعل في مساحة عمل Zinok من القائمة أدناه بنقرة واحدة، أو <strong>إنشاء وكيل جديد</strong> مباشرة هنا.
+                  {isAr ? 'يمكنك' : 'You can'}{' '}
+                  <strong>{isAr ? 'استضافة أي وكيل' : 'host any agent'}</strong>{' '}
+                  {isAr
+                    ? 'أنشأته بالفعل في مساحة عمل Zinok من القائمة أدناه بنقرة واحدة، أو'
+                    : 'you have already created in your Zinok workspace from the list below in one click, or'}{' '}
+                  <strong>{isAr ? 'إنشاء وكيل جديد' : 'create a new agent'}</strong>{' '}
+                  {isAr ? 'مباشرة هنا.' : 'right here.'}
                 </li>
                 <li>
-                  عند رد أي وكيل داخل المحادثة، يظهر للعميل وللفريق فقط باسم{' '}
-                  <span dir="ltr" className="font-semibold text-[var(--theme-accent)]">Agent - اسم الموظف</span>{' '}
-                  دون إظهار اسم الوكيل الداخلي.
+                  {isAr
+                    ? 'عند رد أي وكيل داخل المحادثة، يظهر للعميل وللفريق فقط باسم'
+                    : 'When an agent replies inside a conversation, it appears to the customer and the team only as'}{' '}
+                  <span dir="ltr" className="font-semibold text-[var(--theme-accent)]">
+                    Agent - {isAr ? 'اسم الموظف' : 'Employee name'}
+                  </span>{' '}
+                  {isAr
+                    ? 'دون إظهار اسم الوكيل الداخلي.'
+                    : 'without exposing the internal agent name.'}
                 </li>
               </ol>
               {onOpenWorkspaceAgents && (
@@ -1280,7 +1363,11 @@ export function InboxSettingsModal({
                   className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--theme-accent)]/40 bg-[var(--surface-card)] px-3 text-sm font-medium text-[var(--theme-accent)] hover:bg-[var(--theme-accent)]/10"
                 >
                   <Plus className="h-3.5 w-3.5" />
-                  <span>إنشاء وكيل جديد في مساحة العمل الرئيسية</span>
+                  <span>
+                    {isAr
+                      ? 'إنشاء وكيل جديد في مساحة العمل الرئيسية'
+                      : 'Create a new agent in the main workspace'}
+                  </span>
                 </button>
               )}
             </div>
@@ -1288,7 +1375,8 @@ export function InboxSettingsModal({
             {/* Active Agents in Customer Service */}
             <div className="space-y-2">
               <div className="text-sm font-semibold text-[var(--ink-muted)]">
-                الوكلاء المفعّلون في خدمة العملاء ({agents.length})
+                {isAr ? 'الوكلاء المفعّلون في خدمة العملاء' : 'Agents enabled in customer service'}{' '}
+                ({agents.length})
               </div>
               {agents.map((ag) => (
                 <div
@@ -1309,17 +1397,18 @@ export function InboxSettingsModal({
                         </span>
                         {ag.isDefault && (
                           <span className="rounded bg-[var(--theme-accent)]/12 px-1.5 py-0.5 text-2xs font-semibold text-[var(--theme-accent)]">
-                            افتراضي
+                            {isAr ? 'افتراضي' : 'Default'}
                           </span>
                         )}
                         {ag.source === 'workspace' && (
                           <span className="rounded bg-sky-500/12 px-1.5 py-0.5 text-2xs font-semibold text-sky-700 dark:text-sky-300">
-                            مستضاف من مساحتك
+                            {isAr ? 'مستضاف من مساحتك' : 'Hosted from your workspace'}
                           </span>
                         )}
                       </div>
                       <div className="text-xs text-[var(--ink-muted)]">
-                        يظهر في الشات بصيغة <span dir="ltr">Agent - اسم الموظف</span>
+                        {isAr ? 'يظهر في الشات بصيغة' : 'Appears in chat as'}{' '}
+                        <span dir="ltr">Agent - {isAr ? 'اسم الموظف' : 'Employee name'}</span>
                       </div>
                     </div>
                   </div>
@@ -1349,13 +1438,19 @@ export function InboxSettingsModal({
                           : 'bg-[var(--surface-active)] text-[var(--ink-muted)]'
                       )}
                     >
-                      {ag.autoReplyEnabled ? 'رد تلقائي: مفعّل' : 'رد يدوي'}
+                      {ag.autoReplyEnabled
+                        ? isAr
+                          ? 'رد تلقائي: مفعّل'
+                          : 'Auto-reply: on'
+                        : isAr
+                          ? 'رد يدوي'
+                          : 'Manual reply'}
                     </button>
                     {!ag.isDefault && onDeleteAgent && (
                       <button
                         type="button"
                         onClick={() => onDeleteAgent(ag.id)}
-                        aria-label="إزالة الوكيل"
+                        aria-label={isAr ? 'إزالة الوكيل' : 'Remove agent'}
                         className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-rose-500/10 hover:text-rose-600"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
@@ -1370,7 +1465,8 @@ export function InboxSettingsModal({
             {workspaceAgents.length > 0 && onHostWorkspaceAgent && (
               <div className="space-y-2 border-t border-[var(--border-hairline)] pt-3">
                 <div className="text-sm font-semibold text-[var(--ink-muted)]">
-                  استضافة وكلاء موجودين في مساحتك ({workspaceAgents.length})
+                  {isAr ? 'استضافة وكلاء موجودين في مساحتك' : 'Host agents that exist in your workspace'}{' '}
+                  ({workspaceAgents.length})
                 </div>
                 <div className="grid gap-2 sm:grid-cols-2">
                   {workspaceAgents.map((wa) => {
@@ -1392,7 +1488,7 @@ export function InboxSettingsModal({
                               {wa.name}
                             </div>
                             <div className="truncate text-2xs text-[var(--ink-muted)]">
-                              {wa.role || 'وكيل مساحة العمل'}
+                              {wa.role || (isAr ? 'وكيل مساحة العمل' : 'Workspace agent')}
                             </div>
                           </div>
                         </div>
@@ -1407,7 +1503,7 @@ export function InboxSettingsModal({
                               : 'bg-[var(--theme-accent)] text-white hover:bg-[var(--theme-accent-hover)]'
                           )}
                         >
-                          {isHosted ? 'مستضاف ✓' : 'استضافة'}
+                          {isHosted ? (isAr ? 'مستضاف ✓' : 'Hosted ✓') : isAr ? 'استضافة' : 'Host'}
                         </button>
                       </div>
                     );
@@ -1419,14 +1515,16 @@ export function InboxSettingsModal({
             {/* Quick Create Custom Agent */}
             <div className="space-y-2 border-t border-[var(--border-hairline)] pt-3">
               <div className="text-sm font-semibold text-[var(--ink-muted)]">
-                أو أنشئ وكيلاً مخصصاً لخدمة العملاء مباشرة
+                {isAr
+                  ? 'أو أنشئ وكيلاً مخصصاً لخدمة العملاء مباشرة'
+                  : 'Or create a dedicated customer-service agent right here'}
               </div>
               <div className="flex flex-wrap gap-2">
                 <input
                   type="text"
                   value={newAgentName}
                   onChange={(e) => setNewAgentName(e.target.value)}
-                  placeholder="اسم الوكيل الجديد..."
+                  placeholder={isAr ? 'اسم الوكيل الجديد...' : 'New agent name...'}
                   className="h-9 flex-1 min-w-[160px] rounded-lg border border-[var(--border-hairline)] px-3 text-sm"
                 />
                 <select
@@ -1436,7 +1534,7 @@ export function InboxSettingsModal({
                 >
                   {teamMembers.map((m) => (
                     <option key={m.id} value={m.id}>
-                      المسؤول: {m.name}
+                      {isAr ? 'المسؤول' : 'Owner'}: {m.name}
                     </option>
                   ))}
                 </select>
@@ -1452,7 +1550,7 @@ export function InboxSettingsModal({
                   }}
                   className="h-9 rounded-lg bg-[var(--theme-accent)] px-4 text-sm font-medium text-white disabled:opacity-45"
                 >
-                  إنشاء
+                  {isAr ? 'إنشاء' : 'Create'}
                 </button>
               </div>
             </div>
@@ -1473,7 +1571,7 @@ export function InboxSettingsModal({
                   </div>
                 </div>
                 <span className="rounded-md bg-emerald-500/10 px-2 py-0.5 text-xs font-medium text-emerald-700">
-                  معرّف جاهز
+                  {isAr ? 'معرّف جاهز' : 'Ready handle'}
                 </span>
               </div>
             ))}
@@ -1487,7 +1585,7 @@ export function InboxSettingsModal({
                 type="text"
                 value={newFolderName}
                 onChange={(e) => setNewFolderName(e.target.value)}
-                placeholder="اسم المجلد أو الشارة..."
+                placeholder={isAr ? 'اسم المجلد أو الشارة...' : 'Folder or tag name...'}
                 className="h-9 flex-1 rounded-lg border border-[var(--border-hairline)] px-3 text-sm"
               />
               <button
@@ -1499,7 +1597,7 @@ export function InboxSettingsModal({
                 }}
                 className="h-9 rounded-lg bg-[var(--theme-accent)] px-4 text-sm font-medium text-white disabled:opacity-45"
               >
-                إضافة مجلد
+                {isAr ? 'إضافة مجلد' : 'Add folder'}
               </button>
             </div>
             <div className="space-y-1.5">
@@ -1515,7 +1613,7 @@ export function InboxSettingsModal({
                   <button
                     type="button"
                     onClick={() => onDeleteFolder(f.id)}
-                    aria-label="حذف المجلد"
+                    aria-label={isAr ? 'حذف المجلد' : 'Delete folder'}
                     className="rounded-md p-1 text-[var(--ink-muted)] hover:bg-rose-500/10 hover:text-rose-600"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
@@ -1533,14 +1631,14 @@ export function InboxSettingsModal({
                 type="text"
                 value={mName}
                 onChange={(e) => setMName(e.target.value)}
-                placeholder="الاسم"
+                placeholder={isAr ? 'الاسم' : 'Name'}
                 className="h-9 rounded-lg border border-[var(--border-hairline)] px-2.5 text-sm"
               />
               <input
                 type="text"
                 value={mRole}
                 onChange={(e) => setMRole(e.target.value)}
-                placeholder="الدور"
+                placeholder={isAr ? 'الدور' : 'Role'}
                 className="h-9 rounded-lg border border-[var(--border-hairline)] px-2.5 text-sm"
               />
               <input
@@ -1562,7 +1660,7 @@ export function InboxSettingsModal({
                 }}
                 className="h-9 rounded-lg bg-[var(--theme-accent)] px-3 text-sm font-medium text-white disabled:opacity-45"
               >
-                + عضو
+                + {isAr ? 'عضو' : 'Member'}
               </button>
             </div>
             <div className="space-y-1.5">
@@ -1584,7 +1682,7 @@ export function InboxSettingsModal({
                     <button
                       type="button"
                       onClick={() => onDeleteMember(m.id)}
-                      aria-label="حذف العضو"
+                      aria-label={isAr ? 'حذف العضو' : 'Delete member'}
                       className="rounded-md p-1 text-[var(--ink-muted)] hover:bg-rose-500/10 hover:text-rose-600"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
@@ -1629,7 +1727,7 @@ export function InboxSettingsModal({
                       : 'bg-[var(--theme-accent)] text-white hover:bg-[var(--theme-accent-hover)]'
                   )}
                 >
-                  {st.connected ? 'مربوط' : 'ربط المتجر'}
+                  {st.connected ? (isAr ? 'مربوط' : 'Connected') : isAr ? 'ربط المتجر' : 'Connect store'}
                 </button>
               </div>
             ))}

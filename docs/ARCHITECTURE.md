@@ -135,11 +135,11 @@ persistence task (see §8).
   according to the workspace locale.
 - **Shared locale hook:** `src/features/inbox/useInboxLocale.ts` exports `useInboxLocale()` and
   `useInboxIsArabic()`, so every inbox component derives the locale identically.
-- **Still Arabic-only:** one inbox component has no locale branch at all — `InboxModals`
-  (110 Arabic lines across its seven dialogs). In English mode it still renders Arabic.
-  Tracked in §8.
-  (`OnboardingFlow`'s one Arabic line is a data sentinel compared against the default display
-  name, not user-facing copy.)
+- **Complete:** every inbox component — including `InboxModals`' seven dialogs — now branches
+  on the workspace locale via `useInboxIsArabic()`. The only Arabic literals left in the inbox
+  feature are the `ar` branches of those ternaries, a `[,،]` split pattern and JSDoc comments.
+  `OnboardingFlow`'s one Arabic line is a data sentinel compared against the default display
+  name, not user-facing copy.
 
 ---
 
@@ -239,14 +239,11 @@ Notes:
 2. Replace the seven `animate={{ height: 'auto' }}` transitions with `grid-template-rows`.
 3. Finish the primitive layer: `Button`, `IconButton`, `Field`, `Popover`, `Tooltip`,
    `Skeleton`, `Toast`, `EmptyState`. `Modal`, `useFocusTrap`, `Avatar` and `AvatarGroup` are done.
-4. i18n cleanup, remaining: give `InboxModals` a locale branch — 110 Arabic lines spread
-   across its seven dialogs (transfer, add customer, new conversation, place order, delegate
-   agent, settings, and the settings tabs).
-6. Accessibility: migrate the remaining dialogs to the shared `Modal`. 21 components still
+4. Accessibility: migrate the remaining dialogs to the shared `Modal`. 21 components still
    declare `aria-modal="true"` on a hand-rolled shell with no focus trap.
-7. Enforce a bundle budget in CI (entry chunk is now 1,522 kB / 458 kB gzip).
-8. Surface `agent.coverImage` in the agent avatar.
-9. Drop the `latin` subset of the display face if a Latin-free heading pass lands (472 kB of
+5. Enforce a bundle budget in CI (entry chunk is now 1,470 kB / 443 kB gzip).
+6. Surface `agent.coverImage` in the agent avatar.
+7. Drop the `latin` subset of the display face if a Latin-free heading pass lands (472 kB of
    fonts are versioned; the browser only downloads the subset a page needs).
 
 ---
