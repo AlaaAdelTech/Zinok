@@ -224,6 +224,8 @@ Entry chunk: 1,522 kB → 1,470 kB (−52 kB), gzip 458 kB → 443 kB (−15 kB)
 | Types | `npm run typecheck` | passes |
 | Unit tests | `npm test` | 148 tests / 0 failures |
 | Both | `npm run verify` | — |
+| Bundle budget | `npm run budget` (after `build`) | entry 1,472.71 kB / 441 kB gzip |
+| Everything | `npm run verify:ci` | — |
 
 Notes:
 
@@ -232,6 +234,11 @@ Notes:
 - Tests use `node:test` + `node:assert/strict` through `tsx`. There is no Vitest, no jsdom and no
   component-level harness — logic is tested, rendering is not.
 - `vite build` emits one entry chunk plus per-view chunks (see §6 "Code splitting").
+- `npm run budget` is the bundle gate. It reads `dist/index.html` for the entry script and
+  fails when the entry (raw or gzip), the largest lazy chunk or the total emitted JavaScript
+  exceeds the budgets in `scripts/check-bundle-budget.mjs`. Sizes are 1000-based so they match
+  `vite build`'s own report. `.github/workflows/ci.yml` runs verify → build → budget on every
+  push and pull request.
 - `dist/` is build output and is gitignored; never commit it.
 
 ---
@@ -247,7 +254,8 @@ Notes:
    as do most of the 98 `text-center` empty blocks — both are mechanical follow-ups.
 3. Accessibility: migrate the remaining dialogs to the shared `Modal`. 21 components still
    declare `aria-modal="true"` on a hand-rolled shell with no focus trap.
-4. Enforce a bundle budget in CI (entry chunk is now 1,472 kB / 444 kB gzip).
+4. Commit a lockfile so CI can use `npm ci` instead of `npm install` (the workflow calls
+   this out).
 5. Surface `agent.coverImage` in the agent avatar.
 6. Drop the `latin` subset of the display face if a Latin-free heading pass lands (472 kB of
    fonts are versioned; the browser only downloads the subset a page needs).

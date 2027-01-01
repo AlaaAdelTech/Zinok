@@ -11,7 +11,9 @@
     "typecheck": "tsc --noEmit",
     "lint": "tsc --noEmit",
     "test": "node --import tsx --test 'src/**/*.test.ts'",
-    "verify": "npm run typecheck && npm run test"
+    "budget": "node scripts/check-bundle-budget.mjs",
+    "verify": "npm run typecheck && npm run test",
+    "verify:ci": "npm run verify && npm run build && npm run budget"
   },
   "dependencies": {
     "@date-fns/tz": "^1.5.0",

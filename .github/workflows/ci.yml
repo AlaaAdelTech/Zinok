@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [prototype, main]
+  pull_request:
+
+jobs:
+  verify:
+    name: typecheck, tests, build, bundle budget
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # No lockfile is versioned yet, so `npm ci` is not available here. When one lands,
+      # swap this for `npm ci` — see docs/ARCHITECTURE.md §8.
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Verify (typecheck + unit tests)
+        run: npm run verify
+
+      - name: Build
+        run: npm run build
+
+      # Fails the job when the entry chunk, the largest lazy chunk or the total emitted
+      # JavaScript grows past the budget declared in scripts/check-bundle-budget.mjs.
+      - name: Bundle budget
+        run: npm run budget
